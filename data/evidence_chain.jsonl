@@ -1,0 +1,2 @@
+{"timestamp": "2026-08-05T10:00:00", "client": "KTJ_TChE20", "signal": "fuel_overconsumption", "decision": "block_drain", "roi_impact": 150000}
+{"timestamp": "2026-08-05T14:00:00", "client": "KTJ_TChE20", "signal": "downtime_risk", "decision": "reschedule_maintenance", "roi_impact": 300000}

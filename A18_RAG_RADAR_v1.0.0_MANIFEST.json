@@ -1,0 +1,12 @@
+{
+  "version": "v1.0.0",
+  "timestamp": "2026-08-17T10:33:35+05:00",
+  "mode": "REAL / FROZEN",
+  "rules_count": 13,
+  "release_gate_result": "PASS",
+  "sha256_ruleset": "4d7d5e261c79e75220100c19df494b3075d166d16655ab347d13a54968661d2d",
+  "sha256_app": "2a4755d7a67058c198ca4988a50f3599d447644f0f0445d3463deb38ecf9866c",
+  "sha256_release_gate": "cba7769969be3bc93b99bcf151f94109f5d8f0a16a56625769c550781f4ddcc3",
+  "sha256_oracle": "9e0da843dc3ab35243e618ad8a52d487d79e827e19c00683565d553e2abb9423",
+  "status": "FROZEN"
+}

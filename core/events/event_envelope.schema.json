@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a18.local/schemas/event_envelope.schema.json",
+  "title": "A18 Event Envelope",
+  "description": "Общий конверт для всех событий A18.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "event_id",
+    "event_type",
+    "event_version",
+    "occurred_at",
+    "producer",
+    "correlation_id",
+    "causation_id",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "COMM.RECEIVED",
+        "DECISION.CREATED",
+        "TASK.CREATED",
+        "TASK.STARTED",
+        "EVIDENCE.CREATED",
+        "VERIFICATION.REQUESTED",
+        "VERIFICATION.PASSED",
+        "VERIFICATION.FAILED",
+        "TASK.COMPLETED",
+        "RISK.CLOSED"
+      ]
+    },
+    "event_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "producer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlation_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      "description": "Сквозной идентификатор workflow/процесса"
+    },
+    "causation_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      "description": "ID события-причины (для цепочки причинности)"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Данные события, зависят от event_type. Отдельные схемы будут определены в Step 1."
+    }
+  }
+}

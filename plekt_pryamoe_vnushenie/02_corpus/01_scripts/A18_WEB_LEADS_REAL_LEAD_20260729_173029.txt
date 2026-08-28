@@ -1,0 +1,79 @@
+============================================
+ A18 WEB LEADS — REAL LEAD ACCEPTANCE
+============================================
+Wed Jul 29 17:30:29 +05 2026
+
+SERVICE_STATUS_INITIAL=run: /data/data/com.termux/files/usr/var/service/a18-web-leads: (pid 31929) 18814s; run: log: (pid 31928) 18814s
+MAIN_PID_INITIAL=31929
+DISCOVERED_URLS=3
+DISCOVERED_DATABASES=7
+PUBLIC_URL=http://127.0.0.1:5000/
+PUBLIC_URL=http://127.0.0.1:5000/submit
+PUBLIC_URL=https://a18-systems-kz.surge.sh
+DATABASE=/data/data/com.termux/files/home/AntiVavilon/andon_civilian.db
+DATABASE=/data/data/com.termux/files/home/AntiVavilon/content.db
+DATABASE=/data/data/com.termux/files/home/AntiVavilon/data/kazneft_demo.db
+DATABASE=/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+DATABASE=/data/data/com.termux/files/home/AntiVavilon/mustang_depot.db
+DATABASE=/data/data/com.termux/files/home/AntiVavilon/sales_crm.db
+DATABASE=/data/data/com.termux/files/home/AntiVavilon/storage/a18_onboarding.db
+
+============================================
+ КОНТРОЛЬНАЯ ЗАЯВКА
+============================================
+
+Открой сайт с другого телефона или через внешний браузер:
+
+  https://a18-systems-kz.surge.sh
+
+Заполни форму только один раз.
+
+Рекомендуемые значения:
+
+  Имя: Сергей
+  Компания: A18 CONTROL
+  Телефон: свой действующий номер
+
+В поле сообщения вставь ТОЧНО:
+
+  TEST — НЕ КЛИЕНТ — A18-REAL-LEAD-20260729_173029
+
+CONTROL_MARKER=A18-REAL-LEAD-20260729_173029
+
+После отправки ничего в Termux нажимать не нужно.
+Скрипт уже ждёт запись в базе.
+
+WAITING_FOR_REAL_LEAD elapsed=0s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=30s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=61s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=91s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=122s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=152s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=183s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=213s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=244s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=274s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=305s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=335s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=365s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=396s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=426s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=457s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=487s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=518s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=548s marker=A18-REAL-LEAD-20260729_173029
+WAITING_FOR_REAL_LEAD elapsed=579s marker=A18-REAL-LEAD-20260729_173029
+
+CONTROL_MARKER_NOT_FOUND=A18-REAL-LEAD-20260729_173029
+{
+  "marker": "A18-REAL-LEAD-20260729_173029",
+  "found": false,
+  "checked_at_utc": "2026-07-29T12:40:28.415590+00:00",
+  "matches": [],
+  "scan_errors": []
+}
+
+REAL_LEAD_ACCEPTANCE=FAIL
+REASON=control lead did not appear in discovered databases within 600s
+REPORT=/data/data/com.termux/files/home/storage/downloads/A18_WEB_LEADS_REAL_LEAD_20260729_173029.txt
+STATE_DIR=/data/data/com.termux/files/home/AntiVavilon/runtime/real_lead_acceptance_20260729_173029

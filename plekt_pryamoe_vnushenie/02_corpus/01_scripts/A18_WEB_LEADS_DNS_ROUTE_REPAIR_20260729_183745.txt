@@ -1,0 +1,72 @@
+============================================
+ A18 WEB LEADS — DNS ROUTE REPAIR
+============================================
+Wed Jul 29 18:37:45 +05 2026
+PUBLIC_HOST=leads.a18.systems
+TUNNEL_UUID=06d364a7-7ef5-4fd8-89aa-20efcf6de0a5
+REPORT=/data/data/com.termux/files/home/storage/downloads/A18_WEB_LEADS_DNS_ROUTE_REPAIR_20260729_183745.txt
+
+============================================
+ 1. RUNTIME BASELINE
+============================================
+BACKEND_STATUS=run: /data/data/com.termux/files/usr/var/service/a18-web-leads: (pid 31929) 22850s; run: log: (pid 31928) 22850s
+BACKEND_PID=31929
+TUNNEL_STATUS=run: /data/data/com.termux/files/usr/var/service/a18-web-leads-tunnel: (pid 6570) 1051s; run: log: (pid 30670) 2267s
+TUNNEL_PID=6570
+ORIGIN_HTTP_CODE=200
+Validating rules from /data/data/com.termux/files/home/AntiVavilon/config/cloudflared/a18-web-leads.yml
+OK
+Using rules from /data/data/com.termux/files/home/AntiVavilon/config/cloudflared/a18-web-leads.yml
+Matched rule #0
+	hostname: leads.a18.systems
+	service: http://127.0.0.1:5000
+RUNTIME_BASELINE=PASS
+
+============================================
+ 2. FORCE CORRECT PROXIED DNS ROUTE
+============================================
+2026-07-29T13:37:48Z INF leads.a18.systems is already configured to route to your tunnel tunnelID=06d364a7-7ef5-4fd8-89aa-20efcf6de0a5
+DNS_ROUTE_OVERWRITE=PASS
+
+============================================
+ 3. RESOLVE REAL PUBLIC EDGE ADDRESSES
+============================================
+DNS_WAIT= attempt=1
+DNS_WAIT= attempt=2
+DNS_WAIT= attempt=3
+DNS_WAIT= attempt=4
+DNS_WAIT= attempt=5
+DNS_WAIT= attempt=6
+DNS_WAIT= attempt=7
+DNS_WAIT= attempt=8
+DNS_WAIT= attempt=9
+DNS_WAIT= attempt=10
+DNS_WAIT= attempt=11
+DNS_WAIT= attempt=12
+DNS_WAIT= attempt=13
+DNS_WAIT= attempt=14
+DNS_WAIT= attempt=15
+DNS_WAIT= attempt=16
+DNS_WAIT= attempt=17
+DNS_WAIT= attempt=18
+DNS_WAIT= attempt=19
+DNS_WAIT= attempt=20
+DNS_WAIT= attempt=21
+DNS_WAIT= attempt=22
+DNS_WAIT= attempt=23
+DNS_WAIT= attempt=24
+DNS_WAIT= attempt=25
+DNS_WAIT= attempt=26
+DNS_WAIT= attempt=27
+DNS_WAIT= attempt=28
+DNS_WAIT= attempt=29
+DNS_WAIT= attempt=30
+
+=== RESOLVED DNS RECORDS ===
+
+=== DNS QUERY ERRORS ===
+
+DNS_ROUTE_REPAIR=FAIL
+REASON=no public A or AAAA records were returned after route overwrite
+REPORT=/data/data/com.termux/files/home/storage/downloads/A18_WEB_LEADS_DNS_ROUTE_REPAIR_20260729_183745.txt
+STATE=/data/data/com.termux/files/home/AntiVavilon/runtime/dns_route_repair_20260729_183745

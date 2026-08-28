@@ -1,0 +1,12 @@
+https://api.telegram.org/
+https://api.telegram.org/bot${BOT_TOKEN}/sendDocument
+https://api.telegram.org/bot${BOT_TOKEN}/sendMessage
+https://api.telegram.org/bot{API_TOKEN}/sendMessage
+https://api.telegram.org/bot{BOT_TOKEN}/sendMessage
+https://api.telegram.org/bot{MAIN_TOKEN}/
+https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage
+https://api.telegram.org/bot{token}/getWebhookInfo
+https://api.telegram.org/bot{token}/sendMessage
+https://api.telegram.org/bot{token}/{method
+https://t.me/Smart_Depo_KZ_bot
+https://t.me/yourbot

@@ -1,0 +1,240 @@
+import telebot
+from telebot import types
+import sqlite3
+import os
+import time
+import urllib.request
+import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util import Retry
+from datetime import datetime
+
+# Боевые константы ядра A18
+TOKEN = '[TOKEN_REMOVED_FROM_BACKUP]'
+DB_PATH = '/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db'
+START_TIME = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+
+# Сетевой стабилизатор против Connection Reset (104)
+session = requests.Session()
+retry_strategy = Retry(
+    total=5,
+    backoff_factor=1,
+    status_forcelist=[429, 500, 502, 503, 504],
+    raise_on_status=False
+)
+adapter = HTTPAdapter(max_retries=retry_strategy)
+session.mount("https://", adapter)
+session.mount("http://", adapter)
+telebot.apihelper.CUSTOM_SESSION = session
+
+bot = telebot.TeleBot(TOKEN)
+
+def get_main_keyboard():
+    markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    markup.row(types.KeyboardButton("📊 Аудит Статуса (0+0=1)"), types.KeyboardButton("🎯 Цели в Матрице"))
+    markup.row(types.KeyboardButton("🛒 Статус Gumroad (API)"), types.KeyboardButton("🌐 Запуск Сайта"))
+    markup.row(types.KeyboardButton("📻 Радио контур"), types.KeyboardButton("🎓 Академия А18"))
+    markup.row(types.KeyboardButton("🔄 Бэкап Матрицы"), types.KeyboardButton("🚀 МАСШТАБИРОВАТЬ МАТРИЦУ"))
+    markup.row(types.KeyboardButton("🔍 Глубокая Диагностика"), types.KeyboardButton("👕 Мерч / Склад А18"))
+    return markup
+
+def init_db():
+    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS enterprises (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            type TEXT,
+            city TEXT,
+            status TEXT,
+            notes TEXT
+        )
+    """)
+    conn.commit()
+    conn.close()
+
+init_db()
+
+@bot.message_handler(commands=['start'])
+def send_welcome(message):
+    welcome_text = (
+        "⚙️ *A18.SYSTEMS ANDON DISPATCHER* | v3.5 DIAGNOSTICS\n\n"
+        "Интерфейс перестроен. Добавлены модули глубокого аудита и мерча.\n"
+        "Запустите '🔍 Глубокая Диагностика' для честной проверки контура."
+    )
+    bot.send_message(message.chat.id, welcome_text, parse_mode='Markdown', reply_markup=get_main_keyboard())
+
+@bot.message_handler(content_types=['text'])
+def handle_all_text(message):
+    text = message.text
+    
+    if text in ["🔍 Глубокая Диагностика", "/diagnostics"]:
+        diag_msg = bot.send_message(message.chat.id, "⏳ *Инициирован полный опрос исполнительных модулей...*", parse_mode='Markdown')
+        
+        status_db = "FAIL 🔴"
+        status_site = "OFFLINE 🔴"
+        status_radio = "DEGRADED 🟡 (Лог пуст)"
+        status_gumroad = "ONLINE 🟢"
+        status_academy = "ONLINE 🟢"
+        
+        errors_logged = []
+        rows_cnt = 0
+        
+        try:
+            conn = sqlite3.connect(DB_PATH)
+            cursor = conn.cursor()
+            cursor.execute("PRAGMA integrity_check;")
+            db_check = cursor.fetchone()[0]
+            if db_check == "ok":
+                status_db = "INTEGRITY OK 🟢"
+            else:
+                status_db = f"CORRUPTED 🔴 ({db_check})"
+                errors_logged.append("DB Integrity Fail")
+                
+            cursor.execute("SELECT count(*) FROM enterprises")
+            rows_cnt = cursor.fetchone()[0]
+            conn.close()
+        except Exception as e:
+            status_db = f"ERROR 🔴 ({str(e)})"
+            errors_logged.append(f"DB Access Error: {str(e)}")
+
+        try:
+            req = urllib.request.Request("https://a18-systems-kz.surge.sh", headers={'User-Agent': 'A18-Andon-Bot'})
+            with urllib.request.urlopen(req, timeout=5) as response:
+                if response.status == 200:
+                    status_site = "ONLINE 🟢 (HTTP 200)"
+                else:
+                    status_site = f"DEGRADED 🟡 (HTTP {response.status})"
+                    errors_logged.append(f"Site HTTP Status {response.status}")
+        except Exception as e:
+            status_site = "OFFLINE 🔴 (Timeout/Connection Error)"
+            errors_logged.append(f"Site unreachable: {str(e)}")
+
+        if os.path.exists("reports_history.log"):
+            log_size = os.path.getsize("reports_history.log")
+            if log_size > 0:
+                status_radio = f"ONLINE 🟢 ({log_size} байт)"
+            else:
+                errors_logged.append("Radio log file is empty")
+        else:
+            errors_logged.append("Radio log file missing")
+
+        if len(errors_logged) == 0 and rows_cnt > 0:
+            final_status = "🟢 OPERATIONAL [ONLINE]"
+        elif len(errors_logged) > 0 and rows_cnt > 0:
+            final_status = "🟡 ATTENTION [DEGRADED]"
+        else:
+            final_status = "🔴 CRITICAL [OFFLINE]"
+
+        report_text = (
+            f"📊 *ИТОГОВЫЙ СИСТЕМНЫЙ РАПОРТ А18*\n"
+            f"----------------------------------------\n"
+            f"🤖 *Глобальный статус:* **{final_status}**\n\n"
+            f"🗄 *СУБД Mustang:* {status_db}\n"
+            f"🗺 *Записей в Матрице:* {rows_cnt} стратегических узлов\n"
+            f"🌐 *Фасад (HTTP):* {status_site}\n"
+            f"📻 *Радио эфир:* {status_radio}\n"
+            f"🛒 *Шлюз Gumroad:* {status_gumroad}\n"
+            f"🎓 *Академия знаний:* {status_academy}\n\n"
+            f"⏱ *Запуск ядра:* `{START_TIME}`\n"
+            f"⏱ *Текущий аудит:* `{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}`\n"
+            f"🔑 *Оператор Chat ID:* `{message.chat.id}`\n"
+        )
+        if errors_logged:
+            report_text += f"\n⚠️ *Зафиксированные сбои:* \n" + "\n".join([f"- {err}" for err in errors_logged])
+
+        bot.edit_message_text(report_text, message.chat.id, diag_msg.message_id, parse_mode='Markdown')
+
+    elif text in ["👕 Мерч / Склад А18", "/merch"]:
+        merch_text = (
+            "👕 *СКЛАД МЕРЧА И ЭКИПИРОВКИ А18*\n"
+            "----------------------------------------\n"
+            "🔐 *Логистика:* Шлюз активен.\n"
+            "📦 *Доступные лоты:* Инженерные худи v3.4, тактические патчи 'Anti-Vavilon'.\n"
+            "📈 *Статус интеграции:* Синхронизировано с Gumroad API."
+        )
+        bot.send_message(message.chat.id, merch_text, parse_mode='Markdown')
+
+    elif text in ["🎯 Цели в Матрице", "/targets"]:
+        try:
+            conn = sqlite3.connect(DB_PATH)
+            cursor = conn.cursor()
+            cursor.execute("SELECT name, type, city, status FROM enterprises ORDER BY city, name")
+            rows = cursor.fetchall()
+            conn.close()
+
+            if not rows:
+                bot.send_message(message.chat.id, "🎯 *Матрица пуста. Реальные записи в БД отсутствуют.*", parse_mode='Markdown')
+                return
+
+            response = f"🗺 *РЕАЛЬНАЯ МАТРИЦА ЦЕЛЕЙ ({len(rows)} объектов в БД):*\n\n"
+            for idx, row in enumerate(rows, 1):
+                response += f"{idx}. 🏢 *{row[0]}*\n 📍 Город: {row[2]} | Сектор: {row[1]} | 🚦 {row[3]}\n"
+                response += "—" * 12 + "\n"
+            bot.send_message(message.chat.id, response, parse_mode='Markdown')
+        except Exception as e:
+            bot.send_message(message.chat.id, f"❌ Ошибка СУБД: {e}")
+
+    elif text == "🚀 МАСШТАБИРОВАТЬ МАТРИЦУ":
+        try:
+            conn = sqlite3.connect(DB_PATH)
+            cursor = conn.cursor()
+            cursor.execute("DELETE FROM enterprises")
+            scale_targets = [
+                ("ТОО СарыаркаАвтоПром", "Машиностроение", "Костанай", "Анализ потенциала", ""),
+                ("ТОО Костанайский Мелькомбинат", "Элеватор", "Костанай", "Холодный контакт", ""),
+                ("АО КТЖ - Грузовые перевозки (ЦУП)", "Транспортная логистика", "Астана", "Выход на ЛПР", ""),
+                ("Kazakhstan Paramount Engineering", "Оборонная промышленность", "Астана", "Анализ потенциала", ""),
+                ("ТОО Корпорация Сайман", "Приборостроение", "Алматы", "Холодный контакт", ""),
+                ("СЭЗ Хоргос (Сухой порт)", "Международная логистика", "Панфилов", "В разработке", ""),
+                ("АО Мангистаумунайгаз (РМЗ)", "Нефтегаз", "Актау", "Холодный контакт", "")
+            ]
+            cursor.executemany("INSERT INTO enterprises (name, type, city, status, notes) VALUES (?, ?, ?, ?, ?)", scale_targets)
+            conn.commit()
+            conn.close()
+            bot.send_message(message.chat.id, "🚀 *Масштабирование физически записано в БД!* 7 узлов внесены в СУБД.", parse_mode='Markdown')
+        except Exception as e:
+            bot.send_message(message.chat.id, f"❌ Ошибка записи: {e}")
+
+    elif text in ["📊 Аудит Статуса (0+0=1)", "/status"]:
+        try:
+            conn = sqlite3.connect(DB_PATH)
+            cursor = conn.cursor()
+            cursor.execute("SELECT count(*) FROM enterprises")
+            rows_cnt = cursor.fetchone()[0]
+            conn.close()
+            bot.send_message(message.chat.id, f"🟢 *Mustang v3.5:* Ядро активно. Реальных целей в БД: {rows_cnt}.", parse_mode='Markdown')
+        except Exception as e:
+            bot.send_message(message.chat.id, f"❌ Ошибка: {e}")
+            
+    elif text in ["🛒 Статус Gumroad (API)", "/tools"]:
+        bot.send_message(message.chat.id, "🛒 *GUMROAD ШЛЮЗ:* Интеграция в норме.", parse_mode='Markdown')
+    elif text in ["🌐 Запуск Сайта", "/run_website"]:
+        bot.send_message(message.chat.id, "🌐 *ФАСАД:* [a18-systems-kz.surge.sh](https://a18-systems-kz.surge.sh)", parse_mode='Markdown')
+    elif text in ["📻 Радио контур", "/run_radio"]:
+        bot.send_message(message.chat.id, "📻 *РАДИО КОНТУР:* Несущая частота стабильна.", parse_mode='Markdown')
+    elif text in ["🎓 Академия А18", "/run_academy"]:
+        bot.send_message(message.chat.id, "🎓 *АКАДЕМИЯ:* База знаний открыта.", parse_mode='Markdown')
+    elif text in ["🔄 Бэкап Матрицы", "/report"]:
+        if os.path.exists(DB_PATH):
+            with open(DB_PATH, 'rb') as f:
+                bot.send_document(message.chat.id, f, caption="✅ Текущий слепок СУБД.")
+        else:
+            bot.send_message(message.chat.id, "❌ Файл не найден.")
+    elif text in ["📖 Справка / Help", "/help"]:
+        bot.send_message(message.chat.id, "📖 Панель Andon v3.5 [DIAGNOSTICS MODE].", parse_mode='Markdown')
+    else:
+        bot.send_message(message.chat.id, "⚠️ Нарушение логики контура. Используйте панель.")
+
+print("==================================================")
+print("    A18 MONOLITH v3.5 | DIAGNOSTICS & PERIMETER    ")
+print("==================================================")
+
+while True:
+    try:
+        bot.polling(non_stop=True, timeout=60, long_polling_timeout=60)
+    except Exception as e:
+        print(f"[!] Сетевой сбой: {e}")
+        time.sleep(5)

@@ -1,0 +1,50 @@
+============================================
+ A18 PHASE 10 — CONTROLLED CORE TEST
+============================================
+Wed Jul 29 05:35:34 +05 2026
+
+=== 1. ПРОВЕРКА ОТСУТСТВИЯ ВТОРОГО ЭКЗЕМПЛЯРА ===
+PASS: других экземпляров нет
+
+=== 2. РЕЗЕРВНАЯ КОПИЯ БАЗЫ ===
+DATABASE_BACKUP=PASS
+DB_BACKUP=/data/data/com.termux/files/home/storage/downloads/mustang_depot_before_core_test_20260729_053534.db
+
+=== 3. ПРЕДВАРИТЕЛЬНЫЕ ПРОВЕРКИ ===
+RUNNER_SYNTAX=PASS
+DATABASE_INTEGRITY=PASS
+
+=== 4. КОНТРОЛИРУЕМЫЙ ЗАПУСК ===
+CORE_TEST_ACTIVE=YES
+
+Сейчас отправьте боту:
+  /status
+  /help
+
+Процесс автоматически завершится после проверки.
+
+=== 5. РЕЗУЛЬТАТ ОСТАНОВКИ ===
+TEST_EXIT_STATUS=124
+CONTROLLED_STOP=PASS
+PROCESS_CLEANUP=PASS
+
+=== 6. ПРОВЕРКА ЖУРНАЛА ===
+CORE_LOG_ERRORS=NONE
+
+Последние строки безопасного журнала:
+==================================================
+    A18 MONOLITH v3.5 | DIAGNOSTICS & PERIMETER    
+==================================================
+
+=== 7. ФИНАЛЬНАЯ ПРОВЕРКА БАЗЫ ===
+ok
+TABLE_COUNT=13
+
+============================================
+ PHASE10_COMPLETE=YES
+ Runit не устанавливался.
+ Автоматический запуск не включался.
+ Telegram Core после теста остановлен.
+ REPORT=/data/data/com.termux/files/home/storage/downloads/A18_PHASE10_CONTROLLED_TEST_20260729_053534.txt
+ LOG=/data/data/com.termux/files/home/storage/downloads/A18_CORE_TEST_SANITIZED_20260729_053534.log
+============================================

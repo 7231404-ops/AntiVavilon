@@ -1,0 +1,32 @@
+[
+  {
+    "username": "@S_A_V_A_999",
+    "company": "сфере складской логистики",
+    "manager": "Салават",
+    "priority": "A"
+  },
+  {
+    "username": "@username_test_2",
+    "company": "сфере ЖД перевозок",
+    "manager": "Алексей",
+    "priority": "A"
+  },
+  {
+    "username": "@kostanay_oil_depot",
+    "company": "управления топливными складами",
+    "manager": "Дмитрий",
+    "priority": "A"
+  },
+  {
+    "username": "@kazneft_opt",
+    "company": "оптовых поставок ГСМ",
+    "manager": "Марат",
+    "priority": "A"
+  },
+  {
+    "username": "@logistic_kst",
+    "company": "грузовой логистики и автопарков",
+    "manager": "Ерлан",
+    "priority": "A"
+  }
+]

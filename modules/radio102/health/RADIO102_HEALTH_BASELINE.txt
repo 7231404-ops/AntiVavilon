@@ -1,0 +1,77 @@
+===== A18 RADIO102 BASELINE =====
+Timestamp: 2026-08-17 01:18:28 +05
+
+===== SERVICE STATUS =====
+run: a18-radio102-icecast: (pid 2520) 1435s; down: log: 1s, normally up, want up
+run: a18-radio102-relay: (pid 19343) 1730s; down: log: 1s, normally up, want up
+
+===== PROCESSES =====
+2520 /data/data/com.termux/files/usr/bin/icecast /data/data/com.termux/files/usr/bin/icecast -c /data/data/com.termux/files/home/AntiVavilon/modules/radio102/config/icecast.xml
+28419 runsv /data/data/com.termux/files/usr/bin/runsv a18-radio102-icecast
+
+===== ICECAST STATUS =====
+
+===== HEALTH CHECK =====
+==========================================
+ A18 RADIO102 HEALTH CHECK
+ 2026-08-17 01:18:28 +05
+==========================================
+
+[1] ICECAST SERVICE
+PASS  icecast_service          run
+
+[2] RELAY SERVICE
+PASS  relay_service            run
+
+[3] FFMPEG COUNT
+FAIL  ffmpeg_count             0 (expected 1)
+
+[4] ICECAST API
+FAIL  icecast_api              unreachable/invalid
+FAIL  listenurl                missing
+      
+
+[5] LIVE HTTP
+FAIL  live_http                HTTP 000
+FAIL  audio_payload            0 bytes
+
+==========================================
+ RESULT
+==========================================
+PASS:  2
+FAIL:  5
+TOTAL: 7
+
+A18 RADIO102 HEALTH: FAIL
+
+===== CONFIG HASH =====
+33a0aaf20e1a1f4070d6a02dcf79e2afc9f67b53bce9f3d258406d114f21893b  modules/radio102/config/icecast.xml
+5b85a39ca0ac98a06ee43b6732bf0c6ac57cf89abbf86c0858f9791e90e04ac4  modules/radio102/health/radio102_health.sh
+
+===== SERVICE RUN HASH =====
+f8b7a883520a1f81cd78674c64ac66f8636d92339a883ebd13266b4c8cd6194a  /data/data/com.termux/files/usr/var/service/a18-radio102-icecast/run
+a9dab39651032e873b19df34f2eb3c2cf561b78604d1b81f92070d63aa6a7e89  /data/data/com.termux/files/usr/var/service/a18-radio102-relay/run
+
+===== GIT STATE =====
+ M app.py
+ M bot.py
+ M config/cloudflared/a18-web-leads.yml
+ M modules/radio102/health/RADIO102_HEALTH_BASELINE.txt
+ M telegram_core.py
+?? A18_TURNKEY_PILOT/
+?? __pycache__/
+?? app.p
+?? app.py.bak.20260816_234734
+?? app.py.bak.health.20260816_234917
+?? bot.p
+?? logs/
+?? modules/a18_adapters/__pycache__/
+?? modules/a18_rag_radar/__pycache__/
+?? runtime/a18-web-leads-tunnel.connected.pid
+?? telegram_core.py.bak.20260817_010053
+?? telegram_core.py.bak.20260817_010153
+?? telegram_core.py.bak.import_fix.20260817_011535
+
+===== BASELINE RESULT =====
+A18 RADIO102 BASELINE: FAIL
+Health exit code: 1

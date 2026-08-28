@@ -1,0 +1,311 @@
+"""
+A18 Verification Core v0.4
+
+Decision -> Task -> Evidence -> Verification -> Persistent Audit Trail
+
+v0.4 preserves the v0.3 verification contract and adds
+a persistent SQLite audit trail.
+
+Core principle:
+No evidence -> no verification -> no automatic closure.
+
+Audit principle:
+Every verification attempt produces a persistent audit event.
+"""
+
+from dataclasses import dataclass
+from enum import Enum
+import hashlib
+import json
+import sqlite3
+from pathlib import Path
+from typing import Optional
+
+
+class Status(str, Enum):
+    UNVERIFIED = "UNVERIFIED"
+    VERIFIED = "VERIFIED"
+    REJECTED = "REJECTED"
+    REQUIRE_HUMAN_REVIEW = "REQUIRE_HUMAN_REVIEW"
+
+
+@dataclass(frozen=True)
+class Decision:
+    statement: str
+
+    @property
+    def decision_hash(self) -> str:
+        return hashlib.sha256(
+            self.statement.encode("utf-8")
+        ).hexdigest()
+
+
+@dataclass(frozen=True)
+class Task:
+    description: str
+    decision: Decision
+
+    @property
+    def task_hash(self) -> str:
+        payload = (
+            self.decision.decision_hash
+            + "|"
+            + self.description
+        )
+        return hashlib.sha256(
+            payload.encode("utf-8")
+        ).hexdigest()
+
+
+@dataclass(frozen=True)
+class Evidence:
+    source: str
+    content: str
+    independent: bool = False
+
+    @property
+    def content_hash(self) -> str:
+        return hashlib.sha256(
+            self.content.encode("utf-8")
+        ).hexdigest()
+
+
+@dataclass(frozen=True)
+class VerificationResult:
+    status: Status
+    reason: str
+    closed: bool = False
+    decision_hash: Optional[str] = None
+    task_hash: Optional[str] = None
+    evidence_hash: Optional[str] = None
+    audit_id: Optional[int] = None
+
+
+class AuditTrail:
+
+    SCHEMA = """
+    CREATE TABLE IF NOT EXISTS audit_events (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        decision_hash TEXT NOT NULL,
+        task_hash TEXT NOT NULL,
+        evidence_hash TEXT,
+        status TEXT NOT NULL,
+        closed INTEGER NOT NULL,
+        reason TEXT NOT NULL,
+        event_hash TEXT NOT NULL UNIQUE,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_audit_decision
+        ON audit_events(decision_hash);
+
+    CREATE INDEX IF NOT EXISTS idx_audit_task
+        ON audit_events(task_hash);
+
+    CREATE INDEX IF NOT EXISTS idx_audit_evidence
+        ON audit_events(evidence_hash);
+    """
+
+    def __init__(self, path: str | Path):
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+
+        with sqlite3.connect(self.path) as db:
+            db.executescript(self.SCHEMA)
+
+    @staticmethod
+    def event_hash(
+        decision_hash: str,
+        task_hash: str,
+        evidence_hash: Optional[str],
+        status: Status,
+        closed: bool,
+        reason: str,
+    ) -> str:
+        payload = json.dumps(
+            {
+                "decision_hash": decision_hash,
+                "task_hash": task_hash,
+                "evidence_hash": evidence_hash,
+                "status": status.value,
+                "closed": closed,
+                "reason": reason,
+            },
+            sort_keys=True,
+            ensure_ascii=False,
+        )
+
+        return hashlib.sha256(
+            payload.encode("utf-8")
+        ).hexdigest()
+
+    def record(self, result: VerificationResult) -> int:
+        event_hash = self.event_hash(
+            result.decision_hash or "",
+            result.task_hash or "",
+            result.evidence_hash,
+            result.status,
+            result.closed,
+            result.reason,
+        )
+
+        with sqlite3.connect(self.path) as db:
+            cursor = db.execute(
+                """
+                INSERT INTO audit_events (
+                    decision_hash,
+                    task_hash,
+                    evidence_hash,
+                    status,
+                    closed,
+                    reason,
+                    event_hash
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    result.decision_hash or "",
+                    result.task_hash or "",
+                    result.evidence_hash,
+                    result.status.value,
+                    int(result.closed),
+                    result.reason,
+                    event_hash,
+                ),
+            )
+
+            return int(cursor.lastrowid)
+
+    def count(self) -> int:
+        with sqlite3.connect(self.path) as db:
+            return int(
+                db.execute(
+                    "SELECT COUNT(*) FROM audit_events"
+                ).fetchone()[0]
+            )
+
+    def latest(self):
+        with sqlite3.connect(self.path) as db:
+            row = db.execute(
+                """
+                SELECT
+                    id,
+                    decision_hash,
+                    task_hash,
+                    evidence_hash,
+                    status,
+                    closed,
+                    reason,
+                    event_hash,
+                    created_at
+                FROM audit_events
+                ORDER BY id DESC
+                LIMIT 1
+                """
+            ).fetchone()
+
+        return row
+
+
+class VerificationCore:
+
+    VERSION = "0.4"
+
+    def __init__(self, audit_path: str | Path = "data/a18_verification_audit.db"):
+        self.audit = AuditTrail(audit_path)
+
+    def verify(
+        self,
+        decision: Decision,
+        task: Task,
+        evidence: Optional[Evidence] = None,
+    ) -> VerificationResult:
+
+        decision_hash = decision.decision_hash
+        task_hash = task.task_hash
+
+        if task.decision.decision_hash != decision_hash:
+            result = VerificationResult(
+                status=Status.REJECTED,
+                reason="Task is not bound to supplied decision",
+                closed=False,
+                decision_hash=decision_hash,
+                task_hash=task_hash,
+            )
+            audit_id = self.audit.record(result)
+            return VerificationResult(
+                **{
+                    **result.__dict__,
+                    "audit_id": audit_id,
+                }
+            )
+
+        if evidence is None:
+            result = VerificationResult(
+                status=Status.UNVERIFIED,
+                reason="No evidence supplied",
+                closed=False,
+                decision_hash=decision_hash,
+                task_hash=task_hash,
+            )
+            audit_id = self.audit.record(result)
+            return VerificationResult(
+                **{
+                    **result.__dict__,
+                    "audit_id": audit_id,
+                }
+            )
+
+        evidence_hash = evidence.content_hash
+
+        if not evidence.content.strip():
+            result = VerificationResult(
+                status=Status.UNVERIFIED,
+                reason="Evidence is empty",
+                closed=False,
+                decision_hash=decision_hash,
+                task_hash=task_hash,
+                evidence_hash=evidence_hash,
+            )
+            audit_id = self.audit.record(result)
+            return VerificationResult(
+                **{
+                    **result.__dict__,
+                    "audit_id": audit_id,
+                }
+            )
+
+        if not evidence.independent:
+            result = VerificationResult(
+                status=Status.REQUIRE_HUMAN_REVIEW,
+                reason="Evidence is not independently verified",
+                closed=False,
+                decision_hash=decision_hash,
+                task_hash=task_hash,
+                evidence_hash=evidence_hash,
+            )
+            audit_id = self.audit.record(result)
+            return VerificationResult(
+                **{
+                    **result.__dict__,
+                    "audit_id": audit_id,
+                }
+            )
+
+        result = VerificationResult(
+            status=Status.VERIFIED,
+            reason="Decision task has independently verifiable evidence",
+            closed=True,
+            decision_hash=decision_hash,
+            task_hash=task_hash,
+            evidence_hash=evidence_hash,
+        )
+
+        audit_id = self.audit.record(result)
+
+        return VerificationResult(
+            **{
+                **result.__dict__,
+                "audit_id": audit_id,
+            }
+        )

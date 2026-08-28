@@ -1,0 +1,127 @@
+import asyncio
+import os
+import re
+import time
+import aiohttp
+
+# 📋 Список токенов твоих ботов (добавляй сюда остальные токены)
+BOT_TOKENS = [
+    'REDACTED_TG_TOKEN', # Бот #1 - Радио/Интерактив
+    # 'REDACTED_TG_TOKEN',
+    # 'TOKEN_БОТА_3',
+]
+
+ADMIN_ID = 0  # Твой Telegram ID для админ-панели
+
+BASE_DIR = os.path.expanduser('~/AntiVavilon')
+VOICES_DIR = os.path.join(BASE_DIR, 'media/radio/user_voices')
+TRACKS_DIR = os.path.join(BASE_DIR, 'media/radio/tracks')
+QUARANTINE_DIR = os.path.join(BASE_DIR, 'quarantine')
+
+os.makedirs(VOICES_DIR, exist_ok=True)
+os.makedirs(TRACKS_DIR, exist_ok=True)
+os.makedirs(QUARANTINE_DIR, exist_ok=True)
+
+async def send_msg(session, token, chat_id, text, reply_markup=None):
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    payload = {"chat_id": chat_id, "text": text, "parse_mode": "HTML"}
+    if reply_markup:
+        payload["reply_markup"] = reply_markup
+    try:
+        await session.post(url, json=payload, timeout=5)
+    except Exception:
+        pass
+
+def get_admin_keyboard():
+    return {
+        "keyboard": [
+            [{"text": "⏭ Пропустить трек"}, {"text": "📊 Статус эфира"}],
+            [{"text": "🎙 Сгенерировать AI-DJ"}, {"text": "🧹 Очистить логи"}]
+        ],
+        "resize_keyboard": True
+    }
+
+async def handle_admin_commands(session, token, chat_id, text):
+    if text == "⏭ Пропустить трек":
+        os.system("pkill -9 -f mpv")
+        await send_msg(session, token, chat_id, "⏭ **Трек пропущен!** Эфирный движок переходит к следующему.")
+    
+    elif text == "📊 Статус эфира":
+        status = os.popen("ps aux | grep -E 'a18_radio_engine|mpv' | grep -v grep").read()
+        msg = "✅ **Эфир активен**" if "a18_radio_engine" in status else "❌ **Эфир остановлен**"
+        await send_msg(session, token, chat_id, f"<b>Состояние системы:</b>\n{msg}")
+        
+    elif text == "🎙 Сгенерировать AI-DJ":
+        os.system("python3 ~/AntiVavilon/ai_dj.py &")
+        await send_msg(session, token, chat_id, "🎙 **AI-Диджей запущен!** Подводка появится в эфире через несколько секунд.")
+        
+    elif text == "🧹 Очистить логи":
+        os.system("~/AntiVavilon/cleaner.sh")
+        await send_msg(session, token, chat_id, "🧹 **Гигиена выполнена!** Логи и старый архив очищены.")
+
+async def poll_bot(session, token):
+    offset = 0
+    print(f"[🤖 BOT FARM] Запущен бот: ...{token[-10:]}")
+    
+    while True:
+        try:
+            url = f"https://api.telegram.org/bot{token}/getUpdates?offset={offset}&timeout=10"
+            async with session.get(url, timeout=15) as resp:
+                data = await resp.json()
+                for update in data.get("result", []):
+                    offset = update["update_id"] + 1
+                    msg = update.get("message", {})
+                    chat_id = msg.get("chat", {}).get("id")
+                    user_id = msg.get("from", {}).get("id")
+                    text = msg.get("text", "")
+                    
+                    if not chat_id:
+                        continue
+
+                    # Команда /admin для вызова Пульта Управления
+                    if text == "/admin" or user_id == ADMIN_ID:
+                        if text in ["⏭ Пропустить трек", "📊 Статус эфира", "🎙 Сгенерировать AI-DJ", "🧹 Очистить логи"]:
+                            await handle_admin_commands(session, token, chat_id, text)
+                            continue
+                        elif text == "/admin":
+                            await send_msg(session, token, chat_id, "🎛 **Пульт управления радиостанцией:**", get_admin_keyboard())
+                            continue
+
+                    # Прием медиа и ссылок от слушателей
+                    links = re.findall(r'https?://[^\s]+', text)
+                    if links:
+                        await send_msg(session, token, chat_id, "📥 Ссылка принята и отправлена в загрузку!")
+                        os.system(f'yt-dlp -x --audio-format mp3 -o "{TRACKS_DIR}/day/link_%(id)s.%(ext)s" "{links[0]}" &')
+                        continue
+
+                    voice = msg.get("voice") or msg.get("video_note") or msg.get("video")
+                    if voice:
+                        file_id = voice["file_id"]
+                        async with session.get(f"https://api.telegram.org/bot{token}/getFile?file_id={file_id}") as f_resp:
+                            f_info = await f_resp.json()
+                            file_path = f_info["result"]["file_path"]
+                            
+                            download_url = f"https://api.telegram.org/file/bot{token}/{file_path}"
+                            raw_file = os.path.join(VOICES_DIR, f"temp_{int(time.time())}.ogg")
+                            mp3_file = os.path.join(VOICES_DIR, f"user_voice_{int(time.time())}.mp3")
+                            
+                            async with session.get(download_url) as dl:
+                                content = await dl.read()
+                                with open(raw_file, 'wb') as f:
+                                    f.write(content)
+                                    
+                            os.system(f'ffmpeg -hide_banner -loglevel error -i "{raw_file}" -ac 2 -ar 44100 "{mp3_file}" -y')
+                            if os.path.exists(raw_file): os.remove(raw_file)
+                            
+                            await send_msg(session, token, chat_id, "🎙 Запись принята в эфир!")
+
+        except Exception:
+            await asyncio.sleep(2)
+
+async def main():
+    async with aiohttp.ClientSession() as session:
+        tasks = [poll_bot(session, token) for token in BOT_TOKENS]
+        await asyncio.gather(*tasks)
+
+if __name__ == '__main__':
+    asyncio.run(main())

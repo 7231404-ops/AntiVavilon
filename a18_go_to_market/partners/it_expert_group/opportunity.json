@@ -1,0 +1,12 @@
+{
+  "company": "IT Expert Group",
+  "type": "SYSTEM_INTEGRATOR",
+  "country": "KZ",
+  "status": "CONTACT_PENDING",
+  "priority": "P1",
+  "potential": "HIGH",
+  "next_action": "FIRST_MESSAGE",
+  "first_contact_date": null,
+  "email": "info@itexpert.kz",
+  "notes": "Отраслевой интегратор. Отправить версию Б с кейсом КТЖ."
+}

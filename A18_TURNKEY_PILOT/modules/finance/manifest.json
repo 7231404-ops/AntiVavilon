@@ -1,0 +1,6 @@
+{
+  "name": "finance",
+  "version": "1.2.0",
+  "enabled": true,
+  "description": "Финансовый контур и расчёт ROI"
+}

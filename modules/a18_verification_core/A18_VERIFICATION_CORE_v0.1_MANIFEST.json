@@ -1,0 +1,19 @@
+{
+  "product": "A18 Verification Core",
+  "version": "v0.1",
+  "status": "FROZEN",
+  "release_gate": "PASS",
+  "release_gate_checks": {
+    "baseline_integrity": "PASS",
+    "test_suite": "PASS",
+    "runtime_verification": "PASS"
+  },
+  "tests_passed": 9,
+  "artifacts": {
+    "core.py": "162ecf11b6f12b5e9ccb97189ede9f036fe2b9305790329272a0b8eafc445ad6",
+    "test_core.py": "748dde7eaf7bd40438a184b58d8841803dd55b3c658493f3da92def6e77a8f0e",
+    "release_gate.sh": "43c70a2b042bfe1e416600ab98fa107d6dd5b6f177dfcb00eb555945f0847018",
+    "baseline/v0.1.sha256": "b723ecf0ce8314d71b4ca489435ba113b47c1926c6ddfd7ea25029ed23f7bcc5"
+  },
+  "timestamp": "2026-08-17T23:12:12.131815+05:00"
+}

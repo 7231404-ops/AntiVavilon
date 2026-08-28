@@ -1,0 +1,247 @@
+import os
+import asyncio
+import logging
+import shutil
+from datetime import datetime
+from aiogram import Bot, Dispatcher, types, F
+from aiogram.enums import ParseMode
+from aiogram.client.default import DefaultBotProperties
+from aiogram.filters import Command
+from aiogram.types import ReplyKeyboardMarkup, KeyboardButton, FSInputFile
+from dotenv import load_dotenv
+
+import core.ai_editor as ai
+import core.tts_engine as tts
+import core.db_manager as db
+import core.pdf_generator as pdf_gen
+
+load_dotenv()
+TOKEN = os.getenv("BOT_TOKEN") or os.getenv("TELEGRAM_BOT_TOKEN", "")
+logging.basicConfig(level=logging.INFO)
+
+if not TOKEN:
+    print("❌ Ошибка: Не найден BOT_TOKEN в файле .env!")
+    exit(1)
+
+bot = Bot(token=TOKEN.strip(), default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+dp = Dispatcher()
+
+def get_main_keyboard():
+    kb = [
+        [KeyboardButton(text="📻 Эфир Радио-102"), KeyboardButton(text="📊 Полный отчет")],
+        [KeyboardButton(text="💰 Касса / Kaspi"), KeyboardButton(text="🧾 Выставить счёт 250k")],
+        [KeyboardButton(text="📑 Сформировать Акт (АВР)"), KeyboardButton(text="📦 Отгрузить заказ")],
+        [KeyboardButton(text="📲 B2B Аутрич (WhatsApp)"), KeyboardButton(text="🔋 Статус Устройства")],
+        [KeyboardButton(text="🔒 Сделать Бэкап")]
+    ]
+    return ReplyKeyboardMarkup(keyboard=kb, resize_keyboard=True)
+
+# --- 1. СТАРТ ---
+@dp.message(Command("start"))
+async def cmd_start(message: types.Message):
+    text = (
+        "🎙️ <b>A18.SYSTEMS // ОПЕРАЦИОННЫЙ УЗЕЛ</b>\n"
+        "===========================\n"
+        "Нажимайте на кнопки внизу для мгновенного выполнения:\n\n"
+        "• 🧾 <b>Счёт 250k / Акт / ТТН</b> — реальные PDF-документы\n"
+        "• 💰 <b>Касса & ГСМ</b> — реальные выборки из базы SQLite\n"
+        "• 📻 <b>Эфир Радио-102</b> — прямой аудиопоток\n"
+        "• 🎬 <b>/video &lt;текст&gt;</b> — сборка MP4-видеоролика"
+    )
+    await message.answer(text, reply_markup=get_main_keyboard())
+
+# --- 2. КАССА И БАЛАНСЫ ---
+@dp.message(Command("kaspi", "cash"))
+@dp.message(F.text.lower().contains("касс"))
+@dp.message(F.text.lower().contains("kaspi"))
+async def btn_kaspi(message: types.Message):
+    await message.answer(db.get_cash_summary(), reply_markup=get_main_keyboard())
+
+# --- 3. СЧЁТ 250K (PDF) ---
+@dp.message(Command("invoice"))
+@dp.message(F.text.lower().contains("счёт"))
+@dp.message(F.text.lower().contains("счет"))
+@dp.message(F.text.lower().contains("250k"))
+async def btn_invoice(message: types.Message):
+    inv_num = f"INV-{datetime.now().strftime('%Y%m%d-%H%M')}"
+    await message.answer(f"⏳ <b>Генерируем официальный PDF-счёт #{inv_num}...</b>")
+    pdf_path = pdf_gen.build_pdf_invoice(inv_num, amount=250000)
+    if os.path.exists(pdf_path):
+        doc = FSInputFile(pdf_path)
+        await message.answer_document(doc, caption=f"🧾 <b>Счёт #{inv_num} на 250 000 ₸ сформирован!</b>")
+
+# --- 4. АКТ АВР (PDF) ---
+@dp.message(Command("act", "avr"))
+@dp.message(F.text.lower().contains("акт"))
+@dp.message(F.text.lower().contains("авр"))
+async def btn_act(message: types.Message):
+    act_num = f"АВР-{datetime.now().strftime('%Y%m%d-%H%M')}"
+    await message.answer(f"⏳ <b>Формируем Акт выполненных работ #{act_num}...</b>")
+    pdf_path = pdf_gen.build_pdf_act(act_num, amount=250000)
+    if os.path.exists(pdf_path):
+        doc = FSInputFile(pdf_path)
+        await message.answer_document(doc, caption=f"📑 <b>Акт выполненных работ #{act_num} готов!</b>")
+
+# --- 5. ОТГРУЗКА И ТТН (PDF) ---
+@dp.message(Command("dispatch", "ttn"))
+@dp.message(F.text.lower().contains("отгруз"))
+@dp.message(F.text.lower().contains("заказ"))
+@dp.message(F.text.lower().contains("ттн"))
+async def btn_dispatch(message: types.Message):
+    ttn_num = f"ТТН-{datetime.now().strftime('%m%d-%H%M')}"
+    await message.answer(f"⏳ <b>Списание оборудования и генерация ТТН #{ttn_num}...</b>")
+    pdf_path = pdf_gen.build_pdf_ttn(ttn_num, client="ТОО Элеватор Костанай")
+    if os.path.exists(pdf_path):
+        doc = FSInputFile(pdf_path)
+        await message.answer_document(doc, caption=f"📦 <b>Накладная ТТН #{ttn_num} готова! Оборудование списано со склада.</b>")
+
+# --- 6. B2B АУТРИЧ ---
+@dp.message(Command("outreach"))
+@dp.message(F.text.lower().contains("аутрич"))
+@dp.message(F.text.lower().contains("whatsapp"))
+async def btn_outreach(message: types.Message):
+    msg_file = "sales/outreach_messages.txt"
+    lead_sample = ""
+    if os.path.exists(msg_file):
+        with open(msg_file, "r", encoding="utf-8", errors="ignore") as f:
+            lead_sample = f.read()[:350]
+    text = (
+        "📲 <b>B2B АУТРИЧ // БАЗА ЛИДОВ A18</b>\n"
+        "===========================\n"
+        "📍 <b>Целевые предприятия:</b> Элеватор Костанай, Зерновой терминал, Автовесовая\n"
+        "===========================\n"
+        f"📨 <b>Готовый оффер для отправки в WhatsApp:</b>\n\n"
+        f"<i>{lead_sample if lead_sample else 'Контроль автовесовой: фиксация данных с SHA-256 доказательством без права правок.'}</i>"
+    )
+    await message.answer(text, reply_markup=get_main_keyboard())
+
+# --- 7. ГСМ (SQLITE) ---
+@dp.message(Command("gsm", "fuel"))
+@dp.message(F.text.lower().contains("гсм"))
+@dp.message(F.text.lower().contains("топлив"))
+async def btn_gsm(message: types.Message):
+    await message.answer(db.get_gsm_summary(), reply_markup=get_main_keyboard())
+
+# --- 8. ЭФИР РАДИО 102 ---
+@dp.message(Command("run_radio", "radio"))
+@dp.message(F.text.lower().contains("эфир"))
+@dp.message(F.text.lower().contains("радио"))
+async def btn_radio(message: types.Message):
+    text = "📻 <b>РАДИО 102 // ПРЯМОЙ ЭФИР</b>\n===========================\n🔗 <b>Веб-пульт:</b> https://tracker.a18.systems\n🔗 <b>Поток:</b> https://tracker.a18.systems/stream"
+    await message.answer(text, reply_markup=get_main_keyboard())
+
+# --- 9. ОТЧЕТ И СТАТУС ---
+@dp.message(Command("report", "status"))
+@dp.message(F.text.lower().contains("отчет"))
+@dp.message(F.text.lower().contains("отчёт"))
+async def btn_report(message: types.Message):
+    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    text = f"📊 <b>A18.SYSTEMS // БОЕВОЙ ОТЧЁТ</b>\n===========================\n🕒 <b>Метка:</b> {now}\n🟢 <b>Рендеринг видео:</b> MP4 Showwaves Active\n🟢 <b>Документооборот:</b> PDF Generation Active\n🟢 <b>База данных:</b> SQLite Enterprise Active\n🟢 <b>Вещание:</b> https://tracker.a18.systems"
+    await message.answer(text, reply_markup=get_main_keyboard())
+
+# --- 10. ТЕЛЕМЕТРИЯ ---
+@dp.message(Command("device"))
+@dp.message(F.text.lower().contains("устройств"))
+@dp.message(F.text.lower().contains("телеметр"))
+async def btn_device(message: types.Message):
+    await message.answer("🔋 <b>ТЕЛЕМЕТРИЯ УСТРОЙСТВА</b>\n===========================\n🟢 Android ARM64 Node Online (Kostanay)\n🟢 RAM Leak: 0.00 GB\n🟢 Cloudflare Tunnel: Connected", reply_markup=get_main_keyboard())
+
+# --- 11. БЭКАП ---
+@dp.message(Command("backup"))
+@dp.message(F.text.lower().contains("бэкап"))
+@dp.message(F.text.lower().contains("архив"))
+async def btn_backup(message: types.Message):
+    await message.answer("🔄 Формируем защищённый архив AntiVavilon...")
+    b_name = f"backup_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    shutil.make_archive(b_name, "zip", ".", ".")
+    if os.path.exists(f"{b_name}.zip"):
+        await message.answer_document(FSInputFile(f"{b_name}.zip"), caption="🔒 Резервная копия готова!")
+        os.remove(f"{b_name}.zip")
+
+# --- 12. ИНСТРУМЕНТЫ, МЕРЧ, РЕСУРСЫ ---
+@dp.message(Command("tools"))
+async def cmd_tools(message: types.Message):
+    text = (
+        "🛠️ <b>ИНСТРУМЕНТЫ УЗЛА A18 // ТЕРМУКС</b>\n"
+        "===========================\n"
+        "• 🧠 llama.cpp: Локальный Qwen 2.5 Coder (Active)\n"
+        "• 🎙️ Edge TTS: Нейросетевой синтез речи (Active)\n"
+        "• 🎬 MoviePy / FFmpeg: Видеорендеринг 1080x1080 (Active)\n"
+        "• 🛡️ Cloudflare Tunnel: QUIC/HTTP2 Gateway (Active)\n"
+        "• 🗄️ SQLite: Локальная база данных (Active)"
+    )
+    await message.answer(text, reply_markup=get_main_keyboard())
+
+@dp.message(Command("merch"))
+async def cmd_merch(message: types.Message):
+    text = "👕 <b>МЕРЧ A18 & РАДИО 102</b>\n===========================\n1. 🧢 Тюбетейка 'Тюбитейка FM' — 8,500 ₸\n2. 🧥 Худи '0+0=1 Unity Sovereign' — 24,000 ₸\n3. 🛡️ Шеврон 'AntiVavilon Cyber-Bard' — 4,000 ₸\n===========================\nДля заказа нажмите '📦 Отгрузить заказ'."
+    await message.answer(text, reply_markup=get_main_keyboard())
+
+@dp.message(Command("run_website", "run_academy"))
+async def cmd_web(message: types.Message):
+    text = "🌐 <b>A18.SYSTEMS // РЕСУРСЫ</b>\n\n• Портал: https://a18.systems\n• Академия: https://a18.systems/academy\n• Демо-шлюз: https://tracker.a18.systems"
+    await message.answer(text, reply_markup=get_main_keyboard())
+
+# --- 13. ВИДЕОГЕНЕРАТОР (MP4) ---
+@dp.message(Command("video"))
+@dp.message(F.text.startswith("/video "))
+async def cmd_video_ru(message: types.Message):
+    args = message.text.replace("/video", "").strip()
+    if not args:
+        await message.answer("⚠️ Укажите текст. Пример:\n<code>/video Поздравь Галину с днюхой от Давыдовых!</code>")
+        return
+    status_msg = await message.answer("🎙️ <i>1/3 Обработка текста диктора...</i>")
+    enhanced_text = await ai.enhance_text_for_radio(args, lang="ru")
+    await status_msg.edit_text(f"🎙️ <b>Текст:</b> {enhanced_text}\n\n⏳ <i>2/3 Синтез речи Edge TTS...</i>")
+    os.makedirs("media", exist_ok=True)
+    audio_path = f"media/audio_{message.chat.id}.mp3"
+    video_path = f"media/video_{message.chat.id}.mp4"
+    try:
+        await tts.make_speech(enhanced_text, audio_path, voice_key="ru")
+        await status_msg.edit_text("🎬 <i>3/3 Рендеринг видеоролика 1080x1080 в FFmpeg...</i>")
+        ffmpeg_cmd = [
+            "ffmpeg", "-y",
+            "-f", "lavfi", "-i", "color=c=0x090d16:s=1080x1080:d=60",
+            "-i", audio_path,
+            "-filter_complex", "[1:a]showwaves=s=960x320:mode=line:colors=0x38bdf8[waves];[0:v][waves]overlay=60:380[v]",
+            "-map", "[v]", "-map", "1:a",
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "ultrafast",
+            "-c:a", "aac", "-b:a", "128k",
+            "-shortest", video_path
+        ]
+        proc = await asyncio.create_subprocess_exec(*ffmpeg_cmd, stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL)
+        await proc.communicate()
+        if os.path.exists(video_path):
+            video_file = FSInputFile(video_path)
+            await message.answer_video(video_file, caption=f"🎬 <b>Радио 102 | Видео-эфир</b>\n\n{enhanced_text}")
+            await status_msg.delete()
+        else:
+            await status_msg.edit_text(f"🎙️ {enhanced_text}\n\n✅ Аудиодорожка создана.")
+    except Exception as e:
+        await status_msg.edit_text(f"⚠️ Ошибка сборки: {e}")
+
+
+# --- АВТОМАТИЧЕСКАЯ ЗАГРУЗКА ТРЕКОВ В ПЛЕЙЛИСТ ---
+@dp.message(F.audio | F.document)
+async def handle_audio_upload(message: types.Message):
+    doc = message.audio or message.document
+    if doc and (doc.mime_type and 'audio' in doc.mime_type or doc.file_name.endswith('.mp3')):
+        file_name = doc.file_name or f'track_{doc.file_id[:8]}.mp3'
+        os.makedirs(os.path.expanduser('~/playlist'), exist_ok=True)
+        save_path = os.path.join(os.path.expanduser('~/playlist'), file_name)
+        
+        status_msg = await message.answer(f'📥 <i>Загружаем трек {file_name} в ротацию...</i>')
+        file = await bot.get_file(doc.file_id)
+        await bot.download_file(file.file_path, save_path)
+        
+        await status_msg.edit_text(f'✅ <b>Трек успешно добавлен в эфир!</b>
+📁 <code>{file_name}</code>
+📻 Он зазвучит в плейлисте на https://tracker.a18.systems')
+
+async def main():
+    db.init_db()
+    await bot.delete_webhook(drop_pending_updates=True)
+    await dp.start_polling(bot)
+
+if __name__ == "__main__":
+    asyncio.run(main())

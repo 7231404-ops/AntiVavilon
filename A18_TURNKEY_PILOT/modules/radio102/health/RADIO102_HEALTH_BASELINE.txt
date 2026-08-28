@@ -1,0 +1,343 @@
+===== A18 RADIO102 BASELINE =====
+Timestamp: 2026-08-16 18:20:35 +05
+
+===== SERVICE STATUS =====
+run: a18-radio102-icecast: (pid 24458) 3307s; run: log: (pid 24457) 3307s
+run: a18-radio102-relay: (pid 24455) 3307s; run: log: (pid 24454) 3307s
+
+===== PROCESSES =====
+24446 runsv /data/data/com.termux/files/usr/bin/runsv a18-radio102-icecast
+24455 /data/data/com.termux/files/usr/bin/ffmpeg /data/data/com.termux/files/usr/bin/ffmpeg -nostdin -hide_banner -loglevel warning -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5 -i https://stream.zeno.fm/ixpuzfvgywztv -map 0:a:0 -vn -c:a copy -content_type audio/mpeg -f mp3 icecast://source:1d28498fe2927e26169c36e7fe9c1a1d7e441fbac76d1dee@127.0.0.1:8000/live
+24457 /data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/home/AntiVavilon/modules/radio102/logs/runit-icecast
+24458 /data/data/com.termux/files/usr/bin/icecast /data/data/com.termux/files/usr/bin/icecast -c /data/data/com.termux/files/home/AntiVavilon/modules/radio102/config/icecast.xml
+
+===== ICECAST STATUS =====
+{"icestats":{"modules":null,"authentication":[null,null,null],"admin":"ops@localhost","host":"localhost","instance_uuid":"5e3e00b2-a8ef-48f9-b9e9-b14a8f1b7a30","location":"Temirtau, Kazakhstan","server_id":"Icecast 2.5.0","server_start":"Sun, 16 Aug 2026 17:25:28 +0500","server_start_iso8601":"2026-08-16T17:25:28+0500","source":{"allow-direct-access":true,"genre":"various","instance_uuid":"0992995d-ffe3-42c6-b3c8-b2bf6ea8c202","listener_peak":1,"listeners":0,"listenurl":"http://127.0.0.1:8000/live","server_description":"Unspecified description","server_name":"Unspecified name","server_type":"audio/mpeg","stream_start":"Sun, 16 Aug 2026 17:25:34 +0500","stream_start_iso8601":"2026-08-16T17:25:34+0500","playlist":{"trackList":null},"metadata":null,"content-type":"audio/mpeg","authentication":null}}}
+===== HEALTH CHECK =====
+==========================================
+ A18 RADIO102 HEALTH CHECK
+ 2026-08-16 18:20:35 +05
+==========================================
+
+[1] ICECAST SERVICE
+PASS  icecast_service          run
+
+[2] RELAY SERVICE
+PASS  relay_service            run
+
+[3] FFMPEG COUNT
+PASS  ffmpeg_count             1
+
+[4] ICECAST API
+PASS  icecast_api              reachable
+PASS  listenurl                "listenurl":"http://127.0.0.1:8000/live"
+      "listeners":0
+
+[5] LIVE HTTP
+PASS  live_http                HTTP 200
+PASS  audio_payload            110600 bytes
+
+==========================================
+ RESULT
+==========================================
+PASS:  7
+FAIL:  0
+TOTAL: 7
+
+A18 RADIO102 HEALTH: PASS
+
+===== CONFIG HASH =====
+33a0aaf20e1a1f4070d6a02dcf79e2afc9f67b53bce9f3d258406d114f21893b  modules/radio102/config/icecast.xml
+5b85a39ca0ac98a06ee43b6732bf0c6ac57cf89abbf86c0858f9791e90e04ac4  modules/radio102/health/radio102_health.sh
+
+===== SERVICE RUN HASH =====
+f8b7a883520a1f81cd78674c64ac66f8636d92339a883ebd13266b4c8cd6194a  /data/data/com.termux/files/usr/var/service/a18-radio102-icecast/run
+a9dab39651032e873b19df34f2eb3c2cf561b78604d1b81f92070d63aa6a7e89  /data/data/com.termux/files/usr/var/service/a18-radio102-relay/run
+
+===== GIT STATE =====
+ M .gitignore
+ D a18_control.sh
+ D a18_core_deploy.sh
+ D a18_create_recovery_baseline_v1.sh
+ D a18_failure_injection_v1.sh
+ D a18_failure_injection_v1_1.sh
+ D a18_live_audit_v1.sh
+ D a18_maintenance.sh
+ D a18_master_health_audit_v1.sh
+ D a18_master_system_audit_v1.sh
+ D a18_menu.sh
+ D a18_recovery_gate_v1.sh
+ D a18_scheduler.sh
+ D a18_telegram_audit.sh
+ D a18_telegram_ownership_final_gate.sh
+ D a18_telegram_ownership_final_gate_v2.sh
+ D a18_telegram_ownership_final_gate_v3.sh
+ D a18_telegram_ownership_gate.sh
+ D a18_telegram_ownership_lock_v1.sh
+ M index.html
+ M modules/radio102/health/RADIO102_HEALTH_BASELINE.txt
+ M telegram_core.py
+?? .env
+?? .env.dispatcher
+?? .env.dispatcher.example
+?? .env.leak_backup_1785856961
+?? .env.save
+?? 0.4
+?? 0.7
+?? A18_ACCEPTANCE_TEST_ACT.txt
+?? A18_COMMERCIAL_OFFER_EN.pdf
+?? A18_Compliance_Act_TCHE20.pdf
+?? A18_KTJ_EVIDENCE_PACK/05_A18_IMPLEMENTATION/reports/
+?? A18_ORACLE_PASSPORT.md
+?? A18_Product_Release/docs/a18_os_manual.pdf
+?? A18_Product_Release/docs/cover.png
+?? A18_Products/manuals/a18_os_manual/dist/
+?? Daily_Report.pdf
+?? Daily_Safety_Act.pdf
+?? TimGM6mb.sf2
+?? __pycache__/
+?? a18_backup.sh
+?? a18_bot.py
+?? a18_hashchain.py
+?? a18_lead_gateway.py
+?? a18_leads.db
+?? a18_os/core/__pycache__/
+?? a18_os/modules/diagnostics/__pycache__/
+?? a18_os/modules/executive/__pycache__/
+?? a18_os/modules/feedback/__pycache__/
+?? a18_os/modules/gsm/__pycache__/
+?? a18_os/modules/notifications/__pycache__/
+?? a18_os/modules/portfolio/__pycache__/
+?? a18_personal_control.py
+?? a18_pitch_gen.py
+?? a18_remote_daemon.py
+?? a18_report.py
+?? a18_report_generator.py
+?? a18_telebot_core.py
+?? a18os.db
+?? a18os_docflow.db
+?? aday_124.mid
+?? aday_124.wav
+?? aday_124_master.wav
+?? aday_124_temp.wav
+?? andon_civilian.db
+?? app/build/
+?? archive/
+?? background.jpg
+?? backups/
+?? backups_a18os_2_3_5/a18os_db_20260812_004259.db
+?? backups_a18os_2_3_5/a18os_db_20260812_004356.db
+?? backups_daily/
+?? config/bot_token.txt
+?? content.db
+?? content_factory/inbox/radio102_bard_pilot.mp3
+?? content_intelligence_20260801_205111/FRAMES/
+?? core/__pycache__/
+?? core/a18_compliance_audit_engine.py.save
+?? core/a18_owner_console.py.save
+?? core/a18_value_engine.py.save
+?? core/contracts/__pycache__/
+?? core/events/__pycache__/
+?? core/evidence/__pycache__/
+?? core/interfaces/__pycache__/
+?? core/observability/__pycache__/
+?? core/storage/__pycache__/
+?? core/verification/__pycache__/
+?? core/workflows/__pycache__/
+?? data/a18_events.db
+?? data/a18_foundation.db
+?? data/a18_market_validation.db
+?? data/forensic/
+?? data/http_api.pid
+?? data/kazneft_demo.db
+?? data/kazneft_gsm.db
+?? data/market_validation/
+?? data/mustang_depot.db
+?? data/mustang_depot.db-shm
+?? data/mustang_depot.db-wal
+?? data/pilot/
+?? data/telegram_poller.pid
+?? data/watchdog.pid
+?? db_snapshots/
+?? jazz.mid
+?? likes.db
+?? logs/
+?? media/audio/
+?? media/images/
+?? media/output/01_jingle_radio102_ru.mp3
+?? media/output/02_jingle_radio102_kk.mp3
+?? media/output/03_sovereign_engineer.mp3
+?? media/output/04_gift_sergey_petrovich.mp3
+?? media/output/05_ktj_fuel_report.mp3
+?? media/output/executive_report_v2.mp3
+?? media/output/executive_report_v2.mp4
+?? media/output/full_radio_post.mp3
+?? media/output/full_radio_post.mp4
+?? "media/output/gift_\321\201\320\265\321\200\320\263\320\265\320\271_\320\277\320\265\321\202\321\200\320\276\320\262\320\270\321\207_ru.mp3"
+?? "media/output/gift_\321\201\320\265\321\200\320\263\320\265\320\271_\320\277\320\265\321\202\321\200\320\276\320\262\320\270\321\207_ru.mp4"
+?? media/output/radio102_demo.mp4
+?? media/output/radio_102_kk_test.mp3
+?? media/output/radio_announcement.mp3
+?? media/output/rendered_kk.mp4
+?? media/output/rendered_ru.mp4
+?? media/output/sovereign_engineer_loop.mp3
+?? media/output/sovereign_engineer_loop.mp4
+?? media/output/user_1853566764.mp4
+?? media/video/
+?? modules/a18_adapters/__pycache__/
+?? modules/a18_adapters/evaluator_v0.8.py.production_v1_1_backup
+?? modules/a18_adapters/production_runtime_binding.json
+?? modules/a18_market_validation/__pycache__/
+?? modules/a18_market_validation/a18_guard.py.save
+?? modules/a18_market_validation/authority/__pycache__/
+?? modules/a18_market_validation/process_audit.py.save
+?? modules/a18_rag_radar/__pycache__/
+?? modules/commercial/__pycache__/
+?? modules/executive/__pycache__/
+?? modules/finance/__pycache__/
+?? modules/fuel/__pycache__/
+?? modules/ktj/__pycache__/
+?? modules/stamp/__pycache__/
+?? modules/telegram_bot/__pycache__/
+?? modules/visual/__pycache__/
+?? music/
+?? music_library_20260801_211333/originals/
+?? mustang_depot.db
+?? mustang_depot_200pct_backup_20260813_175957.db
+?? mustang_depot_backup_20260813_162656.db
+?? nohup.out
+?? page_act-1.png
+?? plekt_pryamoe_vnushenie/01_source/pdf/109548761.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/2cb5a27f60224a2b881538e5b6e1f831.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/A18_Audit_Package.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/A18_Systems_full_package.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/Daily_Report.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/Growth_OS_Quest_A18.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/Pamyatka_Bezopasny_pereezd_2026_A6-1.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/Pamyatka_Bezopasny_pereezd_2026_A6-2.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/Pamyatka_Bezopasny_pereezd_2026_A6.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/Prometey_diplom_azhurnaya_ramka_Sergey_Davydov.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/Prometey_diplom_pryamoe_vnushenie_Sergey_Davydov.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/Prometey_kontrolnyy_list_pryamoe_vnushenie.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/Prometey_sertifikat_azhurnaya_ramka_Sergey_Davydov.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/Safe_Crossing_2026_Methodological_Guide.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/U0McWB1fR3ieRpXu5Wle_Pochemu_vasha_zhizn_ne_menjayetsya.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/gold_statement-1.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/gold_statement.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/ods-python-1.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/pdf_statements_1783565075144.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/pdf_statements_1785292829017.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/pdf_statements_1785766682649.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/personal_data_policy__ru.pdf
+?? plekt_pryamoe_vnushenie/01_source/pdf/tA84SsTpSie9h1MoXwnB_gipnoterapiya_elman.pdf
+?? public/current_episode.mp3
+?? public_site/manifest.json
+?? recovery_baseline_20260803/mustang_depot.db
+?? reject/
+?? reports/
+?? runtime/__pycache__/
+?? runtime/a18-interface-FORENSIC/
+?? runtime/a18-interface/
+?? runtime/a18-web-leads-tunnel.connected.pid
+?? sales_crm.db
+?? scripts/__pycache__/
+?? secrets/
+?? service/
+?? shared/
+?? soundfonts/
+?? src/__pycache__/
+?? start_radio.sh
+?? start_website.sh
+?? station_content/en/
+?? station_content/kk/
+?? station_content/music/01_VID_20260708_114702_preview.mp3
+?? station_content/music/01_radio_preview.mp3
+?? station_content/music/02_VID_20260708_175717_preview.mp3
+?? station_content/music/02_gemini_preview.mp3
+?? station_content/music/03_VID_20260708_150755_preview.mp3
+?? station_content/music/03_gemini_preview.mp3
+?? station_content/music/04_live_preview.mp3
+?? station_content/music/04_watermark_preview.mp3
+?? station_content/music/05_manifest_preview.mp3
+?? station_content/music/2_5341675586521705580.mp3
+?? station_content/music/A18_NIGHT_DIALOGUE_PILOT_PRO_v1.mp3
+?? station_content/music/A18_NIGHT_DIALOGUE_TEASER_30s.mp3
+?? station_content/music/A18_TECHHOUSE_BEATMATCH_v2.mp3
+?? station_content/music/A18_TECHHOUSE_TECHNICAL_MIX_v1.mp3
+?? station_content/music/AUD-20250121-WA0006.mp3
+?? station_content/music/AUD-20251215-WA0015.mp3
+?? station_content/music/AUD-20260103-WA0012.mp3
+?? station_content/music/AUD-20260320-WA0023.mp3
+?? station_content/music/AUD-20260420-WA0001.mp3
+?? station_content/music/Over_the_Horizon.mp3
+?? station_content/music/Searching.mp3
+?? station_content/music/TEASER_30s.mp3
+?? station_content/music/a18_sonic_001_paganini_v2_45s.mp3
+?? station_content/music/a18_sonic_001_technical_30s.mp3
+?? station_content/music/bard_pilot.mp3
+?? station_content/music/gift_show.mp3
+?? station_content/music/lesson.mp3
+?? station_content/music/moya_news.mp3
+?? station_content/music/news1.mp3
+?? station_content/music/news2.mp3
+?? station_content/music/obrashchenie.mp3
+?? station_content/music/podcast_20260606_1903.mp3
+?? station_content/music/preshift_protocol.mp3
+?? station_content/music/radio_stream.mp3
+?? station_content/music/reverb_20260607_0412.mp3
+?? station_content/music/reverb_20260607_0413.mp3
+?? station_content/music/show_01_naparniki_morning.mp3
+?? station_content/music/show_02_bayki_iz_kabiny.mp3
+?? station_content/music/show_03_call_to_studio.mp3
+?? station_content/music/show_04_vecherniy_semafor.mp3
+?? station_content/music/show_05_kostanay_weather.mp3
+?? station_content/music/show_06_kostanay_history.mp3
+?? station_content/music/show_07_kostanay_greetings.mp3
+?? station_content/music/show_08_kostanay_tea.mp3
+?? station_content/music/show_09_kostanay_night.mp3
+?? station_content/music/show_10_all_routes.mp3
+?? station_content/music/show_11_brigades_honor.mp3
+?? station_content/music/standup_20260607_0439.mp3
+?? station_content/music/standup_20260607_0448.mp3
+?? station_content/music/taz_radio_base.mp3
+?? station_content/music/test_natural_speech.mp3
+?? station_content/music/test_qc_show.mp3
+?? station_content/music/test_station.mp3
+?? station_content/music/time_signal.mp3
+?? station_content/music/track_01_history_tche20.mp3
+?? station_content/music/track_02_joke_tubeteika.mp3
+?? station_content/music/track_03_kazakh_ethno_intro.mp3
+?? station_content/music/track_04_weather_forecast.mp3
+?? station_content/music/track_05_night_shift.mp3
+?? station_content/music/track_06_morning_gym.mp3
+?? station_content/music/track_07_kitchen_recipe.mp3
+?? station_content/music/track_08_facts_railway.mp3
+?? station_content/music/track_09_aksakal_wisdom.mp3
+?? station_content/music/track_10_sports_news.mp3
+?? station_content/music/track_11_steppe_legend.mp3
+?? station_content/music/track_12_safety_first.mp3
+?? station_content/music/track_13_horoscope_light.mp3
+?? station_content/music/track_14_music_break.mp3
+?? station_content/music/track_15_shift_change.mp3
+?? station_content/music/track_16_tea_ceremony.mp3
+?? station_content/music/track_17_radio_id.mp3
+?? station_content/ru/
+?? step_flow_001.mp4
+?? step_flow_tracks/
+?? storage/a18_onboarding.db
+?? telegram_core.py.save
+?? test_mix.mp4
+?? test_mix.wav
+?? tests/__pycache__/
+?? tests/restored_vault.db
+?? tests/sovereignty_stream.db
+?? tests/test_integrity_vault.db
+?? tests/vault_backup_copy.db
+?? tracks/
+?? video_compression_20260801_210142/
+?? video_value_catalog_20260801_204755/THUMBNAILS/
+?? visual_test.mp4
+
+===== BASELINE RESULT =====
+A18 RADIO102 BASELINE: PASS
+Health exit code: 0

@@ -1,0 +1,15 @@
+{
+  "industry": "AGRO",
+  "name": "A18 Agro Pack",
+  "kpi": [
+    "yield",
+    "fuel_usage",
+    "field_efficiency",
+    "equipment_usage"
+  ],
+  "alerts": [
+    "yield_risk",
+    "fuel_deviation",
+    "weather_risk"
+  ]
+}

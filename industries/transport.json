@@ -1,0 +1,15 @@
+{
+  "industry": "TRANSPORT",
+  "name": "A18 Transport Pack",
+  "kpi": [
+    "fuel_consumption",
+    "vehicle_availability",
+    "repair_time",
+    "route_efficiency"
+  ],
+  "alerts": [
+    "fuel_deviation",
+    "downtime",
+    "maintenance_risk"
+  ]
+}

@@ -1,0 +1,45 @@
+============================================
+ A18 PHASE 13 — POST-REBOOT VERIFICATION
+============================================
+Wed Jul 29 06:52:12 +05 2026
+
+=== 1. ПОДТВЕРЖДЕНИЕ НОВОЙ ЗАГРУЗКИ ===
+PRE_BOOT_ID=7ace2404-801f-44ab-9401-7c95315b803e
+CURRENT_BOOT_ID=6e5c862c-6f70-494b-9ed7-19d4a605fad1
+MARKER_BOOT_ID=6e5c862c-6f70-494b-9ed7-19d4a605fad1
+BOOT_TIME=2026-07-29 06:49:02 +0500
+BOOT_LOG=/data/data/com.termux/files/home/AntiVavilon/logs/boot/A18_BOOT_20260729_064856.log
+DEVICE_REBOOT_CONFIRMED=PASS
+TERMUX_BOOT_EXECUTION=PASS
+
+=== 2. ПРОВЕРКА RUNIT ===
+run: /data/data/com.termux/files/usr/var/service/a18-system-bot: (pid 11068) 196s; run: log: (pid 11067) 196s
+RUNIT_SERVICE=RUNNING
+CORE_PID=11068
+FINAL_CORE_PROCESS_COUNT=1
+SINGLE_INSTANCE_AFTER_BOOT=PASS
+
+=== 3. ПРОВЕРКА БАЗЫ ===
+DATABASE_INTEGRITY_AFTER_BOOT=PASS
+
+=== 4. ПРОВЕРКА BOOT-ЖУРНАЛА ===
+============================================
+ A18 BOOT START
+============================================
+Wed Jul 29 06:48:56 +05 2026
+BOOT_ID=6e5c862c-6f70-494b-9ed7-19d4a605fad1
+BOOT_SCRIPT_PID=11098
+WAKE_LOCK=REQUESTED
+run: /data/data/com.termux/files/usr/var/service/a18-system-bot: (pid 11068) 6s; run: log: (pid 11067) 6s
+BOOT_SERVICE=PASS
+BOOT_LOG_CHECK=PASS
+
+============================================
+ PHASE13=FULL_PASS
+ Перезагрузка телефона подтверждена.
+ Termux:Boot выполнил загрузочный скрипт.
+ runit автоматически поднял a18-system-bot.
+ Единственный экземпляр подтверждён.
+ База данных цела.
+ REPORT=/data/data/com.termux/files/home/storage/downloads/A18_PHASE13_POST_REBOOT_20260729_065212.txt
+============================================

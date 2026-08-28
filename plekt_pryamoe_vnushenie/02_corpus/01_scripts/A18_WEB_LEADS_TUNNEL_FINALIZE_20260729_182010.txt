@@ -1,0 +1,136 @@
+============================================
+ A18 WEB LEADS — TUNNEL FINALIZATION
+============================================
+Wed Jul 29 18:20:10 +05 2026
+CONFIG=/data/data/com.termux/files/home/AntiVavilon/config/cloudflared/a18-web-leads.yml
+PUBLIC_URL=https://leads.a18.systems
+REPORT=/data/data/com.termux/files/home/storage/downloads/A18_WEB_LEADS_TUNNEL_FINALIZE_20260729_182010.txt
+
+============================================
+ 1. REPAIR PID EXTRACTION
+============================================
+PID_EXTRACTOR_PATTERN_NOT_FOUND=/data/data/com.termux/files/home/AntiVavilon/tools/a18_web_leads_public_deploy.sh
+PID_EXTRACTOR_FIXED=/data/data/com.termux/files/home/AntiVavilon/tools/a18_web_leads_tunnel_recovery.sh
+PID_EXTRACTION_REPAIR=PASS
+
+============================================
+ 2. APPLY VALID CLOUDFLARED POLICY
+============================================
+CLOUDFLARED_POLICY_PATCH=APPLIED
+
+=== EFFECTIVE CONFIGURATION ===
+tunnel: 06d364a7-7ef5-4fd8-89aa-20efcf6de0a5
+credentials-file: [PATH_REDACTED]
+
+# A18_TUNNEL_NETWORK_FALLBACK
+
+# A18_TUNNEL_RUNTIME_POLICY
+protocol: http2
+edge-ip-version: "auto"
+loglevel: info
+logfile: "/data/data/com.termux/files/home/AntiVavilon/logs/a18-web-leads-tunnel.log"
+pidfile: "/data/data/com.termux/files/home/AntiVavilon/runtime/a18-web-leads-tunnel.connected.pid"
+
+ingress:
+  - hostname: leads.a18.systems
+    service: http://127.0.0.1:5000
+
+  - service: http_status:404
+Validating rules from /data/data/com.termux/files/home/AntiVavilon/config/cloudflared/a18-web-leads.yml
+OK
+CLOUDFLARED_CONFIG_VALID=PASS
+
+============================================
+ 3. BACKEND BASELINE
+============================================
+BACKEND_STATUS_BEFORE=run: /data/data/com.termux/files/usr/var/service/a18-web-leads: (pid 31929) 21796s; run: log: (pid 31928) 21796s
+BACKEND_PID_BEFORE=31929
+ORIGIN_HTTP_CODE=200
+BACKEND_BASELINE=PASS
+
+============================================
+ 4. RESTART AND EDGE-CONNECTION GATE
+============================================
+EDGE_WAIT= attempt=1 service_pid=6570 connected_pid=NONE
+EDGE_WAIT= attempt=2 service_pid=6570 connected_pid=NONE
+EDGE_WAIT= attempt=3 service_pid=6570 connected_pid=6570
+TUNNEL_STATUS_STABLE=run: /data/data/com.termux/files/usr/var/service/a18-web-leads-tunnel: (pid 6570) 12s; run: log: (pid 30670) 1228s
+TUNNEL_PID_INITIAL=6570
+TUNNEL_PID_AFTER_10S=6570
+CONNECTED_PID_AFTER_10S=6570
+EDGE_CONNECTION_GATE=PASS
+TUNNEL_PROCESS_STABILITY=PASS
+
+=== TUNNEL INFO ===
+NAME:     a18-web-leads-public
+ID:       06d364a7-7ef5-4fd8-89aa-20efcf6de0a5
+CREATED:  2026-07-29 12:53:48.233139 +0000 UTC
+
+CONNECTOR ID                         CREATED              ARCHITECTURE  VERSION  ORIGIN IP                         EDGE             
+980625b8-1b31-4f74-8fd9-ebe9b5699fea 2026-07-29T13:20:16Z android_arm64 2026.6.1 2a03:32c0:d002:2b5b:1:0:4b98:3465 2xala01, 2xdme06 
+
+=== CLOUDFLARED LOG ===
+{"level":"info","tunnelID":"06d364a7-7ef5-4fd8-89aa-20efcf6de0a5","time":"2026-07-29T13:20:14Z","message":"Starting tunnel"}
+{"level":"info","time":"2026-07-29T13:20:14Z","message":"Version 2026.6.1 (Checksum 9170a9ab6599ab83fec189aacac24d201953047202907d183f7feb6b637d9584)"}
+{"level":"info","time":"2026-07-29T13:20:14Z","message":"GOOS: android, GOVersion: go1.26.4, GoArch: arm64"}
+{"level":"info","time":"2026-07-29T13:20:14Z","message":"Settings: map[config:/data/data/com.termux/files/home/AntiVavilon/config/cloudflared/a18-web-leads.yml cred-file:/data/data/com.termux/files/home/.cloudflared/06d364a7-7ef5-4fd8-89aa-20efcf6de0a5.json credentials-file:/data/data/com.termux/files/home/.cloudflared/06d364a7-7ef5-4fd8-89aa-20efcf6de0a5.json edge-ip-version:auto logfile:/data/data/com.termux/files/home/AntiVavilon/logs/a18-web-leads-tunnel.log loglevel:info no-autoupdate:true p:http2 pidfile:/data/data/com.termux/files/home/AntiVavilon/runtime/a18-web-leads-tunnel.connected.pid protocol:http2]"}
+{"level":"info","time":"2026-07-29T13:20:14Z","message":"Generated Connector ID: 980625b8-1b31-4f74-8fd9-ebe9b5699fea"}
+{"level":"info","time":"2026-07-29T13:20:14Z","message":"Initial protocol http2"}
+{"level":"info","time":"2026-07-29T13:20:14Z","message":"ICMP proxy will use 10.2.1.243 as source for IPv4"}
+{"level":"info","time":"2026-07-29T13:20:14Z","message":"ICMP proxy will use :: as source for IPv6"}
+{"level":"warn","error":"open /proc/sys/net/ipv4/ping_group_range: permission denied","time":"2026-07-29T13:20:14Z","message":"The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network"}
+{"level":"info","time":"2026-07-29T13:20:14Z","message":"ICMP proxy will use 10.2.1.243 as source for IPv4"}
+{"level":"info","time":"2026-07-29T13:20:14Z","message":"ICMP proxy will use :: as source for IPv6"}
+{"level":"info","time":"2026-07-29T13:20:14Z","message":"Starting metrics server on 127.0.0.1:20241/metrics"}
+{"level":"info","event":0,"ip":"2606:4700:a8::6","connIndex":0,"time":"2026-07-29T13:20:15Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"info","time":"2026-07-29T13:20:15Z","message":"+--------------------------------------------------------------------------------------+"}
+{"level":"info","time":"2026-07-29T13:20:15Z","message":"|                               CONNECTIVITY PRE-CHECKS                                |"}
+{"level":"info","time":"2026-07-29T13:20:15Z","message":"+--------------------------------------------------------------------------------------+"}
+{"level":"info","time":"2026-07-29T13:20:15Z","message":"|  COMPONENT         TARGET                     STATUS  DETAILS                        |"}
+{"level":"info","time":"2026-07-29T13:20:15Z","message":"|  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully      |"}
+{"level":"info","time":"2026-07-29T13:20:15Z","message":"|  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully      |"}
+{"level":"info","time":"2026-07-29T13:20:15Z","message":"|  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful     |"}
+{"level":"info","time":"2026-07-29T13:20:15Z","message":"|  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful     |"}
+{"level":"info","time":"2026-07-29T13:20:15Z","message":"|  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful   |"}
+{"level":"info","time":"2026-07-29T13:20:15Z","message":"|  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful   |"}
+{"level":"info","time":"2026-07-29T13:20:15Z","message":"|  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable               |"}
+{"level":"info","time":"2026-07-29T13:20:15Z","message":"|                                                                                      |"}
+{"level":"info","time":"2026-07-29T13:20:15Z","message":"|  SUMMARY: Environment is healthy. cloudflared will use 'http2' as primary protocol.  |"}
+{"level":"info","time":"2026-07-29T13:20:15Z","message":"+--------------------------------------------------------------------------------------+"}
+{"level":"info","run_id":"a8a46971-618c-4c2b-b90c-335e4c675bf4","component":"DNS Resolution","target":"region1.v2.argotunnel.com","status":"pass","details":"DNS Resolved successfully","time":"2026-07-29T13:20:15Z","message":"precheck"}
+{"level":"info","run_id":"a8a46971-618c-4c2b-b90c-335e4c675bf4","component":"DNS Resolution","target":"region2.v2.argotunnel.com","status":"pass","details":"DNS Resolved successfully","time":"2026-07-29T13:20:15Z","message":"precheck"}
+{"level":"info","run_id":"a8a46971-618c-4c2b-b90c-335e4c675bf4","component":"UDP Connectivity","target":"region1.v2.argotunnel.com","status":"pass","details":"QUIC connection successful","time":"2026-07-29T13:20:15Z","message":"precheck"}
+{"level":"info","run_id":"a8a46971-618c-4c2b-b90c-335e4c675bf4","component":"UDP Connectivity","target":"region2.v2.argotunnel.com","status":"pass","details":"QUIC connection successful","time":"2026-07-29T13:20:15Z","message":"precheck"}
+{"level":"info","run_id":"a8a46971-618c-4c2b-b90c-335e4c675bf4","component":"TCP Connectivity","target":"region1.v2.argotunnel.com","status":"pass","details":"HTTP/2 connection successful","time":"2026-07-29T13:20:15Z","message":"precheck"}
+{"level":"info","run_id":"a8a46971-618c-4c2b-b90c-335e4c675bf4","component":"TCP Connectivity","target":"region2.v2.argotunnel.com","status":"pass","details":"HTTP/2 connection successful","time":"2026-07-29T13:20:15Z","message":"precheck"}
+{"level":"info","run_id":"a8a46971-618c-4c2b-b90c-335e4c675bf4","component":"Cloudflare API","target":"api.cloudflare.com:443","status":"pass","details":"API is reachable","time":"2026-07-29T13:20:15Z","message":"precheck"}
+{"level":"info","run_id":"a8a46971-618c-4c2b-b90c-335e4c675bf4","hard_fail":false,"suggested_protocol":"http2","time":"2026-07-29T13:20:15Z","message":"precheck complete"}
+{"level":"info","event":0,"connection":"feb0744e-40b3-4fcb-869b-a3c275daea94","connIndex":0,"location":"dme06","ip":"2606:4700:a8::6","protocol":"http2","time":"2026-07-29T13:20:15Z","message":"Registered tunnel connection"}
+{"level":"info","event":0,"ip":"2606:4700:a0::4","connIndex":1,"time":"2026-07-29T13:20:15Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"info","event":0,"ip":"2606:4700:a0::8","connIndex":2,"time":"2026-07-29T13:20:16Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"info","event":0,"connection":"c5b1fdc4-d605-4f2c-8ed3-11f6fab887d4","connIndex":1,"location":"ala01","ip":"2606:4700:a0::4","protocol":"http2","time":"2026-07-29T13:20:17Z","message":"Registered tunnel connection"}
+{"level":"info","event":0,"ip":"2606:4700:a8::9","connIndex":3,"time":"2026-07-29T13:20:17Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256]"}
+{"level":"info","event":0,"connection":"a2f9ca84-862f-4304-b898-26bb2f2cbc80","connIndex":2,"location":"ala01","ip":"2606:4700:a0::8","protocol":"http2","time":"2026-07-29T13:20:18Z","message":"Registered tunnel connection"}
+{"level":"info","event":0,"connection":"b955bfe1-9859-40df-8845-42ce4e219a8a","connIndex":3,"location":"dme06","ip":"2606:4700:a8::9","protocol":"http2","time":"2026-07-29T13:20:18Z","message":"Registered tunnel connection"}
+
+============================================
+ 5. AUTHORITATIVE DNS GATE
+============================================
+2026-07-29T13:20:30Z INF leads.a18.systems is already configured to route to your tunnel tunnelID=06d364a7-7ef5-4fd8-89aa-20efcf6de0a5
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/data/data/com.termux/files/usr/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 7] No address associated with hostname
+LOCAL_DEVICE_DNS=FAIL
+curl: (28) Connection timed out after 8003 milliseconds
+curl: (28) Connection timed out after 8002 milliseconds
+AUTHORITATIVE_DNS_TYPE=NONE
+AUTHORITATIVE_DNS_ADDRESS=NONE
+
+TUNNEL_FINALIZE=FAIL
+REASON=public hostname has no A or AAAA answer through Cloudflare DoH
+REPORT=/data/data/com.termux/files/home/storage/downloads/A18_WEB_LEADS_TUNNEL_FINALIZE_20260729_182010.txt
+STATE=/data/data/com.termux/files/home/AntiVavilon/runtime/tunnel_finalize_20260729_182010
+BACKUP=/data/data/com.termux/files/home/AntiVavilon/backups/tunnel_finalize_20260729_182010

@@ -1,0 +1,820 @@
+{
+  "events": [
+    {
+      "id": "b65c394e-f447-49ad-ad7e-040f1407c73d",
+      "timestamp": "2026-08-07T04:56:36.228595",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "e9f0a3df-0422-4163-b62e-5b89544647f9",
+      "timestamp": "2026-08-07T04:56:36.511468",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "512f1521-b151-4ebf-a3d6-c0b03d16dcd6",
+      "timestamp": "2026-08-07T04:56:36.794481",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "099b5d8e-0d40-42b8-9c31-139df2b1a7c6",
+      "timestamp": "2026-08-07T04:56:37.090301",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "75ce7f00-1dae-40a5-ab7e-999bcb7b9021",
+      "timestamp": "2026-08-07T04:56:37.382426",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "ea9d89ab-2735-4d17-96f6-fe606bc44286",
+      "timestamp": "2026-08-07T04:56:37.688435",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "e004804b-94a3-46bf-a5bb-13924a019467",
+      "timestamp": "2026-08-07T04:56:38.219249",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "c7adc827-14e2-4b1d-a484-c7f57797e144",
+      "timestamp": "2026-08-07T04:56:38.488043",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "07864f7d-c009-42bb-a7ce-13dc1bbc2ac7",
+      "timestamp": "2026-08-07T04:56:38.823886",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "47f18421-751d-4734-b7fc-bfabddac8338",
+      "timestamp": "2026-08-07T04:56:39.123376",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "59b3e645-4b4a-4d6f-9f9d-7ea83c55960d",
+      "timestamp": "2026-08-07T04:56:39.450559",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "5f39d9c8-3bdc-4314-83d2-5ca2bdd05980",
+      "timestamp": "2026-08-07T04:56:39.759054",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "e71d21ce-5396-4432-830d-62c39a5fce44",
+      "timestamp": "2026-08-07T04:56:40.113643",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "57846ac6-dc8d-42c3-b446-df7f377d2891",
+      "timestamp": "2026-08-07T04:56:40.426719",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "44109eb1-c0e8-4a15-a46b-9f0ad2c4ca35",
+      "timestamp": "2026-08-07T04:56:41.330256",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "f5969649-8624-445a-b4f0-6820af82ade0",
+      "timestamp": "2026-08-07T04:56:41.643191",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "4801dd11-f0e3-4d15-8c8b-e86abaaf32d4",
+      "timestamp": "2026-08-07T04:56:41.931862",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "31768cca-105a-48cc-84f7-d377040e77a4",
+      "timestamp": "2026-08-07T04:56:42.262785",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "e1fdf3cf-5ea3-4cf7-9cf0-cdfadcf4e6d4",
+      "timestamp": "2026-08-07T04:56:42.807370",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "361dffe1-f310-41fe-a652-67dd57d4e5fc",
+      "timestamp": "2026-08-07T04:56:43.153002",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "bbfd85fa-2461-4805-88e1-17650cedfe87",
+      "timestamp": "2026-08-07T04:56:43.462552",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "a91e5656-8f93-4545-ae05-f8be423b3060",
+      "timestamp": "2026-08-07T04:56:43.767211",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "987dc885-f84b-454d-a971-4af6309d178f",
+      "timestamp": "2026-08-07T04:56:44.064239",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "f43230e2-9e15-4d2a-9114-e2fae46ec398",
+      "timestamp": "2026-08-07T04:56:44.446442",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "98e4f3c0-00a1-40f7-9edc-5e6663729e79",
+      "timestamp": "2026-08-07T04:56:44.811849",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "583222cf-41c2-4bfb-9834-8f605e88cf1b",
+      "timestamp": "2026-08-07T04:56:45.101544",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "67610deb-c404-402e-a206-76f7d0336487",
+      "timestamp": "2026-08-07T04:56:45.434559",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "ecf12ec9-71ed-4b97-81b2-ade9d704e310",
+      "timestamp": "2026-08-07T04:56:45.758134",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "79290b4d-d049-4560-beda-e3f7ce787e8b",
+      "timestamp": "2026-08-07T04:56:46.077193",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "d0f38f89-db56-4f88-b798-99a0dd48fd7c",
+      "timestamp": "2026-08-07T04:56:46.385860",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "fdf905b4-70ce-44cb-9f59-820e6abf70f4",
+      "timestamp": "2026-08-07T04:56:46.821223",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "f74b2868-c70d-41e9-a0d9-85bc140c1405",
+      "timestamp": "2026-08-07T04:56:47.123975",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "ee7fba54-75d1-42fb-9146-c8ebea7cc52a",
+      "timestamp": "2026-08-07T04:56:47.413404",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "765eb82e-3f84-4d54-a24f-49afeb604c60",
+      "timestamp": "2026-08-07T04:56:47.731712",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "23225466-c8df-4a27-ad21-39f474357eae",
+      "timestamp": "2026-08-07T04:56:48.072215",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "0c9c1693-754d-49b2-8be6-93f40661bf4f",
+      "timestamp": "2026-08-07T04:56:48.455477",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "604191bf-0ed2-4082-ade1-cdd8c9d4cc90",
+      "timestamp": "2026-08-07T04:56:48.810526",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "75f979c6-4702-4533-8089-7db7fc326a7e",
+      "timestamp": "2026-08-07T04:56:49.183548",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "d465650e-9bcf-4010-beb3-a956527d7d63",
+      "timestamp": "2026-08-07T04:56:49.474984",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "2a92b7c8-faf1-41f2-ba88-606ad94c60af",
+      "timestamp": "2026-08-07T04:56:49.782777",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "5f14f244-a07c-4fb6-b91a-53c634e796a3",
+      "timestamp": "2026-08-07T05:03:19.614378",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "c9fcc8b2-20cd-439f-bc74-deb07a7ac41e",
+      "timestamp": "2026-08-07T05:03:19.869370",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "57d182db-2ce3-4d69-ab43-713e6370a01b",
+      "timestamp": "2026-08-07T05:03:20.426603",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "79b7cc94-959b-43b6-9da2-6a323bb8fdef",
+      "timestamp": "2026-08-07T05:03:20.596981",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "c17d025e-2698-4d6f-a4a0-7a3e3ae7466c",
+      "timestamp": "2026-08-07T05:03:22.147420",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "5ad9bcda-b52a-4fe0-8d7a-8ea08c80cb18",
+      "timestamp": "2026-08-07T05:03:22.358394",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "58398a0b-29d8-4872-92cf-b8815570be23",
+      "timestamp": "2026-08-07T05:03:23.984770",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "297cd03d-550c-4c8d-a847-05e67cfe1cf6",
+      "timestamp": "2026-08-07T05:03:24.203791",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "8554ed9b-e087-4ba8-b684-f452c8a56ab3",
+      "timestamp": "2026-08-07T05:03:25.531939",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "ffdde7d9-66df-4923-93c1-9d2d0a6a2841",
+      "timestamp": "2026-08-07T05:03:25.683074",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "af98d467-79da-4ef6-9985-7d6870a501bd",
+      "timestamp": "2026-08-07T05:03:27.040340",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "c092cb32-854c-4759-beda-076711121ef2",
+      "timestamp": "2026-08-07T05:03:27.221024",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "91118d61-f7be-49c6-90e5-82f8e935a1c6",
+      "timestamp": "2026-08-07T05:03:28.504731",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "d959278d-6281-4998-97df-90a6b0eb0b6f",
+      "timestamp": "2026-08-07T05:03:28.662370",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "56127fb0-9ee3-4734-9de3-e793ea3d41c0",
+      "timestamp": "2026-08-07T05:03:30.005130",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "eb013c13-e38f-4c4e-a6c0-d6426e829be5",
+      "timestamp": "2026-08-07T05:03:30.166649",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "6385806b-c069-4533-a22e-fa80f788cf87",
+      "timestamp": "2026-08-07T05:03:32.422471",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "6fb41188-7190-4494-93a9-143d88c030f5",
+      "timestamp": "2026-08-07T05:03:32.599563",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "d543b57a-64c3-44fb-8a8c-5a6ca14480a1",
+      "timestamp": "2026-08-07T05:03:33.784227",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "18f2134f-8863-4b76-a2e1-ae25ff9dba7d",
+      "timestamp": "2026-08-07T05:03:33.966468",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "e68ccbfa-7309-4f0f-a517-8841569edfc0",
+      "timestamp": "2026-08-07T05:03:35.397271",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "dd50fb49-f81c-406d-998d-1078cc8e671e",
+      "timestamp": "2026-08-07T05:03:35.712197",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "81876fbe-7bc6-413d-b82a-67f72465d5ca",
+      "timestamp": "2026-08-07T05:03:37.042866",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "7dc0e0a0-d373-4cc7-912e-1fc160f2f030",
+      "timestamp": "2026-08-07T05:03:37.458116",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "6c092aa4-e501-46d7-8306-a224d3adc895",
+      "timestamp": "2026-08-07T05:03:39.428490",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "c2377460-f211-4aca-a5cf-b5f4d02bbfab",
+      "timestamp": "2026-08-07T05:03:39.646617",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "a58168ea-78cb-4aab-87e3-33a17519835e",
+      "timestamp": "2026-08-07T05:03:41.032990",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    },
+    {
+      "id": "470c117d-ab91-4db4-9aec-896484fd2b93",
+      "timestamp": "2026-08-07T05:03:41.233179",
+      "event_description": "Неявное событие",
+      "interpretation": "Возможно, я его не заметил",
+      "emotional_shift": "Неопределённый фон",
+      "behavioral_shift": "Без изменений",
+      "bodily_response": "Обычно",
+      "tags": [
+        "неявное"
+      ]
+    }
+  ]
+}

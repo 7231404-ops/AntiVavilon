@@ -1,0 +1,23 @@
+{
+  "timestamp": "$(date -u +'%Y-%m-%d %H:%M:%SZ')",
+  "active_agents": [
+    {
+      "agent": "GTM_SCOUT",
+      "target": "CIS_PARTNERS_EXPANSION",
+      "status": "RUNNING",
+      "assigned_to": "Search & Profile Generation"
+    },
+    {
+      "agent": "CORE_ARCHITECT",
+      "target": "DECK_BUILDER_MULTI_SECTOR",
+      "status": "QUEUED",
+      "assigned_to": "Dynamic Templates"
+    },
+    {
+      "agent": "CONTENT_CREATOR",
+      "target": "ROI_CALCULATOR_WIDGET",
+      "status": "IN_PROGRESS",
+      "assigned_to": "Interactive Web Tools"
+    }
+  ]
+}

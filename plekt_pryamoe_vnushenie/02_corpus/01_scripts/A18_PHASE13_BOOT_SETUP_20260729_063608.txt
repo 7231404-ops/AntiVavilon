@@ -1,0 +1,39 @@
+============================================
+ A18 PHASE 13 — BOOT PERSISTENCE SETUP
+============================================
+Wed Jul 29 06:36:08 +05 2026
+
+=== 1. ПРЕДВАРИТЕЛЬНЫЕ ПРОВЕРКИ ===
+run: /data/data/com.termux/files/usr/var/service/a18-system-bot: (pid 3312) 928s; run: log: (pid 29295) 1466s
+SERVICE_CURRENTLY_RUNNING=PASS
+DATABASE_INTEGRITY=PASS
+
+=== 2. ПРОВЕРКА TERMUX:BOOT ===
+TERMUX_BOOT_APP=NOT_INSTALLED
+После настройки установите Termux:Boot
+из того же источника, что и основной Termux.
+
+=== 3. РЕЗЕРВНАЯ КОПИЯ ===
+PREVIOUS_BOOT_SCRIPT=NOT_PRESENT
+PRE_REBOOT_BOOT_ID_RECORDED=PASS
+BACKUP=/data/data/com.termux/files/home/AntiVavilon/backups/a18_phase13_boot_20260729_063608
+
+=== 4. СОЗДАНИЕ ЗАГРУЗОЧНОГО СКРИПТА ===
+BOOT_SCRIPT_CREATED=/data/data/com.termux/files/home/.termux/boot/00-a18-services
+BOOT_SCRIPT_SYNTAX=PASS
+
+=== 5. СОЗДАНИЕ POST-REBOOT ПРОВЕРКИ ===
+POST_REBOOT_CHECK_CREATED=/data/data/com.termux/files/home/a18_phase13_post_reboot_check.sh
+POST_REBOOT_CHECK_SYNTAX=PASS
+
+=== 6. ФИНАЛЬНАЯ ПРОВЕРКА SETUP ===
+run: /data/data/com.termux/files/usr/var/service/a18-system-bot: (pid 3312) 929s; run: log: (pid 29295) 1467s
+SERVICE_AFTER_SETUP=RUNNING
+
+============================================
+ PHASE13_SETUP=PASS
+ BOOT_SCRIPT=/data/data/com.termux/files/home/.termux/boot/00-a18-services
+ POST_CHECK=/data/data/com.termux/files/home/a18_phase13_post_reboot_check.sh
+ REPORT=/data/data/com.termux/files/home/storage/downloads/A18_PHASE13_BOOT_SETUP_20260729_063608.txt
+ Бот продолжает работать.
+============================================

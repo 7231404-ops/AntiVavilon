@@ -1,0 +1,8 @@
+{
+    "node_id": "localhost",
+    "os": "termux",
+    "batman_ip": "10.100.0.2/16",
+    "wireguard_ip": "10.200.0.1/24",
+    "status": "ACTIVE_USERSPACE",
+    "timestamp": "2026-08-13T17:50:29.984287"
+}

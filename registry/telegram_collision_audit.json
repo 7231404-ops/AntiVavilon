@@ -1,0 +1,43 @@
+{
+  "audit": "A18 TELEGRAM COLLISION AUDIT",
+  "version": "1.1",
+  "mode": "production_lock",
+
+  "allowed_polling_owner": {
+    "service": "a18-system-bot",
+    "entrypoint": "telegram_core.py",
+    "instances_allowed": 1
+  },
+
+  "polling_scan": {
+    "checked_patterns": [
+      "getUpdates",
+      "polling",
+      "start_polling",
+      "infinity_polling"
+    ],
+    "result": "ACTIVE OWNER ONLY"
+  },
+
+  "token_authority": {
+    "primary_source": ".env.dispatcher",
+    "status": "ACTIVE",
+    "secondary_sources": "FROZEN"
+  },
+
+  "frozen_paths": [
+    ".env.backup*",
+    "backups/*telegram*",
+    "tools/a18_tg_notify.sh",
+    "old bot.py"
+  ],
+
+  "hardening_rules": [
+    "one polling process",
+    "one runtime service",
+    "one token source",
+    "runit controlled startup"
+  ],
+
+  "status": "AUDIT_COMPLETE"
+}

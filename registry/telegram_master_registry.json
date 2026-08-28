@@ -1,0 +1,82 @@
+{
+  "registry": "A18 TELEGRAM MASTER REGISTRY",
+  "version": "1.0",
+  "mode": "production_lock",
+  "canonical_owner": {
+    "service": "a18-system-bot",
+    "entrypoint": "telegram_core.py",
+    "status": "ACTIVE",
+    "polling_owner": true,
+    "transport": "Telegram Bot API"
+  },
+  "active_components": [
+    {
+      "name": "telegram_core.py",
+      "role": "canonical dispatcher",
+      "status": "ACTIVE"
+    },
+    {
+      "name": "a18_ktj_telegram_alert_v1_3.py",
+      "role": "event producer",
+      "status": "WORKSTREAM",
+      "telegram_owner": false
+    },
+    {
+      "name": "a18_web_server.py",
+      "role": "web integration",
+      "status": "SERVICE",
+      "telegram_owner": false
+    }
+  ],
+  "frozen_components": [
+    {
+      "path": "backups/",
+      "status": "FROZEN",
+      "reason": "historical versions"
+    },
+    {
+      "path": ".env.backup*",
+      "status": "QUARANTINE",
+      "reason": "secret duplication risk"
+    },
+    {
+      "path": "old bot.py files",
+      "status": "ARCHIVED",
+      "reason": "possible polling collision"
+    }
+  ],
+  "known_risks": [
+    {
+      "type": "telegram_409_conflict",
+      "status": "historical",
+      "mitigation": "single runit owner"
+    },
+    {
+      "type": "token_duplication",
+      "status": "requires cleanup",
+      "mitigation": "single env source"
+    }
+  ],
+  "production_rule": {
+    "telegram_polling_instances": 1,
+    "token_source": ".env.dispatcher",
+    "restart_policy": "runit controlled"
+  },
+  "telegram_authority": {
+    "polling_owner": "telegram_core.py",
+    "polling_policy": "SINGLE_OWNER",
+    "status": "LOCKED",
+    "legacy_blocked": [
+      "a18_sales_bot.py",
+      "app/a18_sales_bot.py",
+      "depo_bot.py"
+    ],
+    "active_components": [
+      "telegram_core.py",
+      "a18_tele_dispatcher.py",
+      "a18_lead_notifier.py",
+      "a18_web_server.py",
+      "app/a18_guardian.py"
+    ]
+  }
+}

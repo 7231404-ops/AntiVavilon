@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A18 CORE // CONTROL PANEL</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { background: #0a0a10; color: #00ffcc; font-family: monospace; padding: 15px; margin: 0; }
+        h2 { border-bottom: 2px solid #00ffcc; padding-bottom: 5px; text-transform: uppercase; }
+        .card { background: #12131c; border: 1px solid #1f2338; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+        .btn { background: #00ffcc; color: #000; border: none; padding: 12px; width: 100%; font-weight: bold; border-radius: 5px; margin-top: 8px; cursor: pointer; }
+        .btn-danger { background: #ff0055; color: #fff; }
+        .status-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #00ffcc; margin-right: 5px; }
+    </style>
+</head>
+<body>
+    <h2>📻 A18 CORE PWA CONTROL</h2>
+    
+    <div class="card">
+        <div><span class="status-dot"></span> ЭФИР: <b id="status">ONLINE</b></div>
+        <div style="margin-top:5px; color:#aaa;">Порт Gateway: 8080</div>
+    </div>
+
+    <div class="card">
+        <h3>⚡ Управление эфиром</h3>
+        <button class="btn" onclick="sendCommand('skip')">⏩ Пропустить текущий трек</button>
+        <button class="btn" onclick="sendCommand('gen_essay')">🎙 Сгенерировать монолог</button>
+    </div>
+
+    <div class="card">
+        <h3>🎬 Видеоконтент</h3>
+        <button class="btn" onclick="sendCommand('make_shorts')">🎥 Срендерить Shorts MP4</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        async function sendCommand(cmd) {
+            try {
+                let res = await fetch('/api/v1/control?action=' + cmd, { method: 'POST' });
+                let data = await res.json();
+                tg.showAlert(data.message || "Команда отправлена!");
+            } catch(e) {
+                tg.showAlert("Ошибка связи с сервером 8080");
+            }
+        }
+    </script>
+</body>
+</html>

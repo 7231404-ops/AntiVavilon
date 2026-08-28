@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "action": true,
+    "confirmation": true,
+    "decision": true,
+    "evidence_hash_valid": true,
+    "evidence_present": true,
+    "reproducibility": true,
+    "result_recorded": true,
+    "verification": true
+  },
+  "claim": "A18 CORE canonical decision/evidence protocol is reproducible",
+  "decision_id": "A18_CORE_RELEASE_001",
+  "final_status": "CONFIRMED",
+  "finished_at": "2026-08-17T16:16:59.964033+00:00",
+  "history": [
+    [
+      "attach_evidence",
+      "EVIDENCE_ATTACHED"
+    ],
+    [
+      "decide",
+      "DECIDED"
+    ],
+    [
+      "act",
+      "ACTIONED"
+    ],
+    [
+      "record_result",
+      "RESULT_RECORDED"
+    ],
+    [
+      "verify",
+      "VERIFIED"
+    ],
+    [
+      "reproduce",
+      "REPRODUCED"
+    ],
+    [
+      "confirm",
+      "CONFIRMED"
+    ]
+  ],
+  "owner": "release_operator",
+  "protocol": "A18 CORE — Decision & Evidence Protocol v1.0",
+  "release_fingerprint_sha256": "5053f119909e32ade09e34485a2ab387345ad33289e471ebad1e19615fff5925",
+  "release_gate": "PASS",
+  "result_hash": "06f488684784e99c411a22edcfceb5e56588f2d4f73f9cac02e5252c773a62ad",
+  "started_at": "2026-08-17T16:16:59.963819+00:00"
+}

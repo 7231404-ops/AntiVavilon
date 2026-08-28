@@ -1,0 +1,6 @@
+{
+  "name": "visual",
+  "version": "1.1.0",
+  "enabled": true,
+  "description": "Медиа-конвейер Радио-102 (Gemini API + Edge-TTS + MoviePy)"
+}

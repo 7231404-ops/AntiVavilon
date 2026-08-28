@@ -1,0 +1,109 @@
+========================================
+ A18 — SAFE SERVICE REBUILD STAGE
+========================================
+
+STAGE=/data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530
+
+mustang-a18-bot
+  release : RUN
+  status  : SOURCE_MISSING
+  source  : NOT_FOUND
+  syntax  : NOT_CHECKED
+  env     : NONE
+  staged  : /data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530/mustang-a18-bot
+
+a18-web-leads
+  release : RUN
+  status  : ENV_AMBIGUOUS
+  source  : /data/data/com.termux/files/home/AntiVavilon/a18_web_server.py
+  syntax  : PASS
+  env     : NONE
+  staged  : /data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530/a18-web-leads
+
+a18-surzhik-bot
+  release : RUN
+  status  : STAGED_SOURCE_REVIEW
+  source  : /data/data/com.termux/files/home/AntiVavilon/a18_sales_bot.py
+  syntax  : PASS
+  env     : NONE
+  staged  : /data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530/a18-surzhik-bot
+
+a18-transcribe-bot
+  release : RUN
+  status  : SOURCE_MISSING
+  source  : NOT_FOUND
+  syntax  : NOT_CHECKED
+  env     : NONE
+  staged  : /data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530/a18-transcribe-bot
+
+teremok-digital-bot
+  release : RUN
+  status  : SOURCE_MISSING
+  source  : NOT_FOUND
+  syntax  : NOT_CHECKED
+  env     : NONE
+  staged  : /data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530/teremok-digital-bot
+
+twobit-radio-bot
+  release : RUN
+  status  : SOURCE_MISSING
+  source  : NOT_FOUND
+  syntax  : NOT_CHECKED
+  env     : NONE
+  staged  : /data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530/twobit-radio-bot
+
+aimudarib-bot
+  release : FROZEN_DOWN
+  status  : SOURCE_MISSING
+  source  : NOT_FOUND
+  syntax  : NOT_CHECKED
+  env     : NONE
+  staged  : /data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530/aimudarib-bot
+
+=== ИТОГ ===
+ENV_AMBIGUOUS=1
+SOURCE_MISSING=5
+STAGED_SOURCE_REVIEW=1
+MANIFEST=/data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530/manifest.json
+SUMMARY=/data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530/SUMMARY.txt
+ACTIVE_A18_SYSTEM_BOT_TOUCHED=NO
+RUNIT_REGISTRATION_PERFORMED=NO
+AUTOMATIC_START_POSSIBLE=NO
+
+=== КОНТРОЛЬ НЕИЗМЕННОСТИ RUNIT ===
+BEFORE=3
+AFTER=3
+ACTIVE_RUNIT_UNCHANGED=YES
+
+=== ТЕКУЩИЙ РАБОЧИЙ КОНТУР ===
+
+A18.SYSTEMS SERVICES
+
+a18-system-bot                   RUNNING
+ssh-agent                        DOWN
+sshd                             DOWN
+
+Running : 1
+Total    : 3
+
+[
+  {
+    "name": "a18-system-bot",
+    "state": "RUNNING",
+    "raw": "run: a18-system-bot: (pid 11068) 16595s; run: log: (pid 11067) 16595s"
+  },
+  {
+    "name": "ssh-agent",
+    "state": "DOWN",
+    "raw": "down: ssh-agent: 16595s; run: log: (pid 11066) 16595s"
+  },
+  {
+    "name": "sshd",
+    "state": "DOWN",
+    "raw": "down: sshd: 16595s; run: log: (pid 11069) 16595s"
+  }
+]
+
+STAGE=/data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530
+REPORT=/data/data/com.termux/files/home/storage/downloads/A18_SERVICE_REBUILD_STAGE_20260729_112530.txt
+SERVICE_REBUILD_STAGE=PASS

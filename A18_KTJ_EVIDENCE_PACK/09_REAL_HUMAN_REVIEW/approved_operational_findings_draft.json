@@ -1,0 +1,81 @@
+{
+  "validator_version": "1.9.2",
+  "dataset_status": "PENDING_APPROVAL",
+  "data_origin": "OPERATIONAL_SOURCE_DRAFT",
+  "source_id": "KTJ_PILOT_SOURCE_001_PENDING",
+  "period": "2026-07-17/2026-07-17",
+  "approved_by": null,
+  "approval_reference": null,
+  "approval_status": "NOT_APPROVED",
+  "real_human_review_allowed": false,
+  "production_authorization": false,
+  "production_db_write": false,
+  "telegram_send": false,
+  "automated_operational_decision": false,
+  "source_files": [
+    "ktz_data/daily_raw_data.csv",
+    "data/a18_ktj_decision_history.json",
+    "data/a18_ktj_execution_tracker.json"
+  ],
+  "operational_context": {
+    "decision_history_records": 1,
+    "execution_tracker_records": 2,
+    "open_execution_items": 2
+  },
+  "records": [
+    {
+      "review_id": "REVIEW-001",
+      "case_id": "KTJ-2026-07-17-ТЭ33А-0120",
+      "control_id": "C26",
+      "severity": "MEDIUM",
+      "finding_text": "Выявлено отклонение фактического расхода топлива от нормативного: факт=850 кг, норма=800 кг, отклонение=+50 кг. Локомотив: ТЭ33А-0120. Машинист: Ахметов Б.. Участок: Костанай-Тобол. Пробег: 100 км.",
+      "evidence_reference": "EVIDENCE-KTZ-2026-07-17-ТЭ33А-0120",
+      "source_file": "ktz_data/daily_raw_data.csv",
+      "source_record": {
+        "Дата": "2026-07-17",
+        "Локомотив": "ТЭ33А-0120",
+        "Машинист": "Ахметов Б.",
+        "Участок": "Костанай-Тобол",
+        "Вес_Поезда": "4200",
+        "Пробег_км": "100",
+        "Расход_Факт_кг": "850",
+        "Расход_Норма_кг": "800"
+      },
+      "derived_metrics": {
+        "actual_consumption_kg": 850.0,
+        "norm_consumption_kg": 800.0,
+        "deviation_kg": 50.0,
+        "deviation_percent": 6.25
+      },
+      "review_status": "PENDING_APPROVAL",
+      "real_human_review": false
+    },
+    {
+      "review_id": "REVIEW-003",
+      "case_id": "KTJ-2026-07-17-ТЭ33А-0142",
+      "control_id": "C26",
+      "severity": "MEDIUM",
+      "finding_text": "Выявлено отклонение фактического расхода топлива от нормативного: факт=1020 кг, норма=950 кг, отклонение=+70 кг. Локомотив: ТЭ33А-0142. Машинист: Петров К.. Участок: Костанай-Тобол. Пробег: 100 км.",
+      "evidence_reference": "EVIDENCE-KTZ-2026-07-17-ТЭ33А-0142",
+      "source_file": "ktz_data/daily_raw_data.csv",
+      "source_record": {
+        "Дата": "2026-07-17",
+        "Локомотив": "ТЭ33А-0142",
+        "Машинист": "Петров К.",
+        "Участок": "Костанай-Тобол",
+        "Вес_Поезда": "5100",
+        "Пробег_км": "100",
+        "Расход_Факт_кг": "1020",
+        "Расход_Норма_кг": "950"
+      },
+      "derived_metrics": {
+        "actual_consumption_kg": 1020.0,
+        "norm_consumption_kg": 950.0,
+        "deviation_kg": 70.0,
+        "deviation_percent": 7.37
+      },
+      "review_status": "PENDING_APPROVAL",
+      "real_human_review": false
+    }
+  ]
+}

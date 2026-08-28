@@ -1,0 +1,5 @@
+file '/data/data/com.termux/files/home/AntiVavilon/audio_tracks/voice_01.mp3'
+file '/data/data/com.termux/files/home/AntiVavilon/audio_tracks/voice_02.mp3'
+file '/data/data/com.termux/files/home/AntiVavilon/audio_tracks/voice_03.mp3'
+file '/data/data/com.termux/files/home/AntiVavilon/audio_tracks/voice_04.mp3'
+file '/data/data/com.termux/files/home/AntiVavilon/audio_tracks/voice_05.mp3'

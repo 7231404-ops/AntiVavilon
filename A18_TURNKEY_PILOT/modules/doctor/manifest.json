@@ -1,0 +1,8 @@
+{
+  "id": "a18.doctor",
+  "name": "A18.DOCTOR",
+  "version": "1.0",
+  "status": "READY",
+  "entry": "run.sh",
+  "description": "System diagnostics"
+}

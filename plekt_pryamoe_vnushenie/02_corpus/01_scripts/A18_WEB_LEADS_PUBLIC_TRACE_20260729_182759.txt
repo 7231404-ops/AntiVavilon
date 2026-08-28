@@ -1,0 +1,69 @@
+============================================
+ A18 WEB LEADS — PUBLIC REQUEST TRACE
+============================================
+Wed Jul 29 18:27:59 +05 2026
+PUBLIC_URL=https://leads.a18.systems/
+REPORT=/data/data/com.termux/files/home/storage/downloads/A18_WEB_LEADS_PUBLIC_TRACE_20260729_182759.txt
+
+============================================
+ 1. PROCESS STATE
+============================================
+BACKEND_STATUS=run: /data/data/com.termux/files/usr/var/service/a18-web-leads: (pid 31929) 22264s; run: log: (pid 31928) 22264s
+BACKEND_PID=31929
+TUNNEL_STATUS=run: /data/data/com.termux/files/usr/var/service/a18-web-leads-tunnel: (pid 6570) 465s; run: log: (pid 30670) 1681s
+TUNNEL_PID=6570
+PROCESS_STATE=PASS
+
+============================================
+ 2. INGRESS RULE
+============================================
+Validating rules from /data/data/com.termux/files/home/AntiVavilon/config/cloudflared/a18-web-leads.yml
+OK
+Using rules from /data/data/com.termux/files/home/AntiVavilon/config/cloudflared/a18-web-leads.yml
+Matched rule #0
+	hostname: leads.a18.systems
+	service: http://127.0.0.1:5000
+INGRESS_RULE_GATE=PASS
+
+============================================
+ 3. ORIGIN WITH PUBLIC HOST HEADER
+============================================
+ORIGIN_HOST_HEADER_HTTP_CODE=200
+ORIGIN_BODY_BYTES=3661
+ORIGIN_HOST_HEADER_GATE=PASS
+
+============================================
+ 4. PUBLIC DNS THROUGH GOOGLE DOH
+============================================
+GOOGLE_DOH_ADDRESS=NOT_AVAILABLE
+FALLBACK=USE_EXISTING_CLOUDFLARE_EDGE_ADDRESS
+PUBLIC_TEST_ADDRESS=104.19.192.176
+PUBLIC_TEST_ADDRESS_SOURCE=CLOUDFLARE_EDGE_FALLBACK
+
+============================================
+ 5. CONTROLLED PUBLIC REQUEST
+============================================
+PUBLIC_HTTP_CODE=000
+/data/data/com.termux/files/home/AntiVavilon/tools/a18_web_leads_public_trace.sh: line 298: /data/data/com.termux/files/home/AntiVavilon/runtime/public_trace_20260729_182759/public.body: No such file or directory
+PUBLIC_BODY_BYTES=0
+NEW_CLOUDFLARED_LOG_BYTES=0
+
+=== PUBLIC RESPONSE HEADERS ===
+
+=== PUBLIC RESPONSE BODY ===
+
+=== PUBLIC CURL STDERR ===
+curl: (35) TLS connect error: error:0A000410:SSL routines::ssl/tls alert handshake failure
+
+=== CLOUDFLARED REQUEST TRACE ===
+
+============================================
+ 6. CLASSIFICATION
+============================================
+PUBLIC_REQUEST_GATE=FAIL
+PUBLIC_TRACE_CLASS=REQUEST_DID_NOT_REACH_CONNECTOR
+
+PUBLIC_TRACE=FAIL
+REASON=request was handled before the active connector; inspect Cloudflare DNS, Worker, Load Balancer or hostname route
+REPORT=/data/data/com.termux/files/home/storage/downloads/A18_WEB_LEADS_PUBLIC_TRACE_20260729_182759.txt
+STATE=/data/data/com.termux/files/home/AntiVavilon/runtime/public_trace_20260729_182759

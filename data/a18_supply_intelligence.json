@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "product": "Подшипник промышленный",
+    "supplier": "China Industrial Parts",
+    "country": "CHINA",
+    "cost": 120,
+    "delivery_days": 45,
+    "risk": "HIGH",
+    "created": "2026-08-03T17:57:10.256586"
+  }
+]

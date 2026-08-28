@@ -1,0 +1,10 @@
+# Каждый день в 09:00 — запуск VEDI (отчёт + отправка в Telegram)
+0 9 * * * export LANG=en_US.UTF-8 && export LC_ALL=en_US.UTF-8 && bash ~/teremok/веди
+
+# Каждый день в 08:30 — напоминание "залей лонгрид" (уведомление в Android)
+30 8 * * * termux-notification --title "А18 БИЗНЕС" --content "Залей лонгрид в Teletype и запусти рекламу"
+
+# Каждые 30 минут — проверка, жив ли бот, если нет — перезапуск
+*/30 * * * * cd ~/AntiVavilon && ./radio run > ~/teremok/radio_cron.log 2>&1
+*/10 * * * * cd /data/data/com.termux/files/home/AntiVavilon && ./run_orchestrator.sh >> logs/orchestrator_cron.log 2>&1
+*/10 * * * * pgrep -f "[a]18_sales_bot.py" >/dev/null || (cd /data/data/com.termux/files/home/AntiVavilon && mkdir -p logs run && nohup python3 -u a18_sales_bot.py >> logs/a18_sales_bot.log 2>&1 & echo $! > run/a18_sales_bot.pid)

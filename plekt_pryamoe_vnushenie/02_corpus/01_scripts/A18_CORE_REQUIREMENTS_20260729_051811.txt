@@ -1,0 +1,4 @@
+# Generated from Telegram Core import closure.
+pyTelegramBotAPI
+requests
+urllib3

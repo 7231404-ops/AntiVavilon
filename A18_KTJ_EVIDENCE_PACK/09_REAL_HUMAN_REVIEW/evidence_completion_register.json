@@ -1,0 +1,109 @@
+{
+  "evidence_completion_version": "1.9.4",
+  "gate_name": "A18_KTJ_EVIDENCE_COMPLETION_GATE",
+  "mode": "READ_ONLY_SHADOW_NO_SEND",
+  "source_dataset": "A18_KTJ_EVIDENCE_PACK/09_REAL_HUMAN_REVIEW/human_review_preparation.json",
+  "reviewer_id": "ДАВЫДОВА_ИРИНА_ВЛАДИМИРОВНА",
+  "reviewer_role": "инженер отдела эксплуатации ТЧЭ-20",
+  "reviewed_records": 2,
+  "evidence_required_records": 2,
+  "completion_items": [
+    {
+      "review_id": "REVIEW-001",
+      "case_id": "KTJ-2026-07-17-ТЭ33А-0120",
+      "control_id": "C26",
+      "severity": "MEDIUM",
+      "reviewer_decision": "NEED_MORE_EVIDENCE",
+      "evidence_reference": "EVIDENCE-KTZ-2026-07-17-ТЭ33А-0120",
+      "reviewer_comment": "Исходные данные подтверждают отклонение фактического расхода от нормативного на 50 кг (6,25%), однако для окончательного подтверждения finding необходима проверка первичных эксплуатационных документов и условий выполнения рейса.",
+      "evidence_assessment": "Недостаточно: требуется сверка путевого листа, первичных данных расхода топлива и эксплуатационных условий.",
+      "completion_status": "EVIDENCE_REQUIRED",
+      "required_evidence": [
+        {
+          "evidence_type": "WAYBILL",
+          "description": "Путевой лист / маршрутный документ за соответствующий рейс",
+          "required": true,
+          "verification_required": true,
+          "verification_status": "NOT_VERIFIED",
+          "verified_by": null,
+          "verified_at": null,
+          "verification_comment": null
+        },
+        {
+          "evidence_type": "PRIMARY_FUEL_RECORD",
+          "description": "Первичные данные фактического расхода топлива",
+          "required": true,
+          "verification_required": true,
+          "verification_status": "NOT_VERIFIED",
+          "verified_by": null,
+          "verified_at": null,
+          "verification_comment": null
+        },
+        {
+          "evidence_type": "OPERATIONAL_CONDITIONS",
+          "description": "Подтверждение эксплуатационных условий выполнения рейса",
+          "required": true,
+          "verification_required": true,
+          "verification_status": "NOT_VERIFIED",
+          "verified_by": null,
+          "verified_at": null,
+          "verification_comment": null
+        }
+      ],
+      "formal_approval_allowed": false,
+      "production_authorization": false
+    },
+    {
+      "review_id": "REVIEW-003",
+      "case_id": "KTJ-2026-07-17-ТЭ33А-0142",
+      "control_id": "C26",
+      "severity": "MEDIUM",
+      "reviewer_decision": "NEED_MORE_EVIDENCE",
+      "evidence_reference": "EVIDENCE-KTZ-2026-07-17-ТЭ33А-0142",
+      "reviewer_comment": "Исходные данные подтверждают отклонение фактического расхода от нормативного на 70 кг (7,37%), однако для окончательного подтверждения finding необходима проверка первичных эксплуатационных документов и условий выполнения рейса.",
+      "evidence_assessment": "Недостаточно: требуется сверка путевого листа, первичных данных расхода топлива и эксплуатационных условий.",
+      "completion_status": "EVIDENCE_REQUIRED",
+      "required_evidence": [
+        {
+          "evidence_type": "WAYBILL",
+          "description": "Путевой лист / маршрутный документ за соответствующий рейс",
+          "required": true,
+          "verification_required": true,
+          "verification_status": "NOT_VERIFIED",
+          "verified_by": null,
+          "verified_at": null,
+          "verification_comment": null
+        },
+        {
+          "evidence_type": "PRIMARY_FUEL_RECORD",
+          "description": "Первичные данные фактического расхода топлива",
+          "required": true,
+          "verification_required": true,
+          "verification_status": "NOT_VERIFIED",
+          "verified_by": null,
+          "verified_at": null,
+          "verification_comment": null
+        },
+        {
+          "evidence_type": "OPERATIONAL_CONDITIONS",
+          "description": "Подтверждение эксплуатационных условий выполнения рейса",
+          "required": true,
+          "verification_required": true,
+          "verification_status": "NOT_VERIFIED",
+          "verified_by": null,
+          "verified_at": null,
+          "verification_comment": null
+        }
+      ],
+      "formal_approval_allowed": false,
+      "production_authorization": false
+    }
+  ],
+  "formal_approval_status": "BLOCKED",
+  "approved_operational_dataset_created": false,
+  "production_authorization": false,
+  "production_db_write": false,
+  "telegram_send": false,
+  "automated_operational_decision": false,
+  "created_at": "2026-08-04T01:19:04.294104+00:00"
+}

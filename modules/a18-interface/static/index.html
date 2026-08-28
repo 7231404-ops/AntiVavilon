@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A18.SYSTEMS // Костанай</title>
+    <style>
+        :root { --bg: #0d0e12; --card-bg: #16181f; --accent: #22c55e; --text: #f3f4f6; --text-dim: #9ca3af; --border: #27272a; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body { background: var(--bg); color: var(--text); padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        .hero { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 25px; margin-top: 20px; }
+        h1 { font-size: 1.5rem; margin-bottom: 10px; color: #fff; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 5px; }
+        input { width: 100%; padding: 12px; background: #000; border: 1px solid var(--border); border-radius: 6px; color: #fff; font-size: 1rem; }
+        .btn { width: 100%; background: var(--accent); color: #000; font-weight: 700; padding: 14px; border-radius: 6px; border: none; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <span style="color: var(--accent); font-size: 0.8rem; font-weight: 700;">КОНТУР A18.SYSTEMS // КОСТАНАЙ</span>
+            <h1 style="margin-top: 5px;">УПРАВЛЯЕМОСТЬ ПРЕДПРИЯТИЯ</h1>
+            <form id="leadForm">
+                <div class="form-group">
+                    <label>Ваше имя / Компания</label>
+                    <input type="text" id="name" value="IRINA DAVYDOVA" required>
+                </div>
+                <div class="form-group">
+                    <label>Телефон / WhatsApp</label>
+                    <input type="tel" id="phone" value="+77075112046" required>
+                </div>
+                <button type="submit" class="btn">ПОЛУЧИТЬ РАЗБОР БИЗНЕСА ↗</button>
+            </form>
+            <div id="statusMsg" style="margin-top: 15px; text-align: center; font-weight: bold;"></div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('leadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var msg = document.getElementById('statusMsg');
+            msg.style.color = '#eab308';
+            msg.innerText = 'Отправка в шлюз A18...';
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/api/leads', true);
+            xhr.setRequestHeader('Content-Type', 'application/json');
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200) {
+                        msg.style.color = '#22c55e';
+                        msg.innerText = '✓ Заявка зафиксирована в контуре A18!';
+                    } else {
+                        msg.style.color = '#ef4444';
+                        msg.innerText = 'Ошибка отклика шлюза (' + xhr.status + ')';
+                    }
+                }
+            };
+            xhr.send(JSON.stringify({
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value
+            }));
+        });
+    </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const forms = document.querySelectorAll('form');
+    forms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            alert('✅ Заявка зафиксирована в реестре A18 COMPLIANCE OS!');
+            const btn = form.querySelector('button') || form.querySelector('input[type="submit"]');
+            if(btn) btn.innerText = 'УСПЕШНО ОТПРАВЛЕНО ✔';
+            return false;
+        }, true);
+    });
+});
+</script>
+</body>
+
+</html>

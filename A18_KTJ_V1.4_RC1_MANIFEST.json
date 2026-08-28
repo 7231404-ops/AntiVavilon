@@ -1,0 +1,41 @@
+{
+  "system": "A18.SYSTEMS",
+  "module": "KTJ Executive Monitoring Layer",
+  "release": "V1.4_RC1",
+  "status": "RELEASE_CANDIDATE",
+  "tag": "A18_KTJ_V1.4_RC1",
+  "commit": "3c0c2fd",
+  "created": "2026-08-03",
+  "components": {
+    "health": "a18_ktj_v14_health_check.py",
+    "kpi": "a18_ktj_v14_kpi_engine.py",
+    "report": "a18_ktj_v14_executive_report.py",
+    "audit": "a18_ktj_v14_release_audit.py"
+  },
+  "architecture": {
+    "mode": "READ_ONLY",
+    "database_write": false,
+    "telegram_write": false,
+    "purpose": "EXECUTIVE_MONITORING"
+  },
+  "verification": {
+    "health_check": "PASS",
+    "kpi_engine": "PASS",
+    "executive_report": "PASS",
+    "release_audit": "PASS",
+    "release_candidate": true
+  },
+  "integrity": {
+    "algorithm": "SHA256",
+    "files": {
+      "a18_ktj_v14_health_check.py": "bb1a58c2c17c6a0a48442d631f01d9f0fdc855bb45ec474da01ffe0ff706d392",
+      "a18_ktj_v14_kpi_engine.py": "97b182f2aa16c3b40f12e91b248fb423958f4aa310921318aef0919ea4a6da39",
+      "a18_ktj_v14_executive_report.py": "749ebf32fd460a77b3f25e53e72940433b75d568da765e00a1b08fb3cb83689f",
+      "a18_ktj_v14_release_audit.py": "aa9fb730c69d543ef0f8786db9e4536317f0a2e5c82b3840a4e17d1a8e2633ce"
+    }
+  },
+  "rollback": {
+    "method": "git checkout A18_KTJ_V1.4_RC1",
+    "tag_available": true
+  }
+}

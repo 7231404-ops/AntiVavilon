@@ -1,0 +1,77 @@
+============================================
+ A18 RECOVERY CHECK
+============================================
+Wed Jul 29 04:41:20 +05 2026
+
+=== 1. ТЕКУЩИЙ TERMUX ===
+uid=10542(u0_a542) gid=10542(u0_a542) groups=10542(u0_a542),1077(external_storage),3003(inet),9997(everybody),20542(u0_a542_cache),50542(all_a542),99909997 context=u:r:untrusted_app:s0:c30,c258,c512,c768
+HOME=/data/data/com.termux/files/home
+PREFIX=/data/data/com.termux/files/usr
+
+=== 2. ПРОВЕРКА ANTIVAVILON ===
+PASS: каталог найден: /data/data/com.termux/files/home/AntiVavilon
+115M	/data/data/com.termux/files/home/AntiVavilon
+Файлов: 616
+Каталогов: 106
+
+=== 3. КЛЮЧЕВЫЕ ФАЙЛЫ ===
+-rw-------. 1 u0_a542 u0_a542 24K Jul 21 06:13 /data/data/com.termux/files/home/AntiVavilon/telegram_core.py
+-rwx------. 1 u0_a542 u0_a542 472 Jul 21 06:13 /data/data/com.termux/files/home/AntiVavilon/run_telegram_core.sh
+-rw-------. 1 u0_a542 u0_a542 15K Jul 21 06:02 /data/data/com.termux/files/home/AntiVavilon/a18_model_gateway.py
+-rw-------. 1 u0_a542 u0_a542 104K Jul 21 02:04 /data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+-rw-------. 1 u0_a542 u0_a542 20K Jul 20 03:53 /data/data/com.termux/files/home/AntiVavilon/mustang_depot.db
+
+=== 4. ИСПРАВЛЕНИЕ ПРАВ ДОСТУПА ===
+INFO: каталог secrets в основном архиве отсутствует
+
+=== 5. ПРОВЕРКА ОСНОВНОГО АРХИВА ===
+PASS: основной архив читается
+-rw-rw----. 1 u0_a207 media_rw 79M Jul 21 06:26 /data/data/com.termux/files/home/storage/shared/AntiVavilon_Backups/a18_system_ai_ready_20260721_062613.tar.gz
+
+=== 6. ПРОВЕРКА FORTRESS ===
+PASS: fortress-архив читается
+-rw-rw----. 1 u0_a207 media_rw 8.0K Jul 20 08:13 /data/data/com.termux/files/home/storage/shared/AntiVavilon_Backups/fortress_a18_20260720_081334.tar.gz
+PASS: fortress распакован только во временную область:
+/data/data/com.termux/files/home/A18_RECOVERY_STAGE/fortress
+/data/data/com.termux/files/home/A18_RECOVERY_STAGE/fortress
+/data/data/com.termux/files/home/A18_RECOVERY_STAGE/fortress/andon_civilian.db
+/data/data/com.termux/files/home/A18_RECOVERY_STAGE/fortress/andon_control_light.py
+/data/data/com.termux/files/home/A18_RECOVERY_STAGE/fortress/andon_resolver.py
+/data/data/com.termux/files/home/A18_RECOVERY_STAGE/fortress/andon_bot_worker.py
+/data/data/com.termux/files/home/A18_RECOVERY_STAGE/fortress/a18_bukvica_weight.py
+/data/data/com.termux/files/home/A18_RECOVERY_STAGE/fortress/a18_audit_generator.py
+/data/data/com.termux/files/home/A18_RECOVERY_STAGE/fortress/a18_heartbeat.py
+/data/data/com.termux/files/home/A18_RECOVERY_STAGE/fortress/control_report.txt
+/data/data/com.termux/files/home/A18_RECOVERY_STAGE/fortress/index.html
+/data/data/com.termux/files/home/A18_RECOVERY_STAGE/fortress/a18_test_suite.py
+/data/data/com.termux/files/home/A18_RECOVERY_STAGE/fortress/a18_fortress.py
+
+=== 7. САМЫЕ СВЕЖИЕ РЕЗЕРВНЫЕ ФАЙЛЫ ===
+2026-07-21 06:26      82052642  /data/data/com.termux/files/home/storage/shared/AntiVavilon_Backups/a18_system_ai_ready_20260721_062613.tar.gz
+2026-07-21 06:26           109  /data/data/com.termux/files/home/storage/shared/AntiVavilon_Backups/a18_system_ai_ready_20260721_062613.tar.gz.sha256
+2026-07-21 04:57      82048043  /data/data/com.termux/files/home/storage/shared/AntiVavilon_Backups/a18_system_clean_20260721_045706.tar.gz
+2026-07-21 04:57           106  /data/data/com.termux/files/home/storage/shared/AntiVavilon_Backups/a18_system_clean_20260721_045706.tar.gz.sha256
+2026-07-20 08:17           105  /data/data/com.termux/files/home/storage/shared/AntiVavilon_Backups/system_root_a18_20260720_081538.tar.gz.sha256
+2026-07-20 08:13          8153  /data/data/com.termux/files/home/storage/shared/AntiVavilon_Backups/fortress_a18_20260720_081334.tar.gz
+2026-07-20 07:21          7976  /data/data/com.termux/files/home/storage/shared/AntiVavilon_Backups/fortress_a18_20260720_072142.tar.gz
+2026-07-20 07:20          7976  /data/data/com.termux/files/home/storage/shared/AntiVavilon_Backups/fortress_a18_20260720_072019.tar.gz
+2026-07-20 07:18          6606  /data/data/com.termux/files/home/storage/shared/AntiVavilon_Backups/fortress_a18_20260720_065845.tar.gz
+
+=== 8. СОДЕРЖИМОЕ A18_TERMUX_BACKUP ===
+d  2026-07-28 23:30  /data/data/com.termux/files/home/storage/downloads/A18_TERMUX_BACKUP
+
+=== 9. ПРОВЕРКА SQLITE ===
+/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db: integrity=ok; tables=13
+/data/data/com.termux/files/home/AntiVavilon/mustang_depot.db: integrity=ok; tables=4
+
+=== 10. ПРОЦЕССЫ И RUNIT ===
+ 2042 32402 bash /data/data/com.termux/files/usr/bin/bash /data/data/com.termux/files/home/a18_recovery_check.sh
+ 2045  2042 tee /data/data/com.termux/files/usr/bin/tee /data/data/com.termux/files/home/storage/downloads/A18_RECOVERY_CHECK_20260729_044120.txt
+INFO: каталог runit-сервисов ещё не восстановлен
+
+============================================
+ ПРОВЕРКА ЗАВЕРШЕНА
+ Отчёт сохранён:
+ /data/data/com.termux/files/home/storage/downloads/A18_RECOVERY_CHECK_20260729_044120.txt
+ ВАЖНО: боты автоматически не запускались.
+============================================

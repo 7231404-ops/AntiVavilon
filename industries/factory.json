@@ -1,0 +1,15 @@
+{
+  "industry": "FACTORY",
+  "name": "A18 Factory Pack",
+  "kpi": [
+    "production_plan",
+    "defect_rate",
+    "equipment_load",
+    "cost_per_unit"
+  ],
+  "alerts": [
+    "quality_drop",
+    "equipment_failure",
+    "production_loss"
+  ]
+}

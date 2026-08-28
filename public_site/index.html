@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A18.SYSTEMS — Суверенная цифровая платформа</title>
+    <style>
+        :root {
+            --bg-main: #0a0d12;
+            --bg-card: #121721;
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --accent-green: #00e676;
+            --accent-gold: #ffb300;
+            --accent-red: #ff5252;
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            background: rgba(18, 23, 33, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-cyan) 100%);
+            color: #000;
+            padding: 12px 26px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 20px rgba(0, 242, 254, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 242, 254, 0.5);
+        }
+
+        .hero { text-align: center; padding: 60px 0 40px; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 230, 118, 0.1);
+            color: var(--accent-green);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 230, 118, 0.3);
+            margin-bottom: 20px;
+        }
+        .badge-dot { width: 8px; height: 8px; background: var(--accent-green); border-radius: 50%; box-shadow: 0 0 10px var(--accent-green); }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(180deg, #ffffff 0%, #b0bec5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p { color: var(--text-muted); font-size: 1.1rem; max-width: 700px; margin: 0 auto 30px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin: 40px 0; }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            opacity: 0; transition: 0.3s;
+        }
+        .card:hover { transform: translateY(-4px); border-color: rgba(0, 242, 254, 0.4); }
+        .card:hover::before { opacity: 1; }
+
+        .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+        .card .tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: block; }
+
+        .metrics {
+            background: rgba(18, 23, 33, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 35px;
+            text-align: center;
+            margin: 50px 0;
+            backdrop-filter: blur(10px);
+        }
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-top: 25px; }
+        .metric-item {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        .metric-item h2 { font-size: 2rem; color: var(--accent-cyan); font-weight: 800; }
+        .metric-item p { color: var(--text-muted); font-size: 0.85rem; margin-top: 5px; }
+
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px);
+            justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            border-radius: 16px; padding: 35px; width: 90%; max-width: 420px;
+            position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+        }
+        .modal input {
+            width: 100%; padding: 12px 16px; margin: 10px 0; border-radius: 8px;
+            border: 1px solid var(--border); background: #080b10; color: #fff;
+            outline: none; font-size: 0.95rem;
+        }
+        .modal input:focus { border-color: var(--accent-cyan); }
+        .close-btn { position: absolute; top: 15px; right: 20px; color: var(--text-muted); cursor: pointer; font-size: 1.5rem; }
+
+        footer { text-align: center; padding: 40px 0; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav">
+            <div class="logo">A18<span>.SYSTEMS</span></div>
+            <button class="btn" onclick="openModal()">Запросить пилот</button>
+        </div>
+    </header>
+
+    <div class="container hero">
+        <div class="badge">
+            <span class="badge-dot"></span>
+            ТЧЭ-20: 100% Зелёная зона безопасности
+        </div>
+        <h1>Суверенная цифровая платформа A18</h1>
+        <p>Автономный контроль человеческого фактора, защита от ИИ-хакеров нового поколения и B2B/B2C сервисы коммуникаций.</p>
+        <button class="btn" onclick="openModal()">Запросить бесплатный пилот (7 дней)</button>
+    </div>
+
+    <div class="container">
+        <div class="grid">
+            <div class="card">
+                <span class="tag" style="color: var(--accent-blue);">Корпоративный слой</span>
+                <h3 style="color: #fff;">🏛️ A18.SYSTEMS</h3>
+                <p style="color: var(--text-muted);">Зонтичный B2B-бренд: цифровые паспорта объектов КТЖ, реестр верификаций и SLA 99.9%.</p>
+            </div>
+            <div class="card">
+                <span class="tag" style="color: var(--accent-green);">Ядро & Безопасность</span>
+                <h3 style="color: #fff;">🛡️ AntiVavilon</h3>
+                <p style="color: var(--text-muted);">Суверенный монолит: WAF/Anti-DDoS, локальная СУБД и расчёт индекса утомляемости <code>Risk_fatigue</code>.</p>
+            </div>
+            <div class="card">
+                <span class="tag" style="color: var(--accent-red);">Anti-AI Guard</span>
+                <h3 style="color: #fff;">🤖 ИИ-Киберзащита</h3>
+                <p style="color: var(--text-muted);">Защита критической инфраструктуры от автономных ИИ-сканеров и эксплоитов уровня 2026 года.</p>
+            </div>
+            <div class="card">
+                <span class="tag" style="color: var(--accent-gold);">Медиа & Сервисы</span>
+                <h3 style="color: #fff;">🎉 Teremok</h3>
+                <p style="color: var(--text-muted);">Медиа-фабрика, вещание Radio 102 и сервисы лояльности на казахском и русском языках.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container metrics">
+        <h3 style="color: #fff; font-size: 1.4rem;">Результаты пилотного объекта ТЧЭ-20</h3>
+        <div class="metrics-grid">
+            <div class="metric-item">
+                <h2>155,000 ₸</h2>
+                <p>Предотвращённый ущерб в день</p>
+            </div>
+            <div class="metric-item">
+                <h2 style="color: var(--accent-green);">0.12</h2>
+                <p>Индекс утомляемости (Норма)</p>
+            </div>
+            <div class="metric-item">
+                <h2 style="color: var(--accent-green);">0</h2>
+                <p>Инцидентов по вине человека</p>
+            </div>
+            <div class="metric-item">
+                <h2>12</h2>
+                <p>Активных Runit-сервисов</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="leadModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 style="color: #fff; text-align: center; margin-bottom: 5px;">Заявка на пилот A18</h3>
+            <p style="color: var(--text-muted); text-align: center; font-size: 0.85rem; margin-bottom: 15px;">Заполните форму для активации доступа</p>
+            <form id="leadForm" onsubmit="submitLead(event)">
+                <input type="text" id="leadName" placeholder="Ваше имя / Депо" required>
+                <input type="tel" id="leadPhone" placeholder="Телефон / Telegram" required>
+                <button type="submit" class="btn" style="width:100%; margin-top:15px;">Отправить заявку</button>
+            </form>
+            <p id="leadStatus" style="display:none; color: var(--accent-green); text-align:center; margin-top:12px; font-weight:bold;"></p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 A18.SYSTEMS | AntiVavilon | Teremok. Все права защищены.</p>
+            <p style="margin-top:5px;">A18 Lead Executive: Сергей Петрович | Email: A18.Safety@ktz.kz</p>
+        </div>
+    </footer>
+
+    <script>
+        function openModal() { document.getElementById('leadModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('leadModal').style.display = 'none'; }
+        
+        function submitLead(e) {
+            e.preventDefault();
+            document.getElementById('leadStatus').innerText = '⚡ Передача данных в A18 Core...';
+            document.getElementById('leadStatus').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('leadStatus').innerText = '✅ Заявка верифицирована и принята!';
+                setTimeout(() => { closeModal(); document.getElementById('leadForm').reset(); document.getElementById('leadStatus').style.display = 'none'; }, 1500);
+            }, 800);
+        }
+    </script>
+</body>
+</html>

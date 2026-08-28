@@ -1,0 +1,289 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -Eeuo pipefail
+
+PROJECT="$HOME/AntiVavilon"
+cd "$PROJECT"
+
+TS="$(date +%Y%m%d_%H%M%S)"
+REPORT="$PROJECT/reports/A18_TELEGRAM_OWNERSHIP_FINAL_${TS}.txt"
+mkdir -p "$PROJECT/reports"
+
+exec > >(tee "$REPORT") 2>&1
+
+PASS=0
+WARN=0
+FAIL=0
+
+pass(){ echo "PASS: $*"; PASS=$((PASS+1)); }
+warn(){ echo "WARN: $*"; WARN=$((WARN+1)); }
+fail(){ echo "FAIL: $*"; FAIL=$((FAIL+1)); }
+
+echo "=== A18 TELEGRAM OWNERSHIP FINAL GATE ==="
+echo "DATE: $(date)"
+echo "PROJECT: $PROJECT"
+echo "REPORT: $REPORT"
+echo
+
+echo "=== 1. CANONICAL FILES ==="
+
+[ -f telegram_core.py ] && pass "telegram_core.py exists" || fail "telegram_core.py missing"
+[ -x run_telegram_core_safe.sh ] && pass "runner executable" || fail "runner missing/not executable"
+[ -f .env.dispatcher ] && pass ".env.dispatcher exists" || fail ".env.dispatcher missing"
+
+echo
+echo "=== 2. ENV PERMISSIONS ==="
+
+MODE="$(stat -c '%a' .env.dispatcher 2>/dev/null || echo UNKNOWN)"
+echo "MODE=$MODE"
+
+[ "$MODE" = "600" ] \
+    && pass ".env.dispatcher permissions 600" \
+    || fail ".env.dispatcher permissions invalid"
+
+echo
+echo "=== 3. RUNIT OWNER ==="
+
+STATUS="$(sv status a18-system-bot 2>/dev/null || true)"
+echo "$STATUS"
+
+case "$STATUS" in
+    run:*) pass "a18-system-bot RUNNING" ;;
+    *) fail "a18-system-bot NOT RUNNING" ;;
+esac
+
+echo
+echo "=== 4. RUNNER CHAIN ==="
+
+grep -nE \
+'ENV_FILE=|source.*ENV_FILE|TELEGRAM_BOT_TOKEN|export BOT_TOKEN|flock|exec.*PYTHON' \
+run_telegram_core_safe.sh || true
+
+grep -q 'ENV_FILE="$PROJECT/.env.dispatcher"' run_telegram_core_safe.sh \
+    && pass "canonical ENV=.env.dispatcher" \
+    || fail "wrong ENV source"
+
+grep -q 'exec "$PYTHON" "$CORE"' run_telegram_core_safe.sh \
+    && pass "canonical runner -> telegram_core.py" \
+    || fail "unexpected runner chain"
+
+grep -q 'flock -n 9' run_telegram_core_safe.sh \
+    && pass "singleton lock present" \
+    || fail "singleton lock missing"
+
+echo
+echo "=== 5. BOT IDENTITY ==="
+
+python3 - <<'PY'
+import urllib.request
+import json
+from pathlib import Path
+
+env = {}
+
+for line in Path(".env.dispatcher").read_text(errors="ignore").splitlines():
+    line = line.strip()
+    if not line or line.startswith("#") or "=" not in line:
+        continue
+    k,v = line.split("=",1)
+    env[k.strip()] = v.strip().strip('"').strip("'")
+
+token = env.get("TELEGRAM_BOT_TOKEN","")
+
+if not token:
+    print("IDENTITY_FAIL: token missing")
+else:
+    try:
+        url = f"https://api.telegram.org/bot{token}/getMe"
+        with urllib.request.urlopen(url, timeout=10) as r:
+            data = json.loads(r.read().decode())
+
+        if data.get("ok"):
+            u = data["result"]
+            print(
+                "IDENTITY_OK:",
+                f"id={u.get('id')}",
+                f"username=@{u.get('username')}",
+                f"name={u.get('first_name')}"
+            )
+        else:
+            print("IDENTITY_FAIL:", data)
+    except Exception as e:
+        print("IDENTITY_ERROR:", type(e).__name__)
+PY
+
+echo
+echo "=== 6. WEBHOOK ==="
+
+python3 - <<'PY'
+import urllib.request
+import json
+from pathlib import Path
+
+env = {}
+
+for line in Path(".env.dispatcher").read_text(errors="ignore").splitlines():
+    line = line.strip()
+    if not line or line.startswith("#") or "=" not in line:
+        continue
+    k,v = line.split("=",1)
+    env[k.strip()] = v.strip().strip('"').strip("'")
+
+token = env.get("TELEGRAM_BOT_TOKEN","")
+
+try:
+    url = f"https://api.telegram.org/bot{token}/getWebhookInfo"
+    with urllib.request.urlopen(url, timeout=10) as r:
+        data = json.loads(r.read().decode())
+
+    info = data.get("result",{})
+
+    echo="URL:", info.get("url") or "[NONE]"
+    print(*echo)
+    print("PENDING:", info.get("pending_update_count"))
+    print("LAST_ERROR:", info.get("last_error_message") or "[NONE]")
+
+except Exception as e:
+    print("WEBHOOK_ERROR:", type(e).__name__)
+PY
+
+echo
+echo "=== 7. ACTIVE TELEGRAM PROCESSES ==="
+
+ps -eo pid=,ppid=,etime=,args= 2>/dev/null \
+| grep -E \
+'python.*(telegram_core|a18_tele_dispatcher|main_bot|bot\.py|a18_sales_bot|depo_bot|andon_bot)' \
+| grep -v grep || true
+
+COUNT="$(
+ps -eo args= 2>/dev/null \
+| grep -E \
+'python.*(telegram_core|a18_tele_dispatcher|main_bot|bot\.py|a18_sales_bot|depo_bot|andon_bot)' \
+| grep -v grep \
+| wc -l \
+| tr -d ' '
+)"
+
+echo "POLLING_PROCESS_COUNT=$COUNT"
+
+if [ "$COUNT" = "1" ]; then
+    pass "exactly one polling-like process"
+elif [ "$COUNT" = "0" ]; then
+    fail "no polling process"
+else
+    fail "multiple polling processes"
+fi
+
+echo
+echo "=== 8. telegram_core.py COUNT ==="
+
+CORE_COUNT="$(
+ps -eo args= 2>/dev/null \
+| grep 'telegram_core.py' \
+| grep -v grep \
+| wc -l \
+| tr -d ' '
+)"
+
+echo "CORE_COUNT=$CORE_COUNT"
+
+if [ "$CORE_COUNT" = "1" ]; then
+    pass "exactly one telegram_core.py"
+elif [ "$CORE_COUNT" = "0" ]; then
+    fail "telegram_core.py not running"
+else
+    fail "multiple telegram_core.py processes"
+fi
+
+echo
+echo "=== 9. HARD-CODED TOKEN SCAN ==="
+
+HARDCODED="$(
+grep -RInE \
+'["'\''][0-9]{8,12}:[A-Za-z0-9_-]{30,}["'\'']' \
+--include="*.py" \
+--include="*.sh" \
+. \
+--exclude-dir=.git \
+--exclude-dir=__pycache__ \
+--exclude-dir=.venv-core \
+--exclude-dir=GPT-SoVITS \
+--exclude-dir=backups \
+--exclude-dir=runtime \
+2>/dev/null \
+| sed -E 's/([0-9]{8,12}):[A-Za-z0-9_-]+/\1:[REDACTED]/g'
+)"
+
+if [ -z "$HARDCODED" ]; then
+    pass "no hard-coded Telegram token"
+else
+    echo "$HARDCODED"
+    fail "hard-coded Telegram token detected"
+fi
+
+echo
+echo "=== 10. BOT.PY ==="
+
+if grep -qE \
+'BOT_TOKEN[[:space:]]*=[[:space:]]*os\.getenv\("BOT_TOKEN"' \
+bot.py 2>/dev/null; then
+    pass "bot.py uses environment token"
+else
+    warn "bot.py token source requires review"
+fi
+
+echo
+echo "=== 11. CANONICAL POLLING OWNER ==="
+
+if grep -qE 'dp\.start_polling\(bot\)' telegram_core.py; then
+    pass "telegram_core.py has polling entrypoint"
+else
+    fail "telegram_core.py polling entrypoint missing"
+fi
+
+echo
+echo "=== 12. POLLING INVENTORY ==="
+
+grep -RInE \
+'start_polling|infinity_polling|getUpdates|run_polling' \
+--include="*.py" \
+. \
+--exclude-dir=.git \
+--exclude-dir=__pycache__ \
+--exclude-dir=.venv-core \
+--exclude-dir=GPT-SoVITS \
+--exclude-dir=backups \
+--exclude-dir=runtime \
+2>/dev/null \
+| sort || true
+
+echo
+echo "=== 13. SYNTAX CHECK ==="
+
+"$HOME/AntiVavilon/.venv-core/bin/python" -m py_compile \
+telegram_core.py bot.py
+
+pass "telegram_core.py and bot.py syntax valid"
+
+echo
+echo "=== 14. FINAL RESULT ==="
+
+echo "PASS=$PASS"
+echo "WARN=$WARN"
+echo "FAIL=$FAIL"
+echo "REPORT=$REPORT"
+
+if [ "$FAIL" -eq 0 ]; then
+    echo
+    echo "A18 TELEGRAM OWNERSHIP GATE: PASS"
+    echo "OWNER=a18-system-bot"
+    echo "RUNNER=run_telegram_core_safe.sh"
+    echo "CORE=telegram_core.py"
+    echo "ENV=.env.dispatcher"
+    echo "BOT=@A18_SYSTEMS_bot"
+else
+    echo
+    echo "A18 TELEGRAM OWNERSHIP GATE: FAIL"
+fi
+
+echo
+echo "=== END ==="

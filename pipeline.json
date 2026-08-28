@@ -1,0 +1,26 @@
+{
+  "leads": [
+    {
+      "id": 1,
+      "name": "ТОО Мелькомбинат",
+      "status": "PAID",
+      "amount": 1200000,
+      "followup_sent": true,
+      "followup_time": "2026-08-25 21:12:26"
+    },
+    {
+      "id": 2,
+      "name": "КТЖ Депо",
+      "status": "PAID",
+      "amount": 1500000,
+      "followup_sent": true
+    },
+    {
+      "id": 3,
+      "name": "Barik Logistics",
+      "status": "NEW",
+      "amount": 500000,
+      "followup_sent": false
+    }
+  ]
+}

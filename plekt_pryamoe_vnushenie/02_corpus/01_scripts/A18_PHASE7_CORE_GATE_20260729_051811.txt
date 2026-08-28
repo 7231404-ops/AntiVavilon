@@ -1,0 +1,119 @@
+============================================
+ A18 PHASE 7 — TELEGRAM CORE GATE
+============================================
+Wed Jul 29 05:18:11 +05 2026
+
+=== 1. ТЕКУЩАЯ БЕЗОПАСНОСТЬ ===
+13936 13931 grep /data/data/com.termux/files/usr/bin/grep -Ei [t]elegram_core|[r]un_telegram_core|[r]unsv|[s]shd
+WARN: найден связанный процесс
+
+=== 2. САНИТИЗИРОВАННЫЙ RUNNER ===
+   1: #!/data/data/com.termux/files/usr/bin/bash
+   2: 
+   3: ROOT="$HOME/AntiVavilon"
+   4: 
+   5: if [ ! -f "$ROOT/.env.dispatcher" ]; then
+   6:     echo "❌ Отсутствует $ROOT/.env.dispatcher"
+   7:     exit 1
+   8: fi
+   9: 
+  10: set -a
+  11: . "$ROOT/.env.dispatcher"
+  12: 
+  13: if [ -f "$ROOT/.env.cloudflare" ]; then
+  14:     . "$ROOT/.env.cloudflare"
+  15: else
+  16:     echo "⚠️ Отсутствует $ROOT/.env.cloudflare; AI отключён"
+  17: fi
+  18: 
+  19: set +a
+  20: 
+  21: exec /data/data/com.termux/files/usr/bin/python3 \
+  22:     "$ROOT/telegram_core.py"
+
+=== 3. ТОЧНЫЙ AST-АУДИТ ЯДРА ===
+CORE=/data/data/com.termux/files/home/AntiVavilon/telegram_core.py
+LOCAL_CLOSURE_FILES=6
+CORE_FILE=a18_model_gateway.py
+CORE_FILE=ai_bot_bridge.py
+CORE_FILE=fuel_bot_bridge.py
+CORE_FILE=fuel_write_bridge.py
+CORE_FILE=kazneft_demo_bridge.py
+CORE_FILE=telegram_core.py
+
+CORE_SYNTAX_ERRORS=0
+
+CORE_IMPORTS=26
+CORE_IMPORT=__future__
+CORE_IMPORT=a18_model_gateway
+CORE_IMPORT=ai_bot_bridge
+CORE_IMPORT=argparse
+CORE_IMPORT=dataclasses
+CORE_IMPORT=datetime
+CORE_IMPORT=fuel_bot_bridge
+CORE_IMPORT=fuel_write_bridge
+CORE_IMPORT=json
+CORE_IMPORT=kazneft_demo_bridge
+CORE_IMPORT=math
+CORE_IMPORT=os
+CORE_IMPORT=pathlib
+CORE_IMPORT=re
+CORE_IMPORT=requests
+CORE_IMPORT=shutil
+CORE_IMPORT=socket
+CORE_IMPORT=sqlite3
+CORE_IMPORT=sys
+CORE_IMPORT=telebot
+CORE_IMPORT=threading
+CORE_IMPORT=time
+CORE_IMPORT=typing
+CORE_IMPORT=urllib
+CORE_IMPORT=urllib3
+CORE_IMPORT=uuid
+
+CORE_EXTERNAL_IMPORTS=3
+CORE_EXTERNAL=requests; STATE=MISSING; PIP_PACKAGE=requests
+CORE_EXTERNAL=telebot; STATE=MISSING; PIP_PACKAGE=pyTelegramBotAPI
+CORE_EXTERNAL=urllib3; STATE=MISSING; PIP_PACKAGE=urllib3
+
+CORE_ENV_VARIABLES=2
+CORE_ENV_NAME=TELEGRAM_BOT_TOKEN
+CORE_ENV_NAME=TELEGRAM_CHAT_ID
+CORE_ENV_TEMPLATE=/data/data/com.termux/files/home/storage/downloads/A18_CORE_ENV_TEMPLATE_20260729_051811.env
+CORE_REQUIREMENTS=/data/data/com.termux/files/home/storage/downloads/A18_CORE_REQUIREMENTS_20260729_051811.txt
+
+CORE_SENSITIVE_LITERALS=0
+
+CORE_DATABASE_REFERENCES=4
+CORE_DATABASE=fuel_bot_bridge.py; VALUE=mustang_depot.db
+CORE_DATABASE=kazneft_demo_bridge.py; VALUE=kazneft_demo.db
+CORE_DATABASE=telegram_core.py; VALUE=.db
+CORE_DATABASE=telegram_core.py; VALUE=/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+
+AIOGRAM_STYLE=NOT_USED
+
+=== 4. ФАЙЛЫ PID И LOCK ===
+2026-07-14 10:45           6  /data/data/com.termux/files/home/AntiVavilon/orchestrator.pid
+2026-07-15 18:28           6  /data/data/com.termux/files/home/AntiVavilon/run/a18_sales_bot.pid
+2026-07-16 04:42           5  /data/data/com.termux/files/home/AntiVavilon/run/user_bot.pid
+2026-07-17 20:06          17  /data/data/com.termux/files/home/AntiVavilon/app/.gradle/buildOutputCleanup/buildOutputCleanup.lock
+2026-07-21 04:25           5  /data/data/com.termux/files/home/AntiVavilon/run/sales_bot.pid
+2026-07-21 04:25           6  /data/data/com.termux/files/home/AntiVavilon/bot.pid
+2026-07-21 06:25           0  /data/data/com.termux/files/home/AntiVavilon/storage/a18_lead_notifier.lock
+
+=== 5. ГЛАВНАЯ БАЗА ===
+ok
+wal
+TABLE_COUNT=13
+
+=== 6. ФИНАЛ ===
+Telegram Core не запускался.
+Python-модули не импортировались и не выполнялись.
+Пакеты не устанавливались.
+Секреты не выводились.
+PID и lock-файлы не удалялись.
+
+REPORT=/data/data/com.termux/files/home/storage/downloads/A18_PHASE7_CORE_GATE_20260729_051811.txt
+ENV_TEMPLATE=/data/data/com.termux/files/home/storage/downloads/A18_CORE_ENV_TEMPLATE_20260729_051811.env
+REQUIREMENTS=/data/data/com.termux/files/home/storage/downloads/A18_CORE_REQUIREMENTS_20260729_051811.txt
+============================================

@@ -1,0 +1,50 @@
+========================================
+ A18 — WEB LEADS CONTROLLED DEPLOYMENT
+========================================
+
+STAGE=/data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530
+SOURCE=/data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530/a18-web-leads
+TARGET=/data/data/com.termux/files/usr/var/service/a18-web-leads
+BACKUP=/data/data/com.termux/files/home/AntiVavilon/backups/a18-web-leads_deploy_20260729_120946
+
+=== 1. MANIFEST GATE ===
+MANIFEST_GATE=PASS
+STATUS=APPROVED_STAGED
+AUDIT_RESULT=STATIC_AUDIT_PASS
+
+=== 2. PREPARE INSTALLATION ===
+STAGED_COPY=PASS
+
+=== 3. BACKUP EXISTING SERVICE ===
+EXISTING_SERVICE=NO
+
+=== 4. ATOMIC INSTALL ===
+SERVICE_INSTALLED=/data/data/com.termux/files/usr/var/service/a18-web-leads
+
+=== 5. START SERVICE ===
+STATUS[1]=down: /data/data/com.termux/files/usr/var/service/a18-web-leads: 0s, normally up, want up; run: log: (pid 30147) 0s
+STATUS[2]=run: /data/data/com.termux/files/usr/var/service/a18-web-leads: (pid 30164) 0s; run: log: (pid 30147) 1s
+INITIAL_PID=30147
+
+=== 6. STABILITY WINDOW ===
+STATUS_AFTER=run: /data/data/com.termux/files/usr/var/service/a18-web-leads: (pid 30196) 1s; run: log: (pid 30147) 9s
+PID_AFTER=30147
+PROCESS_STABILITY=PASS
+
+=== 7. LOCAL SMOKE TEST ===
+DETECTED_PORT=5000
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "/data/data/com.termux/files/usr/lib/python3.13/socket.py", line 864, in create_connection
+    raise exceptions[0]
+  File "/data/data/com.termux/files/usr/lib/python3.13/socket.py", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+========================================
+ ОТКАТ A18-WEB-LEADS
+========================================
+PREVIOUS_SERVICE_RESTORED=NOT_REQUIRED
+DEPLOYMENT_RESULT=ROLLED_BACK
+REPORT=/data/data/com.termux/files/home/storage/downloads/A18_WEB_LEADS_DEPLOY_20260729_120946.txt

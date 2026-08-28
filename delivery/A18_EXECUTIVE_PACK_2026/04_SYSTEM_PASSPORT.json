@@ -1,0 +1,13 @@
+{
+  "system_name": "AntiVavilon OS / A18 Systems",
+  "architecture": "A18Kernel v2 (Async Pub/Sub EventBus)",
+  "verification_status": "HARD_TRUTH_VERIFIED",
+  "timestamp": "2026-08-17T12:31:36.244191",
+  "modules": {
+    "visual_engine": "MoviePy + FFmpeg + Edge-TTS (ru-RU-DmitryNeural / kk-KZ-AigulNeural)",
+    "ai_brain": "Google Gemini API (gemini-2.5-flash)",
+    "transport_node": "KTJ Logistics Core (Kostanay Node)",
+    "depot_node": "Mustang Fuel Depot Systems",
+    "decision_core": "A18 Executive Board"
+  }
+}

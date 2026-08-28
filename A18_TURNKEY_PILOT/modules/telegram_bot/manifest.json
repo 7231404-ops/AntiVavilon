@@ -1,0 +1,6 @@
+{
+  "name": "telegram_bot",
+  "version": "1.0.0",
+  "enabled": true,
+  "description": "Модуль управления через Telegram-бот (@A18_SYSTEMS_bot)"
+}

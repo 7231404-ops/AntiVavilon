@@ -1,0 +1,406 @@
+#!/usr/bin/env python3
+
+import json
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+BASE = Path.cwd()
+
+RELEASE_ID = "release_0002"
+
+RELEASE_DIR = BASE / "data/market_validation/releases" / RELEASE_ID
+DEAL_DIR = BASE / "data/market_validation/deals" / RELEASE_ID
+CONTRACT_DIR = BASE / "data/market_validation/contracts" / RELEASE_ID
+INVOICE_DIR = BASE / "data/market_validation/invoices" / RELEASE_ID
+PAYMENT_DIR = BASE / "data/market_validation/payments" / RELEASE_ID
+
+CONTROL_DIR = (
+    BASE
+    / "data/market_validation/control"
+    / RELEASE_ID
+)
+
+LEDGER_FILE = (
+    BASE
+    / "data/market_validation/commercial_ledger.jsonl"
+)
+
+BACKUP_ROOT = (
+    BASE
+    / "backups"
+    / f"release_0002_reconcile_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
+)
+
+
+def load(path: Path):
+    if not path.exists():
+        return None
+
+    return json.loads(
+        path.read_text(encoding="utf-8")
+    )
+
+
+def payment_amount(payment: dict) -> float:
+    """
+    Canonical payment reader.
+
+    New schema:
+        amount_kzt
+
+    Legacy schema:
+        payment_received_kzt
+    """
+
+    value = payment.get(
+        "payment_received_kzt"
+    )
+
+    if value is None:
+        value = payment.get(
+            "amount_kzt"
+        )
+
+    return float(value or 0)
+
+
+def copy_if_exists(path: Path):
+    if not path.exists():
+        return
+
+    target = BACKUP_ROOT / path.relative_to(BASE)
+
+    target.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    shutil.copy2(
+        path,
+        target,
+    )
+
+
+def backup():
+    print()
+    print("=== BACKUP ===")
+
+    paths = [
+        RELEASE_DIR / "release.json",
+        DEAL_DIR / "deal.json",
+        CONTRACT_DIR / "contract.json",
+        INVOICE_DIR / "invoice.json",
+        PAYMENT_DIR / "payment.json",
+
+        CONTROL_DIR / "commercial_qualification_audit.json",
+        CONTROL_DIR / "commercial_deal_audit.json",
+        CONTROL_DIR / "commercial_contract_audit.json",
+        CONTROL_DIR / "commercial_invoice_audit.json",
+        CONTROL_DIR / "commercial_payment_audit.json",
+
+        LEDGER_FILE,
+    ]
+
+    for path in paths:
+        copy_if_exists(path)
+
+    print("BACKUP:", BACKUP_ROOT)
+
+
+def main():
+
+    print("=" * 70)
+    print("A18 RELEASE_0002 RECONCILE v1")
+    print("=" * 70)
+
+    release = load(
+        RELEASE_DIR / "release.json"
+    )
+
+    deal = load(
+        DEAL_DIR / "deal.json"
+    )
+
+    contract = load(
+        CONTRACT_DIR / "contract.json"
+    )
+
+    invoice = load(
+        INVOICE_DIR / "invoice.json"
+    )
+
+    payment = load(
+        PAYMENT_DIR / "payment.json"
+    )
+
+    payment_audit = load(
+        CONTROL_DIR / "commercial_payment_audit.json"
+    )
+
+    objects = {
+        "release": release,
+        "deal": deal,
+        "contract": contract,
+        "invoice": invoice,
+        "payment": payment,
+    }
+
+    for name, value in objects.items():
+
+        if not value:
+            raise SystemExit(
+                f"❌ MISSING OBJECT: {name}"
+            )
+
+        print(
+            f"✓ {name.upper()} PRESENT"
+        )
+
+    print()
+    print("=== CURRENT STATE ===")
+
+    print(
+        "RELEASE:",
+        release.get("status"),
+        release.get("stage"),
+    )
+
+    print(
+        "DEAL:",
+        deal.get("status"),
+        deal.get("stage"),
+    )
+
+    print(
+        "CONTRACT:",
+        contract.get("status"),
+        contract.get("stage"),
+    )
+
+    print(
+        "INVOICE:",
+        invoice.get("status"),
+        invoice.get("stage"),
+    )
+
+    print(
+        "PAYMENT:",
+        payment.get("status"),
+        payment.get("stage"),
+    )
+
+    paid = payment_amount(
+        payment
+    )
+
+    invoice_value = float(
+        invoice.get(
+            "invoice_value_kzt",
+            payment.get(
+                "invoice_amount_kzt",
+                0,
+            ),
+        )
+        or 0
+    )
+
+    print()
+    print("=== PAYMENT NORMALIZATION ===")
+
+    print(
+        "amount_kzt:",
+        payment.get("amount_kzt"),
+    )
+
+    print(
+        "payment_received_kzt:",
+        payment.get(
+            "payment_received_kzt"
+        ),
+    )
+
+    print(
+        "CANONICAL PAID:",
+        paid,
+    )
+
+    print(
+        "INVOICE VALUE:",
+        invoice_value,
+    )
+
+    if paid <= 0:
+        raise SystemExit(
+            "❌ PAYMENT VALUE IS ZERO"
+        )
+
+    if paid < invoice_value:
+        raise SystemExit(
+            "❌ PAYMENT INCOMPLETE"
+        )
+
+    if payment.get(
+        "amount_verified"
+    ) is not True:
+
+        raise SystemExit(
+            "❌ PAYMENT AMOUNT NOT VERIFIED"
+        )
+
+    if payment.get(
+        "invoice_match"
+    ) is not True:
+
+        raise SystemExit(
+            "❌ PAYMENT/INVOICE MISMATCH"
+        )
+
+    print(
+        "✓ PAYMENT VERIFIED"
+    )
+
+    print()
+    print("=== OBJECT CONSISTENCY ===")
+
+    if payment.get("invoice_id") != invoice.get(
+        "invoice_id"
+    ):
+        raise SystemExit(
+            "❌ PAYMENT → INVOICE MISMATCH"
+        )
+
+    if invoice.get("contract", {}).get(
+        "contract_id"
+    ) != contract.get("contract_id"):
+
+        raise SystemExit(
+            "❌ INVOICE → CONTRACT MISMATCH"
+        )
+
+    if contract.get("deal_id") != deal.get(
+        "deal_id"
+    ):
+        raise SystemExit(
+            "❌ CONTRACT → DEAL MISMATCH"
+        )
+
+    if deal.get("release_id") != RELEASE_ID:
+        raise SystemExit(
+            "❌ DEAL → RELEASE MISMATCH"
+        )
+
+    print(
+        "✓ OBJECT REFERENCES CONSISTENT"
+    )
+
+    print()
+    print("=== PAYMENT TRANSITION ===")
+
+    transition = payment_audit.get(
+        "transition",
+        {}
+    )
+
+    print(
+        "TYPE:",
+        transition.get("type"),
+    )
+
+    print(
+        "PREVIOUS:",
+        transition.get(
+            "previous_stage"
+        ),
+    )
+
+    print(
+        "NEW:",
+        payment.get("stage"),
+    )
+
+    if (
+        transition.get("type")
+        != "RECEIVE_PAYMENT"
+    ):
+        raise SystemExit(
+            "❌ PAYMENT TRANSITION INVALID"
+        )
+
+    if payment.get("stage") != "PAYMENT_RECEIVED":
+        raise SystemExit(
+            "❌ PAYMENT STAGE INVALID"
+        )
+
+    if invoice.get("status") != "PAID":
+        raise SystemExit(
+            "❌ INVOICE IS NOT PAID"
+        )
+
+    if deal.get("stage") != "PAYMENT_RECEIVED":
+        raise SystemExit(
+            "❌ DEAL STAGE INVALID"
+        )
+
+    print(
+        "✓ PAYMENT TRANSITION VALID"
+    )
+
+    print()
+    print("=== REQUIRED NEXT TRANSITIONS ===")
+
+    print(
+        "PAYMENT_RECEIVED → PAID"
+    )
+
+    print(
+        "PAID → WON"
+    )
+
+    print(
+        "WON → CLOSED"
+    )
+
+    print()
+    print("=== SAFETY DECISION ===")
+
+    if deal.get("status") == "CLOSED":
+        print(
+            "✓ DEAL ALREADY CLOSED"
+        )
+        return 0
+
+    if deal.get("status") != "OPEN":
+        raise SystemExit(
+            "❌ UNEXPECTED DEAL STATUS"
+        )
+
+    if deal.get("stage") != "PAYMENT_RECEIVED":
+        raise SystemExit(
+            "❌ DEAL NOT READY FOR CLOSE"
+        )
+
+    print(
+        "✓ DEAL READY FOR CANONICAL "
+        "POST-PAYMENT RECONCILIATION"
+    )
+
+    print()
+    print("======================================")
+    print("DRY-RUN ONLY")
+    print("NO FILES MODIFIED")
+    print("NO LEDGER EVENTS WRITTEN")
+    print("======================================")
+
+    backup()
+
+    print()
+    print(
+        "NEXT STEP: APPLY CANONICAL "
+        "PAYMENT → PAID → WON → CLOSED"
+    )
+
+
+if __name__ == "__main__":
+    main()

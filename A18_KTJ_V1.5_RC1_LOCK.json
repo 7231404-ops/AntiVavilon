@@ -1,0 +1,19 @@
+{
+  "system": "A18.SYSTEMS",
+  "module": "KTJ Executive Intelligence Layer",
+  "release": "V1.5_RC1",
+  "status": "SEALED",
+  "manifest_tag": "A18_KTJ_V1.5_RC1_MANIFEST",
+  "release_tag": "A18_KTJ_V1.5_RC1",
+  "integrity": {
+    "algorithm": "SHA256",
+    "files": {
+      "a18_ktj_v15_trend_engine.py": "35f7aa138ae8d83e593812f02cf2844e477a6b564378c82ccac73ae4f36fe390",
+      "a18_ktj_v15_forecast_engine.py": "b264874e516f1bd259b12de76715d05b09ce1fc1bc8e35b51da5fdcb93271c2b",
+      "a18_ktj_v15_intelligence_report.py": "8dc3f9c4d202061434446d024aa1ee343a7f99b0c6563cafcee9d0fd21d30304",
+      "a18_ktj_v15_release_audit.py": "44d7d288fb3e5f5f24916a6865622b9edc5695342b3527d05ddb5967738d5db9",
+      "a18_ktj_v14_kpi_engine.py": "97b182f2aa16c3b40f12e91b248fb423958f4aa310921318aef0919ea4a6da39",
+      "A18_KTJ_V1.5_RC1_MANIFEST.json": "2b1e2d5716943d67bf1fffaa97b6cd66ffeac30df6b0cb8670509a4b207894b0"
+    }
+  }
+}

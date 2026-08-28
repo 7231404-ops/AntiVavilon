@@ -1,0 +1,11 @@
+#EXTM3U
+#EXTINF:-1,A18 Radio — Test Lo-fi
+/data/data/com.termux/files/home/AntiVavilon/music/test_lofi.mp3
+#EXTINF:-1,A18 Radio — Night Kostanay 0708
+/data/data/com.termux/files/home/AntiVavilon/music/night_kostanay_0708.mp3
+#EXTINF:-1,A18 Radio — Night Kostanay 0709
+/data/data/com.termux/files/home/AntiVavilon/music/night_kostanay_0709.mp3
+#EXTINF:-1,A18 Radio — Night Kostanay 0715
+/data/data/com.termux/files/home/AntiVavilon/music/night_kostanay_0715.mp3
+#EXTINF:-1,A18 Radio — Bard Pilot
+/data/data/com.termux/files/home/AntiVavilon/music/hits/bard_pilot.mp3

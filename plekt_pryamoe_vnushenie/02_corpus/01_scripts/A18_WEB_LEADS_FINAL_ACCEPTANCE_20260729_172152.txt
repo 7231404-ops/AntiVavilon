@@ -1,0 +1,12 @@
+============================================
+ A18 WEB LEADS — FINAL ACCEPTANCE
+============================================
+Wed Jul 29 17:21:52 +05 2026
+
+SERVICE_STATUS_INITIAL=run: /data/data/com.termux/files/usr/var/service/a18-web-leads: (pid 31929) 18297s; run: log: (pid 31928) 18297s
+MAIN_PID_INITIAL=31929
+SERVICE_STATUS_AFTER_15S=run: /data/data/com.termux/files/usr/var/service/a18-web-leads: (pid 31929) 18312s; run: log: (pid 31928) 18312s
+MAIN_PID_AFTER_15S=31929
+FINAL_ACCEPTANCE=FAIL
+REASON=E2E text report not found
+logout

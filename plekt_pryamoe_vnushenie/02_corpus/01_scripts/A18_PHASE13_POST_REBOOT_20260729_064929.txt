@@ -1,0 +1,21 @@
+============================================
+ A18 PHASE 13 — POST-REBOOT VERIFICATION
+============================================
+Wed Jul 29 06:49:29 +05 2026
+
+=== 1. ПОДТВЕРЖДЕНИЕ НОВОЙ ЗАГРУЗКИ ===
+PRE_BOOT_ID=7ace2404-801f-44ab-9401-7c95315b803e
+CURRENT_BOOT_ID=6e5c862c-6f70-494b-9ed7-19d4a605fad1
+MARKER_BOOT_ID=6e5c862c-6f70-494b-9ed7-19d4a605fad1
+BOOT_TIME=2026-07-29 06:49:02 +0500
+BOOT_LOG=/data/data/com.termux/files/home/AntiVavilon/logs/boot/A18_BOOT_20260729_064856.log
+DEVICE_REBOOT_CONFIRMED=PASS
+TERMUX_BOOT_EXECUTION=PASS
+
+=== 2. ПРОВЕРКА RUNIT ===
+run: /data/data/com.termux/files/usr/var/service/a18-system-bot: (pid 11068) 34s; run: log: (pid 11067) 34s
+RUNIT_SERVICE=RUNNING
+CORE_PID=11068
+CORE_PID=16370
+
+STOP: ожидался один Python-процесс, найдено 2

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>A18 Weight Control — Доказательный контроль взвешивания</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2em; background: #f9f9f9; color: #333; }
+        h1 { color: #1a5276; }
+        .section { background: white; padding: 1em; margin-bottom: 1em; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .highlight { background: #e8f8f5; padding: 0.5em; border-left: 4px solid #1abc9c; }
+        pre { background: #eee; padding: 1em; overflow-x: auto; }
+        code { font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>A18 Weight Control</h1>
+    <p><strong>Доказательный контроль операций взвешивания</strong></p>
+
+    <div class="section">
+        <h2>Проблема</h2>
+        <p>Данные о весе часто фиксируются вручную. Их можно изменить задним числом без следа. При спорах невозможно доказать, какой вес был на самом деле.</p>
+    </div>
+
+    <div class="section">
+        <h2>Наше решение</h2>
+        <p>Система A18 фиксирует каждое взвешивание как <strong>неизменяемое Evidence</strong> с криптографическим хэшем (SHA-256).</p>
+        <p>Цепочка состояний:</p>
+        <pre><code>CLAIMED → EVIDENCE_ATTACHED → DECIDED → ACTIONED → RESULT_RECORDED → VERIFIED → REPRODUCED → CONFIRMED</code></pre>
+        <p class="highlight">Ни один шаг нельзя пропустить или изменить после подтверждения.</p>
+    </div>
+
+    <div class="section">
+        <h2>Как это работает</h2>
+        <ol>
+            <li>Система получает брутто и тару с весов.</li>
+            <li>Создаёт единый хэш всех данных операции.</li>
+            <li>Требует независимую проверку и воспроизведение результата.</li>
+            <li>Только после этого операция получает статус <code>CONFIRMED</code>.</li>
+        </ol>
+        <p>Любая попытка изменить данные после подтверждения автоматически блокируется.</p>
+    </div>
+
+    <div class="section">
+        <h2>Что это даёт</h2>
+        <ul>
+            <li>Доказуемость: каждая операция имеет хэш и историю переходов.</li>
+            <li>Снижение риска манипуляций: изменения задним числом невозможны.</li>
+            <li>Прозрачность: все действия записываются в аудит-лог.</li>
+            <li>Независимость: система работает локально, без облачных сервисов.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Демонстрация</h2>
+        <p>Запустите <code>python3 -m modules.weight_control.demo_weight_control</code> в корне проекта, чтобы увидеть живой пример.</p>
+    </div>
+
+    <footer>© A18 Systems, 2026</footer>
+</body>
+</html>

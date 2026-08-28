@@ -1,0 +1,2 @@
+#!/data/data/com.termux/files/usr/bin/bash
+exec python "$HOME/AntiVavilon/modules/content_factory/a18_content_factory.py" "$@"

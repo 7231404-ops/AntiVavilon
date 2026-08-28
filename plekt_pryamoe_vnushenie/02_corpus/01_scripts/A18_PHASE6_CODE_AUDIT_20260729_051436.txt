@@ -1,0 +1,325 @@
+============================================
+ A18 PHASE 6 — CODE READINESS AUDIT
+============================================
+Wed Jul 29 05:14:36 +05 2026
+
+=== 1. ПРОВЕРКА SSH И СЛУШАЮЩИХ ПОРТОВ ===
+PASS: процесс sshd не запущен
+
+Слушающие TCP-порты:
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State      
+
+=== 2. СОСТОЯНИЕ GIT ===
+GIT_REPOSITORY=NO
+INFO: восстановленный каталог не содержит рабочую .git
+
+=== 3. REQUIREMENTS.TXT ===
+-rw-------. 1 u0_a542 u0_a542 56 Jul 16 08:58 /data/data/com.termux/files/home/AntiVavilon/requirements.txt
+aiogram>=3.0.0
+python-dotenv>=1.0.0
+python-docx>=0.8.11
+
+=== 4. PYTHON-АУДИТ ===
+piper_tts.py:4: SyntaxWarning: invalid escape sequence '\~'
+  PIPER_PATH = "/data/data/com.termux/files/home/AntiVavilon/\~/piper/piper/piper"
+PYTHON_FILES=88
+SYNTAX_ERRORS=1
+SYNTAX_ERROR=app/clip_maker.py: SyntaxError: invalid syntax (clip_maker.py, line 21)
+
+ALL_IMPORTS=64
+PRESENT_NON_STDLIB=14
+MODULE_PRESENT=a18_audit_generator
+MODULE_PRESENT=a18_bukvica_weight
+MODULE_PRESENT=a18_control_center
+MODULE_PRESENT=a18_model_gateway
+MODULE_PRESENT=ai_bot_bridge
+MODULE_PRESENT=app
+MODULE_PRESENT=database
+MODULE_PRESENT=db_client
+MODULE_PRESENT=fuel_bot_bridge
+MODULE_PRESENT=fuel_write_bridge
+MODULE_PRESENT=kazneft_demo_bridge
+MODULE_PRESENT=orchestrator
+MODULE_PRESENT=saas_sender_client
+MODULE_PRESENT=tts_engine
+
+MISSING_NON_STDLIB=18
+MODULE_MISSING=PIL
+MODULE_MISSING=aiogram
+MODULE_MISSING=aiosqlite
+MODULE_MISSING=backup_db
+MODULE_MISSING=config_paths
+MODULE_MISSING=dotenv
+MODULE_MISSING=edge_tts
+MODULE_MISSING=flask
+MODULE_MISSING=gtts
+MODULE_MISSING=moviepy
+MODULE_MISSING=mustang_v20
+MODULE_MISSING=numpy
+MODULE_MISSING=openpyxl
+MODULE_MISSING=pg8000
+MODULE_MISSING=requests
+MODULE_MISSING=telebot
+MODULE_MISSING=telethon
+MODULE_MISSING=urllib3
+
+ENV_VARIABLES=36
+ENV_NAME=A18_BOT_TOKEN
+ENV_NAME=A18_CHAT_ID
+ENV_NAME=ADMIN_ID
+ENV_NAME=BOT_TOKEN
+ENV_NAME=CHECK_INTERVAL
+ENV_NAME=CIPHER_KEY
+ENV_NAME=DATABASE_URL
+ENV_NAME=GUMROAD_ACCESS_TOKEN
+ENV_NAME=HETZNER_API_TOKEN
+ENV_NAME=TELEGRAM_ADMIN_ID
+ENV_NAME=TELEGRAM_API_HASH
+ENV_NAME=TELEGRAM_API_ID
+ENV_NAME=TELEGRAM_BOT_TOKEN
+ENV_NAME=TELEGRAM_CHAT_ID
+ENV_NAME=approved
+ENV_NAME=author_name
+ENV_NAME=author_url
+ENV_NAME=company
+ENV_NAME=consent
+ENV_NAME=content
+ENV_NAME=errors
+ENV_NAME=generated_at
+ENV_NAME=output
+ENV_NAME=price
+ENV_NAME=product_name
+ENV_NAME=response
+ENV_NAME=result
+ENV_NAME=review
+ENV_NAME=sales
+ENV_NAME=servers
+ENV_NAME=status
+ENV_NAME=success
+ENV_NAME=text
+ENV_NAME=title
+ENV_NAME=type
+ENV_NAME=username
+ENV_TEMPLATE=/data/data/com.termux/files/home/storage/downloads/A18_RECOVERY_ENV_TEMPLATE_20260729_051436.txt
+
+ABSOLUTE_PATH_FILES=11
+ABSOLUTE_PATH_FILE=a18_analytics.py; COUNT=1
+  PATH=/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+ABSOLUTE_PATH_FILE=a18_core.py; COUNT=1
+  PATH=/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+ABSOLUTE_PATH_FILE=a18_fortress.py; COUNT=1
+  PATH=/sdcard/AntiVavilon_Backups
+ABSOLUTE_PATH_FILE=a18_radio_player.py; COUNT=1
+  PATH=/sdcard/Music/A18_Radio
+ABSOLUTE_PATH_FILE=a18_scheduler.py; COUNT=1
+  PATH=/data/data/com.termux/files/home/AntiVavilon/data/token.txt
+ABSOLUTE_PATH_FILE=a18_simulator.py; COUNT=1
+  PATH=/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+ABSOLUTE_PATH_FILE=civic_module.py; COUNT=1
+  PATH=/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+ABSOLUTE_PATH_FILE=cron_report.py; COUNT=3
+  PATH=/data/data/com.termux/files/home/AntiVavilon/backups/
+  PATH=/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+  PATH=/data/data/com.termux/files/home/AntiVavilon/reports_history.log
+ABSOLUTE_PATH_FILE=piper_tts.py; COUNT=2
+  PATH=/data/data/com.termux/files/home/AntiVavilon/\~/piper/piper/piper
+  PATH=/data/data/com.termux/files/home/piper/piper/voices/ru_RU-lyuba-medium.onnx
+ABSOLUTE_PATH_FILE=telegram_core.py; COUNT=1
+  PATH=/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+ABSOLUTE_PATH_FILE=update_qr.py; COUNT=1
+  PATH=/sdcard/Download/loyalty_qr_v2.html
+
+DATABASE_REFERENCE_FILES=35
+DATABASE_REFERENCE_FILE=a18_analytics.py; COUNT=1
+  DATABASE_REF=/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+DATABASE_REFERENCE_FILE=a18_control_center.py; COUNT=1
+  DATABASE_REF=data/mustang_depot.db
+DATABASE_REFERENCE_FILE=a18_core.py; COUNT=1
+  DATABASE_REF=/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+DATABASE_REFERENCE_FILE=a18_fortress.py; COUNT=1
+  DATABASE_REF=andon_civilian.db
+DATABASE_REFERENCE_FILE=a18_heartbeat.py; COUNT=1
+  DATABASE_REF=andon_civilian.db
+DATABASE_REFERENCE_FILE=a18_lead_notifier.py; COUNT=1
+  DATABASE_REF=mustang_depot.db
+DATABASE_REFERENCE_FILE=a18_matrix_processor.py; COUNT=1
+  DATABASE_REF=andon_civilian.db
+DATABASE_REFERENCE_FILE=a18_sales_bot.py; COUNT=1
+  DATABASE_REF=mustang_depot.db
+DATABASE_REFERENCE_FILE=a18_simulator.py; COUNT=1
+  DATABASE_REF=/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+DATABASE_REFERENCE_FILE=a18_web_server.py; COUNT=1
+  DATABASE_REF=data/mustang_depot.db
+DATABASE_REFERENCE_FILE=andon_bot_worker.py; COUNT=1
+  DATABASE_REF=andon_civilian.db
+DATABASE_REFERENCE_FILE=andon_bot_worker_v2.py; COUNT=1
+  DATABASE_REF=data/mustang_depot.db
+DATABASE_REFERENCE_FILE=andon_control_light.py; COUNT=1
+  DATABASE_REF=andon_civilian.db
+DATABASE_REFERENCE_FILE=andon_resolver.py; COUNT=1
+  DATABASE_REF=andon_civilian.db
+DATABASE_REFERENCE_FILE=app/a18_bard.py; COUNT=1
+  DATABASE_REF=content.db
+DATABASE_REFERENCE_FILE=app/a18_guardian.py; COUNT=2
+  DATABASE_REF=content.db
+  DATABASE_REF=mustang_depot.db
+DATABASE_REFERENCE_FILE=app/a18_sales_bot.py; COUNT=1
+  DATABASE_REF=content.db
+DATABASE_REFERENCE_FILE=app/config_paths.py; COUNT=1
+  DATABASE_REF=mustang_depot.db
+DATABASE_REFERENCE_FILE=bot.py; COUNT=1
+  DATABASE_REF=mustang_depot.db
+DATABASE_REFERENCE_FILE=civic_module.py; COUNT=1
+  DATABASE_REF=/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+DATABASE_REFERENCE_FILE=core_monolith.py; COUNT=2
+  DATABASE_REF=content.db
+  DATABASE_REF=sales_crm.db
+DATABASE_REFERENCE_FILE=create_andon_light.py; COUNT=1
+  DATABASE_REF=andon_civilian.db
+DATABASE_REFERENCE_FILE=cron_report.py; COUNT=2
+  DATABASE_REF=.db
+  DATABASE_REF=/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+DATABASE_REFERENCE_FILE=database.py; COUNT=1
+  DATABASE_REF=mustang_depot.db
+DATABASE_REFERENCE_FILE=depo_db.py; COUNT=1
+  DATABASE_REF=depo_engineering.db
+DATABASE_REFERENCE_FILE=dispatcher_control.py; COUNT=3
+  DATABASE_REF=content.db
+  DATABASE_REF=mustang_depot.db
+  DATABASE_REF=sales_crm.db
+DATABASE_REFERENCE_FILE=fuel_bot_bridge.py; COUNT=1
+  DATABASE_REF=mustang_depot.db
+DATABASE_REFERENCE_FILE=fuel_console.py; COUNT=1
+  DATABASE_REF=mustang_depot.db
+DATABASE_REFERENCE_FILE=kazneft_demo_bridge.py; COUNT=1
+  DATABASE_REF=kazneft_demo.db
+DATABASE_REFERENCE_FILE=populate_mustang_depot.py; COUNT=1
+  DATABASE_REF=mustang_depot.db
+DATABASE_REFERENCE_FILE=src/backup_db.py; COUNT=3
+  DATABASE_REF=.db
+  DATABASE_REF=mustang_depot.db
+  DATABASE_REF=mustang_depot_*.db
+DATABASE_REFERENCE_FILE=src/database.py; COUNT=1
+  DATABASE_REF=mustang_depot.db
+DATABASE_REFERENCE_FILE=src/system_status.py; COUNT=1
+  DATABASE_REF=mustang_depot_*.db
+DATABASE_REFERENCE_FILE=system_monitor.py; COUNT=1
+  DATABASE_REF=sales_crm.db
+DATABASE_REFERENCE_FILE=telegram_core.py; COUNT=2
+  DATABASE_REF=.db
+  DATABASE_REF=/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+
+IMPORT_USAGE:
+IMPORT=os; FILES=52
+IMPORT=sqlite3; FILES=32
+IMPORT=datetime; FILES=30
+IMPORT=sys; FILES=25
+IMPORT=time; FILES=20
+IMPORT=pathlib; FILES=18
+IMPORT=asyncio; FILES=9
+IMPORT=subprocess; FILES=9
+IMPORT=urllib; FILES=8
+IMPORT=re; FILES=7
+IMPORT=shutil; FILES=6
+IMPORT=telebot; FILES=6
+IMPORT=json; FILES=6
+IMPORT=aiogram; FILES=6
+IMPORT=requests; FILES=5
+IMPORT=openpyxl; FILES=5
+IMPORT=dotenv; FILES=5
+IMPORT=database; FILES=5
+IMPORT=argparse; FILES=3
+IMPORT=aiosqlite; FILES=3
+IMPORT=config_paths; FILES=3
+IMPORT=logging; FILES=3
+IMPORT=db_client; FILES=3
+IMPORT=a18_audit_generator; FILES=2
+IMPORT=app; FILES=2
+IMPORT=edge_tts; FILES=2
+IMPORT=zipfile; FILES=2
+IMPORT=uuid; FILES=2
+IMPORT=math; FILES=2
+IMPORT=threading; FILES=2
+IMPORT=wave; FILES=2
+IMPORT=gtts; FILES=2
+IMPORT=backup_db; FILES=2
+IMPORT=a18_bukvica_weight; FILES=1
+IMPORT=tarfile; FILES=1
+IMPORT=fcntl; FILES=1
+IMPORT=socket; FILES=1
+IMPORT=dataclasses; FILES=1
+IMPORT=typing; FILES=1
+IMPORT=__future__; FILES=1
+IMPORT=a18_control_center; FILES=1
+IMPORT=flask; FILES=1
+IMPORT=a18_model_gateway; FILES=1
+IMPORT=base64; FILES=1
+IMPORT=pg8000; FILES=1
+IMPORT=getpass; FILES=1
+IMPORT=csv; FILES=1
+IMPORT=numpy; FILES=1
+IMPORT=moviepy; FILES=1
+IMPORT=PIL; FILES=1
+IMPORT=orchestrator; FILES=1
+IMPORT=mustang_v20; FILES=1
+IMPORT=gc; FILES=1
+IMPORT=signal; FILES=1
+IMPORT=telethon; FILES=1
+IMPORT=saas_sender_client; FILES=1
+IMPORT=random; FILES=1
+IMPORT=struct; FILES=1
+IMPORT=kazneft_demo_bridge; FILES=1
+IMPORT=ai_bot_bridge; FILES=1
+IMPORT=fuel_write_bridge; FILES=1
+IMPORT=urllib3; FILES=1
+IMPORT=fuel_bot_bridge; FILES=1
+IMPORT=tts_engine; FILES=1
+
+=== 5. SHELL-АУДИТ ===
+SHELL_OK=status.sh
+SHELL_OK=update_qr.sh
+SHELL_OK=run_orchestrator.sh
+SHELL_OK=a18_core_deploy.sh
+SHELL_OK=deploy.sh
+SHELL_OK=run_bot.sh
+SHELL_OK=update_radio.sh
+SHELL_OK=control_gate.sh
+SHELL_OK=daemon.sh
+SHELL_OK=watchdog.sh
+SHELL_OK=run_dispatcher_control.sh
+SHELL_OK=run_telegram_core.sh
+SHELL_OK=run_a18_tele_dispatcher.sh
+SHELL_OK=run_a18_lead_notifier.sh
+SHELL_OK=a18_control.sh
+SHELL_OK=a18_scheduler.sh
+SHELL_OK=GPT-SoVITS/docker_build.sh
+SHELL_OK=GPT-SoVITS/install.sh
+SHELL_OK=GPT-SoVITS/Docker/install_wrapper.sh
+SHELL_OK=GPT-SoVITS/Docker/miniforge_install.sh
+SHELL_FILES=20
+SHELL_ERRORS=0
+
+=== 6. ОСНОВНЫЕ ТОЧКИ ЗАПУСКА ===
+-rwx------. 1 u0_a542 u0_a542 472 Jul 21 06:13 /data/data/com.termux/files/home/AntiVavilon/run_telegram_core.sh
+-rw-------. 1 u0_a542 u0_a542 24K Jul 21 06:13 /data/data/com.termux/files/home/AntiVavilon/telegram_core.py
+-rw-------. 1 u0_a542 u0_a542 15K Jul 21 06:02 /data/data/com.termux/files/home/AntiVavilon/a18_model_gateway.py
+-rw-------. 1 u0_a542 u0_a542 3.3K Jul 20 05:14 /data/data/com.termux/files/home/AntiVavilon/a18_scheduler.py
+-rw-------. 1 u0_a542 u0_a542 8.5K Jul 20 15:22 /data/data/com.termux/files/home/AntiVavilon/a18_web_server.py
+-rw-------. 1 u0_a542 u0_a542 3.7K Jul 20 15:24 /data/data/com.termux/files/home/AntiVavilon/a18_lead_notifier.py
+
+=== 7. ПОВТОРНАЯ ПРОВЕРКА БАЗЫ ===
+ok
+TABLE_COUNT=13
+
+=== 8. ФИНАЛ ===
+Ничего не устанавливалось.
+Python-файлы не запускались.
+Shell-файлы не запускались.
+Секреты не выводились.
+База не изменялась.
+Боты и SSH-сервер не запускались.
+
+REPORT=/data/data/com.termux/files/home/storage/downloads/A18_PHASE6_CODE_AUDIT_20260729_051436.txt
+ENV_TEMPLATE=/data/data/com.termux/files/home/storage/downloads/A18_RECOVERY_ENV_TEMPLATE_20260729_051436.txt
+============================================

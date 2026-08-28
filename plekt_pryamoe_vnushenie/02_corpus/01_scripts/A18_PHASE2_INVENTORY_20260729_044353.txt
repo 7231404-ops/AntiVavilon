@@ -1,0 +1,328 @@
+============================================
+ A18 PHASE 2 — RECOVERY INVENTORY
+============================================
+Wed Jul 29 04:43:53 +05 2026
+
+=== 1. КОНТРОЛЬНЫЙ СНИМОК ВОССТАНОВЛЕННОЙ БАЗЫ ===
+PASS: создан защитный снимок
+-rw-rw----. 1 u0_a207 media_rw 79M Jul 29 04:43 /data/data/com.termux/files/home/storage/downloads/A18_RECOVERED_BASE_20260729_044353.tar.gz
+1fa826b3971e2712d98c7d2089d3fc37ca47e5996a94685535798a246bb86ece  /data/data/com.termux/files/home/storage/downloads/A18_RECOVERED_BASE_20260729_044353.tar.gz
+
+=== 2. САМЫЕ НОВЫЕ ФАЙЛЫ В ANTIVAVILON ===
+2026-07-29 04:41:21.7543159170       32768  /data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db-shm
+2026-07-29 04:41:21.7543159170           0  /data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db-wal
+2026-07-21 06:25:00.8240004000           0  /data/data/com.termux/files/home/AntiVavilon/storage/a18_lead_notifier.lock
+2026-07-21 06:25:00.5680006000           0  /data/data/com.termux/files/home/AntiVavilon/app/server.log
+2026-07-21 06:18:57.5120006000        5711  /data/data/com.termux/files/home/AntiVavilon/ai_bot_bridge.py
+2026-07-21 06:13:22.6720004000         472  /data/data/com.termux/files/home/AntiVavilon/run_telegram_core.sh
+2026-07-21 06:13:22.6680005000       23990  /data/data/com.termux/files/home/AntiVavilon/telegram_core.py
+2026-07-21 06:02:49.2200003000       14770  /data/data/com.termux/files/home/AntiVavilon/a18_model_gateway.py
+2026-07-21 04:26:07.5600000000        2871  /data/data/com.termux/files/home/AntiVavilon/bot.log
+2026-07-21 04:25:57.0480000000           5  /data/data/com.termux/files/home/AntiVavilon/run/sales_bot.pid
+2026-07-21 04:25:56.5440001000           6  /data/data/com.termux/files/home/AntiVavilon/bot.pid
+2026-07-21 04:25:56.4760000000       35520  /data/data/com.termux/files/home/AntiVavilon/orchestrator.log
+2026-07-21 02:04:24.4785745000      106496  /data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+2026-07-21 02:00:00.1345744000      106496  /data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db.bak
+2026-07-20 22:15:35.1265738000           0  /data/data/com.termux/files/home/AntiVavilon/E[Локальная малая модель]
+2026-07-20 22:15:35.1025736000           0  /data/data/com.termux/files/home/AntiVavilon/B[Шлюз моделей]
+2026-07-20 22:00:01.4425735000        4795  /data/data/com.termux/files/home/AntiVavilon/dispatcher.log
+2026-07-20 20:32:25.4265733000       11231  /data/data/com.termux/files/home/AntiVavilon/fuel_write_bridge.py
+2026-07-20 18:34:50.4265728000       22527  /data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_pending_20260720_202150
+2026-07-20 18:34:50.1145730000        4946  /data/data/com.termux/files/home/AntiVavilon/kazneft_demo_bridge.py
+2026-07-20 18:34:49.9945729000       32768  /data/data/com.termux/files/home/AntiVavilon/data/kazneft_demo.db
+2026-07-20 18:23:18.6105728000        6415  /data/data/com.termux/files/home/AntiVavilon/fuel_bot_bridge.py
+2026-07-20 18:20:24.9265728000       10645  /data/data/com.termux/files/home/AntiVavilon/fuel_console.py
+2026-07-20 18:01:16.7265728000           0  /data/data/com.termux/files/home/AntiVavilon/C[Surge]
+2026-07-20 18:01:16.7025728000           0  /data/data/com.termux/files/home/AntiVavilon/B[Cloudflare DNS]
+2026-07-20 15:24:28.9945722000         275  /data/data/com.termux/files/home/AntiVavilon/run_a18_lead_notifier.sh
+2026-07-20 15:24:10.2625723000        3775  /data/data/com.termux/files/home/AntiVavilon/a18_lead_notifier.py
+2026-07-20 15:22:39.0705721000        8623  /data/data/com.termux/files/home/AntiVavilon/a18_web_server.py
+2026-07-20 15:08:07.1905723000        7440  /data/data/com.termux/files/home/AntiVavilon/a18_web_server.py.bak_notify_20260720_152238
+2026-07-20 14:53:06.9145720000        5473  /data/data/com.termux/files/home/AntiVavilon/a18_web_server.py.bak_safe_20260720_150807
+2026-07-20 12:31:13.1785717000        4009  /data/data/com.termux/files/home/AntiVavilon/a18_web_server.py.bak_20260720_145023
+2026-07-20 12:26:00.2905717000        4375  /data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py
+2026-07-20 12:24:30.2745717000         932  /data/data/com.termux/files/home/AntiVavilon/tmp/a18_site.html
+2026-07-20 12:22:44.1065717000         279  /data/data/com.termux/files/home/AntiVavilon/run_a18_tele_dispatcher.sh
+2026-07-20 12:06:32.2265716000        4027  /data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py.bak_content_20260720_122600
+2026-07-20 12:00:00.2545714000        4016  /data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py.bak_dispatcher_20260720_120632
+2026-07-20 11:57:12.2345715000        3179  /data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py.bak_env_20260720_120000
+2026-07-20 11:53:22.3345714000           0  /data/data/com.termux/files/home/AntiVavilon/E[Воронка продаж]
+2026-07-20 11:53:22.3185716000           0  /data/data/com.termux/files/home/AntiVavilon/D[Telegram-уведомление]
+2026-07-20 11:53:22.2985716000           0  /data/data/com.termux/files/home/AntiVavilon/C[Mustang DB]
+2026-07-20 11:53:22.2785714000           0  /data/data/com.termux/files/home/AntiVavilon/B[Webhook A18]
+2026-07-20 10:43:38.9785712000       18306  /data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_today_20260720_105204
+2026-07-20 10:36:07.5265713000       13946  /data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_honest_20260720_104105
+2026-07-20 10:36:07.5265713000       13946  /data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_honest2_20260720_104338
+2026-07-20 10:32:44.8305712000       13107  /data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_auth_20260720_103607
+2026-07-20 10:19:08.9825711000       12516  /data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_dedupe_20260720_103244
+2026-07-20 10:19:08.9825711000       12421  /data/data/com.termux/files/home/AntiVavilon/telegram_core.py.safe_backup_20260720_101908
+2026-07-20 10:07:01.0865710000         251  /data/data/com.termux/files/home/AntiVavilon/run_dispatcher_control.sh
+2026-07-20 10:04:30.4545710000        6216  /data/data/com.termux/files/home/AntiVavilon/dispatcher_control.py
+2026-07-20 09:59:24.7905710000         576  /data/data/com.termux/files/home/AntiVavilon/data/radio_grid.m3u
+2026-07-20 09:49:15.9705710000        1005  /data/data/com.termux/files/home/AntiVavilon/a18_scheduler.sh
+2026-07-20 09:48:37.2345710000        2243  /data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py.bak_web_20260720_115712
+2026-07-20 09:48:37.2345710000        2243  /data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py.bak_20260720_115311
+2026-07-20 09:47:19.4785710000        1905  /data/data/com.termux/files/home/AntiVavilon/a18_control_center.py
+2026-07-20 09:46:06.5785710000        2197  /data/data/com.termux/files/home/AntiVavilon/a18_triad_3d.py
+2026-07-20 09:45:18.1385710000         576  /data/data/com.termux/files/home/AntiVavilon/data/radio_grid.m3u.bak_20260720_095924
+2026-07-20 09:45:18.1025710000        2507  /data/data/com.termux/files/home/AntiVavilon/a18_radio_player.py
+2026-07-20 09:43:53.3505710000        2288  /data/data/com.termux/files/home/AntiVavilon/a18_triad_core.py
+2026-07-20 09:31:08.6905710000        3420  /data/data/com.termux/files/home/AntiVavilon/andon_bot_worker_v2.py
+2026-07-20 08:51:49.0505707000        1011  /data/data/com.termux/files/home/AntiVavilon/commercial_pitches/Pitch_АО_КТЖ_-_Грузовые_перевозки_(ЦУП).txt
+
+=== 3. АРХИВЫ, СОЗДАННЫЕ ПОСЛЕ 21 ИЮЛЯ ===
+
+=== 4. БАЗЫ ДАННЫХ ПОСЛЕ 21 ИЮЛЯ ===
+
+=== 5. ФАЙЛЫ ENV И SECRETS В ПРОЕКТЕ ===
+
+=== 6. ФАЙЛЫ, В КОТОРЫХ МОГУТ БЫТЬ КЛЮЧИ ===
+Показываются только имена файлов, значения не выводятся.
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/.github/workflows/docker-publish.yaml
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/text/cmudict-fast.rep
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/text/cmudict.rep
+/data/data/com.termux/files/home/AntiVavilon/a18_lead_notifier.py
+/data/data/com.termux/files/home/AntiVavilon/a18_model_gateway.py
+/data/data/com.termux/files/home/AntiVavilon/a18_scheduler.py
+/data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py
+/data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py.bak_20260720_115311
+/data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py.bak_content_20260720_122600
+/data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py.bak_dispatcher_20260720_120632
+/data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py.bak_env_20260720_120000
+/data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py.bak_web_20260720_115712
+/data/data/com.termux/files/home/AntiVavilon/a18_web_server.py
+/data/data/com.termux/files/home/AntiVavilon/a18_web_server.py.bak_notify_20260720_152238
+/data/data/com.termux/files/home/AntiVavilon/andon_bot_worker_v2.py
+/data/data/com.termux/files/home/AntiVavilon/anti_babylon_monetization.py
+/data/data/com.termux/files/home/AntiVavilon/app/a18_guardian.py
+/data/data/com.termux/files/home/AntiVavilon/app/a18_guardian.py.bak
+/data/data/com.termux/files/home/AntiVavilon/app/a18_guardian.py.v2.bak
+/data/data/com.termux/files/home/AntiVavilon/app/a18_sales_bot.py
+/data/data/com.termux/files/home/AntiVavilon/app/a18_watchdog.py.fixed.bak
+/data/data/com.termux/files/home/AntiVavilon/archive/a18_sales_bot.py.bak
+/data/data/com.termux/files/home/AntiVavilon/archive/a18_sales_bot.py.bak_20260716_050128
+/data/data/com.termux/files/home/AntiVavilon/archive/a18_sales_bot.py.bak_aiogram2_20260715_112841
+/data/data/com.termux/files/home/AntiVavilon/archive/a18_sales_bot.py.bak_move_report_20260716_053646
+/data/data/com.termux/files/home/AntiVavilon/archive/a18_sales_bot.py.bak_report_20260716_053330
+/data/data/com.termux/files/home/AntiVavilon/dispatcher_control.py
+/data/data/com.termux/files/home/AntiVavilon/dispatcher_control.py.bak_20260720_100304
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_auth_20260720_103607
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_dedupe_20260720_103244
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_honest2_20260720_104338
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_honest_20260720_104105
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_pending_20260720_202150
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_today_20260720_105204
+/data/data/com.termux/files/home/AntiVavilon/telegram_sender.py
+
+=== 7. СЦЕНАРИИ ЗАПУСКА ===
+700  2026-07-15 05:29  /data/data/com.termux/files/home/AntiVavilon/run_bot.sh
+700  2026-07-18 14:07  /data/data/com.termux/files/home/AntiVavilon/run_orchestrator.sh
+700  2026-07-20 10:07  /data/data/com.termux/files/home/AntiVavilon/run_dispatcher_control.sh
+700  2026-07-20 12:22  /data/data/com.termux/files/home/AntiVavilon/run_a18_tele_dispatcher.sh
+700  2026-07-20 15:24  /data/data/com.termux/files/home/AntiVavilon/run_a18_lead_notifier.sh
+700  2026-07-21 06:13  /data/data/com.termux/files/home/AntiVavilon/run_telegram_core.sh
+
+=== 8. ФАЙЛЫ СО ССЫЛКАМИ НА RUNIT ===
+
+=== 9. СЦЕНАРИЙ A18_SAFE_TERMUX_BACKUP ===
+-rw-rw----. 1 u0_a207 media_rw 4.9K Jul 28 23:42 /data/data/com.termux/files/home/storage/downloads/A18_SAFE_TERMUX_BACKUP.sh
+#!/data/data/com.termux/files/usr/bin/bash
+set -Eeuo pipefail
+
+STAMP="$(date +%Y%m%d_%H%M%S)"
+PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
+OUTDIR="/sdcard/Download/A18_TERMUX_BACKUP"
+STAGE_ROOT="$PREFIX/tmp/a18_backup_stage_$STAMP"
+META="$STAGE_ROOT/A18_BACKUP_META"
+ARCHIVE="$OUTDIR/A18_TERMUX_FULL_$STAMP.tar.gz.enc"
+CHECKSUM="$ARCHIVE.sha256"
+DB="$HOME/AntiVavilon/data/mustang_depot.db"
+
+cleanup() {
+    rm -rf "$STAGE_ROOT" 2>/dev/null || true
+    unset A18_BACKUP_PASS PASS1 PASS2
+}
+trap cleanup EXIT
+
+fail() {
+    echo
+    echo "STOP: $*"
+    exit 1
+}
+
+echo "=== A18 SAFE TERMUX BACKUP ==="
+
+[ -d "/sdcard/Download" ] || fail "Termux не видит /sdcard/Download. Выполни termux-setup-storage и выдай разрешение."
+
+for cmd in tar gzip openssl sha256sum du df python3; do
+    command -v "$cmd" >/dev/null 2>&1 || fail "отсутствует команда: $cmd"
+done
+
+mkdir -p "$OUTDIR" "$META/meta" "$META/databases"
+
+echo
+echo "=== ПРОВЕРКА МЕСТА ==="
+HOME_KB="$(du -sk "$HOME" 2>/dev/null | awk '{print $1}')"
+FREE_KB="$(df -Pk "$OUTDIR" | awk 'NR==2 {print $4}')"
+NEED_KB=$((HOME_KB + HOME_KB / 2 + 524288))
+
+echo "Данные Termux: примерно $((HOME_KB / 1024)) МБ"
+echo "Свободно: примерно $((FREE_KB / 1024)) МБ"
+echo "Требуется с запасом: примерно $((NEED_KB / 1024)) МБ"
+
+[ "$FREE_KB" -ge "$NEED_KB" ] || fail "недостаточно свободного места для безопасной копии."
+
+echo
+echo "=== СЛУЖЕБНАЯ ИНФОРМАЦИЯ ==="
+termux-info > "$META/meta/termux-info.txt" 2>&1 || true
+dpkg-query -W > "$META/meta/packages.txt" 2>&1 || true
+df -h > "$META/meta/storage.txt" 2>&1 || true
+du -h -d 2 "$HOME/AntiVavilon" > "$META/meta/antivavilon-sizes.txt" 2>&1 || true
+
+if command -v crontab >/dev/null 2>&1; then
+    crontab -l > "$META/meta/crontab.txt" 2>&1 || true
+fi
+
+if [ -d "$PREFIX/etc" ]; then
+    cp -a "$PREFIX/etc" "$META/termux-etc"
+fi
+
+if [ -d "$PREFIX/var/service" ]; then
+    mkdir -p "$META/runit-services"
+    tar \
+        --exclude='*/supervise' \
+        --exclude='*/supervise/*' \
+        -C "$PREFIX/var/service" \
+        -cf - . |
+    tar -C "$META/runit-services" -xf -
+fi
+
+cat > "$META/RESTORE_NOTES.txt" <<'EOF'
+A18 Termux backup contents:
+- Termux HOME (excluding storage symlink, caches, runtime/log folders, and Python bytecode)
+- Clean SQLite backup of mustang_depot.db, when present
+- termux-info, installed package list, storage report, crontab
+- Termux etc configuration and runit service definitions
+
+Do not delete the old Termux installation until this archive has been verified and copied to a second safe location.
+EOF
+
+echo
+echo "=== ЦЕЛОСТНАЯ КОПИЯ SQLITE ==="
+if [ -f "$DB" ]; then
+    python3 - "$DB" "$META/databases/mustang_depot.db" <<'PY'
+import sqlite3
+import sys
+from pathlib import Path
+
+source = Path(sys.argv[1])
+target = Path(sys.argv[2])
+
+with sqlite3.connect(source) as src:
+    with sqlite3.connect(target) as dst:
+        src.backup(dst)
+
+with sqlite3.connect(target) as db:
+    result = db.execute("PRAGMA integrity_check").fetchone()[0]
+
+if result != "ok":
+    raise SystemExit(f"STOP: integrity_check={result}")
+
+print("DATABASE_BACKUP=PASS")
+PY
+    sha256sum "$META/databases/mustang_depot.db" > "$META/databases/mustang_depot.db.sha256"
+else
+    echo "WARNING: $DB не найден; копия основной базы не создана."
+fi
+
+echo
+echo "=== ПАРОЛЬ АРХИВА ==="
+echo "Пароль не присылай в чат и обязательно сохрани отдельно."
+read -r -s -p "Введите пароль: " PASS1
+echo
+read -r -s -p "Повторите пароль: " PASS2
+echo
+
+[ -n "$PASS1" ] || fail "пустой пароль запрещён."
+[ "$PASS1" = "$PASS2" ] || fail "пароли не совпадают."
+
+export A18_BACKUP_PASS="$PASS1"
+
+echo
+echo "=== СОЗДАНИЕ ЗАШИФРОВАННОГО АРХИВА ==="
+tar \
+    --exclude='./storage' \
+    --exclude='./.cache' \
+    --exclude='./AntiVavilon/runtime' \
+    --exclude='./AntiVavilon/logs' \
+    --exclude='*/__pycache__' \
+    --exclude='*.pyc' \
+    -C "$HOME" . \
+    -C "$STAGE_ROOT" A18_BACKUP_META |
+gzip -9 |
+openssl enc \
+    -aes-256-cbc \
+    -salt \
+    -pbkdf2 \
+    -iter 200000 \
+    -md sha256 \
+    -pass env:A18_BACKUP_PASS \
+    -out "$ARCHIVE"
+
+sha256sum "$ARCHIVE" > "$CHECKSUM"
+
+echo
+echo "=== ПРОВЕРКА РАСШИФРОВКИ И СТРУКТУРЫ ==="
+openssl enc \
+    -d \
+    -aes-256-cbc \
+    -pbkdf2 \
+    -iter 200000 \
+    -md sha256 \
+    -pass env:A18_BACKUP_PASS \
+    -in "$ARCHIVE" |
+gzip -dc |
+tar -tf - >/dev/null
+
+echo
+echo "BACKUP_VERIFICATION=PASS"
+echo "ARCHIVE=$ARCHIVE"
+echo "CHECKSUM=$CHECKSUM"
+ls -lh "$ARCHIVE" "$CHECKSUM"
+echo
+echo "ГОТОВО: Termux пока не удалять и не переустанавливать."
+
+=== 10. НАЛИЧИЕ ОСНОВНЫХ КОМАНД ===
+PRESENT python3            /data/data/com.termux/files/usr/bin/python3
+PRESENT pip                /data/data/com.termux/files/usr/bin/pip
+MISSING git               
+MISSING jq                
+MISSING sqlite3           
+MISSING sv                
+MISSING runsv             
+MISSING runsvdir          
+MISSING crond             
+MISSING ffmpeg            
+PRESENT termux-wake-lock   /data/data/com.termux/files/usr/bin/termux-wake-lock
+
+=== 11. КОНТРОЛЬ ГЛАВНОЙ БАЗЫ ===
+/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db: integrity=ok; tables=13; size=106496
+/data/data/com.termux/files/home/AntiVavilon/mustang_depot.db: integrity=ok; tables=4; size=20480
+
+=== 12. ФИНАЛЬНЫЙ СТАТУС ===
+Рабочая база:
+/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+
+Старая база — пока не использовать:
+/data/data/com.termux/files/home/AntiVavilon/mustang_depot.db
+
+Защитный снимок:
+/data/data/com.termux/files/home/storage/downloads/A18_RECOVERED_BASE_20260729_044353.tar.gz
+
+Отчёт:
+/data/data/com.termux/files/home/storage/downloads/A18_PHASE2_INVENTORY_20260729_044353.txt
+
+Боты и сервисы не запускались.
+Файлы проекта не перезаписывались.
+============================================

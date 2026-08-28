@@ -1,0 +1,42 @@
+============================================
+ A18 PHASE 12 — RUNIT ACTIVATION
+============================================
+Wed Jul 29 06:11:39 +05 2026
+
+=== 1. ПРОВЕРКА PHASE 11 ===
+PHASE11_GATE=PASS
+PHASE11_REPORT=/data/data/com.termux/files/home/storage/downloads/A18_PHASE11_IDENTITY_TEST_20260729_055714.txt
+
+=== 2. ПРЕДВАРИТЕЛЬНЫЕ ПРОВЕРКИ ===
+RUNNER_SYNTAX=PASS
+DATABASE_INTEGRITY=PASS
+ENV_MODE=600
+
+=== 3. ПРОВЕРКА ПРОЦЕССОВ ===
+CORE_PROCESS_COUNT=0
+DUPLICATE_GATE=PASS
+
+=== 4. РЕЗЕРВНАЯ КОПИЯ СЕРВИСА ===
+EXISTING_SERVICE=NOT_PRESENT
+BACKUP=PASS
+BACKUP_PATH=/data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_061139
+
+=== 5. ПОДГОТОВКА RUNIT-СЕРВИСА ===
+SERVICE_RUN_CREATED=/data/data/com.termux/files/usr/var/service/a18-system-bot/run
+LOG_SERVICE_CREATED=/data/data/com.termux/files/usr/var/service/a18-system-bot/log/run
+LOG_DIRECTORY=/data/data/com.termux/files/home/AntiVavilon/logs/runit/a18-system-bot
+RUNIT_FILES_SYNTAX=PASS
+
+=== 6. ПРОВЕРКА RUNSVDIR ===
+RUNSVDIR=RUNNING
+28858 /data/data/com.termux/files/usr/bin/runsvdir /data/data/com.termux/files/usr/bin/runsvdir /data/data/com.termux/files/usr/var/service
+
+=== 7. АКТИВАЦИЯ СЕРВИСА ===
+SERVICE_STATUS=run: /data/data/com.termux/files/usr/var/service/a18-system-bot: (pid 29294) 22s; run: log: (pid 29295) 22s
+CORE_PROCESS_COUNT=2
+29294 29261 flock /data/data/com.termux/files/usr/bin/flock -n /data/data/com.termux/files/home/AntiVavilon/runtime/a18-system-bot.lock /data/data/com.termux/files/home/AntiVavilon/.venv-core/bin/python /data/data/com.termux/files/home/AntiVavilon/telegram_core.py
+29301 29294 /data/data/com.termux/files/home/AntiVavilon/.venv-core/bin/python /data/data/com.termux/files/home/AntiVavilon/.venv-core/bin/python /data/data/com.termux/files/home/AntiVavilon/telegram_core.py
+
+STOP: сервис не вышел в стабильное состояние
+
+Аварийное отключение сервиса...

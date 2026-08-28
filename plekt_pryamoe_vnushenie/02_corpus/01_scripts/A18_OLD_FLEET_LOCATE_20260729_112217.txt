@@ -1,0 +1,262 @@
+========================================
+ A18 — OLD FLEET LOCATE
+========================================
+
+=== 1. КАНДИДАТЫ В RECOVERY ===
+
+ROOT: /data/data/com.termux/files/home/A18_RECOVERY_STAGE
+
+ROOT: /data/data/com.termux/files/home/A18_RECOVERY_QUARANTINE
+
+RECOVERY_MATCHES=0
+
+=== 2. НАЙДЕННЫЕ RUN-ФАЙЛЫ ===
+
+RUN_FILES=0
+
+=== 3. A18_RUNTIME_FINAL_RELEASE.SH ===
+  168:     log
+  169:     log "=== ПРЕДВАРИТЕЛЬНЫЙ ЗАПУСК СЛУЖБ ==="
+  170: 
+  171:     for name in \
+  172:         a18-system-bot \
+  173:         mustang-a18-bot \
+  174:         a18-web-leads \
+  175:         a18-surzhik-bot \
+  176:         a18-transcribe-bot \
+  177:         teremok-digital-bot \
+  178:         twobit-radio-bot
+  179:     do
+  180:         sv -w 10 up "$SERVICE_ROOT/$name" >/dev/null 2>&1 || failed=1
+  181:     done
+  182: 
+  183:     sv -w 10 down "$SERVICE_ROOT/aimudarib-bot" >/dev/null 2>&1 || true
+  184:     sleep 3
+  185: 
+  186:     log
+  187:     log "=== УДАЛЕНИЕ ЛИШНИХ ПРОЦЕССОВ ==="
+  188: 
+  189:     deduplicate_service "a18-system-bot"      "telegram_core.py"      || failed=1
+  190:     deduplicate_service "mustang-a18-bot"     "mustang_bot.py"        || failed=1
+  191:     deduplicate_service "a18-web-leads"       "a18_web_server.py"     || failed=1
+  192:     deduplicate_service "a18-surzhik-bot"     "a18_sales_bot.py"      || failed=1
+  193:     deduplicate_service "a18-transcribe-bot"  "a18_transcribe_bot.py" || failed=1
+  194:     deduplicate_service "teremok-digital-bot" "bot_control.py"        || failed=1
+  195:     deduplicate_service "twobit-radio-bot"    "twobit_radio_bot.py"   || failed=1
+  196: 
+  197:     log
+  198:     log "=== СОСТОЯНИЕ СЛУЖБ ==="
+  199: 
+  200:     for name in \
+  201:         a18-system-bot \
+  202:         mustang-a18-bot \
+  203:         a18-web-leads \
+  204:         a18-surzhik-bot \
+  205:         a18-transcribe-bot \
+  206:         teremok-digital-bot \
+  207:         twobit-radio-bot
+  208:     do
+  209:         check_service_run "$name" || failed=1
+  210:     done
+  211: 
+  212:     check_service_down "aimudarib-bot" || {
+  213:         log "🔴 AlMudarib должен оставаться FROZEN/DOWN."
+  214:         failed=1
+  215:     }
+  216: 
+  217:     log
+  218:     log "=== HTTP WEB LEADS ==="
+  219: 
+  220:     python3 - <<'PY' || failed=1
+  221: import urllib.request
+  222: 
+  223: url = "http://127.0.0.1:5000/"
+...
+  312: 
+  313: mkdir -p "$release"
+  314: 
+  315: for name in \
+  316:     a18-system-bot \
+  317:     mustang-a18-bot \
+  318:     a18-web-leads \
+  319:     a18-surzhik-bot \
+  320:     a18-transcribe-bot \
+  321:     teremok-digital-bot \
+  322:     twobit-radio-bot \
+  323:     aimudarib-bot
+  324: do
+  325:     [ -e "$SERVICE_ROOT/$name" ] && cp -a "$SERVICE_ROOT/$name" "$release/"
+  326: done
+  327: 
+  328: for file in \
+  329:     a18_web_server.py \
+  330:     telegram_core.py \
+  331:     mustang_bot.py \
+  332:     a18_sales_bot.py \
+  333:     a18_transcribe_bot.py \
+  334:     bot_control.py \
+...
+  347: Gate: PASS
+  348: Report: $report
+  349: 
+  350: Runtime:
+  351: - a18-system-bot: RUN
+  352: - mustang-a18-bot: RUN
+  353: - a18-web-leads: RUN
+  354: - a18-surzhik-bot: RUN
+  355: - a18-transcribe-bot: RUN
+  356: - teremok-digital-bot: RUN
+  357: - twobit-radio-bot: RUN
+  358: - aimudarib-bot: FROZEN/DOWN
+  359: 
+  360: Guarantees:
+  361: - One managed process per active service
+  362: - Web Leads HTTP 200
+  363: - A18 OS verify PASS
+  364: TXT
+  365: 
+  366: echo
+  367: echo "=================================================="
+  368: echo "🟢 A18 OS RUNTIME ЗАКРЕПЛЁН КАК СТАБИЛЬНЫЙ РЕЛИЗ"
+  369: echo "Бэкап: $release"
+
+=== 4. РЕЕСТРЫ И АУДИТЫ ===
+
+--- /data/data/com.termux/files/home/storage/downloads/A18_Bot_Park_Audit_latest.json ---
+7:     "a18-radio-engine": {
+8:       "path": "/data/data/com.termux/files/usr/var/service/a18-radio-engine",
+9:       "status": "run: /data/data/com.termux/files/usr/var/service/a18-radio-engine: (pid 28855) 480s; run: log: (pid 4201) 242s",
+12:     "a18-surzhik-bot": {
+13:       "path": "/data/data/com.termux/files/usr/var/service/a18-surzhik-bot",
+14:       "status": "run: /data/data/com.termux/files/usr/var/service/a18-surzhik-bot: (pid 28852) 480s; run: log: (pid 4193) 242s",
+17:     "a18-system-bot": {
+18:       "path": "/data/data/com.termux/files/usr/var/service/a18-system-bot",
+19:       "status": "run: /data/data/com.termux/files/usr/var/service/a18-system-bot: (pid 2658) 317s; run: log: (pid 2646) 317s",
+22:     "a18-transcribe-bot": {
+23:       "path": "/data/data/com.termux/files/usr/var/service/a18-transcribe-bot",
+24:       "status": "run: /data/data/com.termux/files/usr/var/service/a18-transcribe-bot: (pid 4070) 256s; run: log: (pid 3062) 314s",
+27:     "a18-web-leads": {
+28:       "path": "/data/data/com.termux/files/usr/var/service/a18-web-leads",
+29:       "status": "run: /data/data/com.termux/files/usr/var/service/a18-web-leads: (pid 4190) 242s; run: log: (pid 2674) 316s",
+32:     "aimudarib-bot": {
+33:       "path": "/data/data/com.termux/files/usr/var/service/aimudarib-bot",
+34:       "status": "run: /data/data/com.termux/files/usr/var/service/aimudarib-bot: (pid 28861) 480s; run: log: (pid 28860) 480s",
+37:     "crond": {
+38:       "path": "/data/data/com.termux/files/usr/var/service/crond",
+39:       "status": "down: /data/data/com.termux/files/usr/var/service/crond: 0s, normally up, want up; run: log: (pid 6101) 0s",
+42:     "mustang-a18-bot": {
+43:       "path": "/data/data/com.termux/files/usr/var/service/mustang-a18-bot",
+44:       "status": "run: /data/data/com.termux/files/usr/var/service/mustang-a18-bot: (pid 4038) 260s; run: log: (pid 3068) 314s",
+62:     "teremok-digital-bot": {
+63:       "path": "/data/data/com.termux/files/usr/var/service/teremok-digital-bot",
+64:       "status": "run: /data/data/com.termux/files/usr/var/service/teremok-digital-bot: (pid 30044) 418s; run: log: (pid 4195) 242s",
+67:     "twobit-radio-bot": {
+68:       "path": "/data/data/com.termux/files/usr/var/service/twobit-radio-bot",
+69:       "status": "run: /data/data/com.termux/files/usr/var/service/twobit-radio-bot: (pid 4094) 252s; run: log: (pid 4198) 242s",
+76:       "cmd": "/data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/a18-system-bot"
+84:       "cmd": "svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/crond"
+88:       "cmd": "/data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/a18-web-leads"
+92:       "cmd": "runsv /data/data/com.termux/files/usr/bin/runsv twobit-radio-bot"
+96:       "cmd": "runsv /data/data/com.termux/files/usr/bin/runsv a18-transcribe-bot"
+100:       "cmd": "runsv /data/data/com.termux/files/usr/bin/runsv mustang-a18-bot"
+104:       "cmd": "/data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/a18-transcribe-bot"
+108:       "cmd": "/data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/mustang-a18-bot"
+128:       "cmd": "/data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/a18-surzhik-bot"
+132:       "cmd": "/data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/teremok-digital-bot"
+136:       "cmd": "/data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/twobit-radio-bot"
+140:       "cmd": "svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/home/teremok/logs/a18-radio-engine"
+160:       "cmd": "runsv /data/data/com.termux/files/usr/bin/runsv crond"
+180:       "cmd": "runsv /data/data/com.termux/files/usr/bin/runsv a18-system-bot"
+184:       "cmd": "runsv /data/data/com.termux/files/usr/bin/runsv a18-web-leads"
+188:       "cmd": "runsv /data/data/com.termux/files/usr/bin/runsv aimudarib-bot"
+192:       "cmd": "runsv /data/data/com.termux/files/usr/bin/runsv a18-surzhik-bot"
+196:       "cmd": "runsv /data/data/com.termux/files/usr/bin/runsv teremok-digital-bot"
+200:       "cmd": "runsv /data/data/com.termux/files/usr/bin/runsv a18-radio-engine"
+208:       "cmd": "/data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/aimudarib-bot"
+325:         "a18-web-leads"
+328:         "a18-web-leads: run: /data/data/com.termux/files/usr/var/service/a18-web-leads: (pid 4190) 242s; run: log: (pid 2674) 316s"
+331:         "PID 2674: /data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/a18-web-leads",
+332:         "PID 28842: runsv /data/data/com.termux/files/usr/bin/runsv a18-web-leads"
+374:         "a18-surzhik-bot"
+377:         "a18-surzhik-bot: run: /data/data/com.termux/files/usr/var/service/a18-surzhik-bot: (pid 28852) 480s; run: log: (pid 4193) 242s"
+380:         "PID 4193: /data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/a18-surzhik-bot",
+381:         "PID 28844: runsv /data/data/com.termux/files/usr/bin/runsv a18-surzhik-bot",
+403:         "teremok-digital-bot"
+406:         "teremok-digital-bot: run: /data/data/com.termux/files/usr/var/service/teremok-digital-bot: (pid 30044) 418s; run: log: (pid 4195) 242s"
+409:         "PID 4195: /data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/teremok-digital-bot",
+410:         "PID 4201: svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/home/teremok/logs/a18-radio-engine",
+411:         "PID 28845: runsv /data/data/com.termux/files/usr/bin/runsv teremok-digital-bot"
+432:         "twobit-radio-bot",
+433:         "a18-radio-engine"
+436:         "twobit-radio-bot: run: /data/data/com.termux/files/usr/var/service/twobit-radio-bot: (pid 4094) 252s; run: log: (pid 4198) 242s",
+437:         "a18-radio-engine: run: /data/data/com.termux/files/usr/var/service/a18-radio-engine: (pid 28855) 480s; run: log: (pid 4201) 242s"
+440:         "PID 3054: runsv /data/data/com.termux/files/usr/bin/runsv twobit-radio-bot",
+442:         "PID 4198: /data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/twobit-radio-bot",
+443:         "PID 4201: svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/home/teremok/logs/a18-radio-engine",
+444:         "PID 28846: runsv /data/data/com.termux/files/usr/bin/runsv a18-radio-engine"
+474:         "/data/data/com.termux/files/usr/var/service/a18-transcribe-bot/run",
+482:         "a18-transcribe-bot"
+485:         "a18-transcribe-bot: run: /data/data/com.termux/files/usr/var/service/a18-transcribe-bot: (pid 4070) 256s; run: log: (pid 3062) 314s"
+488:         "PID 3056: runsv /data/data/com.termux/files/usr/bin/runsv a18-transcribe-bot",
+489:         "PID 3062: /data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/a18-transcribe-bot",
+566:         "mustang-a18-bot"
+569:         "mustang-a18-bot: run: /data/data/com.termux/files/usr/var/service/mustang-a18-bot: (pid 4038) 260s; run: log: (pid 3068) 314s"
+572:         "PID 3058: runsv /data/data/com.termux/files/usr/bin/runsv mustang-a18-bot",
+573:         "PID 3068: /data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/mustang-a18-bot",
+590:         "teremok-digital-bot"
+593:         "teremok-digital-bot: run: /data/data/com.termux/files/usr/var/service/teremok-digital-bot: (pid 30044) 418s; run: log: (pid 4195) 242s"
+596:         "PID 4195: /data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/teremok-digital-bot",
+597:         "PID 4201: svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/home/teremok/logs/a18-radio-engine",
+598:         "PID 28845: runsv /data/data/com.termux/files/usr/bin/runsv teremok-digital-bot"
+653:         "a18-web-leads"
+656:         "a18-web-leads: run: /data/data/com.termux/files/usr/var/service/a18-web-leads: (pid 4190) 242s; run: log: (pid 2674) 316s"
+659:         "PID 2674: /data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/a18-web-leads",
+660:         "PID 28842: runsv /data/data/com.termux/files/usr/bin/runsv a18-web-leads"
+681:         "aimudarib-bot"
+684:         "aimudarib-bot: run: /data/data/com.termux/files/usr/var/service/aimudarib-bot: (pid 28861) 480s; run: log: (pid 28860) 480s"
+687:         "PID 28843: runsv /data/data/com.termux/files/usr/bin/runsv aimudarib-bot",
+688:         "PID 28860: /data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/aimudarib-bot",
+836:         "a18-system-bot"
+839:         "a18-system-bot: run: /data/data/com.termux/files/usr/var/service/a18-system-bot: (pid 2658) 317s; run: log: (pid 2646) 317s"
+842:         "PID 2646: /data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/a18-system-bot",
+843:         "PID 28841: runsv /data/data/com.termux/files/usr/bin/runsv a18-system-bot"
+968:         "a18-system-bot"
+971:         "a18-system-bot: run: /data/data/com.termux/files/usr/var/service/a18-system-bot: (pid 2658) 317s; run: log: (pid 2646) 317s"
+974:         "PID 2646: /data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/a18-system-bot",
+976:         "PID 28841: runsv /data/data/com.termux/files/usr/bin/runsv a18-system-bot"
+
+--- /data/data/com.termux/files/home/storage/downloads/A18_Bot_Park_Audit_latest.md ---
+26: | 5 | A18 Smart Lead | `@A18SmartLeadBot` | **RUNNING** | `/data/data/com.termux/files/home/AntiVavilon/bot_registry.py`<br>`/data/data/com.termux/files/home/AntiVavilon/audit/a18_inventory_readonly.py`<br>`/data/data/com.termux/files/home/AntiVavilon/audit/A18_BotFather_inventory_2026-07-20.md` | `a18-web-leads` | да |
+28: | 7 | Surzhik_Deep_Bot | `@A18_SurzhikDeep_Bot` | **RUNNING** | `/data/data/com.termux/files/home/AntiVavilon/audit/a18_inventory_readonly.py`<br>`/data/data/com.termux/files/home/AntiVavilon/A18_Knowledge_Schema_v1_0/knowledge/generated/bot_audit/LATEST.json`<br>`/data/data/com.termux/files/home/AntiVavilon/A18_Knowledge_Schema_v1_0/knowledge/generated/bot_audit/A18_BOT_TECHNICAL_AUDIT_20260724_085909.json` | `a18-surzhik-bot` | да |
+29: | 8 | Smart_Depo_KZ_bot | `@Teremok_Digital_Bot` | **RUNNING** | `/data/data/com.termux/files/home/AntiVavilon/audit/a18_inventory_readonly.py`<br>`/data/data/com.termux/files/home/AntiVavilon/audit/A18_BotFather_inventory_2026-07-20.md`<br>`/data/data/com.termux/files/home/AntiVavilon/reports/bot_park_audit_20260724_180404.txt` | `teremok-digital-bot` | да |
+30: | 9 | RadioTestbot | `@TwoBitRadiobot` | **RUNNING** | `/data/data/com.termux/files/home/AntiVavilon/audit/a18_inventory_readonly.py`<br>`/data/data/com.termux/files/home/AntiVavilon/reports/bot_park_audit_20260724_180404.txt`<br>`/data/data/com.termux/files/home/AntiVavilon/audit/A18_BotFather_inventory_2026-07-20.md` | `twobit-radio-bot`<br>`a18-radio-engine` | да |
+32: | 11 | a18_transcribe_bot | `@a18_transcribe_bot` | **RUNNING** | `/data/data/com.termux/files/home/AntiVavilon/bot_registry.py`<br>`/data/data/com.termux/files/home/AntiVavilon/A18_HEALTH_CHECK.sh`<br>`/data/data/com.termux/files/usr/var/service/a18-transcribe-bot/run` | `a18-transcribe-bot` | да |
+36: | 15 | MustangA18_bot | `@MustangA18_bot` | **RUNNING** | `/data/data/com.termux/files/home/AntiVavilon/audit/a18_inventory_readonly.py`<br>`/data/data/com.termux/files/home/AntiVavilon/bot_registry.py`<br>`/data/data/com.termux/files/home/AntiVavilon/reports/bot_park_audit_20260724_180404.txt` | `mustang-a18-bot` | да |
+37: | 16 | teremok_ops_bot | `@teremok_ops_bot` | **RUNNING** | `/data/data/com.termux/files/home/AntiVavilon/bot_registry.py`<br>`/data/data/com.termux/files/home/AntiVavilon/audit/a18_inventory_readonly.py`<br>`/data/data/com.termux/files/home/AntiVavilon/audit/A18_BotFather_inventory_2026-07-20.md` | `teremok-digital-bot` | да |
+40: | 19 | MENA Lead Gen | `@MENA_LeadGen_bot` | **RUNNING** | `/data/data/com.termux/files/home/AntiVavilon/bot_registry.py`<br>`/data/data/com.termux/files/home/AntiVavilon/audit/a18_inventory_readonly.py`<br>`/data/data/com.termux/files/home/AntiVavilon/audit/A18_BotFather_inventory_2026-07-20.md` | `a18-web-leads` | да |
+41: | 20 | AlMudarib_A18_bot | `@AlMudarib_A18_bot` | **RUNNING** | `/data/data/com.termux/files/home/AntiVavilon/bot_registry.py`<br>`/data/data/com.termux/files/home/AntiVavilon/audit/a18_inventory_readonly.py`<br>`/data/data/com.termux/files/home/AntiVavilon/reports/bot_park_audit_20260724_180404.txt` | `aimudarib-bot` | да |
+49: | 28 | Genesis_Hunter_Bot | `@GH_System_v1_bot` | **RUNNING** | `/data/data/com.termux/files/home/AntiVavilon/audit/a18_inventory_readonly.py`<br>`/data/data/com.termux/files/home/AntiVavilon/audit/A18_BotFather_inventory_2026-07-20.md`<br>`/data/data/com.termux/files/home/AntiVavilon/bot_registry.py` | `a18-system-bot` | да |
+56: | 35 | @A18_SYSTEMS_bot | `@A18_SYSTEMS_bot` | **RUNNING** | `/data/data/com.termux/files/home/AntiVavilon/audit/a18_inventory_readonly.py`<br>`/data/data/com.termux/files/home/AntiVavilon/bot_registry.py`<br>`/data/data/com.termux/files/home/AntiVavilon/reports/bot_park_audit_20260724_180404.txt` | `a18-system-bot` | да |
+
+--- /data/data/com.termux/files/home/storage/downloads/A18_MUSIC_PREVIEWS/A18_Bot_Registry_Toolkit_2026-07-25/A18_Bot_Registry_2026-07-25.json ---
+209:         "a18-surzhik-bot",
+218:         "a18-surzhik-bot"
+244:         "teremok-digital-bot",
+253:         "teremok-digital-bot"
+279:         "twobit-radio-bot",
+288:         "twobit-radio-bot",
+289:         "a18-radio-engine"
+344:         "a18-transcribe-bot",
+349:         "a18-transcribe-bot"
+461:         "mustang-a18-bot",
+468:         "mustang-a18-bot"
+598:         "aimudarib-bot",
+605:         "aimudarib-bot"
+1034:         "a18-system-bot",
+1041:         "a18-system-bot"
+
+=== 5. ВЕРДИКТ ===
+OLD_SERVICE_RUNFILES_FOUND=NO
+NEXT_STEP=RECONSTRUCT_FROM_RELEASE_SCRIPT_AND_REGISTRY
+AUTOMATIC_START=FORBIDDEN
+CURRENT_A18_SYSTEM_BOT=DO_NOT_TOUCH

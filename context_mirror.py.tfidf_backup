@@ -1,0 +1,112 @@
+import os
+import json
+import uuid
+import logging
+from datetime import datetime
+from typing import List, Optional, Dict, Any
+from dataclasses import dataclass, asdict
+from agent_rest import ContextMirrorAgent
+
+# Настраиваем логгер для контекстного модуля
+logger = logging.getLogger("context_agent")
+logger.setLevel(logging.INFO)
+if not logger.handlers:
+    handler = logging.FileHandler("storage/context_agent.log", encoding="utf-8")
+    formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+    handler.setFormatter(formatter)
+    logger.addHandler(handler)
+
+@dataclass
+class EventRecord:
+    id: str
+    timestamp: str
+    event_description: str
+    interpretation: str
+    emotional_shift: str
+    behavioral_shift: str
+    bodily_response: str
+    time_to_notice: int = 0
+    tags: List[str] = None
+
+    def __post_init__(self):
+        if self.tags is None:
+            self.tags = []
+
+class ContextStore:
+    def __init__(self, storage_path: str = "my_context_mirror.json"):
+        self.storage_path = storage_path
+        self.events = []
+        self.index_dirty = False  # ленивый индекс
+        self._load()
+
+    def add_event(self, event: Dict[str, Any]):
+        self.events.append(event)
+        self.index_dirty = True   # после добавления индекс становится грязным
+        self._save()
+
+    def _save(self):
+        data = {
+            "version": "2.0",
+            "events": self.events
+        }
+        with open(self.storage_path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+
+    def _load(self):
+        if os.path.exists(self.storage_path):
+            try:
+                with open(self.storage_path, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    # Если версии нет, считаем events из корня
+                    if isinstance(data, dict) and "events" in data:
+                        self.events = data.get("events", [])
+                    else:
+                        self.events = data  # старый формат без обёртки
+                logger.info(f"Загружено {len(self.events)} событий из {self.storage_path}")
+            except Exception as e:
+                logger.error(f"Ошибка загрузки: {e}")
+                self.events = []
+        else:
+            self.events = []
+
+    # Ленивое перестроение индекса (пока заглушка, позже – TF‑IDF)
+    def rebuild_index(self):
+        if self.index_dirty:
+            # здесь будет пересчёт векторов
+            logger.info("Индекс перестроен")
+            self.index_dirty = False
+
+    def find_similar_events(self, query: str, top_k: int = 5) -> List[Dict]:
+        self.rebuild_index()  # перестраиваем, если грязный
+        # пока возвращаем первые top_k (заглушка)
+        return self.events[:top_k]
+
+class RetrospectiveSession:
+    def __init__(self, store: ContextStore, agent: ContextMirrorAgent):
+        self.store = store
+        self.agent = agent
+
+    def run(self, user_stream: str) -> Dict[str, Any]:
+        analysis = self.agent.analyze_stream(user_stream)
+        saved_events = []
+        now = datetime.now().isoformat()
+
+        for ed in analysis.get("events_detected", []):
+            event_data = {
+                "id": str(uuid.uuid4()),
+                "timestamp": now,
+                "event_description": ed.get("event_description", ""),
+                "interpretation": ed.get("interpretation", ""),
+                "emotional_shift": ed.get("emotional_shift", ""),
+                "behavioral_shift": ed.get("behavioral_shift", ""),
+                "bodily_response": ed.get("bodily_response", ""),
+                "tags": ed.get("tags", [])
+            }
+            self.store.add_event(event_data)
+            saved_events.append(event_data)
+
+        report = self.agent.generate_report(saved_events)
+        return {
+            "questions": analysis.get("questions_for_reflection", []),
+            "report": report
+        }

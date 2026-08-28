@@ -1,0 +1,124 @@
+============================================
+ A18 PHASE 8 — CORE PREPARATION
+============================================
+Wed Jul 29 05:20:46 +05 2026
+
+=== 1. ПРОВЕРКА ПРОЦЕССОВ ===
+PASS: Telegram Core, runit и sshd не запущены
+
+=== 2. КАРАНТИН УСТАРЕВШИХ PID И LOCK ===
+QUARANTINED=orchestrator.pid
+QUARANTINED=bot.pid
+QUARANTINED=storage/a18_lead_notifier.lock
+QUARANTINED=run/a18_sales_bot.pid
+QUARANTINED=run/sales_bot.pid
+QUARANTINED=run/user_bot.pid
+STALE_RUNTIME_FILES=6
+QUARANTINE=/data/data/com.termux/files/home/A18_RECOVERY_QUARANTINE/stale_runtime_20260729_052046
+
+=== 3. СОЗДАНИЕ ВИРТУАЛЬНОГО ОКРУЖЕНИЯ ===
+PASS: создано /data/data/com.termux/files/home/AntiVavilon/.venv-core
+
+Python окружения:
+Python 3.13.13
+
+Pip окружения:
+pip 26.0.1 from /data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/pip (python 3.13)
+
+=== 4. УСТАНОВКА ТОЛЬКО ЗАВИСИМОСТЕЙ ЯДРА ===
+Collecting requests
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting pyTelegramBotAPI
+  Downloading pytelegrambotapi-4.36.0-py3-none-any.whl.metadata (48 kB)
+Collecting urllib3
+  Downloading urllib3-2.7.0-py3-none-any.whl.metadata (6.9 kB)
+Collecting charset_normalizer<4,>=2 (from requests)
+  Downloading charset_normalizer-3.4.9-py3-none-any.whl.metadata (41 kB)
+Collecting idna<4,>=2.5 (from requests)
+  Downloading idna-3.18-py3-none-any.whl.metadata (6.1 kB)
+Collecting certifi>=2023.5.7 (from requests)
+  Downloading certifi-2026.7.22-py3-none-any.whl.metadata (2.5 kB)
+Collecting aiohttp (from pyTelegramBotAPI)
+  Downloading aiohttp-3.14.3-cp313-cp313-android_21_arm64_v8a.whl.metadata (8.3 kB)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp->pyTelegramBotAPI)
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp->pyTelegramBotAPI)
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting attrs>=17.3.0 (from aiohttp->pyTelegramBotAPI)
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp->pyTelegramBotAPI)
+  Downloading frozenlist-1.8.0-py3-none-any.whl.metadata (20 kB)
+Collecting multidict<7.0,>=4.5 (from aiohttp->pyTelegramBotAPI)
+  Downloading multidict-6.7.1-py3-none-any.whl.metadata (5.3 kB)
+Collecting propcache>=0.2.0 (from aiohttp->pyTelegramBotAPI)
+  Downloading propcache-0.5.2-py3-none-any.whl.metadata (16 kB)
+Collecting yarl<2.0,>=1.17.0 (from aiohttp->pyTelegramBotAPI)
+  Downloading yarl-1.24.5-py3-none-any.whl.metadata (103 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading urllib3-2.7.0-py3-none-any.whl (131 kB)
+Downloading charset_normalizer-3.4.9-py3-none-any.whl (64 kB)
+Downloading idna-3.18-py3-none-any.whl (65 kB)
+Downloading pytelegrambotapi-4.36.0-py3-none-any.whl (334 kB)
+Downloading certifi-2026.7.22-py3-none-any.whl (136 kB)
+Downloading aiohttp-3.14.3-cp313-cp313-android_21_arm64_v8a.whl (506 kB)
+Downloading multidict-6.7.1-py3-none-any.whl (12 kB)
+Downloading yarl-1.24.5-py3-none-any.whl (58 kB)
+Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading frozenlist-1.8.0-py3-none-any.whl (13 kB)
+Downloading propcache-0.5.2-py3-none-any.whl (14 kB)
+Installing collected packages: urllib3, propcache, multidict, idna, frozenlist, charset_normalizer, certifi, attrs, aiohappyeyeballs, yarl, requests, aiosignal, aiohttp, pyTelegramBotAPI
+
+Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.3 aiosignal-1.4.0 attrs-26.1.0 certifi-2026.7.22 charset_normalizer-3.4.9 frozenlist-1.8.0 idna-3.18 multidict-6.7.1 propcache-0.5.2 pyTelegramBotAPI-4.36.0 requests-2.34.2 urllib3-2.7.0 yarl-1.24.5
+
+=== 5. ПРОВЕРКА ЗАВИСИМОСТЕЙ ===
+No broken requirements found.
+REQUESTS_IMPORT=/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/requests/__init__.py
+TELEBOT_IMPORT=/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/__init__.py
+URLLIB3_IMPORT=/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/urllib3/__init__.py
+PACKAGE=requests; VERSION=2.34.2
+PACKAGE=pyTelegramBotAPI; VERSION=4.36.0
+PACKAGE=urllib3; VERSION=2.7.0
+CORE_DEPENDENCIES=PASS
+
+=== 6. КОМПИЛЯЦИЯ РАБОЧЕЙ ЦЕПОЧКИ ===
+COMPILE_PASS=telegram_core.py
+COMPILE_PASS=a18_model_gateway.py
+COMPILE_PASS=ai_bot_bridge.py
+COMPILE_PASS=fuel_bot_bridge.py
+COMPILE_PASS=fuel_write_bridge.py
+COMPILE_PASS=kazneft_demo_bridge.py
+
+=== 7. ТОЧНЫЙ ШАБЛОН ОКРУЖЕНИЯ ===
+ENV_EXAMPLE=/data/data/com.termux/files/home/AntiVavilon/.env.dispatcher.example
+ENV_DISPATCHER=MISSING
+ENV_CLOUDFLARE=MISSING_OPTIONAL
+
+=== 8. ССЫЛКИ НА БАЗЫ В РАБОЧЕЙ ЦЕПОЧКЕ ===
+
+--- telegram_core.py ---
+26:DB_PATH = '/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db'
+
+--- fuel_bot_bridge.py ---
+7:DB_PATH = BASE_DIR / "data" / "mustang_depot.db"
+
+--- kazneft_demo_bridge.py ---
+7:DEMO_DB = BASE_DIR / "data" / "kazneft_demo.db"
+
+=== 9. СОЗДАНИЕ БЕЗОПАСНОГО RUNNER ===
+SAFE_RUNNER=/data/data/com.termux/files/home/AntiVavilon/run_telegram_core_safe.sh
+RUNNER_CREATED=YES
+RUNNER_EXECUTED=NO
+
+=== 10. ФИНАЛЬНАЯ ПРОВЕРКА БАЗЫ ===
+ok
+TABLE_COUNT=13
+
+============================================
+ PHASE8=PASS
+ Бот не запускался.
+ Runit не устанавливался.
+ Настоящий .env.dispatcher не создавался.
+ REPORT=/data/data/com.termux/files/home/storage/downloads/A18_PHASE8_CORE_PREPARE_20260729_052046.txt
+============================================

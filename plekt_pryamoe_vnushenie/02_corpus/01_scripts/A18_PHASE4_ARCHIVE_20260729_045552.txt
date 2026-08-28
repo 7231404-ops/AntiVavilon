@@ -1,0 +1,156 @@
+============================================
+ A18 PHASE 4 — OLD TERMUX RECOVERY
+============================================
+Wed Jul 29 04:55:52 +05 2026
+
+=== 1. КОНТРОЛЬ ИСХОДНЫХ ДАННЫХ ===
+-rw-rw----. 1 u0_a207 media_rw 45M Jun 17 01:55 /data/data/com.termux/files/home/storage/downloads/termux-backup.tar.gz
+PASS: архив читается
+
+=== 2. ИЗОЛЯЦИЯ CONTROL_GATE ===
+PASS: старый control_gate изолирован
+QUARANTINE=/data/data/com.termux/files/home/A18_RECOVERY_QUARANTINE/control_gate.sh.disabled_20260729_045552
+Значение секрета не выводилось.
+
+=== 3. АНАЛИЗ И ВЫБОРОЧНОЕ ИЗВЛЕЧЕНИЕ ===
+ARCHIVE_ENTRIES=4079
+TOP_LEVEL_GROUPS:
+  usr: 4059
+  home: 20
+
+Первые 80 объектов архива:
+dir            0 home
+dir            0 home/.config
+dir            0 home/.config/termux
+file        3470 home/.config/termux/termux.properties
+dir            0 home/storage
+link           0 home/storage/shared
+link           0 home/storage/documents
+link           0 home/storage/downloads
+link           0 home/storage/dcim
+link           0 home/storage/pictures
+link           0 home/storage/music
+link           0 home/storage/movies
+link           0 home/storage/podcasts
+link           0 home/storage/audiobooks
+link           0 home/storage/external-0
+link           0 home/storage/media-0
+file    10615638 home/ngrok-v3-stable-linux-arm64.tgz
+file         169 home/.wget-hsts
+dir            0 home/bin
+file    30015650 home/bin/ngrok
+dir            0 usr
+dir            0 usr/bin
+file       89736 usr/bin/hwclock
+file       18872 usr/bin/funzip
+file       29448 usr/bin/readprofile
+file       80568 usr/bin/unshare
+file      273696 usr/bin/find
+file         483 usr/bin/dalvikvm
+file        2990 usr/bin/zipgrep
+file        8576 usr/bin/setpgid
+file        9176 usr/bin/mkfs
+file       59264 usr/bin/uclampset
+file         135 usr/bin/fgrep
+file      100600 usr/bin/apt-cache
+file        1338 usr/bin/termux-open
+file       26936 usr/bin/ionice
+file       16464 usr/bin/lesskey
+file       29344 usr/bin/col
+file       77784 usr/bin/apt-mark
+file      110552 usr/bin/dpkg-split
+file        1955 usr/bin/dpkg-buildtree
+file       15200 usr/bin/ipmaddr
+file       53656 usr/bin/arp
+file       52112 usr/bin/choom
+file       24912 usr/bin/colrm
+file         135 usr/bin/egrep
+file       30416 usr/bin/fallocate
+file       43472 usr/bin/rtcwake
+file         119 usr/bin/ping6
+file       73304 usr/bin/dpkg-trigger
+file        1825 usr/bin/termux-reset
+file      269472 usr/bin/dpkg
+file        7088 usr/bin/cmd
+file       29544 usr/bin/namei
+file        4631 usr/bin/libgcrypt-config
+file       46104 usr/bin/dos2unix
+file      116096 usr/bin/zramctl
+file         119 usr/bin/red
+file        1051 usr/bin/su
+file       53880 usr/bin/scriptlive
+file         117 usr/bin/top
+file        8024 usr/bin/uptime
+file      145648 usr/bin/telnet
+file       29032 usr/bin/blkpr
+file       45504 usr/bin/apt-config
+file       23416 usr/bin/pwait
+file       46296 usr/bin/unix2dos
+file       66728 usr/bin/unzipsfx
+file       38800 usr/bin/setterm
+file       66824 usr/bin/apt-get
+file       50744 usr/bin/hardlink
+file      147160 usr/bin/sed
+file       16784 usr/bin/tload
+file       34376 usr/bin/bits
+file      139856 usr/bin/dpkg-query
+file         469 usr/bin/termux-reload-settings
+file       29704 usr/bin/gpg-error
+file       47368 usr/bin/xxhsum
+file       14000 usr/bin/netcap
+file      126816 usr/bin/netstat
+
+SELECTED_FILES=20
+SELECTED_BYTES=240583
+SKIPPED_LARGE=0
+STAGE=/data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552
+
+INVENTORY=/data/data/com.termux/files/home/storage/downloads/A18_OLD_TERMUX_SELECTED_20260729_045552.txt
+SAFE_SCAN=/data/data/com.termux/files/home/storage/downloads/A18_OLD_SECRET_SCAN_20260729_045552.txt
+FILES_WITH_SECRET_INDICATORS=1
+
+Файлы с признаками секретов — без значений:
+usr/etc/tls/openssl.cnf: words=9; telegram_like=0; google_like=0
+
+Извлечённые определения сервисов:
+SERVICE_FILE_COUNT=0
+
+История и оболочка:
+SHELL_FILE_COUNT=0
+
+=== 4. КРАТКИЙ СПИСОК ИЗВЛЕЧЁННЫХ ФАЙЛОВ ===
+        61  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/nanorc
+       100  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/alternatives/README
+       101  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/termux-login.sh
+       182  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/apt/sources.list.d/termux.sources
+       250  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/motd
+       359  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/profile.d/init-termux-properties.sh
+       489  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/inputrc
+       592  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/profile
+       757  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/profile.d/gawk.sh
+       800  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/share/man/man3/CURLOPT_SOCKS5_GSSAPI_SERVICE.3.gz
+       806  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/share/man/man3/CURLOPT_PROXY_SERVICE_NAME.3.gz
+       833  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/share/man/man3/CURLOPT_SERVICE_NAME.3.gz
+      1107  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/profile.d/gawk.csh
+      1204  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/bash.bashrc
+      3470  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/home/.config/termux/termux.properties
+      3470  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/share/examples/termux/termux.properties
+      4945  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/wgetrc
+     12411  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/tls/openssl.cnf
+     19184  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/var/lib/dpkg/status
+    189462  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/tls/cert.pem
+
+=== 5. ПОИСК КОНФИГУРАЦИЙ СЕРВИСОВ ===
+
+=== 6. ФИНАЛ ===
+Старый архив полностью поверх системы не разворачивался.
+Текущий AntiVavilon не заменялся.
+Значения ключей и токенов не выводились.
+Пакеты не устанавливались.
+Сервисы не запускались.
+
+STAGE=/data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552
+REPORT=/data/data/com.termux/files/home/storage/downloads/A18_PHASE4_ARCHIVE_20260729_045552.txt
+INVENTORY=/data/data/com.termux/files/home/storage/downloads/A18_OLD_TERMUX_SELECTED_20260729_045552.txt
+SAFE_SCAN=/data/data/com.termux/files/home/storage/downloads/A18_OLD_SECRET_SCAN_20260729_045552.txt
+============================================

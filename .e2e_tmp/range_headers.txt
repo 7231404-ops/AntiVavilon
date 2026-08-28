@@ -1,0 +1,8 @@
+HTTP/1.0 206 Partial Content
+Server: BaseHTTP/0.6 Python/3.13.13
+Date: Sat, 22 Aug 2026 02:17:47 GMT
+Content-Type: audio/mpeg
+Content-Length: 1024
+Accept-Ranges: bytes
+Content-Range: bytes 0-1023/833245
+

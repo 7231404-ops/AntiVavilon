@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1280 720"
+     width="1280"
+     height="720">
+
+<rect width="1280" height="720" fill="#ffffff"/>
+
+<defs>
+  <pattern id="grid"
+           width="40"
+           height="40"
+           patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40"
+          fill="none"
+          stroke="#f1f5f9"
+          stroke-width="1.5"/>
+  </pattern>
+</defs>
+
+<rect width="1280"
+      height="720"
+      fill="url(#grid)"/>
+
+<rect x="100"
+      y="180"
+      width="8"
+      height="360"
+      fill="#0f172a"
+      rx="4"/>
+
+<g transform="translate(140,0)">
+
+<text x="0"
+      y="240"
+      font-family="sans-serif"
+      font-weight="900"
+      font-size="64"
+      fill="#0f172a">
+A18 OS
+</text>
+
+<text x="0"
+      y="320"
+      font-family="sans-serif"
+      font-weight="800"
+      font-size="42"
+      fill="#1e293b">
+Собери свою операционную систему
+</text>
+
+<text x="0"
+      y="375"
+      font-family="sans-serif"
+      font-weight="800"
+      font-size="42"
+      fill="#059669">
+за 1 день
+</text>
+
+<text x="0"
+      y="450"
+      font-family="sans-serif"
+      font-weight="500"
+      font-size="22"
+      fill="#64748b">
+Практический мануал по сборке автономного B2B-контура
+</text>
+
+<text x="0"
+      y="485"
+      font-family="sans-serif"
+      font-weight="500"
+      font-size="22"
+      fill="#64748b">
+в Termux: боты, вочеры, CRM и нейро-радио.
+</text>
+
+</g>
+
+<g transform="translate(140,530)">
+
+<rect x="0"
+      y="0"
+      width="110"
+      height="36"
+      rx="18"
+      fill="#f1f5f9"/>
+
+<text x="55"
+      y="23"
+      font-family="sans-serif"
+      font-weight="700"
+      font-size="14"
+      fill="#475569"
+      text-anchor="middle">
+TERMUX
+</text>
+
+<rect x="125"
+      y="0"
+      width="110"
+      height="36"
+      rx="18"
+      fill="#f1f5f9"/>
+
+<text x="180"
+      y="23"
+      font-family="sans-serif"
+      font-weight="700"
+      font-size="14"
+      fill="#475569"
+      text-anchor="middle">
+PYTHON
+</text>
+
+<rect x="250"
+      y="0"
+      width="110"
+      height="36"
+      rx="18"
+      fill="#f1f5f9"/>
+
+<text x="305"
+      y="23"
+      font-family="sans-serif"
+      font-weight="700"
+      font-size="14"
+      fill="#475569"
+      text-anchor="middle">
+A18 CORE
+</text>
+
+</g>
+</svg>

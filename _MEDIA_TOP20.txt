@@ -1,0 +1,20 @@
+0.073 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/Private/VID-20260519-WA0007.mp4
+0.064 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/Private/VID-20260615-WA0003.mp4
+0.056 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents/NCALayerInstall_x64.exe
+0.042 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/Private/VID-20260527-WA0010.mp4
+0.039 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/Private/VID-20260520-WA0004.mp4
+0.034 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/Private/VID-20260604-WA0008.mp4
+0.034 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/Sent/VID-20260131-WA0000.mp4
+0.032 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/Private/VID-20260527-WA0009.mp4
+0.027 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents/Sent/Плеер iptvsharp_app-3_10-arm7.apk
+0.027 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents/Sent/Плеер.apk
+0.026 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents/Sent/Плеер IPTV Pro 9.9.1.apk
+0.025 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/Private/VID-20260518-WA0014.mp4
+0.025 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents/Sent/DOC-20230125-WA0013.
+0.024 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/Private/VID-20260418-WA0005.mp4
+0.024 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/Private/VID-20260418-WA0006.mp4
+0.024 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/Private/VID-20260531-WA0007.mp4
+0.023 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/Private/VID-20260611-WA0001.mp4
+0.022 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/Private/VID-20260731-WA0000.mp4
+0.022 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents/Договор НГПС и АСС на 11 месяцев.pdf
+0.022 GB	/data/data/com.termux/files/home/storage/shared/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/Sent/VID-20230315-WA0028.mp4

@@ -1,0 +1,35 @@
+A18 CORE RELEASE BASELINE v1.0
+
+Protocol:
+A18 CORE — Decision & Evidence Protocol v1.0
+
+Canonical chain:
+CLAIM
+-> EVIDENCE
+-> DECISION
+-> ACTION
+-> RESULT
+-> VERIFICATION
+-> INDEPENDENT REPRODUCTION
+-> CONFIRMED
+
+Release Gate:
+PASS
+
+Final Status:
+CONFIRMED
+
+Core test:
+12 passed
+
+Canonical Release Gate test:
+18 passed
+
+Release fingerprint:
+5053f119909e32ade09e34485a2ab387345ad33289e471ebad1e19615fff5925
+
+Release report SHA-256:
+9c00e7a41507d7363c5e93a91765d8348210b4d856a46ca0fc697edce25bf05b
+
+Baseline:
+FROZEN

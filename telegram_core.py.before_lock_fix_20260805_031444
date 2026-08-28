@@ -1,0 +1,637 @@
+import telebot
+from telebot import types
+import sqlite3
+import os
+from dotenv import load_dotenv
+load_dotenv(".env.dispatcher")
+import threading
+import shutil
+import time
+import urllib.request
+import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util import Retry
+from datetime import datetime
+from fuel_bot_bridge import gsm_status_text, fuel_history_text, fuel_risk_text
+from kazneft_demo_bridge import kazneft_demo_text
+from fuel_write_bridge import register_fuel_write_handlers
+from ai_bot_bridge import (
+    AI_BUTTON,
+    AI_COMMAND,
+    register_ai_draft_handlers,
+)
+
+# Боевые константы ядра A18
+TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+if not TOKEN:
+    raise RuntimeError("TELEGRAM_BOT_TOKEN не настроен")
+DB_PATH = '/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db'
+START_TIME = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+
+# Сетевой стабилизатор против Connection Reset (104)
+session = requests.Session()
+retry_strategy = Retry(
+    total=5,
+    backoff_factor=1,
+    status_forcelist=[429, 500, 502, 503, 504],
+    raise_on_status=False
+)
+adapter = HTTPAdapter(max_retries=retry_strategy)
+session.mount("https://", adapter)
+session.mount("http://", adapter)
+telebot.apihelper.CUSTOM_SESSION = session
+
+
+bot = telebot.TeleBot(TOKEN)
+
+_operator_raw = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+if not _operator_raw.lstrip("-").isdigit():
+    raise RuntimeError("TELEGRAM_CHAT_ID не настроен или некорректен")
+
+OPERATOR_CHAT_ID = int(_operator_raw)
+
+def is_authorized_operator(message):
+    if message.chat.id == OPERATOR_CHAT_ID:
+        return True
+
+    print(
+        f"[SECURITY] Отказ в доступе: "
+        f"chat_id={message.chat.id}"
+    )
+
+    try:
+        bot.send_message(
+            message.chat.id,
+            "⛔ Доступ к контуру A18 запрещён."
+        )
+    except Exception as exc:
+        print(f"[SECURITY] Ошибка отправки отказа: {exc}")
+
+    return False
+
+_seen_message_ids = set()
+_seen_message_lock = threading.Lock()
+
+def is_duplicate_message(message):
+    key = (message.chat.id, message.message_id)
+
+    with _seen_message_lock:
+        if key in _seen_message_ids:
+            print(f"[DEDUP] Повтор сообщения отброшен: {key}")
+            return True
+
+        if len(_seen_message_ids) >= 2000:
+            _seen_message_ids.clear()
+
+        _seen_message_ids.add(key)
+        return False
+
+def get_main_keyboard():
+    markup = types.ReplyKeyboardMarkup(
+        resize_keyboard=True
+    )
+
+    markup.row(
+        types.KeyboardButton(
+            "💰 Сегодня: 3 действия"
+        )
+    )
+    markup.row(
+        types.KeyboardButton("📊 Статус A18"),
+        types.KeyboardButton("🎯 Цели в Матрице"),
+    )
+    markup.row(
+        types.KeyboardButton("🔍 Глубокая Диагностика"),
+        types.KeyboardButton("🔄 Бэкап Матрицы"),
+    )
+    markup.row(
+        types.KeyboardButton("⛽ Остатки ГСМ"),
+        types.KeyboardButton("⚠️ Риски ГСМ"),
+    )
+    markup.row(
+        types.KeyboardButton("📋 История ГСМ")
+    )
+    markup.row(
+        types.KeyboardButton("➕ Приход ГСМ"),
+        types.KeyboardButton("➖ Выдача ГСМ"),
+    )
+    markup.row(
+        types.KeyboardButton("🔁 Перемещение ГСМ")
+    )
+    markup.row(
+        types.KeyboardButton("🧪 Kazneft Demo")
+    )
+    markup.row(
+        types.KeyboardButton(AI_BUTTON)
+    )
+    markup.row(
+        types.KeyboardButton("🌐 Запуск Сайта")
+    )
+
+    return markup
+
+
+def init_db():
+    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS enterprises (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            type TEXT,
+            city TEXT,
+            status TEXT,
+            notes TEXT
+        )
+    """)
+    conn.commit()
+    conn.close()
+
+init_db()
+
+register_fuel_write_handlers(
+    bot=bot,
+    db_path=DB_PATH,
+    is_authorized_operator=is_authorized_operator,
+    is_duplicate_message=is_duplicate_message,
+)
+
+register_ai_draft_handlers(
+    bot=bot,
+    is_authorized_operator=is_authorized_operator,
+    is_duplicate_message=is_duplicate_message,
+)
+
+@bot.message_handler(commands=['start'])
+def send_welcome(message):
+    if is_duplicate_message(message):
+        return
+
+    if not is_authorized_operator(message):
+        return
+
+    welcome_text = (
+        "⚙️ *A18.SYSTEMS ANDON DISPATCHER* | v3.5 DIAGNOSTICS\n\n"
+        "Интерфейс перестроен. Добавлены модули глубокого аудита и мерча.\n"
+        "Запустите '🔍 Глубокая Диагностика' для честной проверки контура."
+    )
+    bot.send_message(message.chat.id, welcome_text, parse_mode='Markdown', reply_markup=get_main_keyboard())
+
+@bot.message_handler(content_types=['text'])
+def handle_all_text(message):
+    if is_duplicate_message(message):
+        return
+
+    if not is_authorized_operator(message):
+        return
+
+    text = message.text
+
+    normalized_text = text.strip()
+
+    # Запись ГСМ обслуживается отдельным модулем.
+    fuel_write_buttons = {
+        "➕ Приход ГСМ",
+        "➖ Выдача ГСМ",
+        "🔁 Перемещение ГСМ",
+    }
+    fuel_write_commands = (
+        "/fuel_receipt",
+        "/fuel_issue",
+        "/fuel_transfer",
+    )
+
+    if (
+        normalized_text.rstrip(" ;") in fuel_write_buttons
+        or normalized_text.startswith(fuel_write_commands)
+    ):
+        return
+    
+    if (
+        normalized_text == AI_BUTTON
+        or normalized_text == AI_COMMAND
+        or normalized_text.startswith(AI_COMMAND + " ")
+    ):
+        return
+
+    if text in ["💰 Сегодня: 3 действия", "/today"]:
+        try:
+            with sqlite3.connect(DB_PATH) as conn:
+                rows = conn.execute(
+                    """
+                    SELECT
+                        client,
+                        product,
+                        stage,
+                        potential,
+                        next_step
+                    FROM pipeline
+                    ORDER BY
+                        CASE
+                            WHEN CAST(potential AS REAL) > 0
+                            THEN 0
+                            ELSE 1
+                        END,
+                        CAST(potential AS REAL) DESC,
+                        id
+                    LIMIT 3
+                    """
+                ).fetchall()
+
+                total_potential = conn.execute(
+                    """
+                    SELECT COALESCE(
+                        SUM(CAST(potential AS REAL)),
+                        0
+                    )
+                    FROM pipeline
+                    """
+                ).fetchone()[0]
+
+            if not rows:
+                bot.send_message(
+                    message.chat.id,
+                    "💰 Воронка пуста. Действия не сформированы.",
+                )
+                return
+
+            total_text = (
+                f"{float(total_potential):,.0f}"
+                .replace(",", " ")
+            )
+
+            report = (
+                "💰 СЕГОДНЯ: 3 ДЕЙСТВИЯ ДЛЯ ВЫРУЧКИ\n"
+                "──────────────────────────────\n"
+                f"Активная воронка: {total_text} ₸\n"
+            )
+
+            stage_names = {
+                "pilot": "Пилот",
+                "proposal": "Предложение",
+                "lead": "Первичный контакт",
+                "idea": "Идея",
+            }
+
+            for number, row in enumerate(rows, 1):
+                client, product, stage, potential, next_step = row
+                amount = (
+                    f"{float(potential or 0):,.0f}"
+                    .replace(",", " ")
+                )
+                stage_text = stage_names.get(
+                    str(stage).lower(),
+                    stage,
+                )
+
+                report += (
+                    f"\n{number}. {client}\n"
+                    f"Продукт: {product}\n"
+                    f"Этап: {stage_text}\n"
+                    f"Потенциал: {amount} ₸\n"
+                    f"Действие: {next_step or 'Не задано'}\n"
+                )
+
+            report += (
+                "\n🎯 РЕШЕНИЕ ДНЯ\n"
+                f"Начать с: {rows[0][0]}\n"
+                f"Первое действие: "
+                f"{rows[0][4] or 'назначить следующий шаг'}"
+            )
+
+            bot.send_message(
+                message.chat.id,
+                report,
+            )
+
+        except Exception as exc:
+            bot.send_message(
+                message.chat.id,
+                f"❌ Ошибка формирования плана: {exc}",
+            )
+
+    elif text in ["🔍 Глубокая Диагностика", "/diagnostics"]:
+        diag_msg = bot.send_message(message.chat.id, "⏳ *Инициирован полный опрос исполнительных модулей...*", parse_mode='Markdown')
+        
+        status_db = "FAIL 🔴"
+        status_site = "OFFLINE 🔴"
+        status_radio = "DEGRADED 🟡 (Лог пуст)"
+        status_gumroad = "НЕ ПРОВЕРЕН ⚪"
+        status_academy = "НЕ ПРОВЕРЕНА ⚪"
+        
+        errors_logged = [
+            "Gumroad API: автоматическая проверка не настроена",
+            "Академия: внешняя проверка не настроена",
+        ]
+        rows_cnt = 0
+        
+        try:
+            conn = sqlite3.connect(DB_PATH)
+            cursor = conn.cursor()
+            cursor.execute("PRAGMA integrity_check;")
+            db_check = cursor.fetchone()[0]
+            if db_check == "ok":
+                status_db = "INTEGRITY OK 🟢"
+            else:
+                status_db = f"CORRUPTED 🔴 ({db_check})"
+                errors_logged.append("DB Integrity Fail")
+                
+            cursor.execute("SELECT count(*) FROM enterprises")
+            rows_cnt = cursor.fetchone()[0]
+            conn.close()
+        except Exception as e:
+            status_db = f"ERROR 🔴 ({str(e)})"
+            errors_logged.append(f"DB Access Error: {str(e)}")
+
+        try:
+            req = urllib.request.Request("https://a18-systems-kz.surge.sh", headers={'User-Agent': 'A18-Andon-Bot'})
+            with urllib.request.urlopen(req, timeout=5) as response:
+                if response.status == 200:
+                    status_site = "ONLINE 🟢 (HTTP 200)"
+                else:
+                    status_site = f"DEGRADED 🟡 (HTTP {response.status})"
+                    errors_logged.append(f"Site HTTP Status {response.status}")
+        except Exception as e:
+            status_site = "OFFLINE 🔴 (Timeout/Connection Error)"
+            errors_logged.append(f"Site unreachable: {str(e)}")
+
+        root_dir = os.path.dirname(os.path.abspath(__file__))
+        playlist_path = os.path.join(
+            root_dir,
+            "data",
+            "radio_grid.m3u",
+        )
+
+        if os.path.isfile(playlist_path):
+            playlist_dir = os.path.dirname(playlist_path)
+            tracks = []
+
+            with open(playlist_path, encoding="utf-8") as playlist:
+                for line in playlist:
+                    line = line.strip()
+                    if not line or line.startswith("#"):
+                        continue
+
+                    if not os.path.isabs(line):
+                        line = os.path.join(playlist_dir, line)
+
+                    tracks.append(line)
+
+            ready_tracks = sum(
+                1
+                for track in tracks
+                if os.path.isfile(track)
+                and os.path.getsize(track) > 0
+            )
+
+            if tracks and ready_tracks == len(tracks):
+                status_radio = (
+                    f"ONLINE 🟢 "
+                    f"({ready_tracks}/{len(tracks)} треков)"
+                )
+            else:
+                status_radio = (
+                    f"DEGRADED 🟡 "
+                    f"({ready_tracks}/{len(tracks)} треков)"
+                )
+                errors_logged.append(
+                    f"Радио: доступно "
+                    f"{ready_tracks}/{len(tracks)} треков"
+                )
+        else:
+            status_radio = "OFFLINE 🔴 (M3U отсутствует)"
+            errors_logged.append(
+                "Радио: файл M3U отсутствует"
+            )
+
+        if len(errors_logged) == 0 and rows_cnt > 0:
+            final_status = "🟢 OPERATIONAL [ONLINE]"
+        elif len(errors_logged) > 0 and rows_cnt > 0:
+            final_status = "🟡 ATTENTION [DEGRADED]"
+        else:
+            final_status = "🔴 CRITICAL [OFFLINE]"
+
+        report_text = (
+            f"📊 *ИТОГОВЫЙ СИСТЕМНЫЙ РАПОРТ А18*\n"
+            f"----------------------------------------\n"
+            f"🤖 *Глобальный статус:* **{final_status}**\n\n"
+            f"🗄 *СУБД Mustang:* {status_db}\n"
+            f"🗺 *Записей в Матрице:* {rows_cnt} стратегических узлов\n"
+            f"🌐 *Фасад (HTTP):* {status_site}\n"
+            f"📻 *Радио эфир:* {status_radio}\n"
+            f"🛒 *Шлюз Gumroad:* {status_gumroad}\n"
+            f"🎓 *Академия знаний:* {status_academy}\n\n"
+            f"⏱ *Запуск ядра:* `{START_TIME}`\n"
+            f"⏱ *Текущий аудит:* `{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}`\n"
+            f"🔑 *Оператор Chat ID:* `{message.chat.id}`\n"
+        )
+        if errors_logged:
+            report_text += f"\n⚠️ *Зафиксированные сбои:* \n" + "\n".join([f"- {err}" for err in errors_logged])
+
+        bot.edit_message_text(report_text, message.chat.id, diag_msg.message_id, parse_mode='Markdown')
+
+    elif text in ["👕 Мерч / Склад А18", "/merch"]:
+        merch_text = (
+            "👕 *СКЛАД МЕРЧА И ЭКИПИРОВКИ А18*\n"
+            "----------------------------------------\n"
+            "🔐 *Логистика:* Шлюз активен.\n"
+            "📦 *Доступные лоты:* Инженерные худи v3.4, тактические патчи 'Anti-Vavilon'.\n"
+            "📈 *Статус API:* автоматическая проверка пока не настроена."
+        )
+        bot.send_message(message.chat.id, merch_text, parse_mode='Markdown')
+
+    elif text in ["🎯 Цели в Матрице", "/targets"]:
+        try:
+            conn = sqlite3.connect(DB_PATH)
+            cursor = conn.cursor()
+            cursor.execute("SELECT name, type, city, status FROM enterprises ORDER BY city, name")
+            rows = cursor.fetchall()
+            conn.close()
+
+            if not rows:
+                bot.send_message(message.chat.id, "🎯 *Матрица пуста. Реальные записи в БД отсутствуют.*", parse_mode='Markdown')
+                return
+
+            response = f"🗺 *РЕАЛЬНАЯ МАТРИЦА ЦЕЛЕЙ ({len(rows)} объектов в БД):*\n\n"
+            for idx, row in enumerate(rows, 1):
+                response += f"{idx}. 🏢 *{row[0]}*\n 📍 Город: {row[2]} | Сектор: {row[1]} | 🚦 {row[3]}\n"
+                response += "—" * 12 + "\n"
+            bot.send_message(message.chat.id, response, parse_mode='Markdown')
+        except Exception as e:
+            bot.send_message(message.chat.id, f"❌ Ошибка СУБД: {e}")
+
+    elif text == "🚀 МАСШТАБИРОВАТЬ МАТРИЦУ":
+        bot.send_message(
+            message.chat.id,
+            "⚠️ *Защищённая операция.*\n\n"
+            "Матрица не изменена. Для резервного копирования "
+            "и безопасного обновления отправьте:\n"
+            "`/confirm_scale_7`",
+            parse_mode="Markdown",
+        )
+
+    elif text == "/confirm_scale_7":
+        try:
+            root_dir = os.path.dirname(
+                os.path.abspath(__file__)
+            )
+            backup_dir = os.path.join(
+                root_dir,
+                "backups",
+            )
+            os.makedirs(backup_dir, exist_ok=True)
+
+            backup_name = (
+                "mustang_before_scale_"
+                + datetime.now().strftime("%Y%m%d_%H%M%S")
+                + ".db"
+            )
+            backup_path = os.path.join(
+                backup_dir,
+                backup_name,
+            )
+
+            shutil.copy2(DB_PATH, backup_path)
+
+            scale_targets = [
+                ("ТОО СарыаркаАвтоПром", "Машиностроение", "Костанай", "Анализ потенциала", ""),
+                ("ТОО Костанайский Мелькомбинат", "Элеватор", "Костанай", "Холодный контакт", ""),
+                ("АО КТЖ - Грузовые перевозки (ЦУП)", "Транспортная логистика", "Астана", "Выход на ЛПР", ""),
+                ("Kazakhstan Paramount Engineering", "Оборонная промышленность", "Астана", "Анализ потенциала", ""),
+                ("ТОО Корпорация Сайман", "Приборостроение", "Алматы", "Холодный контакт", ""),
+                ("СЭЗ Хоргос (Сухой порт)", "Международная логистика", "Панфилов", "В разработке", ""),
+                ("АО Мангистаумунайгаз (РМЗ)", "Нефтегаз", "Актау", "Холодный контакт", ""),
+            ]
+
+            added = 0
+            updated = 0
+
+            with sqlite3.connect(DB_PATH) as conn:
+                cursor = conn.cursor()
+
+                for name, sector, city, status, notes in scale_targets:
+                    row = cursor.execute(
+                        """
+                        SELECT id
+                        FROM enterprises
+                        WHERE name = ?
+                        """,
+                        (name,),
+                    ).fetchone()
+
+                    if row:
+                        cursor.execute(
+                            """
+                            UPDATE enterprises
+                            SET type = ?,
+                                city = ?,
+                                status = ?,
+                                notes = ?
+                            WHERE id = ?
+                            """,
+                            (
+                                sector,
+                                city,
+                                status,
+                                notes,
+                                row[0],
+                            ),
+                        )
+                        updated += 1
+                    else:
+                        cursor.execute(
+                            """
+                            INSERT INTO enterprises
+                            (name, type, city, status, notes)
+                            VALUES (?, ?, ?, ?, ?)
+                            """,
+                            (
+                                name,
+                                sector,
+                                city,
+                                status,
+                                notes,
+                            ),
+                        )
+                        added += 1
+
+            bot.send_message(
+                message.chat.id,
+                "✅ *Безопасное масштабирование завершено.*\n"
+                f"Добавлено: `{added}`\n"
+                f"Обновлено: `{updated}`\n"
+                f"Бэкап: `{backup_name}`",
+                parse_mode="Markdown",
+            )
+
+        except Exception as exc:
+            bot.send_message(
+                message.chat.id,
+                f"❌ Ошибка безопасного масштабирования: {exc}",
+            )
+
+    elif text in ["🧪 Kazneft Demo", "/fuel_demo"]:
+        bot.send_message(
+            message.chat.id,
+            kazneft_demo_text(),
+        )
+
+    elif text in ["⛽ Остатки ГСМ", "/gsm"]:
+        bot.send_message(
+            message.chat.id,
+            gsm_status_text(),
+        )
+
+    elif text in ["⚠️ Риски ГСМ", "/fuel_risk"]:
+        bot.send_message(
+            message.chat.id,
+            fuel_risk_text(),
+        )
+
+    elif text in ["📋 История ГСМ", "/fuel_history"]:
+        bot.send_message(
+            message.chat.id,
+            fuel_history_text(limit=10),
+        )
+
+    elif text in ["📊 Статус A18", "📊 Аудит Статуса (0+0=1)", "/status"]:
+        try:
+            conn = sqlite3.connect(DB_PATH)
+            cursor = conn.cursor()
+            cursor.execute("SELECT count(*) FROM enterprises")
+            rows_cnt = cursor.fetchone()[0]
+            conn.close()
+            bot.send_message(message.chat.id, f"🟢 *Mustang v3.5:* Ядро активно. Реальных целей в БД: {rows_cnt}.", parse_mode='Markdown')
+        except Exception as e:
+            bot.send_message(message.chat.id, f"❌ Ошибка: {e}")
+            
+    elif text in ["🛒 Статус Gumroad (API)", "/tools"]:
+        bot.send_message(message.chat.id, "⚪ *GUMROAD ШЛЮЗ:* API-проверка пока не настроена.", parse_mode='Markdown')
+    elif text in ["🌐 Запуск Сайта", "/run_website"]:
+        bot.send_message(message.chat.id, "🌐 *ФАСАД:* [a18-systems-kz.surge.sh](https://a18-systems-kz.surge.sh)", parse_mode='Markdown')
+    elif text in ["📻 Радио контур", "/run_radio"]:
+        bot.send_message(message.chat.id, "📻 *РАДИО КОНТУР:* Несущая частота стабильна.", parse_mode='Markdown')
+    elif text in ["🎓 Академия А18", "/run_academy"]:
+        bot.send_message(message.chat.id, "⚪ *АКАДЕМИЯ:* внешняя доступность пока не проверяется.", parse_mode='Markdown')
+    elif text in ["🔄 Бэкап Матрицы", "/report"]:
+        if os.path.exists(DB_PATH):
+            with open(DB_PATH, 'rb') as f:
+                bot.send_document(message.chat.id, f, caption="✅ Текущий слепок СУБД.")
+        else:
+            bot.send_message(message.chat.id, "❌ Файл не найден.")
+    elif text in ["📖 Справка / Help", "/help"]:
+        bot.send_message(message.chat.id, "📖 Панель Andon v3.5 [DIAGNOSTICS MODE].", parse_mode='Markdown')
+    else:
+        bot.send_message(message.chat.id, "⚠️ Нарушение логики контура. Используйте панель.")
+
+print("==================================================")
+print("    A18 MONOLITH v3.5 | DIAGNOSTICS & PERIMETER    ")
+print("==================================================")
+
+while True:
+    try:
+        bot.polling(non_stop=True, skip_pending=True, timeout=60, long_polling_timeout=60)
+    except Exception as e:
+        print(f"[!] Сетевой сбой: {e}")
+        time.sleep(5)

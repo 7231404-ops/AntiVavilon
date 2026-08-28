@@ -1,0 +1,4 @@
+https://auth.docker.io/token?service=registry.docker.io&scope=repository:$DOCKER_HUB_USERNAME/gpt-sovits:pull,push,delete
+https://hub.docker.com/r/xxxxrt666/gpt-sovits
+https://hub.docker.com/r/xxxxrt666/gpt-sovits)에서
+https://registry-1.docker.io/v2/$DOCKER_HUB_USERNAME/gpt-sovits/manifests/$DEL_TAG

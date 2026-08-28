@@ -1,0 +1,8 @@
+2026-08-28_00:52:26.05357 INFO:     Started server process [15671]
+2026-08-28_00:52:26.05374 INFO:     Waiting for application startup.
+2026-08-28_00:52:26.05374 INFO:     Application startup complete.
+2026-08-28_00:52:26.05374 INFO:     Uvicorn running on http://127.0.0.1:9000 (Press CTRL+C to quit)
+2026-08-28_00:52:35.06407 INFO:     Started server process [17738]
+2026-08-28_00:52:35.06433 INFO:     Waiting for application startup.
+2026-08-28_00:52:35.06434 INFO:     Application startup complete.
+2026-08-28_00:52:35.06434 INFO:     Uvicorn running on http://127.0.0.1:9000 (Press CTRL+C to quit)

@@ -1,0 +1,188 @@
+========================================
+ A18 — PHASE 12 RUNIT FORENSIC
+========================================
+Wed Jul 29 11:17:20 +05 2026
+
+=== АКТИВНЫЙ КОНТУР ===
+-rw------- 2026-04-25 17:10:10.0000000000 /data/data/com.termux/files/usr/var/service/ssh-agent/down -> 
+-rw------- 2026-04-25 17:10:10.0000000000 /data/data/com.termux/files/usr/var/service/sshd/down -> 
+-rwx------ 2026-04-25 17:10:10.0000000000 /data/data/com.termux/files/usr/var/service/ssh-agent/run -> 
+-rwx------ 2026-04-25 17:10:10.0000000000 /data/data/com.termux/files/usr/var/service/sshd/run -> 
+-rwx------ 2026-07-29 06:20:26.5423162710 /data/data/com.termux/files/usr/var/service/a18-system-bot/run -> 
+drwx------ 2026-07-29 06:10:05.3983162340 /data/data/com.termux/files/usr/var/service/ssh-agent -> 
+drwx------ 2026-07-29 06:10:05.3983162340 /data/data/com.termux/files/usr/var/service/ssh-agent/log -> 
+drwx------ 2026-07-29 06:10:05.4063162340 /data/data/com.termux/files/usr/var/service/sshd -> 
+drwx------ 2026-07-29 06:10:05.4063162340 /data/data/com.termux/files/usr/var/service/sshd/log -> 
+drwx------ 2026-07-29 06:20:26.6943162710 /data/data/com.termux/files/usr/var/service/a18-system-bot/log -> 
+drwx------ 2026-07-29 06:20:26.8383162710 /data/data/com.termux/files/usr/var/service/a18-system-bot -> 
+drwx------ 2026-07-29 06:48:56.6240000030 /data/data/com.termux/files/usr/var/service/ssh-agent/supervise -> 
+drwx------ 2026-07-29 06:48:56.6240000030 /data/data/com.termux/files/usr/var/service/sshd/supervise -> 
+drwx------ 2026-07-29 06:48:56.6280000030 /data/data/com.termux/files/usr/var/service/a18-system-bot/supervise -> 
+
+=== СОДЕРЖИМОЕ BACKUP PHASE 12 ===
+-rw------- 0 2026-07-29 06:11:41.8983162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/supervise/lock -> 
+-rw------- 0 2026-07-29 06:11:41.8983162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/supervise/lock -> 
+-rw------- 0 2026-07-29 06:12:05.4743162410 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/supervise/pid -> 
+-rw------- 0 2026-07-29 06:20:21.5703162710 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/down -> 
+-rw------- 20 2026-07-29 06:11:42.9063162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/supervise/status -> 
+-rw------- 20 2026-07-29 06:20:21.5823162710 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/supervise/status -> 
+-rw------- 4 2026-07-29 06:11:42.9063162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/supervise/stat -> 
+-rw------- 5 2026-07-29 06:20:21.5823162710 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/supervise/stat -> 
+-rw------- 6 2026-07-29 06:11:42.9063162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/supervise/pid -> 
+-rwx------ 271 2026-07-29 06:11:42.0143162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/run -> 
+-rwx------ 325 2026-07-29 06:11:41.9023162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/run -> 
+drwx------ 3452 2026-07-29 06:11:42.0423162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log -> 
+drwx------ 3452 2026-07-29 06:11:42.9063162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/supervise -> 
+drwx------ 3452 2026-07-29 06:12:05.4503162410 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before -> 
+drwx------ 3452 2026-07-29 06:20:21.5823162710 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/supervise -> 
+prw------- 0 2026-07-29 06:11:41.8983162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/supervise/control -> 
+prw------- 0 2026-07-29 06:11:41.8983162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/supervise/ok -> 
+prw------- 0 2026-07-29 06:11:41.8983162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/supervise/ok -> 
+prw------- 0 2026-07-29 06:20:21.5823162710 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/supervise/control -> 
+
+=== BACKUP: RUN ===
+#!/data/data/com.termux/files/usr/bin/bash
+
+set -Eeuo pipefail
+umask 077
+
+export HOME="/data/data/com.termux/files/home"
+export PREFIX="/data/data/com.termux/files/usr"
+export PYTHONUNBUFFERED=1
+
+cd "/data/data/com.termux/files/home/AntiVavilon"
+
+exec "/data/data/com.termux/files/home/AntiVavilon/run_telegram_core_safe.sh"
+
+=== ACTIVE: RUN ===
+#!/data/data/com.termux/files/usr/bin/bash
+
+set -Eeuo pipefail
+umask 077
+
+export HOME="/data/data/com.termux/files/home"
+export PREFIX="/data/data/com.termux/files/usr"
+export PYTHONUNBUFFERED=1
+
+cd "/data/data/com.termux/files/home/AntiVavilon"
+
+exec "/data/data/com.termux/files/home/AntiVavilon/run_telegram_core_safe.sh"
+
+=== BACKUP: LOG/RUN ===
+#!/data/data/com.termux/files/usr/bin/sh
+
+set -eu
+umask 077
+
+mkdir -p "/data/data/com.termux/files/home/AntiVavilon/logs/runit/a18-system-bot"
+
+exec "/data/data/com.termux/files/usr/bin/svlogd" -tt "/data/data/com.termux/files/home/AntiVavilon/logs/runit/a18-system-bot"
+
+=== ACTIVE: LOG/RUN ===
+#!/data/data/com.termux/files/usr/bin/sh
+
+set -eu
+umask 077
+
+mkdir -p "/data/data/com.termux/files/home/AntiVavilon/logs/runit/a18-system-bot"
+
+exec "/data/data/com.termux/files/usr/bin/svlogd" -tt "/data/data/com.termux/files/home/AntiVavilon/logs/runit/a18-system-bot"
+
+=== SHA256 ===
+6ce01e740741f09f77094550434dcf9ea49f718f6e6b3c1e3b29ea8650d3d3c6  /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/run
+6ce01e740741f09f77094550434dcf9ea49f718f6e6b3c1e3b29ea8650d3d3c6  /data/data/com.termux/files/usr/var/service/a18-system-bot/log/run
+c8fabf4e7b7be6f90e36abb92e26fef41f37b6a80eb6472abf975909f152d8d4  /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/run
+c8fabf4e7b7be6f90e36abb92e26fef41f37b6a80eb6472abf975909f152d8d4  /data/data/com.termux/files/usr/var/service/a18-system-bot/run
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/down
+
+=== НОВЕЙШИЕ BACKUP-КАТАЛОГИ ===
+2026-07-29 06:36:09.0463163270 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase13_boot_20260729_063608
+2026-07-29 06:20:24.3823162710 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023
+2026-07-29 06:16:08.3143162560 /data/data/com.termux/files/home/AntiVavilon/backups/runner_signal_fix_20260729_061603
+2026-07-29 06:12:05.4503162410 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before
+2026-07-29 06:11:39.7663162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_061139
+
+=== АРХИВЫ, ГДЕ МОГУТ БЫТЬ СЕРВИСЫ ===
+2026-07-29 09:49:42.1480006490 6044 /data/data/com.termux/files/home/AntiVavilon/governance/a18_sam_v4/backups/a18_sam_20260729_094942.tar.gz
+2026-07-29 09:44:41.7800006310 5872 /data/data/com.termux/files/home/AntiVavilon/governance/a18_sam_v4/backups/a18_sam_20260729_094441.tar.gz
+2026-07-29 09:43:40.5720006280 3606 /data/data/com.termux/files/home/AntiVavilon/governance/a18_sam_v4/backups/a18_sam_20260729_094340.tar.gz
+
+=== ПОИСК ОПЕРАЦИЙ С RUNIT ===
+
+--- /data/data/com.termux/files/home/.bash_history ---
+428: sv status /data/data/com.termux/files/usr/var/service/*
+430: find ~/AntiVavilon -type d \( -name a18-system-bot -o -name teremok-digital-bot -o -name twobit-radio-bot -o -name a18-radio-engine -o -name a18-web-leads -o -name a18-transcribe-bot -o -name mustang-a18-bot -o -name pxd-tobol-bot \)
+431: find ~/AntiVavilon/backups -type d \( -name a18-system-bot -o -name teremok-digital-bot -o -name twobit-radio-bot -o -name a18-radio-engine -o -name a18-web-leads -o -name a18-transcribe-bot -o -name mustang-a18-bot -o -name pxd-tobol-bot -o -name service_before \)
+432: find ~/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before -maxdepth 3 -print
+
+--- /data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/pip/_internal/commands/cache.py ---
+190:             os.unlink(filename)
+202:                     file.unlink(missing_ok=True)
+
+--- /data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/pip/_internal/operations/build/build_tracker.py ---
+120:         os.unlink(self._entry_path(key))
+
+--- /data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/pip/_internal/operations/install/wheel.py ---
+358:         # symbol in it will then cause a segfault. Unlinking the file
+362:             os.unlink(self.dest_path)
+
+--- /data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/pip/_internal/operations/prepare.py ---
+220:             os.unlink(download_path)
+
+--- /data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/pip/_internal/req/req_uninstall.py ---
+283:                     os.unlink(new_path)
+
+--- /data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/pip/_internal/utils/filesystem.py ---
+115:             os.unlink(file)
+
+--- /data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/pip/_internal/utils/temp_dir.py ---
+197:             if func in (os.unlink, os.remove, os.rmdir):
+
+--- /data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/pip/_vendor/pkg_resources/__init__.py ---
+83:     from os import mkdir, rename, unlink
+2043:                 '"os.rename" and "os.unlink" are not supported on this platform'
+2075:                         unlink(real_path)
+
+--- /data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/Docker/install_wrapper.sh ---
+27: rm -rf /tmp/* /var/tmp/*
+29: rm -rf "$HOME/conda/pkgs"
+33: rm -rf /root/.conda /root/.cache
+
+--- /data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/Docker/miniforge_install.sh ---
+78: rm -rf "$HOME/conda/pkgs"
+82: rm -rf "$HOME/.conda" "$HOME/.cache"
+
+--- /data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/install.sh ---
+259:     rm -rf pretrained_models.zip
+263:     rm -rf pretrained_models.zip
+272:     rm -rf G2PWModel.zip
+276:     rm -rf G2PWModel.zip
+289:         rm -rf uvr5_weights.zip
+293:         rm -rf uvr5_weights.zip
+360: rm -rf nltk_data.zip
+363: rm -rf nltk_data.zip
+367: rm -rf open_jtalk_dic_utf_8-1.11.tar.gz
+370: rm -rf open_jtalk_dic_utf_8-1.11.tar.gz
+
+--- /data/data/com.termux/files/home/AntiVavilon/core/services.py ---
+8:     "/data/data/com.termux/files/usr/var/service",
+
+--- /data/data/com.termux/files/home/AntiVavilon/logs/boot/A18_BOOT_20260729_064856.log ---
+8: run: /data/data/com.termux/files/usr/var/service/a18-system-bot: (pid 11068) 6s; run: log: (pid 11067) 6s
+
+--- /data/data/com.termux/files/home/AntiVavilon/src/backup_db.py ---
+29:             destination.unlink(missing_ok=True)
+44:         old_backup.unlink()
+
+--- /data/data/com.termux/files/home/AntiVavilon/src/export_xlsx.py ---
+272:         output.unlink(missing_ok=True)
+
+--- /data/data/com.termux/files/home/AntiVavilon/super_orchestrator.py ---
+62:             PID_SALES.unlink()
+
+TOTAL_MATCHING_LINES=37
+
+=== ТЕКУЩИЙ СТАТУС ===
+run: /data/data/com.termux/files/usr/var/service/a18-system-bot: (pid 11068) 16107s; run: log: (pid 11067) 16107s
+down: /data/data/com.termux/files/usr/var/service/ssh-agent: 16107s; run: log: (pid 11066) 16107s
+down: /data/data/com.termux/files/usr/var/service/sshd: 16107s; run: log: (pid 11069) 16107s

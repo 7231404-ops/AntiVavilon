@@ -1,0 +1,22 @@
+A18 OLD TERMUX SELECTED FILES
+
+        3470  home/.config/termux/termux.properties  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/home/.config/termux/termux.properties
+         592  usr/etc/profile  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/profile
+         101  usr/etc/termux-login.sh  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/termux-login.sh
+          61  usr/etc/nanorc  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/nanorc
+         100  usr/etc/alternatives/README  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/alternatives/README
+         250  usr/etc/motd  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/motd
+      189462  usr/etc/tls/cert.pem  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/tls/cert.pem
+       12411  usr/etc/tls/openssl.cnf  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/tls/openssl.cnf
+         359  usr/etc/profile.d/init-termux-properties.sh  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/profile.d/init-termux-properties.sh
+        1107  usr/etc/profile.d/gawk.csh  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/profile.d/gawk.csh
+         757  usr/etc/profile.d/gawk.sh  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/profile.d/gawk.sh
+        1204  usr/etc/bash.bashrc  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/bash.bashrc
+         489  usr/etc/inputrc  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/inputrc
+         182  usr/etc/apt/sources.list.d/termux.sources  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/apt/sources.list.d/termux.sources
+        4945  usr/etc/wgetrc  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/etc/wgetrc
+        3470  usr/share/examples/termux/termux.properties  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/share/examples/termux/termux.properties
+         806  usr/share/man/man3/CURLOPT_PROXY_SERVICE_NAME.3.gz  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/share/man/man3/CURLOPT_PROXY_SERVICE_NAME.3.gz
+         833  usr/share/man/man3/CURLOPT_SERVICE_NAME.3.gz  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/share/man/man3/CURLOPT_SERVICE_NAME.3.gz
+         800  usr/share/man/man3/CURLOPT_SOCKS5_GSSAPI_SERVICE.3.gz  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/share/man/man3/CURLOPT_SOCKS5_GSSAPI_SERVICE.3.gz
+       19184  usr/var/lib/dpkg/status  ->  /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552/usr/var/lib/dpkg/status

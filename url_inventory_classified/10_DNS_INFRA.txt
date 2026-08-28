@@ -1,0 +1,2 @@
+https://cloudflare-dns.com/dns-query?name=$PUBLIC_HOST&type=$qtype
+https://dns.google/resolve?name=$PUBLIC_HOST&type=$QTYPE

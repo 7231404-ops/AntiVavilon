@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a18.local/schemas/evidence.schema.json",
+  "title": "A18 Evidence",
+  "description": "Артефакт, полученный в результате выполнения задачи. Не содержит утверждения о достоверности.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "source",
+    "type",
+    "created_at",
+    "sha256",
+    "object_uri",
+    "workflow_id",
+    "decision_id",
+    "task_id",
+    "agent_id",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+      "description": "UUID v4"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Тип артефакта: file, screenshot, transcript, log, etc."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$",
+      "description": "SHA-256 хеш содержимого артефакта"
+    },
+    "object_uri": {
+      "type": "string",
+      "format": "uri-reference",
+      "description": "URI объекта в Evidence Store (например, minio://bucket/path)"
+    },
+    "workflow_id": {
+      "type": "string",
+      "description": "Идентификатор workflow (Temporal Workflow ID)"
+    },
+    "decision_id": {
+      "type": "string",
+      "description": "Связанное решение"
+    },
+    "task_id": {
+      "type": "string",
+      "description": "Связанная задача"
+    },
+    "agent_id": {
+      "type": "string",
+      "description": "Агент или сервис, создавший артефакт"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["CREATED", "REJECTED"],
+      "description": "Статус Evidence: CREATED (артефакт создан) или REJECTED (артефакт отклонён до верификации)"
+    }
+  }
+}

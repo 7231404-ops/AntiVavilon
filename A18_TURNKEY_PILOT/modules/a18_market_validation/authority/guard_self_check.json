@@ -1,0 +1,10 @@
+{
+  "canonical_writer_guard.py": "6f9daeb68eaad0296624efb8e700bf8d2609f35bbd9c8d90002e03b623becc6b",
+  "release_paths.py": "1a120dbbf6a355a94ab9af09f80b7ac0f20fabb7d813dbec020c2a938ceeb2c2",
+  "guard_watchdog.py": "2594f3b3edb60dd5c7f541c95f1952083555735bb8eec287f6002005193dfeb5",
+  "check_guard_integrity.py": "80c389bc8efe4774d31395e322bc605b8faf3b62dd58eb638a409ff8082c941c",
+  "README.md": "8d65cbab9db24d9bcd18f054a45f171819ab3d607d91915af338ec7cd43ebb37",
+  "contract_writer.py": "93c18966f67a22a9491f34f9bd2806c7250f73c7b77b57ff7b6db86ca120818c",
+  "invoice_writer.py": "366ad0b01f52e777e8138b2ab81ded3d3d293aa06310cf6588eb53576c55b335",
+  "payment_writer.py": "7ef419c0ca35852f685b2be448c10f8b2c0cf5f3bb8e6aa4ce8a89d97e56d754"
+}

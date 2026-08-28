@@ -1,0 +1,12 @@
+http://{args.host}:{args.port
+https://$PUBLIC_HOST
+https://$PUBLIC_HOST/
+https://${PUBLIC_HOST
+https://${SURGE_DOMAIN
+https://colab.research.google.com/assets/colab-badge.svg\
+https://colab.research.google.com/github/RVC-Boss/GPT-SoVITS/blob/main/Colab-Inference.ipynb\
+https://colab.research.google.com/github/RVC-Boss/GPT-SoVITS/blob/main/Colab-WebUI.ipynb\
+https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key
+https://repo.anaconda.com/archive/Anaconda3-2024.10-1-Linux-x86_64.sh\
+https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl={lang}&q={requests.utils.quote(text
+https://wa.me/{phone}?text={encoded_text

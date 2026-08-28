@@ -1,0 +1,46 @@
+{
+  "troupe_name": "A18 Sovereign Science & Folk Troupe",
+  "license": "PUBLIC_DOMAIN_ROYALTY_FREE",
+  "characters": [
+    {
+      "id": "aldar_kose",
+      "name": "Алдар-Көсе",
+      "type": "Folk Trickster",
+      "voice": "kk-KZ-DauletNeural",
+      "catchphrase": "Алдау оңай, бірақ ақылмен үнемдеу керек!",
+      "domain": "Оптимизация, народная экономика, смекалка"
+    },
+    {
+      "id": "ivan_durak",
+      "name": "Иван-Дурак",
+      "type": "Intuitive Genius",
+      "voice": "ru-RU-DmitryNeural",
+      "catchphrase": "Пока умники 47 дней согласовывали, печь сама доехала!",
+      "domain": "Устранение бюрократии, простые алгоритмы, 0+0=1"
+    },
+    {
+      "id": "humpty_dumpty",
+      "name": "Шалтай-Болтай",
+      "type": "Physics Standup",
+      "voice": "ru-RU-SvetlanaNeural",
+      "catchphrase": "Вся королевская конница не склеит то, что не было оцифровано!",
+      "domain": "Гравитация, устойчивость конструкций, сопромат"
+    },
+    {
+      "id": "diesel_molecule",
+      "name": "Молекула ГСМ",
+      "type": "Science / Chemistry",
+      "voice": "ru-RU-SvetlanaNeural",
+      "catchphrase": "В каждой моей связи — чистая энергия движения!",
+      "domain": "Химия горения, КПД дизеля, депо Mustang"
+    },
+    {
+      "id": "steppe_wind",
+      "name": "Степной Ветер",
+      "type": "Nature / Thermodynamics",
+      "voice": "kk-KZ-AigulNeural",
+      "catchphrase": "Я помню караваны Шелкового пути, а теперь обдуваю поезда КТЖ!",
+      "domain": "Аэродинамика, охлаждение рельсов, климат Тургая"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+    "control_slots": {
+        "morning_slot": "09:00:00",
+        "noon_slot": "13:00:00",
+        "evening_slot": "21:00:00"
+    },
+    "algorithms": {
+        "core": "0+0=1",
+        "base_multiplicity": 8,
+        "anti_babylon_filter": true
+    },
+    "nodes_remote_kill_switch": false
+}

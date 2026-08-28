@@ -1,0 +1,19 @@
+{
+  "@S_A_V_A_999": {
+    "company": "сфере складской логистики",
+    "manager": "Салават",
+    "sent_at": "2026-07-15T21:58:35.743774",
+    "status": "success"
+  },
+  "sent": [
+    "S_A_V_A_999"
+  ],
+  "invalid_username": [
+    "username_test_2",
+    "kostanay_oil_depot",
+    "kazneft_opt",
+    "logistic_kst"
+  ],
+  "failed": [],
+  "blocked": []
+}

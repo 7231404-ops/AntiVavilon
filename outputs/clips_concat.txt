@@ -1,0 +1,7 @@
+file '/data/data/com.termux/files/home/AntiVavilon/outputs/clip_0.mp4'
+file '/data/data/com.termux/files/home/AntiVavilon/outputs/clip_1.mp4'
+file '/data/data/com.termux/files/home/AntiVavilon/outputs/clip_2.mp4'
+file '/data/data/com.termux/files/home/AntiVavilon/outputs/clip_3.mp4'
+file '/data/data/com.termux/files/home/AntiVavilon/outputs/clip_4.mp4'
+file '/data/data/com.termux/files/home/AntiVavilon/outputs/clip_5.mp4'
+file '/data/data/com.termux/files/home/AntiVavilon/outputs/clip_6.mp4'

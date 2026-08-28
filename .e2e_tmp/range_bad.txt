@@ -1,0 +1,5 @@
+HTTP/1.0 416 Range Not Satisfiable
+Server: A18-RADIO 
+Date: Sat, 22 Aug 2026 03:16:47 GMT
+Content-Range: bytes */833245
+

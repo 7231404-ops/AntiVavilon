@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анти-Вавилон — Нейро-Радио</title>
+    <style>
+        body { background: #0b0f1a; color: #e0e0e0; font-family: sans-serif; padding: 20px; max-width: 600px; margin: auto; }
+        .player { background: #1a1f2e; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+        .controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 15px 0; }
+        button { background: #2a3b5c; border: none; color: white; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+        button:hover { background: #3a4b6c; }
+        .like-btn { background: #d32f2f; }
+        .like-btn:hover { background: #b71c1c; }
+        .history { background: #1a1f2e; border-radius: 12px; padding: 15px; margin-top: 20px; }
+        .history-item { padding: 8px 0; border-bottom: 1px solid #2a3b5c; }
+        .support { margin-top: 30px; text-align: center; }
+        .support a { background: #fbc02d; color: #1a1f2e; padding: 12px 30px; border-radius: 30px; text-decoration: none; font-weight: bold; }
+        .support a:hover { background: #f9a825; }
+        .status { font-size: 0.9em; color: #aaa; margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🎙️ Анти-Вавилон</h1>
+    <div class="player">
+        <audio id="audioPlayer" controls style="width: 100%;">
+            <source src="current_episode.mp3" type="audio/mpeg">
+            Ваш браузер не поддерживает аудио.
+        </audio>
+        <div class="controls">
+            <button onclick="playEpisode()">▶️ Слушать</button>
+            <button onclick="pauseEpisode()">⏸️ Пауза</button>
+            <button class="like-btn" onclick="likeEpisode()">❤️ Лайк</button>
+            <button onclick="showHistory()">📜 История</button>
+        </div>
+        <div class="status" id="status">Сейчас: выпуск #1</div>
+    </div>
+
+    <div class="history" id="historyContainer" style="display: none;">
+        <h3>📜 История прослушивания</h3>
+        <div id="historyList"></div>
+    </div>
+
+    <div class="support">
+        <a href="https://yoomoney.ru/to/410011234567890" target="_blank" style="background:#fbc02d;color:#1a1f2e;padding:12px 30px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px;">☕ YooKassa</a>
+    <a href="https://t.me/A18_SYSTEMS_bot?start=donate" target="_blank" style="background:#2a3b5c;color:white;padding:12px 30px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px;">💬 Telegram Donate</a>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5001';
+        const EPISODE_ID = 'default';
+
+        async function likeEpisode() {
+            const response = await fetch(`${API_URL}/like`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ episode_id: EPISODE_ID })
+            });
+            const data = await response.json();
+            if (data.status === 'ok') {
+                const likes = await getLikes();
+                document.getElementById('status').innerText = `❤️ Лайков: ${likes}`;
+            }
+        }
+
+        async function getLikes() {
+            const response = await fetch(`${API_URL}/likes?episode_id=${EPISODE_ID}`);
+            const data = await response.json();
+            return data.likes;
+        }
+
+        function playEpisode() {
+            document.getElementById('audioPlayer').play();
+            // Отправляем статистику прослушивания
+            fetch(`${API_URL}/listen`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ episode_id: EPISODE_ID })
+            });
+            document.getElementById('status').innerText = 'Сейчас: выпуск #1 (воспроизведение)';
+        }
+
+        function pauseEpisode() {
+            document.getElementById('audioPlayer').pause();
+            document.getElementById('status').innerText = '⏸️ Пауза';
+        }
+
+        async function showHistory() {
+            const container = document.getElementById('historyContainer');
+            const isHidden = container.style.display === 'none';
+            container.style.display = isHidden ? 'block' : 'none';
+            if (isHidden) {
+                const response = await fetch(`${API_URL}/history?episode_id=${EPISODE_ID}`);
+                const data = await response.json();
+                const list = document.getElementById('historyList');
+                if (data.history.length === 0) {
+                    list.innerHTML = '<div class="history-item">История пуста.</div>';
+                } else {
+                    list.innerHTML = data.history.map(item =>
+                        `<div class="history-item">${new Date(item.timestamp).toLocaleString()} — ${item.user_agent}</div>`
+                    ).join('');
+                }
+            }
+        }
+
+        // Загружаем лайки при старте
+        getLikes().then(likes => {
+            document.getElementById('status').innerText = `❤️ Лайков: ${likes}`;
+        });
+    </script>
+</body>
+</html>
+<script>
+    const audio = document.getElementById('audioPlayer');
+    const source = document.getElementById('mainSource');
+    function switchSource(type) {
+        if (type === 'zeno') {
+            source.src = 'https://stream-179.zeno.fm/ixpuzfvgywztv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJpeHB1emZ2Z3l3enR2IiwiaG9zdCI6InN0cmVhbS0xNzkuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6IkxyQnh3Y1BlUkUtbC1fVjE1LVlBRGciLCJpYXQiOjE3NzAzMDI2NTAsImV4cCI6MTc3MDMwMjcxMH0.tTsQU4SE6Q5uZ8Iqa3nb6eIvtS13FX2fgLw9LafPu3c';
+            document.getElementById('btnLocal').style.background = '#2a3b5c';
+            document.getElementById('btnZeno').style.background = '#d32f2f';
+        } else {
+            source.src = 'current_episode.mp3';
+            document.getElementById('btnZeno').style.background = '#2a3b5c';
+            document.getElementById('btnLocal').style.background = '#d32f2f';
+        }
+        audio.load();
+        audio.play();
+    }
+</script>

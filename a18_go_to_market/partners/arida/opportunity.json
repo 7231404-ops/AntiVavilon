@@ -1,0 +1,12 @@
+{
+  "company": "Арида",
+  "type": "1C_PARTNER",
+  "country": "KZ",
+  "status": "CONTACT_ESTABLISHED",
+  "priority": "P0",
+  "potential": "HIGH",
+  "next_action": "WAIT_RESPONSE",
+  "first_contact_date": "2026-08-06",
+  "email": "partner@arida.kz",
+  "notes": "Первое сообщение отправлено. Ждём ответ."
+}

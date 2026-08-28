@@ -1,0 +1,117 @@
+{
+  "evidence_verification_intake_version": "1.9.6",
+  "gate_name": "A18_KTJ_EVIDENCE_VERIFICATION_INTAKE",
+  "mode": "NON_INTERACTIVE_READ_ONLY_SHADOW_NO_SEND",
+  "source_register": "A18_KTJ_EVIDENCE_PACK/09_REAL_HUMAN_REVIEW/evidence_verification_register.json",
+  "reviewer_id": "ДАВЫДОВА_ИРИНА_ВЛАДИМИРОВНА",
+  "reviewer_role": "инженер отдела эксплуатации ТЧЭ-20",
+  "created_at": "2026-08-04T01:23:30.261670+00:00",
+  "verification_records": [
+    {
+      "review_id": "REVIEW-001",
+      "case_id": "KTJ-2026-07-17-ТЭ33А-0120",
+      "control_id": "C26",
+      "severity": "MEDIUM",
+      "reviewer_decision": "NEED_MORE_EVIDENCE",
+      "verification_status": "EVIDENCE_PENDING",
+      "required_evidence": [
+        {
+          "evidence_type": "WAYBILL",
+          "description": "Путевой лист / маршрутный документ за соответствующий рейс",
+          "document_reference": null,
+          "document_source": null,
+          "document_date": null,
+          "verification_status": "NOT_VERIFIED",
+          "verified_by": null,
+          "verified_at": null,
+          "verification_comment": null
+        },
+        {
+          "evidence_type": "PRIMARY_FUEL_RECORD",
+          "description": "Первичные данные фактического расхода топлива",
+          "document_reference": null,
+          "document_source": null,
+          "document_date": null,
+          "verification_status": "NOT_VERIFIED",
+          "verified_by": null,
+          "verified_at": null,
+          "verification_comment": null
+        },
+        {
+          "evidence_type": "OPERATIONAL_CONDITIONS",
+          "description": "Подтверждение эксплуатационных условий выполнения рейса",
+          "document_reference": null,
+          "document_source": null,
+          "document_date": null,
+          "verification_status": "NOT_VERIFIED",
+          "verified_by": null,
+          "verified_at": null,
+          "verification_comment": null
+        }
+      ],
+      "all_required_evidence_verified": false,
+      "formal_approval_allowed": false,
+      "production_authorization": false
+    },
+    {
+      "review_id": "REVIEW-003",
+      "case_id": "KTJ-2026-07-17-ТЭ33А-0142",
+      "control_id": "C26",
+      "severity": "MEDIUM",
+      "reviewer_decision": "NEED_MORE_EVIDENCE",
+      "verification_status": "EVIDENCE_PENDING",
+      "required_evidence": [
+        {
+          "evidence_type": "WAYBILL",
+          "description": "Путевой лист / маршрутный документ за соответствующий рейс",
+          "document_reference": null,
+          "document_source": null,
+          "document_date": null,
+          "verification_status": "NOT_VERIFIED",
+          "verified_by": null,
+          "verified_at": null,
+          "verification_comment": null
+        },
+        {
+          "evidence_type": "PRIMARY_FUEL_RECORD",
+          "description": "Первичные данные фактического расхода топлива",
+          "document_reference": null,
+          "document_source": null,
+          "document_date": null,
+          "verification_status": "NOT_VERIFIED",
+          "verified_by": null,
+          "verified_at": null,
+          "verification_comment": null
+        },
+        {
+          "evidence_type": "OPERATIONAL_CONDITIONS",
+          "description": "Подтверждение эксплуатационных условий выполнения рейса",
+          "document_reference": null,
+          "document_source": null,
+          "document_date": null,
+          "verification_status": "NOT_VERIFIED",
+          "verified_by": null,
+          "verified_at": null,
+          "verification_comment": null
+        }
+      ],
+      "all_required_evidence_verified": false,
+      "formal_approval_allowed": false,
+      "production_authorization": false
+    }
+  ],
+  "verification_summary": {
+    "total_cases": 2,
+    "total_required_evidence": 6,
+    "verified": 0,
+    "rejected": 0,
+    "not_verified": 6,
+    "cases_ready_for_formal_approval_review": 0
+  },
+  "formal_approval_status": "BLOCKED",
+  "approved_operational_dataset_created": false,
+  "production_authorization": false,
+  "production_db_write": false,
+  "telegram_send": false,
+  "automated_operational_decision": false
+}

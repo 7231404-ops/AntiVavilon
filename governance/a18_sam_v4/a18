@@ -1,0 +1,31 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+set -Eeuo pipefail
+
+BASE="$(cd "$(dirname "$0")" && pwd)"
+
+case "${1:-help}" in
+  audit)
+    exec python3 "$BASE/audit_a18_sam_v5.py" "$BASE"
+    ;;
+  release)
+    exec "$BASE/release.sh"
+    ;;
+  checksums)
+    exec sha256sum -c "$BASE/SHA256SUMS"
+    ;;
+  backup)
+    exec ls -lh "$BASE/backups"
+    ;;
+  help|*)
+    cat <<EOF
+A18.SAM
+
+Использование:
+  ./a18 audit
+  ./a18 release
+  ./a18 checksums
+  ./a18 backup
+EOF
+    ;;
+esac

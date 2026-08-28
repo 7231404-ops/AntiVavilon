@@ -1,0 +1,107 @@
+==================================================
+A18 SYSTEMS — RECOVERY GATE v1.0
+Date: Mon Aug  3 05:20:45 +05 2026
+Root: /data/data/com.termux/files/home/AntiVavilon
+==================================================
+
+=== 1. PROJECT ROOT ===
+[PASS] Project root exists
+
+=== 2. GIT ===
+[PASS] Git repository detected
+Branch:
+recover-stash-1
+
+HEAD:
+20298c869a75d59ccba75d40f6db4f1042e2ec3e
+
+Stashes:
+stash@{0}: filter-branch: rewrite
+stash@{1}: On master: временные изменения перед очисткой истории
+[PASS] stash@{1} exists
+
+=== 3. MUSTANG DATABASE ===
+[PASS] mustang_depot.db exists
+Size:
+-rw-------. 1 u0_a542 u0_a542 28K Aug  3 05:14 /data/data/com.termux/files/home/AntiVavilon/mustang_depot.db
+
+SHA256:
+4ab217e4423e6151afcb03ebde303d81e900df7aa7aa07e95d7fa4b3aa8932b4  /data/data/com.termux/files/home/AntiVavilon/mustang_depot.db
+
+Integrity:
+[PASS] SQLite integrity_check = ok
+
+=== 4. DATABASE TABLES ===
+deals        fuel_logs       travel_orders
+enterprises  fuel_writeoffs
+[PASS] Table exists: deals
+[PASS] Table exists: enterprises
+[PASS] Table exists: fuel_logs
+[PASS] Table exists: travel_orders
+[PASS] Table exists: fuel_writeoffs
+
+=== 5. DATABASE COUNTS ===
+table_name  count
+----------  -----
+deals          21
+table_name   count
+-----------  -----
+enterprises      5
+table_name  count
+----------  -----
+fuel_logs       0
+ table_name    count
+-------------  -----
+travel_orders      3
+  table_name    count
+--------------  -----
+fuel_writeoffs      0
+
+=== 6. KTJ CHECK ===
+[PASS] ktj_module.py exists
+[PASS] KTJ uses canonical Mustang DB
+
+KTJ READ-ONLY REPORT:
+Путевых листов: 3
+Норма: 470.0 л
+Факт: 470.0 л
+Отклонение: +0.0 л
+KTJ STATUS: PASS
+
+=== 7. BACKUPS ===
+[PASS] Backup exists: mustang_depot_current_before_schema_merge_20260803.db
+-rw-------. 1 u0_a542 u0_a542 20K Aug  3 05:12 /data/data/com.termux/files/home/mustang_depot_current_before_schema_merge_20260803.db
+[PASS] Backup exists: mustang_depot_before_final_install_20260803.db
+-rw-------. 1 u0_a542 u0_a542 20K Aug  3 05:14 /data/data/com.termux/files/home/mustang_depot_before_final_install_20260803.db
+[PASS] Backup exists: mustang_depot_stash1.db
+-rw-------. 1 u0_a542 u0_a542 28K Aug  3 05:11 /data/data/com.termux/files/home/mustang_depot_stash1.db
+[PASS] Backup exists: ktj_module.py.backup_20260803
+-rwx------. 1 u0_a542 u0_a542 5.0K Aug  3 05:18 /data/data/com.termux/files/home/AntiVavilon/ktj_module.py.backup_20260803
+
+=== 8. DISK SPACE ===
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-56 225G 208G   16G  93% /data/data/com.google.android.gms
+[PASS] Free space above 1 GB
+
+=== 9. DELETED OPEN FILES ===
+[PASS] No deleted files held open
+
+=== 10. KTJ MODULE IMPORT ===
+⚠️ Не удалось импортировать топливные модули: No module named 'pg8000'
+   Будем использовать встроенные функции.
+KTJ import: OK
+DB_PATH: /data/data/com.termux/files/home/AntiVavilon/mustang_depot.db
+[PASS] KTJ module imports successfully
+
+==================================================
+RECOVERY GATE SUMMARY
+==================================================
+PASS: 19
+WARN: 0
+FAIL: 0
+
+A18 RECOVERY GATE: PASS
+System is ready for controlled development.
+
+Report saved to:
+/data/data/com.termux/files/home/AntiVavilon/A18_RECOVERY_GATE_20260803_052045.txt

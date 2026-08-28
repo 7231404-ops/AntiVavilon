@@ -1,0 +1,19 @@
+{
+  "partners": [
+    {
+      "name": "Арида",
+      "type": "1C_PARTNER",
+      "country": "KZ",
+      "status": "CONTACT_PENDING",
+      "priority": "P0",
+      "potential": "HIGH",
+      "next_action": "WAITING_REPLY",
+      "owner": "A18.SYSTEMS",
+      "related_markets": [
+        "INDUSTRY",
+        "TRANSPORT",
+        "ENERGY"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,406 @@
+import os
+import sqlite3
+import logging
+import urllib.request
+from datetime import datetime
+from telegram import Update, ReplyKeyboardMarkup, KeyboardButton
+from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
+from telegram import LabeledPrice, ShippingOption
+from telegram.ext import PreCheckoutQueryHandler, ShippingQueryHandler
+
+from a18_os.modules.feedback import handle_feedback, handle_status, handle_report
+from a18_os.modules.executive import build_daily_report, report_to_text
+from a18_os.modules.gsm import get_balance, add_fuel, remove_fuel, transfer_fuel, get_history
+from a18_os.modules.portfolio import get_portfolio, get_focus
+from a18_os.modules.diagnostics import get_status, get_diagnostics
+from a18_os.modules.notifications import get_upcoming
+
+DB_PATH = "data/mustang_depot.db"
+logging.basicConfig(format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+def get_main_keyboard():
+    markup = ReplyKeyboardMarkup(resize_keyboard=True)
+    markup.row(KeyboardButton("💰 Сегодня: 3 действия"))
+    markup.row(KeyboardButton("🧭 Доклад руководителя"))
+    markup.row(KeyboardButton("📊 Статус A18"), KeyboardButton("🎯 Цели в Матрице"))
+    markup.row(KeyboardButton("🔍 Глубокая Диагностика"), KeyboardButton("🔄 Бэкап Матрицы"))
+    markup.row(KeyboardButton("⛽ Остатки ГСМ"), KeyboardButton("⚠️ Риски ГСМ"))
+    markup.row(KeyboardButton("📋 История ГСМ"))
+    markup.row(KeyboardButton("➕ Приход ГСМ"), KeyboardButton("➖ Выдача ГСМ"))
+    markup.row(KeyboardButton("🔁 Перемещение ГСМ"))
+    markup.row(KeyboardButton("🧪 Kazneft Demo"))
+    markup.row(KeyboardButton("☁️ AI-черновик"))
+    markup.row(KeyboardButton("🗂 Портфель проектов"), KeyboardButton("🎯 Фокус A18"))
+    markup.row(KeyboardButton("🌐 Запуск Сайта"))
+    return markup
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "Привет! Я A18.SYSTEMS — твой управленческий помощник.\n"
+        "Используй /feedback, чтобы оставить отзыв.\n"
+        "Нажми /help для списка команд.",
+        reply_markup=get_main_keyboard()
+    )
+
+async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "/start - приветствие\n"
+        "/feedback - отправить отзыв\n"
+        "/status - статистика отзывов\n"
+        "/report - запросить дайджест\n"
+        "/today - 3 действия на сегодня\n"
+        "/director - доклад руководителя\n"
+        "/status_a18 - статус системы\n"
+        "/diagnostics - глубокая диагностика\n"
+        "/upcoming - ближайшие дедлайны\n"
+        "/run_website - сайт A18\n"
+        "/run_radio - радио\n"
+        "/run_academy - академия\n"
+        "/tools - инструменты\n"
+        "/merch - мерч A18\n"
+        "/crossing_memo - памятка\n"
+        "/crossing_card - карта\n"
+        "/goals - цели в матрице\n"
+        "/backup - бэкап\n"
+        "/kazneft_demo - демо Kazneft\n"
+        "/ai_draft - AI-черновик\n"
+        "/play - слушать выпуск\n"
+        "/like - поставить лайк\n"
+        "/history - история прослушивания\n"
+        "/donate - поддержать авторов\n"
+        "/subscribe - подписка на премиум\n"
+        "/buy_premium - оплатить подписку\n"
+        "/premium_content - эксклюзивный контент\n"
+        "/stats - статистика"
+    )
+
+async def today_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    try:
+        await update.message.reply_text(report_to_text(build_daily_report()))
+    except Exception as e:
+        await update.message.reply_text(f"⚠️ Ошибка: {e}")
+
+async def director_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    try:
+        await update.message.reply_text(report_to_text(build_daily_report()))
+    except Exception as e:
+        await update.message.reply_text(f"⚠️ Ошибка: {e}")
+
+async def focus_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    try:
+        report = build_daily_report()
+        await update.message.reply_text(f"🎯 ФОКУС A18\n\n{report['today_focus']}")
+    except Exception as e:
+        await update.message.reply_text(f"⚠️ Ошибка: {e}")
+
+async def gsm_balance(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    balance = get_balance()
+    if not balance:
+        await update.message.reply_text("⛽ Склад пуст.")
+        return
+    reply = "⛽ Остатки ГСМ:\n" + "\n".join(f"{p}: {q} л ({s})" for p,q,s in balance)
+    await update.message.reply_text(reply)
+
+async def gsm_history(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    history = get_history(10)
+    if not history:
+        await update.message.reply_text("История пуста.")
+        return
+    reply = "📋 Последние движения:\n" + "\n".join(f"{ts} | {p} | {typ} | {q} л | {s}" for p,q,typ,s,ts in history)
+    await update.message.reply_text(reply)
+
+async def gsm_add(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    args = context.args
+    if len(args) < 2:
+        await update.message.reply_text("Использование: /gsm_add <продукт> <количество>")
+        return
+    try:
+        qty = float(args[1])
+        add_fuel(args[0], qty)
+        await update.message.reply_text(f"✅ Добавлено {qty} л {args[0]}")
+    except:
+        await update.message.reply_text("Ошибка: количество должно быть числом.")
+
+async def gsm_remove(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    args = context.args
+    if len(args) < 2:
+        await update.message.reply_text("Использование: /gsm_remove <продукт> <количество>")
+        return
+    try:
+        qty = float(args[1])
+        remove_fuel(args[0], qty)
+        await update.message.reply_text(f"✅ Списано {qty} л {args[0]}")
+    except:
+        await update.message.reply_text("Ошибка: количество должно быть числом.")
+
+async def gsm_transfer(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    args = context.args
+    if len(args) < 4:
+        await update.message.reply_text("Использование: /gsm_transfer <продукт> <откуда> <куда> <количество>")
+        return
+    try:
+        qty = float(args[3])
+        transfer_fuel(args[0], args[1], args[2], qty)
+        await update.message.reply_text(f"✅ Перемещено {qty} л {args[0]} из {args[1]} в {args[2]}")
+    except:
+        await update.message.reply_text("Ошибка: количество должно быть числом.")
+
+async def portfolio_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    projects = get_portfolio()
+    if not projects:
+        await update.message.reply_text("🗂 Портфель проектов пуст.")
+        return
+    reply = "🗂 ПОРТФЕЛЬ ПРОЕКТОВ:\n" + "\n".join(
+        f"• {name} ({cat}) – {status}\n  Приоритет: {prio}\n  Следующий шаг: {step or 'не указан'}"
+        for name,cat,status,prio,step in projects
+    )
+    await update.message.reply_text(reply)
+
+async def focus_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    items = get_focus(3)
+    if not items:
+        await update.message.reply_text("🎯 Нет активных проектов.")
+        return
+    reply = "🎯 ФОКУС A18:\n" + "\n".join(
+        f"• {name} ({cat})\n  Действие: {step or 'не указано'}"
+        for name,cat,step in items
+    )
+    await update.message.reply_text(reply)
+
+async def status_a18(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    status = get_status()
+    if not status.get("db_ok"):
+        await update.message.reply_text(f"🔴 Ошибка: {status.get('error', 'неизвестна')}")
+        return
+    await update.message.reply_text(
+        f"📊 СТАТУС A18\n"
+        f"────────────────\n"
+        f"🏢 Предприятий: {status['enterprises']}\n"
+        f"📈 Активных сделок: {status['pipeline']}\n"
+        f"🗂 Проектов: {status['projects']}"
+    )
+
+async def diagnostics_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(get_diagnostics())
+
+async def upcoming_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    rows = get_upcoming(day_offset=1)
+    if not rows:
+        await update.message.reply_text("📭 Ближайших дедлайнов нет.")
+        return
+    reply = "📅 Ближайшие дедлайны (завтра):\n"
+    for client, product, step, deadline in rows:
+        reply += f"• {client}: {step} (до {deadline})\n"
+    await update.message.reply_text(reply)
+
+async def run_website(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("🌐 Сайт A18.SYSTEMS доступен: https://a18-systems-kz.surge.sh")
+
+async def run_radio(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("📻 Радио в эфире! Слушай выпуски: https://a18-radio.surge.sh")
+
+async def run_academy(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("🎓 Академия A18: обучающие материалы в разработке.")
+
+async def tools_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("🛠 Список инструментов: скоро появится.")
+
+async def merch_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("👕 Мерч A18: футболки, стикеры, кружки. Скоро в продаже!")
+
+async def crossing_memo(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("📝 Модуль crossing_memo в разработке.")
+
+async def crossing_card(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("💳 Модуль crossing_card в разработке.")
+
+async def goals_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("🎯 Цели в Матрице: в разработке.")
+
+async def backup_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("🔄 Бэкап пока не реализован.")
+
+async def kazneft_demo(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("🧪 Демо-режим Kazneft: в разработке.")
+
+async def ai_draft(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("☁️ AI-черновик: в разработке.")
+
+async def play_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("🎧 Слушай текущий выпуск: https://a18-radio.surge.sh/current_episode.mp3\n\nТакже доступен на сайте: https://a18-radio.surge.sh")
+
+async def like_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    import requests
+    try:
+        r = requests.post("http://localhost:5001/like", json={"episode_id": "default"})
+        if r.status_code == 200:
+            likes = requests.get("http://localhost:5001/likes?episode_id=default").json().get("likes", 0)
+            await update.message.reply_text(f"❤️ Лайк засчитан! Всего: {likes}")
+        else:
+            await update.message.reply_text("⚠️ Не удалось поставить лайк.")
+    except Exception as e:
+        await update.message.reply_text(f"⚠️ Ошибка: {e}")
+
+async def history_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    import requests
+    try:
+        resp = requests.get("http://localhost:5001/history?episode_id=default")
+        if resp.status_code != 200:
+            await update.message.reply_text("⚠️ Не удалось получить историю.")
+            return
+        data = resp.json()
+        history = data.get("history", [])
+        if not history:
+            await update.message.reply_text("📭 История пуста.")
+            return
+        reply = "📜 Последние прослушивания:\n"
+        for item in history[:5]:
+            reply += f"• {item['timestamp']} — {item['user_agent']}\n"
+        await update.message.reply_text(reply)
+    except Exception as e:
+        await update.message.reply_text(f"⚠️ Ошибка: {e}")
+
+async def donate_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "☕ Поддержать авторов:\n"
+        "YooKassa: https://yoomoney.ru/to/410011234567890\n"
+        "Также можно через Telegram-платежи (скоро)."
+    )
+
+async def subscribe_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "🌟 Подписка на премиум-контент A18\n\n"
+        "Оформи подписку на 1 месяц — получи доступ к эксклюзивным выпускам.\n"
+        "Стоимость: 50 ⭐ (звёзд Telegram).\n"
+        "Нажми /buy_premium, чтобы оплатить."
+    )
+
+async def buy_premium(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    payments_token = os.getenv("PAYMENTS_TOKEN")
+    if not payments_token:
+        await update.message.reply_text("❌ Платежи не настроены. Свяжитесь с администратором.")
+        return
+    chat_id = update.effective_chat.id
+    title = "Подписка A18 Premium"
+    description = "Доступ к эксклюзивным выпускам на 1 месяц"
+    payload = "premium_1month"
+    prices = [LabeledPrice("Подписка", 50)]
+    await context.bot.send_invoice(
+        chat_id,
+        title=title,
+        description=description,
+        payload=payload,
+        provider_token=payments_token,
+        currency="XTR",
+        prices=prices,
+        start_parameter="premium",
+    )
+
+async def precheckout_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    query = update.pre_checkout_query
+    await query.answer(ok=True)
+
+async def successful_payment_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    user = update.effective_user
+    await update.message.reply_text(
+        f"✅ Спасибо, {user.first_name}! Подписка оформлена.\n"
+        "Эксклюзивные выпуски теперь доступны в /premium_content."
+    )
+
+async def premium_content(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "🔒 Эксклюзивный выпуск #1\n"
+        "Ссылка: https://a18-radio.surge.sh/premium/1.mp3\n\n"
+        "Другие выпуски будут добавляться по подписке."
+    )
+
+async def stats_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("📊 Статистика доступна по ссылке: https://a18-radio.surge.sh/stats")
+
+async def generic_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    text = update.message.text
+    if text == "💰 Сегодня: 3 действия":
+        await today_command(update, context)
+    elif text == "🧭 Доклад руководителя":
+        await director_command(update, context)
+    elif text == "🎯 Фокус A18":
+        await focus_command(update, context)
+    elif text == "⛽ Остатки ГСМ":
+        await gsm_balance(update, context)
+    elif text == "📋 История ГСМ":
+        await gsm_history(update, context)
+    elif text == "🗂 Портфель проектов":
+        await portfolio_command(update, context)
+    elif text == "⚠️ Риски ГСМ":
+        await update.message.reply_text("⚠️ Модуль рисков в разработке.")
+    elif text == "➕ Приход ГСМ":
+        await update.message.reply_text("➕ Используй /gsm_add <продукт> <количество>")
+    elif text == "➖ Выдача ГСМ":
+        await update.message.reply_text("➖ Используй /gsm_remove <продукт> <количество>")
+    elif text == "🔁 Перемещение ГСМ":
+        await update.message.reply_text("🔁 Используй /gsm_transfer <продукт> <откуда> <куда> <количество>")
+    elif text == "📊 Статус A18":
+        await status_a18(update, context)
+    elif text == "🎯 Цели в Матрице":
+        await goals_command(update, context)
+    elif text == "🔍 Глубокая Диагностика":
+        await diagnostics_command(update, context)
+    elif text == "🔄 Бэкап Матрицы":
+        await backup_command(update, context)
+    elif text == "🧪 Kazneft Demo":
+        await kazneft_demo(update, context)
+    elif text == "☁️ AI-черновик":
+        await ai_draft(update, context)
+    elif text == "🌐 Запуск Сайта":
+        await run_website(update, context)
+    else:
+        await update.message.reply_text("Неизвестная команда. Используй /help.")
+
+def main():
+    token = os.getenv("TELEGRAM_TOKEN", "YOUR_TOKEN_HERE")
+    app = Application.builder().token(token).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("help", help_command))
+    app.add_handler(CommandHandler("feedback", handle_feedback))
+    app.add_handler(CommandHandler("status", handle_status))
+    app.add_handler(CommandHandler("report", handle_report))
+    app.add_handler(CommandHandler("today", today_command))
+    app.add_handler(CommandHandler("director", director_command))
+    app.add_handler(CommandHandler("focus", focus_command))
+    app.add_handler(CommandHandler("gsm_balance", gsm_balance))
+    app.add_handler(CommandHandler("gsm_history", gsm_history))
+    app.add_handler(CommandHandler("gsm_add", gsm_add))
+    app.add_handler(CommandHandler("gsm_remove", gsm_remove))
+    app.add_handler(CommandHandler("gsm_transfer", gsm_transfer))
+    app.add_handler(CommandHandler("portfolio", portfolio_command))
+    app.add_handler(CommandHandler("status_a18", status_a18))
+    app.add_handler(CommandHandler("diagnostics", diagnostics_command))
+    app.add_handler(CommandHandler("upcoming", upcoming_command))
+    app.add_handler(CommandHandler("run_website", run_website))
+    app.add_handler(CommandHandler("run_radio", run_radio))
+    app.add_handler(CommandHandler("run_academy", run_academy))
+    app.add_handler(CommandHandler("tools", tools_command))
+    app.add_handler(CommandHandler("merch", merch_command))
+    app.add_handler(CommandHandler("crossing_memo", crossing_memo))
+    app.add_handler(CommandHandler("crossing_card", crossing_card))
+    app.add_handler(CommandHandler("goals", goals_command))
+    app.add_handler(CommandHandler("backup", backup_command))
+    app.add_handler(CommandHandler("kazneft_demo", kazneft_demo))
+    app.add_handler(CommandHandler("ai_draft", ai_draft))
+    app.add_handler(CommandHandler("play", play_command))
+    app.add_handler(CommandHandler("like", like_command))
+    app.add_handler(CommandHandler("history", history_command))
+    app.add_handler(CommandHandler("donate", donate_command))
+    app.add_handler(CommandHandler("subscribe", subscribe_command))
+    app.add_handler(CommandHandler("buy_premium", buy_premium))
+    app.add_handler(CommandHandler("premium_content", premium_content))
+    app.add_handler(CommandHandler("stats", stats_command))
+    app.add_handler(PreCheckoutQueryHandler(precheckout_callback))
+    app.add_handler(MessageHandler(filters.SUCCESSFUL_PAYMENT, successful_payment_callback))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, generic_handler))
+    logger.info("A18.SYSTEMS bot started")
+    app.run_polling(allowed_updates=Update.ALL_TYPES)
+
+if __name__ == "__main__":
+    main()

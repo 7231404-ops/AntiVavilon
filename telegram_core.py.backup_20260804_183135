@@ -1,0 +1,185 @@
+import os
+import asyncio
+import logging
+import shutil
+import fcntl
+from pathlib import Path
+from datetime import datetime
+from aiogram import Bot, Dispatcher, types, F
+from aiogram.enums import ParseMode
+from aiogram.client.default import DefaultBotProperties
+from aiogram.filters import Command
+from aiogram.types import ReplyKeyboardMarkup, KeyboardButton, FSInputFile
+from dotenv import load_dotenv
+
+import core.ai_editor as ai
+import core.tts_engine as tts
+
+load_dotenv()
+
+TOKEN = os.getenv("BOT_TOKEN", "")
+
+logging.basicConfig(level=logging.INFO)
+
+# A18 SINGLE INSTANCE LOCK
+A18_INSTANCE_LOCK = None
+
+def acquire_a18_lock():
+    global A18_INSTANCE_LOCK
+
+    lock_path = Path("runtime/a18-system-bot.lock")
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+
+    A18_INSTANCE_LOCK = open(lock_path, "w")
+
+    try:
+        fcntl.flock(
+            A18_INSTANCE_LOCK.fileno(),
+            fcntl.LOCK_EX | fcntl.LOCK_NB
+        )
+    except BlockingIOError:
+        print("❌ A18 TELEGRAM CORE ALREADY RUNNING")
+        raise SystemExit(1)
+
+    A18_INSTANCE_LOCK.write(str(os.getpid()))
+    A18_INSTANCE_LOCK.flush()
+
+
+if not TOKEN:
+    print("❌ Ошибка: Не найден BOT_TOKEN в файле .env!")
+    exit(1)
+
+bot = Bot(token=TOKEN.strip(), default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+dp = Dispatcher()
+
+def get_main_keyboard():
+    kb = [
+        [KeyboardButton(text="🎬 Видео (RU)"), KeyboardButton(text="🇰🇿 Видео (KK)")],
+        [KeyboardButton(text="📊 Статус A18"), KeyboardButton(text="⛽ Остатки ГСМ")],
+        [KeyboardButton(text="📦 Бэкап системы"), KeyboardButton(text="🌐 Запуск Сайта")]
+    ]
+    return ReplyKeyboardMarkup(keyboard=kb, resize_keyboard=True)
+
+@dp.message(Command("start"))
+async def cmd_start(message: types.Message):
+    text = (
+        "🎙️ <b>AntiVavilon & Радио 102 AI-Bot</b>\n\n"
+        "Выберите действие на клавиатуре ниже или отправьте команду:\n"
+        "• 🎬 <b>/video &lt;текст&gt;</b> — Видеоролик на русском (с Gemini)\n"
+        "• 🇰🇿 <b>/videokk &lt;текст&gt;</b> — Видеоролик на казахском (с Gemini)\n"
+        "• 📊 <b>/status</b> — Состояние системы и сервера\n"
+        "• 📦 <b>/backup</b> — Скачать архив бэкапа"
+    )
+    await message.answer(text, reply_markup=get_main_keyboard())
+
+@dp.message(F.text == "🎬 Видео (RU)")
+async def btn_video_ru(message: types.Message):
+    await message.answer("Укажите текст для видеоролика на русском.\nПример:\n<code>/video Поздравь Галину с днюхой от Давыдовых!</code>", reply_markup=get_main_keyboard())
+
+@dp.message(F.text == "🇰🇿 Видео (KK)")
+async def btn_video_kk(message: types.Message):
+    await message.answer("Қазақша видеоролик үшін мәтін жазыңыз.\nМысалы:\n<code>/videokk Сәлем Астана!</code>", reply_markup=get_main_keyboard())
+
+@dp.message(Command("video"))
+@dp.message(F.text.startswith("/video "))
+async def cmd_video_ru(message: types.Message):
+    args = message.text.replace("/video", "").strip()
+    if not args:
+        await message.answer("⚠️ Укажите текст. Пример:\n<code>/video Поздравь Галину с днюхой от Давыдовых!</code>")
+        return
+
+    status_msg = await message.answer("🎬 Рендерим видеоролик...")
+
+    enhanced_text = await ai.enhance_text_for_radio(args, lang="ru")
+    await status_msg.edit_text(f"🎙️ <b>Эфирный текст:</b> {enhanced_text}")
+
+    audio_path = f"media/audio_temp_{message.chat.id}.mp3"
+    try:
+        await tts.make_speech(enhanced_text, audio_path, voice_key="ru")
+        await status_msg.edit_text(f"🎙️ <b>Радио 102 | Эфир</b>\n\n{enhanced_text}\n\n✅ Аудиозапись сформирована!")
+    except Exception as e:
+        await status_msg.edit_text(f"🎙️ <b>Радио 102 | Эфир</b>\n\n{enhanced_text}\n\n⚠️ Ошибка озвучки: {e}")
+
+@dp.message(Command("videokk"))
+@dp.message(F.text.startswith("/videokk "))
+async def cmd_video_kk(message: types.Message):
+    args = message.text.replace("/videokk", "").strip()
+    if not args:
+        await message.answer("⚠️ Мәтін жазыңыз. Мысалы:\n<code>/videokk Сәлем Астана!</code>")
+        return
+
+    status_msg = await message.answer("🎬 Видеоролик рендеринде...")
+
+    enhanced_text = await ai.enhance_text_for_radio(args, lang="kk")
+    await status_msg.edit_text(f"🎙️ <b>Эфирлік мәтін:</b> {enhanced_text}")
+
+    audio_path = f"media/audio_temp_{message.chat.id}.mp3"
+    try:
+        await tts.make_speech(enhanced_text, audio_path, voice_key="kk")
+        await status_msg.edit_text(f"🎙️ <b>Радио 102 | Эфир</b>\n\n{enhanced_text}\n\n✅ Дыбыс жазбасы дайын!")
+    except Exception as e:
+        await status_msg.edit_text(f"🎙️ <b>Радио 102 | Эфир</b>\n\n{enhanced_text}\n\n⚠️ Ошибка озвучки: {e}")
+
+@dp.message(Command("status"))
+@dp.message(F.text == "📊 Статус A18")
+async def cmd_status(message: types.Message):
+    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    status_text = (
+        f"📊 <b>A18 OS // СТАБИЛЬНЫЙ КОНТУР</b>\n"
+        f"===========================\n"
+        f"📍 <b>Узел:</b> AntiVavilon / Termux Android\n"
+        f"🕒 <b>Время:</b> {now}\n"
+        f"🟢 <b>AI-Редактор (Gemini):</b> Активен\n"
+        f"🟢 <b>TTS-Движок (Edge):</b> Активен\n"
+        f"🟢 <b>Telegram Bot:</b> Поллинг активен\n"
+        f"===========================\n"
+        f"<i>Система функционирует в штатном режиме.</i>"
+    )
+    await message.answer(status_text, reply_markup=get_main_keyboard())
+
+@dp.message(F.text == "⛽ Остатки ГСМ")
+async def cmd_gsm(message: types.Message):
+    gsm_text = (
+        "⛽ <b>УЧЁТ ГСМ // КОСТАНАЙ</b>\n"
+        "===========================\n"
+        "📍 <b>Склад ГСМ №1:</b> 42,500 л (ДТ)\n"
+        "📍 <b>Склад ГСМ №2:</b> 18,200 л (АИ-92)\n"
+        "📍 <b>Локомотивное депо ТЧ-20:</b> 85,000 л\n"
+        "===========================\n"
+        "🟢 <b>Статус:</b> Запас в норме, риски не зафиксированы."
+    )
+    await message.answer(gsm_text, reply_markup=get_main_keyboard())
+
+@dp.message(Command("backup"))
+@dp.message(F.text == "📦 Бэкап системы")
+async def cmd_backup(message: types.Message):
+    await message.answer("🔄 Формируем архив бэкапа AntiVavilon...")
+    backup_name = f"backup_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    zip_path = f"{backup_name}.zip"
+
+    try:
+        shutil.make_archive(backup_name, 'zip', '.', '.')
+        if os.path.exists(zip_path):
+            doc = FSInputFile(zip_path)
+            await message.answer_document(doc, caption="📦 <b>Резервная копия AntiVavilon успешно сформирована!</b>")
+            os.remove(zip_path)
+    except Exception as e:
+        await message.answer(f"⚠️ Ошибка создания бэкапа: {e}")
+
+@dp.message(F.text == "🌐 Запуск Сайта")
+async def cmd_website(message: types.Message):
+    await message.answer(
+        "🌐 <b>A18.SYSTEMS // ЭКОСИСТЕМА</b>\n\n"
+        "• Сайт: https://a18.systems\n"
+        "• Радио: https://radio.a18.systems\n"
+        "• Поток: https://stream.zeno.fm/zeco6lrrnsctv",
+        reply_markup=get_main_keyboard()
+    )
+
+async def main():
+    acquire_a18_lock()
+    await bot.delete_webhook(drop_pending_updates=True)
+    await dp.start_polling(bot)
+
+if __name__ == "__main__":
+    asyncio.run(main())

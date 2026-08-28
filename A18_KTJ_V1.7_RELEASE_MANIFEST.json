@@ -1,0 +1,25 @@
+{
+  "system": "A18.SYSTEMS",
+  "module": "KTJ Executive Decision Management Layer",
+  "release": "V1.7",
+  "status": "PRODUCTION",
+  "tag": "A18_KTJ_V1.7_RELEASE",
+  "architecture": {
+    "mode": "OPERATIONAL",
+    "purpose": "DECISION_MANAGEMENT",
+    "layers": [
+      "DECISION_HISTORY",
+      "MEMORY_BRIDGE",
+      "STATUS_CONTROL",
+      "EXECUTIVE_DASHBOARD",
+      "RELEASE_AUDIT"
+    ]
+  },
+  "verification": {
+    "rc1_lock": "PASS",
+    "integrity": "PASS",
+    "audit": "PASS",
+    "production_ready": true
+  },
+  "released": "2026-08-03T17:25:10.261307"
+}

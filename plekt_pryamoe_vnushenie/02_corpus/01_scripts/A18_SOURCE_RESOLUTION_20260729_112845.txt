@@ -1,0 +1,71 @@
+========================================
+ A18 — SOURCE AND ENV RESOLUTION
+========================================
+
+STAGE=/data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530
+RECOVERY=/data/data/com.termux/files/home/AntiVavilon/runtime/source_recovery_20260729_112845
+
+=== 1. ENV RESOLUTION ===
+
+--- a18-web-leads ---
+source=/data/data/com.termux/files/home/AntiVavilon/a18_web_server.py
+status_before=ENV_AMBIGUOUS
+required_env=TELEGRAM_BOT_TOKEN,TELEGRAM_CHAT_ID
+embedded_token_literals=0
+env_candidate=/data/data/com.termux/files/home/AntiVavilon/.env.dispatcher mode=600 size=94 modified=2026-07-29T05:33:10 names=TELEGRAM_BOT_TOKEN,TELEGRAM_CHAT_ID
+env_candidate=/data/data/com.termux/files/home/AntiVavilon/.env.dispatcher.example mode=600 size=214 modified=2026-07-29T05:21:12 names=TELEGRAM_BOT_TOKEN,TELEGRAM_CHAT_ID
+ENV_RESOLVED=/data/data/com.termux/files/home/AntiVavilon/.env.dispatcher
+STAGED_RUN_UPDATED=YES
+
+--- a18-surzhik-bot ---
+source=/data/data/com.termux/files/home/AntiVavilon/a18_sales_bot.py
+status_before=STAGED_SOURCE_REVIEW
+required_env=NONE_DETECTED
+embedded_token_literals=0
+
+=== 2. FILESYSTEM SOURCE SEARCH ===
+
+--- mustang-a18-bot ---
+EXACT=NONE
+CONTENT=/data/data/com.termux/files/home/AntiVavilon/telegram_core.py
+
+--- a18-transcribe-bot ---
+EXACT=NONE
+CONTENT=NONE
+
+--- teremok-digital-bot ---
+EXACT=NONE
+CONTENT=NONE
+
+--- twobit-radio-bot ---
+EXACT=NONE
+CONTENT=NONE
+
+--- aimudarib-bot ---
+EXACT=NONE
+CONTENT=NONE
+
+=== 3. GIT HISTORY RECOVERY ===
+GIT_AVAILABLE=YES
+
+--- mustang-a18-bot ---
+GIT_SOURCE=NONE
+
+--- a18-transcribe-bot ---
+GIT_SOURCE=NONE
+
+--- teremok-digital-bot ---
+GIT_SOURCE=NONE
+
+--- twobit-radio-bot ---
+GIT_SOURCE=NONE
+
+--- aimudarib-bot ---
+GIT_SOURCE=NONE
+
+=== 4. SAVE RESULTS ===
+UPDATED_MANIFEST=/data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530/manifest.json
+RESOLUTION_MANIFEST=/data/data/com.termux/files/home/AntiVavilon/runtime/source_recovery_20260729_112845/resolution_manifest.json
+ACTIVE_RUNIT_MODIFIED=NO
+SERVICES_STARTED=NO
+APPROVAL_FILES_CREATED=NO

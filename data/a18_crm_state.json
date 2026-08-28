@@ -1,0 +1,19 @@
+{
+  "partners": [
+    {
+      "name": "Арида",
+      "country": "KZ",
+      "type": "1C_PARTNER",
+      "status": "CONTACT_PENDING",
+      "created": "2026-08-06T04:32:50.274533"
+    }
+  ],
+  "customers": [],
+  "pilots": [],
+  "events": [
+    {
+      "time": "2026-08-06T04:32:50.277239",
+      "event": "Создан первый партнёрский объект"
+    }
+  ]
+}

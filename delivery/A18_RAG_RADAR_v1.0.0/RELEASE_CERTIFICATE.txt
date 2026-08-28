@@ -1,0 +1,29 @@
+A18.OS RAG RADAR v1.0.0
+=======================
+
+RELEASE STATUS: FROZEN
+MODE: REAL / FROZEN
+
+RULES: 13
+ORACLE: Evaluator Oracle v0.8
+
+RELEASE GATE: PASS 6/6
+INTEGRITY: PASS
+ARCHIVE: PASS
+
+CLIENT ARCHIVE:
+A18_RAG_RADAR_v1.0.0_CLIENT.tar.gz
+
+CLIENT ARCHIVE SHA256:
+7a3da29eb4e1ce353968dc9439c73d86e3c26b6309ebb653a304cf53ccb8ac4a
+
+RELEASE DATE:
+2026-08-17
+
+IMPORTANT:
+This certificate describes the frozen client package.
+The package must be verified by SHA256 before deployment.
+
+Verification:
+sha256sum -c SHA256SUM.txt
+tar -tzf A18_RAG_RADAR_v1.0.0_CLIENT.tar.gz

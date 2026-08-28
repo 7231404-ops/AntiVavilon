@@ -1,0 +1,32 @@
+{
+  "product": "A18 Verification Core",
+  "version": "0.3",
+  "status": "FROZEN",
+  "release_gate": "PASS 6/6",
+  "principle": "Decision -> Task -> Evidence -> Verification",
+  "core_contract": {
+    "no_evidence": "UNVERIFIED",
+    "non_independent_evidence": "REQUIRE_HUMAN_REVIEW",
+    "independent_evidence": "VERIFIED",
+    "automatic_closure_requires": "independent evidence",
+    "decision_identity": "SHA-256(statement)",
+    "task_identity": "SHA-256(decision_hash|description)",
+    "evidence_identity": "SHA-256(content)"
+  },
+  "gates": {
+    "unit_tests": "PASS 6/6",
+    "decision_reproducibility": "PASS",
+    "task_binding": "PASS",
+    "task_identity_change": "PASS",
+    "evidence_identity_change": "PASS",
+    "decision_task_evidence_chain": "PASS",
+    "runtime_safety": "PASS"
+  },
+  "reference_identity": {
+    "decision_hash": "5b1d710750b93d6cb1414e70d00bd73f1afdff25eb7d33c5fe9240d5965c8c85",
+    "task_hash": "5d806e3a1d19158afc1b85dcaf0ff4bd1b106fe410db5997438268e42bf995db",
+    "evidence_hash": "fbfda33a479a926f0c4a5c0e80be4c290057c48dec51ce1e40fd570f18ef1028"
+  },
+  "next_version": "0.4",
+  "next_target": "Persistent decision/task/evidence/verification audit trail"
+}

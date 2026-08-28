@@ -1,0 +1,16 @@
+{
+  "name": "A18.SYSTEMS Control",
+  "short_name": "A18 Control",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0e12",
+  "theme_color": "#22c55e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://img.icons8.com/color/512/control-panel.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

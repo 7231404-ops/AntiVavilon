@@ -1,0 +1,46 @@
+========================================
+ A18 — SERVICE RECOVERY DISCOVERY
+========================================
+Wed Jul 29 11:15:22 +05 2026
+
+=== АКТИВНЫЙ RUNIT ===
+a18-system-bot -> DIRECTORY
+ssh-agent -> DIRECTORY
+sshd -> DIRECTORY
+
+=== ТОЧНЫЙ ПОИСК КАТАЛОГОВ СЕРВИСОВ ===
+
+--- a18-surzhik-bot ---
+
+--- aimudarib-bot ---
+
+--- teremok-digital-bot ---
+
+--- twobit-radio-bot ---
+
+--- a18-transcribe-bot ---
+
+--- a18-radio-engine ---
+
+--- a18-web-leads ---
+
+--- mustang-a18-bot ---
+
+--- pxd-tobol-bot ---
+
+--- teremok-ops-bot ---
+
+--- crond ---
+
+=== НАЙДЕННЫЕ RUN-ФАЙЛЫ В ANTIVAVILON ===
+/data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/run
+/data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/run
+
+=== КАРТЫ И РЕЕСТРЫ СЕРВИСОВ ===
+
+=== РЕЗЕРВНЫЕ КОПИИ, СОДЕРЖАЩИЕ RUN ===
+/data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/run
+/data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/run
+
+=== ИТОГ ===
+Active runit entries: 3

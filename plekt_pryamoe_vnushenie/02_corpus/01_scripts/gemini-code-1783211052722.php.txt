@@ -1,0 +1,105 @@
+<?php
+/**
+ * КИНО-ТЕАТР ТЮБИТЕЙКА FM
+ * Финальный интерактивный шлюз (WEBHOOK)
+ */
+
+// ⚠️ ВПИШИТЕ ВАШ ТОКЕН БОТА:
+$BOT_TOKEN = 'PASTE_YOUR_BOT_TOKEN_HERE';
+$API_URL = "https://api.telegram.org/bot{$BOT_TOKEN}";
+
+// Принимаем входящий поток данных от Telegram
+$update = json_decode(file_get_contents('php://input'), true);
+
+/**
+ * Базовая функция отправки запросов к API Telegram
+ */
+function apiRequest($method, $params = []) {
+    global $API_URL;
+    $ch = curl_init($API_URL . '/' . $method);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($params));
+    $result = curl_exec($ch);
+    curl_close($ch);
+    return $result;
+}
+
+// --- 🎬 ЭТАП 1: ОБРАБОТКА ОБЫЧНЫХ СООБЩЕНИЙ СТАРТА ---
+if (isset($update['message'])) {
+    $chat_id = $update['message']['chat']['id'];
+    $text = trim($update['message']['text'] ?? '');
+
+    if ($text === '/start') {
+        // Стартовое меню: даем послушать музыку напрямую или запустить интерактив для видео
+        $keyboard = [
+            'inline_keyboard' => [
+                [
+                    ['text' => '📻 Врубить Рок-Гимн (Suno)', 'url' => 'https://suno.com/s/jIbeOgZ4XXgbL9oz']
+                ],
+                [
+                    ['text' => '🎬 Смотреть Видео-Клип', 'callback_data' => 'watch_video']
+                ]
+            ]
+        ];
+
+        $welcome_text = "🎭 <b>Добро пожаловать в Музыкальный Театр Подполья Тюбитейка FM!</b>\n\nТАЗ уполномочен заявить: мы вещаем на весь мир напрямую из ОЗУ. Выберите действие на пульте ниже:";
+        
+        apiRequest('sendMessage', [
+            'chat_id' => $chat_id,
+            'text' => $welcome_text,
+            'parse_mode' => 'HTML',
+            'reply_markup' => json_encode($keyboard, JSON_UNESCAPED_UNICODE)
+        ]);
+    }
+}
+
+// --- 🎛️ ЭТАП 2: ИНТЕРАКТИВНАЯ ОБРАБОТКА НАЖАТИЙ (CALLBACK) ---
+if (isset($update['callback_query'])) {
+    $cq = $update['callback_query'];
+    $data = $cq['data'] ?? '';
+    $callback_id = $cq['id'];
+    $chat_id = $cq['message']['chat']['id'];
+    $message_id = $cq['message']['message_id'];
+
+    if ($data === 'watch_video') {
+        // 💥 Улучшение Сергея Петровича: Мощный Alert на экран смартфона
+        apiRequest('answerCallbackQuery', [
+            'callback_query_id' => $callback_id,
+            'text' => '🎬 ТАЗ уполномочен заявить: Киносеанс начинается! Каналы разблокированы.',
+            'show_alert' => true,
+            'cache_time' => 0
+        ]);
+
+        // Финальное, схлопнутое меню с прямыми внешними ссылками
+        $new_keyboard = [
+            'inline_keyboard' => [
+                [
+                    ['text' => '📻 Врубить Рок-Гимн', 'url' => 'https://suno.com/s/jIbeOgZ4XXgbL9oz'],
+                    ['text' => '🍿 Смотреть на YouTube', 'url' => 'https://youtube.com']
+                ]
+            ]
+        ];
+
+        // Редактируем сообщение, убирая кашу и спам
+        $final_text = "🎭 <b>Музыкальный Кино-Театр Тюбитейка FM</b>\n\n🎬 АКТ VII: Полный медиа-пакет доставлен. Жека протер объектив, Мадина настроила фокус. Ссылки на подпольный контент активны!";
+
+        apiRequest('editMessageText', [
+            'chat_id' => $chat_id,
+            'message_id' => $message_id,
+            'text' => $final_text,
+            'parse_mode' => 'HTML',
+            'reply_markup' => json_encode($new_keyboard, JSON_UNESCAPED_UNICODE)
+        ]);
+    } else {
+        // Заглушка для непредвиденных нажатий
+        apiRequest('answerCallbackQuery', [
+            'callback_query_id' => $callback_id,
+            'text' => '📡 Сигнал стабилен.'
+        ]);
+    }
+}
+
+// Отвечаем серверу Telegram, что пакет успешно принят
+http_response_code(200);
+echo "OK";

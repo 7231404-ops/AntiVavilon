@@ -1,0 +1,23 @@
+{
+  "product": "A18 Verification Core",
+  "version": "0.2",
+  "status": "FROZEN",
+  "release_gate": "PASS 5/5",
+  "principle": "Independent reproducibility of evidence and verification results",
+  "core_contract": {
+    "no_evidence": "UNVERIFIED",
+    "non_independent_evidence": "REQUIRE_HUMAN_REVIEW",
+    "independent_evidence": "VERIFIED",
+    "automatic_closure_requires": "independent evidence"
+  },
+  "gates": {
+    "baseline_integrity": "PASS",
+    "unit_tests": "PASS 5/5",
+    "independent_reproducibility": "PASS",
+    "evidence_identity_change": "PASS",
+    "runtime_safety": "PASS"
+  },
+  "evidence_identity": "SHA-256(content)",
+  "next_version": "0.3",
+  "next_target": "Decision -> Task -> Evidence -> Verification"
+}

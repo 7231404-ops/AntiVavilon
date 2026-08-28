@@ -1,0 +1,45 @@
+========================================
+ A18 — TWO SERVICE STATIC AUDIT
+========================================
+STAGE=/data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530
+
+=== a18-web-leads ===
+SOURCE=/data/data/com.termux/files/home/AntiVavilon/a18_web_server.py
+SYNTAX=PASS
+EMBEDDED_TOKEN_LITERALS=0
+ENV_NAMES=TELEGRAM_BOT_TOKEN,TELEGRAM_CHAT_ID
+IMPORTS=flask,os,sqlite3,telebot
+MARKERS=lead,mustang,telegram
+HANDLERS_OR_ROUTES=2
+TOP_LEVEL_CALLS=37
+MAIN_GUARD_CALLS=5
+DANGEROUS_TOP_LEVEL=NONE
+NETWORK_TOP_LEVEL=line:79 request.form.get
+NETWORK_TOP_LEVEL=line:87 request.form.get
+NETWORK_TOP_LEVEL=line:157 send_message
+IDENTITY_CONFIRMED=YES
+RESULT=STATIC_AUDIT_BLOCKED
+
+=== a18-surzhik-bot ===
+SOURCE=/data/data/com.termux/files/home/AntiVavilon/a18_sales_bot.py
+SYNTAX=PASS
+EMBEDDED_TOKEN_LITERALS=0
+ENV_NAMES=NONE
+IMPORTS=aiogram,aiogram.filters,aiogram.types,asyncio,datetime,os,re,sqlite3
+MARKERS=mustang
+HANDLERS_OR_ROUTES=0
+TOP_LEVEL_CALLS=77
+MAIN_GUARD_CALLS=2
+DANGEROUS_TOP_LEVEL=line:145 dp.start_polling
+NETWORK_TOP_LEVEL=line:53 bot.send_message
+NETWORK_TOP_LEVEL=line:76 bot.send_document
+IDENTITY_CONFIRMED=NO
+RESULT=STATIC_AUDIT_BLOCKED
+
+=== ИТОГ ===
+a18-web-leads=STATIC_AUDIT_BLOCKED
+a18-surzhik-bot=STATIC_AUDIT_BLOCKED
+UPDATED_MANIFEST=/data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530/manifest.json
+SERVICES_STARTED=NO
+ACTIVE_RUNIT_MODIFIED=NO
+APPROVAL_FILES_CREATED=NO

@@ -1,0 +1,162 @@
+========================================
+ A18 — FLEET SOURCE DISCOVERY
+========================================
+Wed Jul 29 11:20:00 +05 2026
+
+=== ПРОЦЕССЫ БОТОВ ВНЕ RUNIT ===
+u0_a542  11068 11062  0  1970 ?        00:00:32 /data/data/com.termux/files/home/AntiVavilon/.venv-core/bin/python /data/data/com.termux/files/home/AntiVavilon/.venv-core/bin/python /data/data/com.termux/files/home/AntiVavilon/telegram_core.py
+
+=== СОДЕРЖИМОЕ BACKUP ФАЗЫ 12 ===
+-rw------- 0 2026-07-29 06:11:41.8983162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/supervise/lock -> 
+-rw------- 0 2026-07-29 06:11:41.8983162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/supervise/lock -> 
+-rw------- 0 2026-07-29 06:12:05.4743162410 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/supervise/pid -> 
+-rw------- 0 2026-07-29 06:20:21.5703162710 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/down -> 
+-rw------- 106496 2026-07-29 06:20:24.3623162710 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/mustang_depot.db -> 
+-rw------- 20 2026-07-29 06:11:42.9063162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/supervise/status -> 
+-rw------- 20 2026-07-29 06:20:21.5823162710 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/supervise/status -> 
+-rw------- 4 2026-07-29 06:11:42.9063162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/supervise/stat -> 
+-rw------- 5 2026-07-29 06:20:21.5823162710 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/supervise/stat -> 
+-rw------- 6 2026-07-29 06:11:42.9063162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/supervise/pid -> 
+-rw------- 94 2026-07-29 05:33:10.8583161020 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/env.dispatcher -> 
+-rwx------ 1840 2026-07-29 06:16:08.3543162560 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/run_telegram_core_safe.sh -> 
+-rwx------ 271 2026-07-29 06:11:42.0143162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/run -> 
+-rwx------ 325 2026-07-29 06:11:41.9023162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/run -> 
+drwx------ 3452 2026-07-29 06:11:42.0423162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log -> 
+drwx------ 3452 2026-07-29 06:11:42.9063162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/supervise -> 
+drwx------ 3452 2026-07-29 06:12:05.4503162410 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before -> 
+drwx------ 3452 2026-07-29 06:20:21.5823162710 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/supervise -> 
+drwx------ 3452 2026-07-29 06:20:24.3823162710 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023 -> 
+prw------- 0 2026-07-29 06:11:41.8983162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/supervise/control -> 
+prw------- 0 2026-07-29 06:11:41.8983162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/log/supervise/ok -> 
+prw------- 0 2026-07-29 06:11:41.8983162400 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/supervise/ok -> 
+prw------- 0 2026-07-29 06:20:21.5823162710 /data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/service_before/supervise/control -> 
+
+=== ПОИСК ИСХОДНИКОВ И СТАРЫХ КАРТ ===
+--- ИМЕНА ФАЙЛОВ И КАТАЛОГОВ ---
+/data/data/com.termux/files/home/storage/downloads/A18_SurzhikDeep_Bot.py
+
+--- СОВПАДЕНИЯ В СОДЕРЖИМОМ ---
+/data/data/com.termux/files/home/storage/downloads/A18_BotFather_inventory_2026-07-20.md
+  MATCH: twobitradiobot, surzhik, almudarib, teremok_digital_bot
+/data/data/com.termux/files/home/storage/downloads/A18_Bot_Park_Audit_latest.json
+  MATCH: a18-surzhik-bot, aimudarib-bot, teremok-digital-bot, twobit-radio-bot, a18-transcribe-bot, a18-radio-engine, a18-web-leads, mustang-a18-bot, twobitradiobot, surzhik, almudarib, teremok_digital_bot
+/data/data/com.termux/files/home/storage/downloads/A18_Bot_Park_Audit_latest.md
+  MATCH: a18-surzhik-bot, aimudarib-bot, teremok-digital-bot, twobit-radio-bot, a18-transcribe-bot, a18-radio-engine, a18-web-leads, mustang-a18-bot, twobitradiobot, surzhik, almudarib, teremok_digital_bot
+/data/data/com.termux/files/home/storage/downloads/A18_MUSIC_PREVIEWS/A18_Bot_Registry_Toolkit_2026-07-25/A18_Bot_Registry_2026-07-25.json
+  MATCH: a18-surzhik-bot, aimudarib-bot, teremok-digital-bot, twobit-radio-bot, a18-transcribe-bot, a18-radio-engine, mustang-a18-bot, twobitradiobot, surzhik, almudarib, teremok_digital_bot
+/data/data/com.termux/files/home/storage/downloads/A18_PHASE12_FORENSIC_20260729_111720.txt
+  MATCH: teremok-digital-bot, twobit-radio-bot, a18-transcribe-bot, a18-radio-engine, a18-web-leads, mustang-a18-bot, pxd-tobol-bot
+/data/data/com.termux/files/home/storage/downloads/A18_RUNTIME_FINAL_RELEASE.sh
+  MATCH: a18-surzhik-bot, aimudarib-bot, teremok-digital-bot, twobit-radio-bot, a18-transcribe-bot, a18-web-leads, mustang-a18-bot, surzhik, almudarib
+/data/data/com.termux/files/home/storage/downloads/A18_SERVICE_RECOVERY_20260729_111522.txt
+  MATCH: a18-surzhik-bot, aimudarib-bot, teremok-digital-bot, twobit-radio-bot, a18-transcribe-bot, a18-radio-engine, a18-web-leads, mustang-a18-bot, pxd-tobol-bot, teremok-ops-bot, surzhik
+/data/data/com.termux/files/home/storage/downloads/A18_SurzhikDeep_Bot.py
+  MATCH: surzhik
+/data/data/com.termux/files/home/storage/downloads/a18_truth_gate_patch_20260724.sh
+  MATCH: twobit-radio-bot, a18-radio-engine, a18-web-leads
+
+--- ВОЗМОЖНЫЕ ЗАПУСКНЫЕ ФАЙЛЫ БОТОВ ---
+/data/data/com.termux/files/home/AntiVavilon/a18_core_deploy.sh
+/data/data/com.termux/files/home/AntiVavilon/a18_lead_notifier.py
+/data/data/com.termux/files/home/AntiVavilon/a18_sales_bot.py
+/data/data/com.termux/files/home/AntiVavilon/a18_scheduler.py
+/data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py
+/data/data/com.termux/files/home/AntiVavilon/a18_web_server.py
+/data/data/com.termux/files/home/AntiVavilon/andon_bot_worker_v2.py
+/data/data/com.termux/files/home/AntiVavilon/anti_babylon_monetization.py
+/data/data/com.termux/files/home/AntiVavilon/app/a18_guardian.py
+/data/data/com.termux/files/home/AntiVavilon/app/a18_sales_bot.py
+/data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_061139/run_telegram_core_safe.sh
+/data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023/run_telegram_core_safe.sh
+/data/data/com.termux/files/home/AntiVavilon/bot.py
+/data/data/com.termux/files/home/AntiVavilon/depo_bot.py
+/data/data/com.termux/files/home/AntiVavilon/dispatcher_control.py
+/data/data/com.termux/files/home/AntiVavilon/fuel_write_bridge.py
+/data/data/com.termux/files/home/AntiVavilon/run_telegram_core_safe.sh
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py
+/data/data/com.termux/files/home/AntiVavilon/telegram_sender.py
+/data/data/com.termux/files/home/AntiVavilon/твой_файл_бота.py
+/data/data/com.termux/files/home/storage/downloads/A18_SurzhikDeep_Bot.py
+
+--- ENV-ФАЙЛЫ, БЕЗ ПОКАЗА СЕКРЕТОВ ---
+/data/data/com.termux/files/home/AntiVavilon/.env.dispatcher
+/data/data/com.termux/files/home/AntiVavilon/.env.dispatcher.example
+/data/data/com.termux/files/home/storage/downloads/A18_PHASE9_ENV_SETUP_20260729_053133.txt
+/data/data/com.termux/files/home/storage/downloads/A18_RECOVERY_ENV_TEMPLATE_20260729_051436.txt
+
+--- СЧЁТЧИКИ ---
+filename_hits=1
+content_hits=9
+candidate_launchers=21
+env_files=4
+
+=== КАТАЛОГИ В HOME ===
+2026-07-29 11:11:26.3440009420 /data/data/com.termux/files/home/AntiVavilon/core
+2026-07-29 11:08:42.0080009320 /data/data/com.termux/files/home/AntiVavilon
+2026-07-29 11:00:05.2400009010 /data/data/com.termux/files/home/AntiVavilon/.git
+2026-07-29 10:08:47.2880007170 /data/data/com.termux/files/home/AntiVavilon/modules
+2026-07-29 09:28:07.2760005720 /data/data/com.termux/files/home/AntiVavilon/governance
+2026-07-29 08:55:47.5840004560 /data/data/com.termux/files/home/AntiVavilon/data
+2026-07-29 08:51:25.5400004410 /data/data/com.termux/files/home/AntiVavilon/__pycache__
+2026-07-29 08:39:26.5720003980 /data/data/com.termux/files/home/AntiVavilon/backups
+2026-07-29 06:49:02.7640000030 /data/data/com.termux/files/home/AntiVavilon/runtime
+2026-07-29 06:36:09.1423163270 /data/data/com.termux/files/home/.termux/boot
+2026-07-29 06:36:09.0423163270 /data/data/com.termux/files/home/AntiVavilon/logs
+2026-07-29 06:36:09.0423163270 /data/data/com.termux/files/home/.termux
+2026-07-29 05:20:53.0623160580 /data/data/com.termux/files/home/.cache/pip
+2026-07-29 05:20:53.0623160580 /data/data/com.termux/files/home/.cache
+2026-07-29 05:20:47.1543160580 /data/data/com.termux/files/home/AntiVavilon/.venv-core
+2026-07-29 05:20:47.0463160580 /data/data/com.termux/files/home/AntiVavilon/run
+2026-07-29 05:20:46.9743160580 /data/data/com.termux/files/home/A18_RECOVERY_QUARANTINE/stale_runtime_20260729_052046
+2026-07-29 05:20:46.9583160580 /data/data/com.termux/files/home/AntiVavilon/storage
+2026-07-29 05:20:46.8783160580 /data/data/com.termux/files/home/A18_RECOVERY_QUARANTINE
+2026-07-29 04:59:23.1623159810 /data/data/com.termux/files/home/.ssh
+2026-07-29 04:55:54.2623159690 /data/data/com.termux/files/home/A18_RECOVERY_STAGE/termux_backup_20260729_045552
+2026-07-29 04:55:52.4103159690 /data/data/com.termux/files/home/A18_RECOVERY_STAGE
+2026-07-29 04:41:21.5943159170 /data/data/com.termux/files/home/A18_RECOVERY_STAGE/fortress
+2026-07-29 00:51:30.2120001130 /data/data/com.termux/files/home/AntiVavilon/tmp
+2026-07-29 00:51:30.2120001130 /data/data/com.termux/files/home/AntiVavilon/public
+2026-07-29 00:51:30.2120001130 /data/data/com.termux/files/home/AntiVavilon/commercial_pitches
+2026-07-29 00:51:30.0160001130 /data/data/com.termux/files/home/AntiVavilon/archive
+2026-07-29 00:51:29.7040001130 /data/data/com.termux/files/home/AntiVavilon/app
+2026-07-29 00:51:29.7000001130 /data/data/com.termux/files/home/AntiVavilon/web
+2026-07-29 00:51:29.7000001130 /data/data/com.termux/files/home/AntiVavilon/proposals
+2026-07-29 00:51:29.7000001130 /data/data/com.termux/files/home/AntiVavilon/ktz_reports
+2026-07-29 00:51:29.7000001130 /data/data/com.termux/files/home/AntiVavilon/ktz_data
+2026-07-29 00:51:29.6960001130 /data/data/com.termux/files/home/AntiVavilon/music
+2026-07-29 00:51:29.6640001130 /data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS
+2026-07-29 00:51:29.3200001130 /data/data/com.termux/files/home/AntiVavilon/voices
+2026-07-29 00:51:29.3200001130 /data/data/com.termux/files/home/AntiVavilon/src
+2026-07-29 00:51:29.3160001130 /data/data/com.termux/files/home/AntiVavilon/reports
+2026-07-28 23:45:00.3424631520 /data/data/com.termux/files/home/storage
+2026-07-28 22:58:35.1984629860 /data/data/com.termux/files/home/.config/termux
+2026-07-28 22:58:35.1944629860 /data/data/com.termux/files/home/.config
+
+=== ИТОГОВАЯ ИСТИНА RUNIT ===
+
+A18.SYSTEMS SERVICES
+
+a18-system-bot                   RUNNING
+ssh-agent                        DOWN
+sshd                             DOWN
+
+Running : 1
+Total    : 3
+
+[
+  {
+    "name": "a18-system-bot",
+    "state": "RUNNING",
+    "raw": "run: a18-system-bot: (pid 11068) 16265s; run: log: (pid 11067) 16265s"
+  },
+  {
+    "name": "ssh-agent",
+    "state": "DOWN",
+    "raw": "down: ssh-agent: 16265s; run: log: (pid 11066) 16265s"
+  },
+  {
+    "name": "sshd",
+    "state": "DOWN",
+    "raw": "down: sshd: 16265s; run: log: (pid 11069) 16265s"
+  }
+]

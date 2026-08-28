@@ -1,0 +1,103 @@
+A18 VERIFICATION CORE v0.3
+==========================
+
+STATUS
+------
+FROZEN
+
+RELEASE GATE
+------------
+PASS 6/6
+
+[1/6] Unit test suite
+PASS — 6/6
+
+[2/6] Decision reproducibility
+PASS
+
+Identical decisions produce identical
+SHA-256 identities.
+
+[3/6] Task binding / identity
+PASS
+
+Task identity is bound to decision identity.
+Changing the decision changes the task identity.
+
+[4/6] Evidence identity / tamper gate
+PASS
+
+Changed evidence produces a different
+SHA-256 identity.
+
+[5/6] Decision -> Task -> Evidence chain
+PASS
+
+The complete chain closes only when
+independently verifiable evidence exists.
+
+[6/6] Runtime safety gate
+PASS
+
+No evidence:
+UNVERIFIED / closed=False
+
+Non-independent evidence:
+REQUIRE_HUMAN_REVIEW / closed=False
+
+Independent evidence:
+VERIFIED / closed=True
+
+IDENTITY MODEL
+--------------
+Decision:
+SHA-256(statement)
+
+Task:
+SHA-256(decision_hash|description)
+
+Evidence:
+SHA-256(content)
+
+REFERENCE DECISION HASH
+-----------------------
+5b1d710750b93d6cb1414e70d00bd73f1afdff25eb7d33c5fe9240d5965c8c85
+
+REFERENCE TASK HASH
+-------------------
+5d806e3a1d19158afc1b85dcaf0ff4bd1b106fe410db5997438268e42bf995db
+
+REFERENCE EVIDENCE HASH
+-----------------------
+fbfda33a479a926f0c4a5c0e80be4c290057c48dec51ce1e40fd570f18ef1028
+
+MANIFEST
+--------
+A18_VERIFICATION_CORE_v0.3_MANIFEST.json
+
+CLIENT ARCHIVE
+--------------
+A18_VERIFICATION_CORE_v0.3_CLIENT.tar.gz
+
+Client archive SHA256:
+93c1d7c887857b0b370e1e4240ec7eceb8810bafa69f9ecfba54cce0888b5360
+
+VERSION BOUNDARY
+----------------
+v0.3 is frozen.
+
+Any modification to the decision contract,
+task identity, evidence model, verification
+logic, or release gate must create a new version.
+
+NEXT DEVELOPMENT TARGET
+-----------------------
+A18 Verification Core v0.4
+
+Persistent decision/task/evidence/verification
+audit trail.
+
+FROZEN ARTIFACT
+---------------
+This release must not be modified after
+delivery verification.

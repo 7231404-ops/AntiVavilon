@@ -1,0 +1,31 @@
+{
+  "pilot_version": "1.7",
+  "timestamp_utc": "2026-08-04T00:39:26.688931+00:00",
+  "mode": "SHADOW",
+  "read_only": true,
+  "production_db_write": false,
+  "telegram_send": false,
+  "automated_operational_decision": false,
+  "data_origin": "SYNTHETIC_BASELINE",
+  "total_review_records": 850,
+  "reviewed_records": 0,
+  "pending_records": 850,
+  "decision_distribution": {},
+  "false_positive_rate": 0,
+  "confirmation_rate": 0,
+  "explainable_rate": 0,
+  "evidence_insufficiency_rate": 0,
+  "evidence_completeness": 0,
+  "control_statistics": {},
+  "severity_statistics": {},
+  "gates": {
+    "REVIEW_REGISTER_VALID": true,
+    "REVIEW_COMPLETED": false,
+    "FALSE_POSITIVE_RATE_ACCEPTABLE": false,
+    "CONFIRMATION_RATE_ACCEPTABLE": false,
+    "EVIDENCE_COMPLETENESS_ACCEPTABLE": false,
+    "NO_CRITICAL_REVIEW_DEFECTS": true
+  },
+  "status": "NO_GO",
+  "invalid_records": []
+}

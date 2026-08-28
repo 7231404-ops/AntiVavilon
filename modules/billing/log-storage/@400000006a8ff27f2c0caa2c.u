@@ -1,0 +1,545 @@
+2026-08-27_08:11:53.17956 INFO:     Started server process [24826]
+2026-08-27_08:11:53.17980 INFO:     Waiting for application startup.
+2026-08-27_08:11:53.17980 INFO:     Application startup complete.
+2026-08-27_08:11:53.17980 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:11:53.17981 INFO:     Waiting for application shutdown.
+2026-08-27_08:11:53.17981 INFO:     Application shutdown complete.
+2026-08-27_08:11:53.17981 INFO:     Started server process [24923]
+2026-08-27_08:11:53.17981 INFO:     Waiting for application startup.
+2026-08-27_08:11:53.17981 INFO:     Application startup complete.
+2026-08-27_08:11:53.17982 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:11:53.17982 INFO:     Waiting for application shutdown.
+2026-08-27_08:11:53.17982 INFO:     Application shutdown complete.
+2026-08-27_08:11:53.17982 INFO:     Started server process [24966]
+2026-08-27_08:11:53.17982 INFO:     Waiting for application startup.
+2026-08-27_08:11:53.17982 INFO:     Application startup complete.
+2026-08-27_08:11:53.17983 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:11:53.17983 INFO:     Waiting for application shutdown.
+2026-08-27_08:11:53.17983 INFO:     Application shutdown complete.
+2026-08-27_08:11:53.17983 INFO:     Started server process [25037]
+2026-08-27_08:11:53.17983 INFO:     Waiting for application startup.
+2026-08-27_08:11:53.17984 INFO:     Application startup complete.
+2026-08-27_08:11:53.17985 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:11:53.17985 INFO:     Waiting for application shutdown.
+2026-08-27_08:11:53.17985 INFO:     Application shutdown complete.
+2026-08-27_08:11:53.17985 INFO:     Started server process [25117]
+2026-08-27_08:11:53.17985 INFO:     Waiting for application startup.
+2026-08-27_08:11:53.17985 INFO:     Application startup complete.
+2026-08-27_08:11:53.17986 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:11:53.17986 INFO:     Waiting for application shutdown.
+2026-08-27_08:11:53.17986 INFO:     Application shutdown complete.
+2026-08-27_08:11:53.17986 INFO:     Started server process [25159]
+2026-08-27_08:11:53.17986 INFO:     Waiting for application startup.
+2026-08-27_08:11:53.17987 INFO:     Application startup complete.
+2026-08-27_08:11:53.17987 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:11:53.17987 INFO:     Waiting for application shutdown.
+2026-08-27_08:11:53.17987 INFO:     Application shutdown complete.
+2026-08-27_08:11:53.17987 INFO:     Started server process [25194]
+2026-08-27_08:11:53.17987 INFO:     Waiting for application startup.
+2026-08-27_08:11:53.17988 INFO:     Application startup complete.
+2026-08-27_08:11:53.17988 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:11:53.17989 INFO:     Waiting for application shutdown.
+2026-08-27_08:11:53.17989 INFO:     Application shutdown complete.
+2026-08-27_08:11:53.17989 INFO:     Started server process [25237]
+2026-08-27_08:11:53.17989 INFO:     Waiting for application startup.
+2026-08-27_08:11:53.17989 INFO:     Application startup complete.
+2026-08-27_08:11:53.17989 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:11:53.17990 INFO:     Waiting for application shutdown.
+2026-08-27_08:11:53.17990 INFO:     Application shutdown complete.
+2026-08-27_08:11:54.23605 INFO:     Started server process [25256]
+2026-08-27_08:11:54.23607 INFO:     Waiting for application startup.
+2026-08-27_08:11:54.23646 INFO:     Application startup complete.
+2026-08-27_08:11:54.23705 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:11:54.23713 INFO:     Waiting for application shutdown.
+2026-08-27_08:11:54.23736 INFO:     Application shutdown complete.
+2026-08-27_08:11:55.37869 INFO:     Started server process [25295]
+2026-08-27_08:11:55.37890 INFO:     Waiting for application startup.
+2026-08-27_08:11:55.37939 INFO:     Application startup complete.
+2026-08-27_08:11:55.38061 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:11:55.38087 INFO:     Waiting for application shutdown.
+2026-08-27_08:11:55.38112 INFO:     Application shutdown complete.
+2026-08-27_08:11:56.62968 INFO:     Started server process [25336]
+2026-08-27_08:11:56.62980 INFO:     Waiting for application startup.
+2026-08-27_08:11:56.63017 INFO:     Application startup complete.
+2026-08-27_08:11:56.63070 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:11:56.63095 INFO:     Waiting for application shutdown.
+2026-08-27_08:11:56.63110 INFO:     Application shutdown complete.
+2026-08-27_08:11:57.91058 INFO:     Started server process [25403]
+2026-08-27_08:11:57.91064 INFO:     Waiting for application startup.
+2026-08-27_08:11:57.91098 INFO:     Application startup complete.
+2026-08-27_08:11:57.91138 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:11:57.91142 INFO:     Waiting for application shutdown.
+2026-08-27_08:11:57.91165 INFO:     Application shutdown complete.
+2026-08-27_08:11:59.23452 INFO:     Started server process [25425]
+2026-08-27_08:11:59.23474 INFO:     Waiting for application startup.
+2026-08-27_08:11:59.23513 INFO:     Application startup complete.
+2026-08-27_08:11:59.23562 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:11:59.23575 INFO:     Waiting for application shutdown.
+2026-08-27_08:11:59.23597 INFO:     Application shutdown complete.
+2026-08-27_08:12:00.28364 INFO:     Started server process [25456]
+2026-08-27_08:12:00.28381 INFO:     Waiting for application startup.
+2026-08-27_08:12:00.28418 INFO:     Application startup complete.
+2026-08-27_08:12:00.28463 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:00.28474 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:00.28492 INFO:     Application shutdown complete.
+2026-08-27_08:12:01.30596 INFO:     Started server process [25463]
+2026-08-27_08:12:01.30608 INFO:     Waiting for application startup.
+2026-08-27_08:12:01.30661 INFO:     Application startup complete.
+2026-08-27_08:12:01.30708 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:01.30710 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:01.30730 INFO:     Application shutdown complete.
+2026-08-27_08:12:02.28068 INFO:     Started server process [25471]
+2026-08-27_08:12:02.28077 INFO:     Waiting for application startup.
+2026-08-27_08:12:02.28110 INFO:     Application startup complete.
+2026-08-27_08:12:02.28155 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:02.28162 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:02.28178 INFO:     Application shutdown complete.
+2026-08-27_08:12:04.43596 INFO:     Started server process [25513]
+2026-08-27_08:12:04.43608 INFO:     Waiting for application startup.
+2026-08-27_08:12:04.43653 INFO:     Application startup complete.
+2026-08-27_08:12:04.43911 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:04.43913 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:04.43913 INFO:     Application shutdown complete.
+2026-08-27_08:12:05.28337 INFO:     Started server process [25528]
+2026-08-27_08:12:05.28353 INFO:     Waiting for application startup.
+2026-08-27_08:12:05.28385 INFO:     Application startup complete.
+2026-08-27_08:12:05.28426 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:05.28435 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:05.28452 INFO:     Application shutdown complete.
+2026-08-27_08:12:07.06054 INFO:     Started server process [25580]
+2026-08-27_08:12:07.06071 INFO:     Waiting for application startup.
+2026-08-27_08:12:07.06106 INFO:     Application startup complete.
+2026-08-27_08:12:07.06150 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:07.06160 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:07.06177 INFO:     Application shutdown complete.
+2026-08-27_08:12:08.96685 INFO:     Started server process [25638]
+2026-08-27_08:12:08.96691 INFO:     Waiting for application startup.
+2026-08-27_08:12:08.96842 INFO:     Application startup complete.
+2026-08-27_08:12:08.96844 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:08.96844 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:08.96844 INFO:     Application shutdown complete.
+2026-08-27_08:12:10.82034 INFO:     Started server process [25742]
+2026-08-27_08:12:10.82048 INFO:     Waiting for application startup.
+2026-08-27_08:12:10.82076 INFO:     Application startup complete.
+2026-08-27_08:12:10.82115 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:10.82123 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:10.82138 INFO:     Application shutdown complete.
+2026-08-27_08:12:12.65374 INFO:     Started server process [25819]
+2026-08-27_08:12:12.65391 INFO:     Waiting for application startup.
+2026-08-27_08:12:12.65424 INFO:     Application startup complete.
+2026-08-27_08:12:12.65469 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:12.65479 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:12.65495 INFO:     Application shutdown complete.
+2026-08-27_08:12:14.68904 INFO:     Started server process [25883]
+2026-08-27_08:12:14.68925 INFO:     Waiting for application startup.
+2026-08-27_08:12:14.68966 INFO:     Application startup complete.
+2026-08-27_08:12:14.69016 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:14.69029 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:14.69055 INFO:     Application shutdown complete.
+2026-08-27_08:12:15.93547 INFO:     Started server process [25899]
+2026-08-27_08:12:15.93556 INFO:     Waiting for application startup.
+2026-08-27_08:12:15.93598 INFO:     Application startup complete.
+2026-08-27_08:12:15.93662 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:15.93676 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:15.93701 INFO:     Application shutdown complete.
+2026-08-27_08:12:17.09035 INFO:     Started server process [25954]
+2026-08-27_08:12:17.09039 INFO:     Waiting for application startup.
+2026-08-27_08:12:17.09086 INFO:     Application startup complete.
+2026-08-27_08:12:17.09132 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:17.09135 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:17.09156 INFO:     Application shutdown complete.
+2026-08-27_08:12:18.19382 INFO:     Started server process [25980]
+2026-08-27_08:12:18.19388 INFO:     Waiting for application startup.
+2026-08-27_08:12:18.19438 INFO:     Application startup complete.
+2026-08-27_08:12:18.19495 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:18.19503 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:18.19510 INFO:     Application shutdown complete.
+2026-08-27_08:12:19.30700 INFO:     Started server process [26005]
+2026-08-27_08:12:19.30705 INFO:     Waiting for application startup.
+2026-08-27_08:12:19.30725 INFO:     Application startup complete.
+2026-08-27_08:12:19.30772 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:19.30779 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:19.30794 INFO:     Application shutdown complete.
+2026-08-27_08:12:20.41012 INFO:     Started server process [26027]
+2026-08-27_08:12:20.41029 INFO:     Waiting for application startup.
+2026-08-27_08:12:20.41057 INFO:     Application startup complete.
+2026-08-27_08:12:20.41214 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:20.41221 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:20.41222 INFO:     Application shutdown complete.
+2026-08-27_08:12:21.59601 INFO:     Started server process [26061]
+2026-08-27_08:12:21.59609 INFO:     Waiting for application startup.
+2026-08-27_08:12:21.59644 INFO:     Application startup complete.
+2026-08-27_08:12:21.59690 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:21.59705 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:21.59730 INFO:     Application shutdown complete.
+2026-08-27_08:12:22.73746 INFO:     Started server process [26091]
+2026-08-27_08:12:22.73767 INFO:     Waiting for application startup.
+2026-08-27_08:12:22.73810 INFO:     Application startup complete.
+2026-08-27_08:12:22.73869 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:22.73883 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:22.73905 INFO:     Application shutdown complete.
+2026-08-27_08:12:23.87208 INFO:     Started server process [26119]
+2026-08-27_08:12:23.87212 INFO:     Waiting for application startup.
+2026-08-27_08:12:23.87255 INFO:     Application startup complete.
+2026-08-27_08:12:23.87300 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:23.87320 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:23.87322 INFO:     Application shutdown complete.
+2026-08-27_08:12:25.00498 INFO:     Started server process [26158]
+2026-08-27_08:12:25.00519 INFO:     Waiting for application startup.
+2026-08-27_08:12:25.00560 INFO:     Application startup complete.
+2026-08-27_08:12:25.00610 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:25.00623 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:25.00645 INFO:     Application shutdown complete.
+2026-08-27_08:12:26.11205 INFO:     Started server process [26179]
+2026-08-27_08:12:26.11225 INFO:     Waiting for application startup.
+2026-08-27_08:12:26.11264 INFO:     Application startup complete.
+2026-08-27_08:12:26.11315 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:26.11328 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:26.11350 INFO:     Application shutdown complete.
+2026-08-27_08:12:27.19344 INFO:     Started server process [26209]
+2026-08-27_08:12:27.19364 INFO:     Waiting for application startup.
+2026-08-27_08:12:27.19417 INFO:     Application startup complete.
+2026-08-27_08:12:27.19473 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:27.19494 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:27.19533 INFO:     Application shutdown complete.
+2026-08-27_08:12:28.18293 INFO:     Started server process [26233]
+2026-08-27_08:12:28.18314 INFO:     Waiting for application startup.
+2026-08-27_08:12:28.18357 INFO:     Application startup complete.
+2026-08-27_08:12:28.18409 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:28.18420 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:28.18441 INFO:     Application shutdown complete.
+2026-08-27_08:12:30.28106 INFO:     Started server process [26280]
+2026-08-27_08:12:30.28124 INFO:     Waiting for application startup.
+2026-08-27_08:12:30.28160 INFO:     Application startup complete.
+2026-08-27_08:12:30.28207 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:30.28219 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:30.28240 INFO:     Application shutdown complete.
+2026-08-27_08:12:31.50606 INFO:     Started server process [26295]
+2026-08-27_08:12:31.50614 INFO:     Waiting for application startup.
+2026-08-27_08:12:31.50677 INFO:     Application startup complete.
+2026-08-27_08:12:31.50719 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:31.50723 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:31.50747 INFO:     Application shutdown complete.
+2026-08-27_08:12:32.66158 INFO:     Started server process [26328]
+2026-08-27_08:12:32.66179 INFO:     Waiting for application startup.
+2026-08-27_08:12:32.66220 INFO:     Application startup complete.
+2026-08-27_08:12:32.66280 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:32.66293 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:32.66314 INFO:     Application shutdown complete.
+2026-08-27_08:12:33.76664 INFO:     Started server process [26345]
+2026-08-27_08:12:33.76669 INFO:     Waiting for application startup.
+2026-08-27_08:12:33.76696 INFO:     Application startup complete.
+2026-08-27_08:12:33.76760 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:33.76763 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:33.76763 INFO:     Application shutdown complete.
+2026-08-27_08:12:34.77613 INFO:     Started server process [26385]
+2026-08-27_08:12:34.77618 INFO:     Waiting for application startup.
+2026-08-27_08:12:34.77652 INFO:     Application startup complete.
+2026-08-27_08:12:34.77675 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:34.77678 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:34.77693 INFO:     Application shutdown complete.
+2026-08-27_08:12:36.78779 INFO:     Started server process [26456]
+2026-08-27_08:12:36.78796 INFO:     Waiting for application startup.
+2026-08-27_08:12:36.78830 INFO:     Application startup complete.
+2026-08-27_08:12:36.78875 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:36.78884 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:36.78902 INFO:     Application shutdown complete.
+2026-08-27_08:12:38.31288 INFO:     Started server process [26484]
+2026-08-27_08:12:38.31400 INFO:     Waiting for application startup.
+2026-08-27_08:12:38.31402 INFO:     Application startup complete.
+2026-08-27_08:12:38.31403 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:38.31404 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:38.31405 INFO:     Application shutdown complete.
+2026-08-27_08:12:39.67823 INFO:     Started server process [26513]
+2026-08-27_08:12:39.67828 INFO:     Waiting for application startup.
+2026-08-27_08:12:39.67928 INFO:     Application startup complete.
+2026-08-27_08:12:39.67997 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:39.68035 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:39.68067 INFO:     Application shutdown complete.
+2026-08-27_08:12:40.74287 INFO:     Started server process [26530]
+2026-08-27_08:12:40.74312 INFO:     Waiting for application startup.
+2026-08-27_08:12:40.74343 INFO:     Application startup complete.
+2026-08-27_08:12:40.74393 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:40.74404 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:40.74425 INFO:     Application shutdown complete.
+2026-08-27_08:12:41.77570 INFO:     Started server process [26544]
+2026-08-27_08:12:41.77577 INFO:     Waiting for application startup.
+2026-08-27_08:12:41.77607 INFO:     Application startup complete.
+2026-08-27_08:12:41.77651 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:41.77662 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:41.77681 INFO:     Application shutdown complete.
+2026-08-27_08:12:43.17101 INFO:     Started server process [26583]
+2026-08-27_08:12:43.17109 INFO:     Waiting for application startup.
+2026-08-27_08:12:43.17319 INFO:     Application startup complete.
+2026-08-27_08:12:43.17325 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:43.17336 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:43.17337 INFO:     Application shutdown complete.
+2026-08-27_08:12:44.47740 INFO:     Started server process [26607]
+2026-08-27_08:12:44.47760 INFO:     Waiting for application startup.
+2026-08-27_08:12:44.47800 INFO:     Application startup complete.
+2026-08-27_08:12:44.47853 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:44.47867 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:44.47889 INFO:     Application shutdown complete.
+2026-08-27_08:12:45.76838 INFO:     Started server process [26623]
+2026-08-27_08:12:45.76850 INFO:     Waiting for application startup.
+2026-08-27_08:12:45.76887 INFO:     Application startup complete.
+2026-08-27_08:12:45.76937 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:45.76943 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:45.76963 INFO:     Application shutdown complete.
+2026-08-27_08:12:47.03645 INFO:     Started server process [26646]
+2026-08-27_08:12:47.03656 INFO:     Waiting for application startup.
+2026-08-27_08:12:47.03691 INFO:     Application startup complete.
+2026-08-27_08:12:47.03737 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:47.03744 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:47.03764 INFO:     Application shutdown complete.
+2026-08-27_08:12:48.24209 INFO:     Started server process [26680]
+2026-08-27_08:12:48.24214 INFO:     Waiting for application startup.
+2026-08-27_08:12:48.24215 INFO:     Application startup complete.
+2026-08-27_08:12:48.24274 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:48.24279 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:48.24297 INFO:     Application shutdown complete.
+2026-08-27_08:12:49.60449 INFO:     Started server process [26694]
+2026-08-27_08:12:49.60461 INFO:     Waiting for application startup.
+2026-08-27_08:12:49.60489 INFO:     Application startup complete.
+2026-08-27_08:12:49.60557 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:49.60560 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:49.60561 INFO:     Application shutdown complete.
+2026-08-27_08:12:50.85692 INFO:     Started server process [26729]
+2026-08-27_08:12:50.85697 INFO:     Waiting for application startup.
+2026-08-27_08:12:50.85726 INFO:     Application startup complete.
+2026-08-27_08:12:50.85763 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:50.85766 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:50.85780 INFO:     Application shutdown complete.
+2026-08-27_08:12:52.00492 INFO:     Started server process [26749]
+2026-08-27_08:12:52.00522 INFO:     Waiting for application startup.
+2026-08-27_08:12:52.00580 INFO:     Application startup complete.
+2026-08-27_08:12:52.00641 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:52.00658 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:52.00681 INFO:     Application shutdown complete.
+2026-08-27_08:12:53.47370 INFO:     Started server process [26774]
+2026-08-27_08:12:53.47385 INFO:     Waiting for application startup.
+2026-08-27_08:12:53.47433 INFO:     Application startup complete.
+2026-08-27_08:12:53.47501 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:53.47506 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:53.47524 INFO:     Application shutdown complete.
+2026-08-27_08:12:54.88584 INFO:     Started server process [26812]
+2026-08-27_08:12:54.88606 INFO:     Waiting for application startup.
+2026-08-27_08:12:54.88638 INFO:     Application startup complete.
+2026-08-27_08:12:54.88682 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:54.88686 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:54.88702 INFO:     Application shutdown complete.
+2026-08-27_08:12:56.11731 INFO:     Started server process [26827]
+2026-08-27_08:12:56.11749 INFO:     Waiting for application startup.
+2026-08-27_08:12:56.11785 INFO:     Application startup complete.
+2026-08-27_08:12:56.11860 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:56.11863 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:56.11870 INFO:     Application shutdown complete.
+2026-08-27_08:12:57.67833 INFO:     Started server process [26858]
+2026-08-27_08:12:57.67837 INFO:     Waiting for application startup.
+2026-08-27_08:12:57.67884 INFO:     Application startup complete.
+2026-08-27_08:12:57.67956 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:57.67958 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:57.67959 INFO:     Application shutdown complete.
+2026-08-27_08:12:58.82310 INFO:     Started server process [26934]
+2026-08-27_08:12:58.82325 INFO:     Waiting for application startup.
+2026-08-27_08:12:58.82356 INFO:     Application startup complete.
+2026-08-27_08:12:58.82397 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:58.82404 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:58.82417 INFO:     Application shutdown complete.
+2026-08-27_08:12:59.97640 INFO:     Started server process [26944]
+2026-08-27_08:12:59.97650 INFO:     Waiting for application startup.
+2026-08-27_08:12:59.97682 INFO:     Application startup complete.
+2026-08-27_08:12:59.97725 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:12:59.97729 INFO:     Waiting for application shutdown.
+2026-08-27_08:12:59.97744 INFO:     Application shutdown complete.
+2026-08-27_08:13:01.28732 INFO:     Started server process [26960]
+2026-08-27_08:13:01.28737 INFO:     Waiting for application startup.
+2026-08-27_08:13:01.28812 INFO:     Application startup complete.
+2026-08-27_08:13:01.28818 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:01.28829 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:01.28914 INFO:     Application shutdown complete.
+2026-08-27_08:13:02.46179 INFO:     Started server process [27000]
+2026-08-27_08:13:02.46183 INFO:     Waiting for application startup.
+2026-08-27_08:13:02.46187 INFO:     Application startup complete.
+2026-08-27_08:13:02.46207 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:02.46209 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:02.46224 INFO:     Application shutdown complete.
+2026-08-27_08:13:03.69452 INFO:     Started server process [27026]
+2026-08-27_08:13:03.69463 INFO:     Waiting for application startup.
+2026-08-27_08:13:03.69523 INFO:     Application startup complete.
+2026-08-27_08:13:03.69538 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:03.69553 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:03.69579 INFO:     Application shutdown complete.
+2026-08-27_08:13:05.05785 INFO:     Started server process [27034]
+2026-08-27_08:13:05.05802 INFO:     Waiting for application startup.
+2026-08-27_08:13:05.05835 INFO:     Application startup complete.
+2026-08-27_08:13:05.05880 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:05.05891 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:05.05909 INFO:     Application shutdown complete.
+2026-08-27_08:13:06.15593 INFO:     Started server process [27074]
+2026-08-27_08:13:06.15651 INFO:     Waiting for application startup.
+2026-08-27_08:13:06.15714 INFO:     Application startup complete.
+2026-08-27_08:13:06.15787 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:06.15808 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:06.15840 INFO:     Application shutdown complete.
+2026-08-27_08:13:07.27096 INFO:     Started server process [27089]
+2026-08-27_08:13:07.27116 INFO:     Waiting for application startup.
+2026-08-27_08:13:07.27158 INFO:     Application startup complete.
+2026-08-27_08:13:07.27210 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:07.27223 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:07.27244 INFO:     Application shutdown complete.
+2026-08-27_08:13:08.39035 INFO:     Started server process [27196]
+2026-08-27_08:13:08.39064 INFO:     Waiting for application startup.
+2026-08-27_08:13:08.39115 INFO:     Application startup complete.
+2026-08-27_08:13:08.39160 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:08.39164 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:08.39184 INFO:     Application shutdown complete.
+2026-08-27_08:13:09.51485 INFO:     Started server process [27232]
+2026-08-27_08:13:09.51498 INFO:     Waiting for application startup.
+2026-08-27_08:13:09.51538 INFO:     Application startup complete.
+2026-08-27_08:13:09.51591 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:09.51599 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:09.51618 INFO:     Application shutdown complete.
+2026-08-27_08:13:10.65498 INFO:     Started server process [27291]
+2026-08-27_08:13:10.65520 INFO:     Waiting for application startup.
+2026-08-27_08:13:10.65560 INFO:     Application startup complete.
+2026-08-27_08:13:10.65614 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:10.65627 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:10.65651 INFO:     Application shutdown complete.
+2026-08-27_08:13:11.80454 INFO:     Started server process [27306]
+2026-08-27_08:13:11.80464 INFO:     Waiting for application startup.
+2026-08-27_08:13:11.80507 INFO:     Application startup complete.
+2026-08-27_08:13:11.80545 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:11.80549 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:11.80567 INFO:     Application shutdown complete.
+2026-08-27_08:13:12.95952 INFO:     Started server process [27347]
+2026-08-27_08:13:12.95957 INFO:     Waiting for application startup.
+2026-08-27_08:13:12.95995 INFO:     Application startup complete.
+2026-08-27_08:13:12.96035 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:12.96040 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:12.96046 INFO:     Application shutdown complete.
+2026-08-27_08:13:14.23196 INFO:     Started server process [27366]
+2026-08-27_08:13:14.23204 INFO:     Waiting for application startup.
+2026-08-27_08:13:14.23230 INFO:     Application startup complete.
+2026-08-27_08:13:14.23265 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:14.23270 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:14.23287 INFO:     Application shutdown complete.
+2026-08-27_08:13:15.10533 INFO:     Started server process [27394]
+2026-08-27_08:13:15.10550 INFO:     Waiting for application startup.
+2026-08-27_08:13:15.10577 INFO:     Application startup complete.
+2026-08-27_08:13:15.10630 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:15.10640 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:15.10853 INFO:     Application shutdown complete.
+2026-08-27_08:13:16.06097 INFO:     Started server process [27438]
+2026-08-27_08:13:16.06113 INFO:     Waiting for application startup.
+2026-08-27_08:13:16.06163 INFO:     Application startup complete.
+2026-08-27_08:13:16.06204 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:16.06213 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:16.06273 INFO:     Application shutdown complete.
+2026-08-27_08:13:17.88634 INFO:     Started server process [27482]
+2026-08-27_08:13:17.88655 INFO:     Waiting for application startup.
+2026-08-27_08:13:17.88689 INFO:     Application startup complete.
+2026-08-27_08:13:17.88730 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:17.88739 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:17.88754 INFO:     Application shutdown complete.
+2026-08-27_08:13:20.02984 INFO:     Started server process [27523]
+2026-08-27_08:13:20.03008 INFO:     Waiting for application startup.
+2026-08-27_08:13:20.03061 INFO:     Application startup complete.
+2026-08-27_08:13:20.03119 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:20.03133 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:20.03156 INFO:     Application shutdown complete.
+2026-08-27_08:13:21.14300 INFO:     Started server process [27551]
+2026-08-27_08:13:21.14307 INFO:     Waiting for application startup.
+2026-08-27_08:13:21.14351 INFO:     Application startup complete.
+2026-08-27_08:13:21.14389 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:21.14397 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:21.14409 INFO:     Application shutdown complete.
+2026-08-27_08:13:22.30198 INFO:     Started server process [27584]
+2026-08-27_08:13:22.30222 INFO:     Waiting for application startup.
+2026-08-27_08:13:22.30273 INFO:     Application startup complete.
+2026-08-27_08:13:22.30330 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:22.30344 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:22.30367 INFO:     Application shutdown complete.
+2026-08-27_08:13:23.44140 INFO:     Started server process [27618]
+2026-08-27_08:13:23.44162 INFO:     Waiting for application startup.
+2026-08-27_08:13:23.44208 INFO:     Application startup complete.
+2026-08-27_08:13:23.44266 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:23.44279 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:23.44303 INFO:     Application shutdown complete.
+2026-08-27_08:13:24.55619 INFO:     Started server process [27635]
+2026-08-27_08:13:24.55642 INFO:     Waiting for application startup.
+2026-08-27_08:13:24.55689 INFO:     Application startup complete.
+2026-08-27_08:13:24.55746 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:24.55760 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:24.55784 INFO:     Application shutdown complete.
+2026-08-27_08:13:25.69604 INFO:     Started server process [27657]
+2026-08-27_08:13:25.69629 INFO:     Waiting for application startup.
+2026-08-27_08:13:25.69676 INFO:     Application startup complete.
+2026-08-27_08:13:25.69733 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:25.69746 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:25.69768 INFO:     Application shutdown complete.
+2026-08-27_08:13:26.79882 INFO:     Started server process [27673]
+2026-08-27_08:13:26.79888 INFO:     Waiting for application startup.
+2026-08-27_08:13:26.79971 INFO:     Application startup complete.
+2026-08-27_08:13:26.79981 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:26.79984 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:26.80018 INFO:     Application shutdown complete.
+2026-08-27_08:13:27.94907 INFO:     Started server process [27701]
+2026-08-27_08:13:27.94913 INFO:     Waiting for application startup.
+2026-08-27_08:13:27.94950 INFO:     Application startup complete.
+2026-08-27_08:13:27.95001 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:27.95009 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:27.95027 INFO:     Application shutdown complete.
+2026-08-27_08:13:29.06420 INFO:     Started server process [27725]
+2026-08-27_08:13:29.06425 INFO:     Waiting for application startup.
+2026-08-27_08:13:29.06467 INFO:     Application startup complete.
+2026-08-27_08:13:29.06551 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:29.06555 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:29.06567 INFO:     Application shutdown complete.
+2026-08-27_08:13:30.20105 INFO:     Started server process [27744]
+2026-08-27_08:13:30.20124 INFO:     Waiting for application startup.
+2026-08-27_08:13:30.20164 INFO:     Application startup complete.
+2026-08-27_08:13:30.20214 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:30.20226 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:30.20246 INFO:     Application shutdown complete.
+2026-08-27_08:13:31.31395 INFO:     Started server process [27758]
+2026-08-27_08:13:31.31415 INFO:     Waiting for application startup.
+2026-08-27_08:13:31.31455 INFO:     Application startup complete.
+2026-08-27_08:13:31.31503 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:31.31516 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:31.31539 INFO:     Application shutdown complete.
+2026-08-27_08:13:32.43781 INFO:     Started server process [27794]
+2026-08-27_08:13:32.43805 INFO:     Waiting for application startup.
+2026-08-27_08:13:32.43859 INFO:     Application startup complete.
+2026-08-27_08:13:32.43912 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:32.43926 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:32.43952 INFO:     Application shutdown complete.
+2026-08-27_08:13:33.56635 INFO:     Started server process [27824]
+2026-08-27_08:13:33.56643 INFO:     Waiting for application startup.
+2026-08-27_08:13:33.56684 INFO:     Application startup complete.
+2026-08-27_08:13:33.56733 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:33.56738 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:33.56754 INFO:     Application shutdown complete.
+2026-08-27_08:13:34.68980 INFO:     Started server process [27836]
+2026-08-27_08:13:34.68988 INFO:     Waiting for application startup.
+2026-08-27_08:13:34.69025 INFO:     Application startup complete.
+2026-08-27_08:13:34.69162 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:34.69169 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:34.69224 INFO:     Application shutdown complete.
+2026-08-27_08:13:35.82856 INFO:     Started server process [27864]
+2026-08-27_08:13:35.82869 INFO:     Waiting for application startup.
+2026-08-27_08:13:35.82911 INFO:     Application startup complete.
+2026-08-27_08:13:35.82984 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:35.82989 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:35.82990 INFO:     Application shutdown complete.
+2026-08-27_08:13:36.93762 INFO:     Started server process [27883]
+2026-08-27_08:13:36.93788 INFO:     Waiting for application startup.
+2026-08-27_08:13:36.93830 INFO:     Application startup complete.
+2026-08-27_08:13:36.93892 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-27_08:13:36.93905 INFO:     Waiting for application shutdown.
+2026-08-27_08:13:36.93928 INFO:     Application shutdown complete.
+2026-08-27_08:13:38.05336 INFO:     Started server process [27908]
+2026-08-27_08:13:38.05367 INFO:     Waiting for application startup.
+2026-08-27_08:13:38.05412 INFO:     Application startup complete.
+2026-08-27_08:13:38.05468 INFO:     Uvicorn running on http://127.0.0.1:9000 (Press CTRL+C to quit)
+2026-08-27_08:15:00.80956 INFO:     127.0.0.1:36162 - "GET /api/v1/health HTTP/1.1" 200 OK

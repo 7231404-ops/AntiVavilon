@@ -1,0 +1,35 @@
+# === СЕКРЕТЫ - НИКОГДА НЕ КОММИТИТЬ ===
+.env
+.env.*
+*.key
+*.pem
+telegram_bot_token.txt
+telegram_chat_ids.txt
+tokens.txt
+secrets/
+runtime/
+*.token
+
+# === ТЯЖЕЛЫЕ ФАЙЛЫ - НЕ ДЛЯ GIT ===
+node_modules/
+wa_gateway/node_modules/
+__pycache__/
+venv/
+.venv/
+*.pyc
+qr.png
+*.mp3
+*.mp4
+*.bin
+*.tar.gz
+*.onnx
+
+# === БИЛДЫ И МЕДИА ===
+youtube_export/
+releases/
+storage/
+static/tracks/
+video_clips/
+voices/
+~/A18_FORENSIC_*
+*.quarantined_*

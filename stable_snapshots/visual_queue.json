@@ -1,0 +1,77 @@
+[
+  {
+    "id": "7b534eb8-66de-43bc-8830-df3480e0736f",
+    "subject": "ТОО Костанай-Транс. Логистический центр.",
+    "profile": "logistics",
+    "status": "completed",
+    "created": "2026-08-05T05:19:50.068124",
+    "updated": "2026-08-05T05:28:01.391610"
+  },
+  {
+    "id": "2db8a36f-02e4-4c2f-9c91-c4bc295555ba",
+    "subject": "ТОО Костанай-Транс логистика",
+    "profile": "logistics",
+    "status": "completed",
+    "created": "2026-08-05T05:32:39.225041",
+    "updated": "2026-08-05T05:33:58.317923",
+    "result_file": "/data/data/com.termux/files/home/AntiVavilon/storage/visuals/generated/2db8a36f-02e4-4c2f-9c91-c4bc295555ba.json"
+  },
+  {
+    "id": "c4331fa3-ecb6-4c1b-ba5a-ca84cf08fa34",
+    "subject": "ТОО Костанай-Транс логистика",
+    "profile": "logistics",
+    "status": "completed",
+    "created": "2026-08-05T05:33:23.009001",
+    "started": "2026-08-05T05:35:57.719644",
+    "updated": "2026-08-05T05:35:58.722065",
+    "result_file": "/data/data/com.termux/files/home/AntiVavilon/storage/visuals/generated/c4331fa3-ecb6-4c1b-ba5a-ca84cf08fa34.json"
+  },
+  {
+    "id": "26e2356d-faa1-4123-a3f9-052ceb80932d",
+    "subject": "ТОО Костанай-Транс логистический центр",
+    "profile": "industrial",
+    "status": "completed",
+    "created": "2026-08-05T05:37:15.536154",
+    "updated": "2026-08-05T05:53:24.377048",
+    "result_file": "/data/data/com.termux/files/home/AntiVavilon/storage/visuals/generated/26e2356d-faa1-4123-a3f9-052ceb80932d.json"
+  },
+  {
+    "id": "49bc2ea8-6795-442b-a505-054abf4d8559",
+    "subject": "ТОО Костанай-Транс логистический центр",
+    "profile": "industrial",
+    "status": "completed",
+    "created": "2026-08-05T05:41:21.780128",
+    "started": "2026-08-05T05:41:44.633803",
+    "updated": "2026-08-05T05:41:45.636300",
+    "result_file": "/data/data/com.termux/files/home/AntiVavilon/storage/visuals/generated/49bc2ea8-6795-442b-a505-054abf4d8559.json"
+  },
+  {
+    "id": "c75b54c5-c295-4a37-aa6e-5103cf0f813e",
+    "subject": "ТОО Костанай-Транс AI логистический хаб Казахстан",
+    "profile": "industrial",
+    "status": "completed",
+    "created": "2026-08-05T06:18:14.509273",
+    "started": "2026-08-05T06:18:53.105881",
+    "updated": "2026-08-05T06:18:53.106740",
+    "result_file": "/data/data/com.termux/files/home/AntiVavilon/storage/visuals/generated/c75b54c5-c295-4a37-aa6e-5103cf0f813e.json"
+  },
+  {
+    "id": "f4c752a6-3b19-4e66-b883-0463aefa6ee1",
+    "subject": "ТОО Костанай-Транс логистика",
+    "profile": "logistics",
+    "status": "completed",
+    "created": "2026-08-05T07:19:57.114564",
+    "started": "2026-08-05T07:20:26.948073",
+    "updated": "2026-08-05T07:20:26.948902",
+    "result_file": "/data/data/com.termux/files/home/AntiVavilon/storage/visuals/generated/f4c752a6-3b19-4e66-b883-0463aefa6ee1.json"
+  },
+  {
+    "id": "test-002",
+    "subject": "Кибер-склад А18",
+    "profile": "industrial",
+    "status": "completed",
+    "started": "2026-08-05T08:44:30.170393",
+    "updated": "2026-08-05T08:44:30.171436",
+    "result_file": "/data/data/com.termux/files/home/AntiVavilon/storage/visuals/generated/test-002.json"
+  }
+]

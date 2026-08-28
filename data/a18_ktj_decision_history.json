@@ -1,0 +1,678 @@
+[
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_01",
+    "timestamp": "2026-08-24T01:50:28.477584",
+    "audit_target": "ТЧЭ-20 Костанай",
+    "total_orders": 3,
+    "total_deviation_liters": 110.0,
+    "findings": [
+      {
+        "locomotive": "ТЭ33А-0120",
+        "driver": "Ахметов Б.",
+        "route": "Костанай-Тобол",
+        "fact": 850.0,
+        "norm": 800.0,
+        "deviation": 50.0,
+        "status": "FLAGGED_AUDIT"
+      },
+      {
+        "locomotive": "ТЭ33А-0085",
+        "driver": "Иванов С.",
+        "route": "Костанай-Сарыколь",
+        "fact": 710.0,
+        "norm": 720.0,
+        "deviation": -10.0,
+        "status": "EFFICIENCY_PASS"
+      },
+      {
+        "locomotive": "ТЭ33А-0142",
+        "driver": "Петров К.",
+        "route": "Костанай-Тобол",
+        "fact": 1020.0,
+        "norm": 950.0,
+        "deviation": 70.0,
+        "status": "FLAGGED_AUDIT"
+      }
+    ],
+    "executive_verdict": "VERIFIED_ANOMALY_CONFIRMED: Назначить проверку топливной аппаратуры ТЭ33А-0142 и ТЭ33А-0120."
+  },
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_02",
+    "timestamp": "2026-08-24T01:51:58.797962",
+    "audit_target": "Агросектор Костанайской области",
+    "total_fields": 3,
+    "total_projected_loss_tons": 2070.5,
+    "findings": [
+      {
+        "field_id": "FLD-KZ-KST-01",
+        "region": "Костанайский район",
+        "crop": "Яровая пшеница",
+        "deficit_pct": 35.5,
+        "projected_yield": 10.7,
+        "loss_tons": 876.0,
+        "status": "CRITICAL_DEFICIT"
+      },
+      {
+        "field_id": "FLD-KZ-KST-02",
+        "region": "Сарыкольский район",
+        "crop": "Яровая пшеница",
+        "deficit_pct": 12.0,
+        "projected_yield": 14.2,
+        "loss_tons": 195.5,
+        "status": "OPTIMAL"
+      },
+      {
+        "field_id": "FLD-KZ-KST-03",
+        "region": "Федоровский район",
+        "crop": "Подсолнечник",
+        "deficit_pct": 44.0,
+        "projected_yield": 10.9,
+        "loss_tons": 999.0,
+        "status": "CRITICAL_DEFICIT"
+      }
+    ],
+    "executive_verdict": "VERIFIED_WATER_DEFICIT: Рекомендовать агрохолдингам перенаправление поливных квот и подачу заявки на агрострахование по засухе."
+  },
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_03",
+    "timestamp": "2026-08-24T01:53:14.689506",
+    "audit_target": "Экспорт металлургической продукции РК",
+    "total_lots": 3,
+    "total_cbam_exposure_eur": 1484100.0,
+    "findings": [
+      {
+        "lot_id": "LOT-AL-2026-08-01",
+        "producer": "Павлодарский алюминиевый завод",
+        "metal": "Первичный алюминий",
+        "volume_tons": 5000.0,
+        "specific_co2": 8.75,
+        "eu_benchmark": 6.8,
+        "excess_co2_tons": 9750.0,
+        "cbam_tax_exposure_eur": 828750.0,
+        "status": "HIGH_TAX_RISK"
+      },
+      {
+        "lot_id": "LOT-FE-2026-08-02",
+        "producer": "Аксуский завод ферросплавов",
+        "metal": "Феррохром",
+        "volume_tons": 3000.0,
+        "specific_co2": 4.47,
+        "eu_benchmark": 3.9,
+        "excess_co2_tons": 1710.0,
+        "cbam_tax_exposure_eur": 145350.0,
+        "status": "HIGH_TAX_RISK"
+      },
+      {
+        "lot_id": "LOT-ST-2026-08-03",
+        "producer": "Qarmet (Темиртау)",
+        "metal": "Горячекатаный прокат",
+        "volume_tons": 10000.0,
+        "specific_co2": 2.45,
+        "eu_benchmark": 1.85,
+        "excess_co2_tons": 6000.0,
+        "cbam_tax_exposure_eur": 510000.0,
+        "status": "HIGH_TAX_RISK"
+      }
+    ],
+    "executive_verdict": "VERIFIED_CBAM_IMPACT: Инициировать аудит энергобаланса Scope 2 для Павлодарского алюминиевого завода и Qarmet."
+  },
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_04",
+    "timestamp": "2026-08-24T01:54:09.790643",
+    "audit_target": "Критические минералы и РЗМ Казахстана",
+    "total_deposits_evaluated": 3,
+    "findings": [
+      {
+        "deposit_id": "DEP-LI-01",
+        "name": "Бакенное (Ахметкино)",
+        "region": "ВКО",
+        "mineral": "Литий (Li2O)",
+        "reserves_tons": 25000.0,
+        "grade_pct": 1.15,
+        "capex_m_usd": 180.0,
+        "stage": "Геологоразведка (JORC)",
+        "priority": "TIER-1 (CRITICAL)"
+      },
+      {
+        "deposit_id": "DEP-W-02",
+        "name": "Верхнее Кайракты",
+        "region": "Карагандинская обл.",
+        "mineral": "Вольфрам (WO3)",
+        "reserves_tons": 1200000.0,
+        "grade_pct": 0.13,
+        "capex_m_usd": 450.0,
+        "stage": "Проектирование ГОК",
+        "priority": "TIER-1 (CRITICAL)"
+      },
+      {
+        "deposit_id": "DEP-RE-03",
+        "name": "Кундыбай",
+        "region": "Костанайская обл.",
+        "mineral": "Иттрий / РЗМ",
+        "reserves_tons": 15000.0,
+        "grade_pct": 0.08,
+        "capex_m_usd": 95.0,
+        "stage": "Опытно-промышленные испытания",
+        "priority": "TIER-2 (STRATEGIC)"
+      }
+    ],
+    "executive_verdict": "VERIFIED_MINERAL_OPPORTUNITY: Сформировать инвестиционные тизеры по объектам Бакенное (Литий) и Верхнее Кайракты (Вольфрам) под субсидии ЕС CRMA."
+  },
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_05",
+    "timestamp": "2026-08-24T01:54:46.599285",
+    "audit_target": "Суверенные On-Premise AI контуры (A18 Private Agent)",
+    "total_deployments": 3,
+    "total_projected_savings_kzt_m": 192.5,
+    "findings": [
+      {
+        "deployment_id": "DEP-AI-01",
+        "client": "Логистический хаб ТЧЭ",
+        "sector": "Ж/Д Транспорт",
+        "stack": "Qwen2.5-7B-Instruct (Q4_K_M) + ChromaDB",
+        "hardware": "1x RTX 4090 / L40S On-Prem",
+        "savings_m_kzt": 48.5,
+        "compliance": "ГОСТ РК / ГТС Совместим",
+        "status": "READY_FOR_COMMERCIAL_DEPLOY"
+      },
+      {
+        "deployment_id": "DEP-AI-02",
+        "client": "Горно-металлургический комбинат",
+        "sector": "Горнодобыча",
+        "stack": "Mistral-Small-24B (Q8) + Qdrant",
+        "hardware": "2x A100 80GB Local Server",
+        "savings_m_kzt": 120.0,
+        "compliance": "Изолированный контур КНБ",
+        "status": "READY_FOR_COMMERCIAL_DEPLOY"
+      },
+      {
+        "deployment_id": "DEP-AI-03",
+        "client": "Агрохолдинг Зернового пояса",
+        "sector": "АПК",
+        "stack": "Llama-3.1-8B-Instruct + SQLite-VSS",
+        "hardware": "Local Workstation (RTX 4080)",
+        "savings_m_kzt": 24.0,
+        "compliance": "Суверенное хранение РК",
+        "status": "READY_FOR_COMMERCIAL_DEPLOY"
+      }
+    ],
+    "executive_verdict": "VERIFIED_AI_SOVEREIGNTY: Упаковать коробочный дистрибутив A18 Private Agent для интеграции в изолированные контуры КТЖ и промышленных предприятий."
+  },
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_06",
+    "timestamp": "2026-08-24T01:55:31.352993",
+    "audit_target": "Трансграничный комплаенс и санкционный контроль ВЭД",
+    "total_checks_evaluated": 3,
+    "findings": [
+      {
+        "check_id": "CHK-2026-08-01",
+        "company": "ТОО СпецПромСнаб",
+        "country": "KZ",
+        "hs_code": "8471500000",
+        "amount_usd": 250000.0,
+        "ubo_sanctioned_share": 0.0,
+        "risk_index": 18.5,
+        "corridor": "GREEN",
+        "verdict": "🟢 Автоматический пропуск платежа"
+      },
+      {
+        "check_id": "CHK-2026-08-02",
+        "company": "EurAsia Trade Logistics Ltd",
+        "country": "AE",
+        "hs_code": "8542319000",
+        "amount_usd": 1200000.0,
+        "ubo_sanctioned_share": 35.0,
+        "risk_index": 58.0,
+        "corridor": "YELLOW",
+        "verdict": "🟡 Требуется сертификат конечного пользователя (EUC)"
+      },
+      {
+        "check_id": "CHK-2026-08-03",
+        "company": "Vostok Transit Group",
+        "country": "KG",
+        "hs_code": "8802200000",
+        "amount_usd": 890000.0,
+        "ubo_sanctioned_share": 52.0,
+        "risk_index": 84.5,
+        "corridor": "RED",
+        "verdict": "🔴 БЛОКИРОВКА: Превышение 50% владения подсанкционными лицами (OFAC 50% Rule)"
+      }
+    ],
+    "executive_verdict": "VERIFIED_COMPLIANCE_ENFORCEMENT: Заблокировать транзакцию Vostok Transit Group ($890k) и запросить расширенный аудит по EurAsia Trade Logistics ($1.2M)."
+  },
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_07",
+    "timestamp": "2026-08-24T01:56:12.447697",
+    "audit_target": "Атомная и чистая энергетика: квалификация пула поставщиков РК",
+    "total_vendors_evaluated": 3,
+    "total_capacity_kzt_m": 22300.0,
+    "findings": [
+      {
+        "vendor_id": "VEN-NUC-01",
+        "company": "Кентауский трансформаторный завод (Alageum)",
+        "specialization": "Силовые трансформаторы 110-500 кВ",
+        "region": "Туркестанская обл.",
+        "compliance_score": 92.5,
+        "capacity_m_kzt": 4500.0,
+        "tier": "TIER-1 (QUALIFIED)"
+      },
+      {
+        "vendor_id": "VEN-NUC-02",
+        "company": "Казэнергокабель",
+        "specialization": "Огнестойкая кабельная продукция спецназначения",
+        "region": "Павлодарская обл.",
+        "compliance_score": 88.0,
+        "capacity_m_kzt": 2800.0,
+        "tier": "TIER-1 (QUALIFIED)"
+      },
+      {
+        "vendor_id": "VEN-NUC-03",
+        "company": "Ульбинский металлургический завод (УМЗ)",
+        "specialization": "ТВС и компоненты ядерного топлива",
+        "region": "ВКО (Усть-Каменогорск)",
+        "compliance_score": 99.0,
+        "capacity_m_kzt": 15000.0,
+        "tier": "STRATEGIC_CORE"
+      }
+    ],
+    "executive_verdict": "VERIFIED_ENERGY_SUPPLY_CHAIN: Сформировать пакет предквалификации для КТЗ и Казэнергокабеля под тендерные процедуры инфраструктурного консорциума."
+  },
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_08",
+    "timestamp": "2026-08-24T01:56:53.096051",
+    "audit_target": "Децентрализация IT/Compute инфраструктуры РК",
+    "total_hubs_evaluated": 3,
+    "total_available_capacity_mw": 90.0,
+    "findings": [
+      {
+        "hub_id": "HUB-PVL-01",
+        "location": "Экибастуз / ГРЭС-1 (Павлодар)",
+        "tariff_kzt_kwh": 14.5,
+        "free_capacity_mw": 50.0,
+        "avg_temp_c": 3.8,
+        "est_pue": 1.18,
+        "monthly_opex_1mw_m_kzt": 12.3,
+        "opex_savings_pct": 54.2
+      },
+      {
+        "hub_id": "HUB-KST-02",
+        "location": "Костанай / Индустриальная зона",
+        "tariff_kzt_kwh": 19.2,
+        "free_capacity_mw": 15.0,
+        "avg_temp_c": 4.2,
+        "est_pue": 1.22,
+        "monthly_opex_1mw_m_kzt": 16.8,
+        "opex_savings_pct": 37.5
+      },
+      {
+        "hub_id": "HUB-KRG-03",
+        "location": "Караганда / Шахтинск",
+        "tariff_kzt_kwh": 17.8,
+        "free_capacity_mw": 25.0,
+        "avg_temp_c": 3.9,
+        "est_pue": 1.2,
+        "monthly_opex_1mw_m_kzt": 15.4,
+        "opex_savings_pct": 42.8
+      }
+    ],
+    "executive_verdict": "VERIFIED_REGIONAL_EDGE: Развернуть базовые узлы A18 Private Cloud на площадках в Экибастузе и Костанае для минимизации OPEX серверных мощностей."
+  },
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_09",
+    "timestamp": "2026-08-24T01:57:28.057936",
+    "audit_target": "Оптимизация стоков и фулфилмента E-commerce в РК",
+    "total_skus_evaluated": 3,
+    "total_monthly_overstock_penalties_kzt": 1245000.0,
+    "findings": [
+      {
+        "sku_id": "SKU-AUTO-01",
+        "seller": "ТОО Авто-Депо Снаб",
+        "marketplace": "Kaspi",
+        "hub": "Алматы Хаб-1",
+        "stock_units": 4500,
+        "days_of_supply": 128,
+        "monthly_penalty_kzt": 485000.0,
+        "recommendation": "🔴 СРОЧНЫЙ РЕЛОКЕЙТ: 2500 ед. в Шымкент и Костанай"
+      },
+      {
+        "sku_id": "SKU-CHEM-02",
+        "seller": "KazChem Distribution",
+        "marketplace": "Ozon KZ",
+        "hub": "Астана Фулфилмент",
+        "stock_units": 1800,
+        "days_of_supply": 42,
+        "monthly_penalty_kzt": 0.0,
+        "recommendation": "🟢 ОПТИМАЛЬНЫЙ СТОК: Норма 45 дней"
+      },
+      {
+        "sku_id": "SKU-AGRO-03",
+        "seller": "Целинный Трейд",
+        "marketplace": "Wildberries KZ",
+        "hub": "Актобе Склад",
+        "stock_units": 3200,
+        "days_of_supply": 266,
+        "monthly_penalty_kzt": 760000.0,
+        "recommendation": "🔴 ЗАМОРОЗКА КАПИТАЛА: Снизить цену / Вывести 1800 ед."
+      }
+    ],
+    "executive_verdict": "VERIFIED_STOCK_OPTIMIZATION: Перераспределить 4 300 единиц зависшего стока с центральных складов в региональные депо для ликвидации штрафов в 1.24 млн ₸/мес."
+  },
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_10",
+    "timestamp": "2026-08-24T01:58:09.367384",
+    "audit_target": "Фитосанитарные барьеры и экспорт зерна КТЖ",
+    "total_consignments_evaluated": 3,
+    "total_daily_demurrage_risk_kzt": 2555000.0,
+    "findings": [
+      {
+        "consignment_id": "EXP-GRAIN-01",
+        "exporter": "ТОО Костанай-Агро-Экспорт",
+        "cargo": "Пшеница мягкая 3 класс",
+        "wagons": 45,
+        "volume_tons": 3150.0,
+        "border": "Сарыагаш (направление UZ/TJ)",
+        "quarantine_risk": "LOW",
+        "demurrage_daily_kzt": 0.0,
+        "reroute_decision": "🟢 ЗЕЛЕНЫЙ КОРИДОР: Оформление в штатном режиме"
+      },
+      {
+        "consignment_id": "EXP-GRAIN-02",
+        "exporter": "Зерновой Союз СКО",
+        "cargo": "Семена льна (Масличные)",
+        "wagons": 28,
+        "volume_tons": 1960.0,
+        "border": "Достык (направление CN)",
+        "quarantine_risk": "HIGH",
+        "demurrage_daily_kzt": 1680000.0,
+        "reroute_decision": "🔴 РИСК БЛОКИРОВКИ: Переадресовать 28 вагонов на порт Актау / Каспий"
+      },
+      {
+        "consignment_id": "EXP-GRAIN-03",
+        "exporter": "Целина-Трейдинг",
+        "cargo": "Ячмень фуражный",
+        "wagons": 35,
+        "volume_tons": 2450.0,
+        "border": "Петропавловск (стык РФ)",
+        "quarantine_risk": "MEDIUM",
+        "demurrage_daily_kzt": 875000.0,
+        "reroute_decision": "🟡 ДОПОЛНИТЕЛЬНЫЙ КАРАНТИН: Запросить экспресс-лабораторию в депо"
+      }
+    ],
+    "executive_verdict": "VERIFIED_PHYTOSANITARY_REROUTE: Выдать распоряжение на переадресацию 28 вагонов льна на порт Актау для предотвращения убытка в 1.68 млн ₸/сутки от простоя."
+  },
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_11",
+    "timestamp": "2026-08-24T02:01:19.547273",
+    "audit_target": "Каспийский флот и батиметрия портов Актау/Курык",
+    "total_vessels_evaluated": 3,
+    "total_freight_loss_usd_per_voyage": 114750.0,
+    "findings": [
+      {
+        "vessel_id": "VES-TK-01",
+        "name": "Актау (Танкер)",
+        "dwt_tons": 12000.0,
+        "actual_load_tons": 8900.0,
+        "underload_tons": 3100.0,
+        "underload_pct": 25.8,
+        "loss_usd_per_voyage": 46500.0
+      },
+      {
+        "vessel_id": "VES-TK-02",
+        "name": "Туркестан (Танкер)",
+        "dwt_tons": 12000.0,
+        "actual_load_tons": 9050.0,
+        "underload_tons": 2950.0,
+        "underload_pct": 24.6,
+        "loss_usd_per_voyage": 44250.0
+      },
+      {
+        "vessel_id": "VES-FR-03",
+        "name": "Беркут (Паром)",
+        "dwt_tons": 6000.0,
+        "actual_load_tons": 4800.0,
+        "underload_tons": 1200.0,
+        "underload_pct": 20.0,
+        "loss_usd_per_voyage": 24000.0
+      }
+    ],
+    "executive_verdict": "VERIFIED_DRAFT_LIMITATION: Перевести планирование рейсов на динамический батиметрический калькулятор и согласовать догрузку на внешнем рейде Баку."
+  },
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_12",
+    "timestamp": "2026-08-24T02:01:19.547292",
+    "audit_target": "Оптимизация пиковых тарифов энергопотребления депо",
+    "total_facilities_evaluated": 3,
+    "total_monthly_savings_kzt_m": 10.206,
+    "findings": [
+      {
+        "facility_id": "FAC-DEPOT-01",
+        "name": "Локомотивное депо ТЧЭ-20 (Костанай)",
+        "monthly_kwh": 450000.0,
+        "peak_share_pct": 38.0,
+        "shifted_kwh": 120000.0,
+        "savings_m_kzt": 2.916
+      },
+      {
+        "facility_id": "FAC-REPAIR-02",
+        "name": "Цех ТО-3 / ТР-1 (Тобол)",
+        "monthly_kwh": 280000.0,
+        "peak_share_pct": 42.0,
+        "shifted_kwh": 85000.0,
+        "savings_m_kzt": 2.065
+      },
+      {
+        "facility_id": "FAC-DEPOT-03",
+        "name": "Сервисный центр ТЭ33А (Астана)",
+        "monthly_kwh": 620000.0,
+        "peak_share_pct": 45.0,
+        "shifted_kwh": 190000.0,
+        "savings_m_kzt": 5.225
+      }
+    ],
+    "executive_verdict": "VERIFIED_DEMAND_RESPONSE: Сместить график реостатных испытаний ТЭ33А в ТЧЭ-20 на окно 23:00-06:00 для экономии 10.2 млн ₸/мес по сети."
+  },
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_13",
+    "timestamp": "2026-08-24T02:02:32.526794",
+    "audit_target": "Экспорт серы и удобрений: оборот парка цистерн",
+    "total_routes": 3,
+    "total_monthly_revenue_usd_m": 46.35,
+    "findings": [
+      {
+        "route_id": "ROUTE-SULF-01",
+        "producer": "Тенгизшевройл (ТШО)",
+        "cargo": "Гранулированная сера",
+        "deficit_cars": 350,
+        "revenue_m_usd": 14.4
+      },
+      {
+        "route_id": "ROUTE-PHOS-02",
+        "producer": "Казфосфат (Тараз)",
+        "cargo": "Диаммонийфосфат (DAP)",
+        "deficit_cars": 20,
+        "revenue_m_usd": 24.75
+      },
+      {
+        "route_id": "ROUTE-SULF-03",
+        "producer": "NCOC (Карабатан)",
+        "cargo": "Комовая сера",
+        "deficit_cars": 230,
+        "revenue_m_usd": 7.2
+      }
+    ],
+    "executive_verdict": "VERIFIED_FLEET_DEFICIT: Заключить пул-соглашение на кольцевую маршрутизацию 880 цистерн для ликвидации кассового разрыва на коридоре ТШО-Батуми."
+  },
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_14",
+    "timestamp": "2026-08-24T02:02:32.526822",
+    "audit_target": "Техногенные минеральные образования и извлечение РЗМ",
+    "total_tmo_evaluated": 3,
+    "total_recoverable_value_usd_m": 1010.0,
+    "findings": [
+      {
+        "tmo_id": "TMO-KRG-01",
+        "site": "Хвостохранилище Балхашцветмет",
+        "region": "Карагандинская обл.",
+        "tailings_m_tons": 140.0,
+        "elements": "Рений (Re), Медь (Cu), Золото (Au)",
+        "recoverable_value_usd_m": 420.0,
+        "irr_pct": 32.4
+      },
+      {
+        "tmo_id": "TMO-VKO-02",
+        "site": "Шламонакопитель УК МК",
+        "region": "ВКО",
+        "tailings_m_tons": 45.0,
+        "elements": "Скандий (Sc), Галлий (Ga), Цинк (Zn)",
+        "recoverable_value_usd_m": 280.0,
+        "irr_pct": 28.6
+      },
+      {
+        "tmo_id": "TMO-KST-03",
+        "site": "Отвалы ССГПО (Рудный)",
+        "region": "Костанайская обл.",
+        "tailings_m_tons": 220.0,
+        "elements": "Кобальт (Co), Никель (Ni), Железо (Fe)",
+        "recoverable_value_usd_m": 310.0,
+        "irr_pct": 24.1
+      }
+    ],
+    "executive_verdict": "VERIFIED_TMO_COMMERCIALIZATION: Инициировать проект гидрометаллургического выщелачивания рения и золота на хвостах Балхашцветмет ($420M ценности, IRR 32.4%)."
+  },
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_15",
+    "timestamp": "2026-08-24T02:03:38.636855",
+    "audit_target": "Маркированный Цифровой тенге: субсидии и закупки ГСМ",
+    "total_contracts_evaluated": 3,
+    "total_blocked_leakage_kzt_m": 112.5,
+    "findings": [
+      {
+        "contract_id": "CBDC-KST-2026-01",
+        "depot": "ТЧЭ-20 Костанай",
+        "allocated_m_kzt": 450.0,
+        "telemetry_match": 99.8,
+        "blocked_leakage_m_kzt": 37.5,
+        "status": "EXECUTED_CLEAN"
+      },
+      {
+        "contract_id": "CBDC-TBL-2026-02",
+        "depot": "Оборотное депо Тобол",
+        "allocated_m_kzt": 280.0,
+        "telemetry_match": 99.4,
+        "blocked_leakage_m_kzt": 35.0,
+        "status": "EXECUTED_CLEAN"
+      },
+      {
+        "contract_id": "CBDC-AST-2026-03",
+        "depot": "ТЧЭ-Астана",
+        "allocated_m_kzt": 620.0,
+        "telemetry_match": 94.2,
+        "blocked_leakage_m_kzt": 40.0,
+        "status": "FLAGGED_DEVIATION"
+      }
+    ],
+    "executive_verdict": "VERIFIED_CBDC_CONTROL: Активировать протокол целевой смарт-блокировки 112.5 млн ₸ нецелевых остатков в пуле закупок ГСМ депо."
+  },
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_16",
+    "timestamp": "2026-08-24T02:03:38.636875",
+    "audit_target": "Трансграничный арбитраж и серый импорт зерна",
+    "total_checkpoints_evaluated": 3,
+    "total_monthly_damage_kzt_m": 1058.0,
+    "findings": [
+      {
+        "checkpoint_id": "CHK-KST-KAYRAK",
+        "checkpoint": "Кайрак (Костанайская обл.)",
+        "gray_grain_tons_month": 28000.0,
+        "price_gap_kzt_ton": 18500.0,
+        "damage_m_kzt_month": 518.0,
+        "action": "🔴 ВВЕСТИ СКВОЗНОЙ ВЕСОВОЙ Э-КОНТРОЛЬ"
+      },
+      {
+        "checkpoint_id": "CHK-SKO-ZHANAZHOL",
+        "checkpoint": "Жана Жол (СКО)",
+        "gray_grain_tons_month": 18500.0,
+        "price_gap_kzt_ton": 19200.0,
+        "damage_m_kzt_month": 355.2,
+        "action": "🔴 УСИЛИТЬ ТАМОЖЕННО-ФИТОСАНИТАРНЫЙ ДОСМОТР"
+      },
+      {
+        "checkpoint_id": "CHK-PVL-URLYTOBE",
+        "checkpoint": "Урлютобе (Павлодарская обл.)",
+        "gray_grain_tons_month": 11000.0,
+        "price_gap_kzt_ton": 16800.0,
+        "damage_m_kzt_month": 184.8,
+        "action": "🟡 ОПТИЧЕСКИЙ ТРЕКИНГ НОМЕРОВ И НАКЛАДНЫХ"
+      }
+    ],
+    "executive_verdict": "VERIFIED_GRAIN_PROTECTION: Развернуть пилотный весовой и оптический QR-шлюз на переходе Кайрак для нейтрализации серого потока в 28 тыс. т/мес."
+  },
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_17",
+    "timestamp": "2026-08-24T03:32:21.253390",
+    "audit_target": "Предиктивная вибро-термодиагностика ТЭЦ и сетей",
+    "total_facilities_evaluated": 3,
+    "total_prevented_loss_kzt_m": 1050.0,
+    "findings": [
+      {
+        "station_id": "CHP-RIDDER-01",
+        "facility": "Риддер ТЭЦ (Восточный блок)",
+        "wear_pct": 78.5,
+        "failure_prob_pct": 82.0,
+        "prevented_loss_m_kzt": 650.0,
+        "decision": "🔴 ЭКСТРЕННАЯ ЗАМЕНА: Кавитация сетевого насоса №3"
+      },
+      {
+        "station_id": "CHP-EKB-02",
+        "facility": "Экибастузская ТЭЦ (Магистраль №1)",
+        "wear_pct": 64.0,
+        "failure_prob_pct": 35.0,
+        "prevented_loss_m_kzt": 280.0,
+        "decision": "🟡 ПЛАНОВЫЙ РЕВИЗИОННЫЙ РЕМОНТ: Промывка теплообменников"
+      },
+      {
+        "station_id": "CHP-KST-03",
+        "facility": "Костанайская ТЭК (Участок Центр)",
+        "wear_pct": 52.0,
+        "failure_prob_pct": 12.0,
+        "prevented_loss_m_kzt": 120.0,
+        "decision": "🟢 ШТАТНЫЙ РЕЖИМ: Параметры в пределах нормы"
+      }
+    ],
+    "executive_verdict": "VERIFIED_CHP_SAFETY: Внедрить предиктивные датчики вибрации на Риддерской ТЭЦ, предотвратив риск аварийного останова и ущерб в 650 млн ₸."
+  },
+  {
+    "cycle_id": "GEOFACTOR_A18_CYCLE_18",
+    "timestamp": "2026-08-24T03:32:21.253410",
+    "audit_target": "Мультимодальные авиагрузовые хабы e-Commerce",
+    "total_hubs_evaluated": 3,
+    "total_sla_breach_exposure_usd_m": 1.65,
+    "findings": [
+      {
+        "hub_code": "AIR-AKX-01",
+        "airport": "Актобе Карго Хаб (AKX)",
+        "route": "Шэньчжэнь - Актобе - Франкфурт",
+        "monthly_tons": 4200.0,
+        "handling_hours": 7.5,
+        "penalty_m_usd": 0.48
+      },
+      {
+        "hub_code": "AIR-KGF-02",
+        "airport": "Караганда Сары-Арка (KGF)",
+        "route": "Чжэнчжоу - Караганда - Льеж",
+        "monthly_tons": 3100.0,
+        "handling_hours": 5.8,
+        "penalty_m_usd": 0.22
+      },
+      {
+        "hub_code": "AIR-ALA-03",
+        "airport": "Алматы Международный (ALA)",
+        "route": "Иу - Алматы - Милан",
+        "monthly_tons": 8500.0,
+        "handling_hours": 8.2,
+        "penalty_m_usd": 0.95
+      }
+    ],
+    "executive_verdict": "VERIFIED_AIR_CARGO_SLA: Развернуть цифровой перронный слот-менеджер в Актобе и Алматы для сокращения обработки до 4.0 часов и ликвидации штрафов $1.65M."
+  }
+]

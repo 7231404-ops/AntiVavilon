@@ -1,0 +1,14 @@
+2026-08-26_09:12:32.18419 INFO:     Started server process [7044]
+2026-08-26_09:12:32.18438 INFO:     Waiting for application startup.
+2026-08-26_09:12:32.18455 INFO:     Application startup complete.
+2026-08-26_09:12:32.18497 INFO:     Uvicorn running on http://127.0.0.1:9000 (Press CTRL+C to quit)
+2026-08-26_09:15:52.75552 INFO:     Shutting down
+2026-08-26_09:15:52.85966 INFO:     Waiting for application shutdown.
+2026-08-26_09:15:52.86324 INFO:     Application shutdown complete.
+2026-08-26_09:15:52.86429 INFO:     Finished server process [7044]
+2026-08-26_09:15:53.84581 INFO:     Started server process [14692]
+2026-08-26_09:15:53.84599 INFO:     Waiting for application startup.
+2026-08-26_09:15:53.84639 INFO:     Application startup complete.
+2026-08-26_09:15:53.84689 INFO:     Uvicorn running on http://127.0.0.1:9000 (Press CTRL+C to quit)
+2026-08-26_09:16:03.83703 INFO:     127.0.0.1:33690 - "POST /api/v1/process HTTP/1.1" 200 OK
+2026-08-26_09:16:04.78066 {"timestamp": "2026-08-26 14:16:04,780", "level": "WARNING", "message": "Low balance alert sent for usr_002: 0.40 USD"}

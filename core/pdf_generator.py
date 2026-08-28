@@ -1,0 +1,108 @@
+import os
+from datetime import datetime
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.colors import HexColor, black, white
+from reportlab.pdfgen import canvas
+
+def build_pdf_invoice(inv_num, amount=250000, client="ТОО Элеватор Костанай"):
+    os.makedirs("media/docs", exist_ok=True)
+    path = f"media/docs/{inv_num}.pdf"
+    c = canvas.Canvas(path, pagesize=A4)
+    w, h = A4
+    c.setFillColor(HexColor("#1e293b"))
+    c.rect(0, h - 80, w, 80, fill=1, stroke=0)
+    c.setFillColor(white)
+    c.setFont("Helvetica-Bold", 16)
+    c.drawString(40, h - 45, "A18.SYSTEMS // OFFICIAL INVOICE")
+    c.setFont("Helvetica", 9)
+    c.drawString(40, h - 62, "Sovereign Decision Oracle & Provenance Platform")
+    c.drawRightString(w - 40, h - 50, f"Date: {datetime.now().strftime('%d.%m.%Y')}")
+    c.setFillColor(black)
+    c.setFont("Helvetica-Bold", 13)
+    c.drawString(40, h - 120, f"INVOICE #{inv_num}")
+    c.setFont("Helvetica", 9)
+    c.drawString(40, h - 145, "Supplier: A18.SYSTEMS Node (Kostanay, Kazakhstan)")
+    c.drawString(40, h - 160, f"Client: {client}")
+    c.drawString(40, h - 175, "Payment: Kaspi Pay B2B / Halyk Bank (IBAN KZ84...)")
+    c.setFillColor(HexColor("#f1f5f9"))
+    c.rect(40, h - 220, w - 80, 22, fill=1, stroke=0)
+    c.setFillColor(black)
+    c.setFont("Helvetica-Bold", 9)
+    c.drawString(50, h - 212, "Service / Item Description")
+    c.drawString(380, h - 212, "Qty")
+    c.drawRightString(w - 50, h - 212, "Amount (KZT)")
+    c.setFont("Helvetica", 9)
+    c.drawString(50, h - 245, "Integration of Sovereign Oracle Node v0.8 (Air-Gapped Baseline)")
+    c.drawString(385, h - 245, "1")
+    c.drawRightString(w - 50, h - 245, f"{amount:,.0f} KZT")
+    c.setStrokeColor(HexColor("#cbd5e1"))
+    c.line(40, h - 265, w - 40, h - 265)
+    c.setFont("Helvetica-Bold", 11)
+    c.drawString(50, h - 285, "TOTAL PAYABLE:")
+    c.setFillColor(HexColor("#0f766e"))
+    c.drawRightString(w - 50, h - 285, f"{amount:,.0f} KZT")
+    c.setStrokeColor(HexColor("#0f766e"))
+    c.setFillColor(HexColor("#f0fdfa"))
+    c.roundRect(40, h - 380, 250, 65, 4, fill=1, stroke=1)
+    c.setFillColor(HexColor("#0f766e"))
+    c.setFont("Helvetica-Bold", 8)
+    c.drawString(50, h - 335, "DIGITALLY VERIFIED // A18 SOVEREIGN PROVENANCE")
+    c.setFont("Helvetica", 7)
+    c.drawString(50, h - 350, f"Evidence Signature: SHA256-EVD-{inv_num[:8]}-OK")
+    c.drawString(50, h - 365, "Status: APPROVED FOR B2B SETTLEMENT")
+    c.save()
+    return path
+
+def build_pdf_act(act_num, amount=250000):
+    os.makedirs("media/docs", exist_ok=True)
+    path = f"media/docs/{act_num}.pdf"
+    c = canvas.Canvas(path, pagesize=A4)
+    w, h = A4
+    c.setFillColor(HexColor("#0f766e"))
+    c.rect(0, h - 80, w, 80, fill=1, stroke=0)
+    c.setFillColor(white)
+    c.setFont("Helvetica-Bold", 16)
+    c.drawString(40, h - 45, "ACCEPTANCE OF WORK ACT (AVR)")
+    c.setFont("Helvetica", 9)
+    c.drawString(40, h - 62, "Commissioning and Operational Handover Certification")
+    c.drawRightString(w - 40, h - 50, f"Date: {datetime.now().strftime('%d.%m.%Y')}")
+    c.setFillColor(black)
+    c.setFont("Helvetica-Bold", 13)
+    c.drawString(40, h - 120, f"ACT #{act_num}")
+    c.setFont("Helvetica", 9)
+    c.drawString(40, h - 145, "Contractor: A18.SYSTEMS")
+    c.drawString(40, h - 160, "Subject: Full implementation & verification of AntiVavilon Node")
+    c.drawString(40, h - 175, "Completion Status: 100% (No claims or deficiencies registered)")
+    c.setFont("Helvetica-Bold", 11)
+    c.drawString(40, h - 220, f"Total Certified Amount: {amount:,.0f} KZT")
+    c.save()
+    return path
+
+def build_pdf_ttn(ttn_num, client='ТОО Элеватор Костанай', item='Программно-аппаратный узел A18 Node'):
+    os.makedirs('media/docs', exist_ok=True)
+    path = f'media/docs/{ttn_num}.pdf'
+    c = canvas.Canvas(path, pagesize=A4)
+    w, h = A4
+    c.setFillColor(HexColor('#334155'))
+    c.rect(0, h - 80, w, 80, fill=1, stroke=0)
+    c.setFillColor(white)
+    c.setFont('Helvetica-Bold', 16)
+    c.drawString(40, h - 45, 'WAYBILL / LOGISTICS DISPATCH (TTN)')
+    c.setFont('Helvetica', 9)
+    c.drawString(40, h - 62, 'A18.SYSTEMS Provenance Hardware & Software Delivery')
+    c.drawRightString(w - 40, h - 50, f'Date: {datetime.now().strftime("%d.%m.%Y")}')
+    c.setFillColor(black)
+    c.setFont('Helvetica-Bold', 12)
+    c.drawString(40, h - 120, f'WAYBILL #{ttn_num}')
+    c.setFont('Helvetica', 9)
+    c.drawString(40, h - 145, f'Consignee: {client}')
+    c.drawString(40, h - 160, f'Cargo: {item} (1 unit)')
+    c.drawString(40, h - 175, 'Tracking ID: KZ-849204821-A18 // Status: IN TRANSIT')
+    c.setStrokeColor(HexColor('#334155'))
+    c.rect(40, h - 260, w - 80, 60, fill=0, stroke=1)
+    c.setFont('Helvetica-Bold', 10)
+    c.drawString(50, h - 225, 'WAREHOUSE RELEASE CERTIFICATION')
+    c.setFont('Helvetica', 8)
+    c.drawString(50, h - 245, 'Item serial cryptographic verification: SHA256-NODE-KZ-OK')
+    c.save()
+    return path

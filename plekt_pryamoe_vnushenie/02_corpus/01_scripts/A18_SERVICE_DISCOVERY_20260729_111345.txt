@@ -1,0 +1,21 @@
+========================================
+ A18 — SERVICE DISCOVERY
+========================================
+Wed Jul 29 11:13:45 +05 2026
+
+=== ЗАРЕГИСТРИРОВАНО В RUNIT ===
+a18-system-bot -> 
+ssh-agent -> 
+sshd -> 
+
+=== SERVICE RUN-ФАЙЛЫ В PREFIX ===
+/data/data/com.termux/files/usr/var/service/a18-system-bot/log/run
+/data/data/com.termux/files/usr/var/service/a18-system-bot/run
+/data/data/com.termux/files/usr/var/service/ssh-agent/log/run
+/data/data/com.termux/files/usr/var/service/ssh-agent/run
+/data/data/com.termux/files/usr/var/service/sshd/log/run
+/data/data/com.termux/files/usr/var/service/sshd/run
+
+=== RUN-ФАЙЛЫ В HOME ===
+
+=== УПОМИНАНИЯ ИЗВЕСТНЫХ СЕРВИСОВ ===

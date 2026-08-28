@@ -1,0 +1,95 @@
+============================================
+ A18 PHASE 11 — IDENTITY & COMMAND TEST
+============================================
+Wed Jul 29 05:57:14 +05 2026
+
+=== 1. ПРОВЕРКА БЕЗОПАСНОСТИ ENV ===
+ENV_PATH=/data/data/com.termux/files/home/AntiVavilon/.env.dispatcher
+ENV_MODE=600
+ENV_STRUCTURE=PASS
+TOKEN_LENGTH=46
+CHAT_ID=1853566764
+
+=== 2. ПРОВЕРКА ПУТЕЙ БАЗЫ В КОДЕ ===
+EXPECTED_DATABASE=/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+
+--- Упоминания базы и SQLite ---
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py:26:DB_PATH = '/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db'
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py:133:    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py:134:    conn = sqlite3.connect(DB_PATH)
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py:153:    db_path=DB_PATH,
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py:218:            with sqlite3.connect(DB_PATH) as conn:
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py:328:            conn = sqlite3.connect(DB_PATH)
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py:444:            conn = sqlite3.connect(DB_PATH)
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py:493:            shutil.copy2(DB_PATH, backup_path)
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py:508:            with sqlite3.connect(DB_PATH) as conn:
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py:598:            conn = sqlite3.connect(DB_PATH)
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py:616:        if os.path.exists(DB_PATH):
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py:617:            with open(DB_PATH, 'rb') as f:
+/data/data/com.termux/files/home/AntiVavilon/run_telegram_core_safe.sh:9:DATABASE="$ROOT/data/mustang_depot.db"
+/data/data/com.termux/files/home/AntiVavilon/run_telegram_core_safe.sh:24:[ -f "$DATABASE" ] ||
+/data/data/com.termux/files/home/AntiVavilon/run_telegram_core_safe.sh:53:    "$PYTHON" - "$DATABASE" <<'PY'
+/data/data/com.termux/files/home/AntiVavilon/run_telegram_core_safe.sh:59:with sqlite3.connect(
+
+=== 3. ФАКТИЧЕСКАЯ БАЗА ===
+REAL_DATABASE=/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+DATABASE_INTEGRITY=PASS
+TABLE_COUNT=12
+TABLE=acts
+TABLE=clients
+TABLE=deals
+TABLE=enterprises
+TABLE=event_log
+TABLE=fuel_finance
+TABLE=gsm_inventory
+TABLE=gsm_movements
+TABLE=logistics_grid
+TABLE=pipeline
+TABLE=schema_version
+TABLE=web_leads
+
+=== 4. ПРОВЕРКА TELEGRAM API ===
+TELEGRAM_GETME=PASS
+BOT_ID=YOUR_BOT_ID
+BOT_USERNAME=@A18_SYSTEMS_bot
+BOT_NAME=@A18_SYSTEMS_bot
+
+=== 5. КОНТРОЛИРУЕМЫЙ ЗАПУСК НА 120 СЕКУНД ===
+RUNNER_SYNTAX=PASS
+CORE_STARTED=YES
+
+Сейчас откройте Telegram и отправьте боту:
+
+  /status
+  /help
+
+Дождитесь ответов.
+Тест автоматически остановится через 120 секунд.
+
+TEST_EXIT_STATUS=124
+CONTROLLED_STOP=PASS
+PROCESS_CLEANUP=PASS
+
+=== 6. БЕЗОПАСНЫЙ ЖУРНАЛ ===
+CORE_LOG_STATUS=CLEAN
+
+==================================================
+    A18 MONOLITH v3.5 | DIAGNOSTICS & PERIMETER    
+==================================================
+
+=== 7. ПОДТВЕРЖДЕНИЕ ОТВЕТОВ ===
+Бот ответил на /status? [y/N]: Бот ответил на /help? [y/N]: 
+STATUS_COMMAND_RESPONSE=YES
+HELP_COMMAND_RESPONSE=YES
+
+=== 8. ФИНАЛЬНАЯ ПРОВЕРКА БАЗЫ ===
+FINAL_DATABASE_INTEGRITY=PASS
+
+============================================
+ PHASE11=FULL_PASS
+ Ядро и команды Telegram работают.
+ Можно готовить Phase 12 — runit.
+ Telegram Core остановлен.
+ REPORT=/data/data/com.termux/files/home/storage/downloads/A18_PHASE11_IDENTITY_TEST_20260729_055714.txt
+ LOG=/data/data/com.termux/files/home/storage/downloads/A18_PHASE11_CORE_SANITIZED_20260729_055714.log
+============================================

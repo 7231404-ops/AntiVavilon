@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>A18 Executive Dashboard // TCH-20</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background-color: #121212; color: #00ff66; font-family: monospace; padding: 20px; }
+        .card { border: 1px solid #00ff66; padding: 20px; margin-bottom: 20px; background: #1a1a1a; }
+    </style>
+</head>
+<body>
+    <h1>🛡️ A18 COMPLIANCE DASHBOARD // ТЧЭ-20 КОСТАНАЙ</h1>
+    <div class="card">
+        <canvas id="myChart"></canvas>
+    </div>
+    <script>
+        fetch('/api/stats')
+          .then(r => r.json())
+          .then(data => {
+            new Chart(document.getElementById('myChart'), {
+              type: 'bar',
+              data: {
+                labels: data.labels || ['Канава 1', 'Канава 2', 'Колесный цех'],
+                datasets: [{ label: 'Нарушения ПТЭ', data: data.values || [2, 5, 1], backgroundColor: '#00ff66' }]
+              }
+            });
+          }).catch(() => console.log('Ожидание подключения к эндпоинту /api/stats...'));
+    </script>
+</body>
+</html>

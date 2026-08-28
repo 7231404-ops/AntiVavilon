@@ -1,0 +1,339 @@
+============================================
+ A18 PHASE 3 — TERMUX FORENSICS
+============================================
+Wed Jul 29 04:48:36 +05 2026
+
+=== 1. TERMUX-INFO ===
+Termux Variables:
+TERMUX_EXEC__PROC_SELF_EXE=/data/data/com.termux/files/usr/bin/termux-info
+TERMUX_VERSION=googleplay.2026.06.21
+TERMUX__USER_ID=0
+Packages CPU architecture:
+aarch64
+Subscribed repositories:
+URIs: https://termux.net
+Updatable packages:
+coreutils/stable 9.11-1 aarch64 [upgradable from: 9.11]
+curl/stable 8.21.0 aarch64 [upgradable from: 8.20.0]
+less/stable 704 aarch64 [upgradable from: 702]
+libcurl/stable 8.21.0 aarch64 [upgradable from: 8.20.0]
+libsmartcols/stable 2.42.1-2 aarch64 [upgradable from: 2.42.1]
+nano/stable 9.1 aarch64 [upgradable from: 9.0]
+util-linux/stable 2.42.1-2 aarch64 [upgradable from: 2.42.1]
+termux-tools version:
+3.0.9
+Android version:
+15
+Kernel build information:
+Linux localhost 5.10.236-android12-9-00020-gf997514b333d-ab13743839 #1 SMP PREEMPT Mon Jul 7 16:32:37 UTC 2025 aarch64 Android
+Device manufacturer:
+Xiaomi
+Device model:
+22071212AG
+LD Variables:
+LD_LIBRARY_PATH=
+LD_PRELOAD=/data/data/com.termux/files/usr/lib/libtermux-exec.so
+
+=== 2. ИСТОЧНИКИ ПАКЕТОВ ===
+
+--- /data/data/com.termux/files/usr/etc/apt/sources.list.d/termux.sources ---
+# The main termux repository
+Components: main
+Signed-By: /data/data/com.termux/files/usr/etc/apt/trusted.gpg.d/termux-packages.gpg
+Suites: stable
+Types: deb
+URIs: https://termux.net
+
+=== 3. УСТАНОВЛЕННЫЕ ПАКЕТЫ ===
+apt	3.1.15
+bash	5.3.9
+ca-certificates	1:2026.05.14
+clang	21.1.8-2
+command-not-found	3.4.1-15
+coreutils	9.11
+curl	8.20.0
+dash	0.5.12-2
+debianutils	5.23.2-1
+diffutils	3.12-2
+dos2unix	7.5.6
+dpkg	1.22.6-5
+ed	1.22.5
+findutils	4.10.0-1
+gawk	5.3.2
+gdbm	1.26-1
+glib	2.88.1
+gpgv	2.5.17
+grep	3.12-3
+inetutils	2.7
+less	702
+libandroid-glob	0.7-1
+libandroid-posix-semaphore	0.1-4
+libandroid-selinux	14.0.0.11-1
+libandroid-support	28
+libassuan	3.0.2-1
+libbz2	1.0.8-8
+libc++	29
+libcap-ng	2:0.9.3
+libcompiler-rt	21.1.8-2
+libcrypt	0.2-6
+libcurl	8.20.0
+libexpat	2.8.1
+libffi	3.5.2
+libgcrypt	1.11.2-1
+libgmp	6.3.0-2
+libgpg-error	1.58
+libiconv	1.18-1
+libicu	78.3
+libllvm	21.1.8-2
+liblzma	5.8.3
+libmd	1.1.0-1
+libmpfr	4.2.1-1
+libnghttp2	1.69.0
+libnghttp3	1.16.0
+libngtcp2	1.23.0
+libnpth	1.6-3
+libsmartcols	2.42.1
+libsqlite	3.53.2
+libssh2	1.11.1-1
+libxml2	2.15.3
+lld	21.1.8-2
+llvm	21.1.8-2
+make	4.4.1-1
+nano	9.0
+ncurses	6.6.20260307+really6.5.20250830
+ncurses-ui-libs	6.6.20260307+really6.5.20250830
+ndk-sysroot	29-2
+net-tools	2.10.0-1
+openssl	1:3.6.3
+openssl-tool	1:3.6.3
+patch	2.8-1
+pcre2	10.47
+pkg-config	0.29.2-3
+procps	3.3.17-6
+psmisc	23.7-1
+python	3.13.13-1
+python-ensurepip-wheels	3.13.13-1
+python-pip	26.1.2
+readline	8.3.3
+resolv-conf	1.3
+sed	4.9-2
+tar	1.35-2
+termux-am	0.8.0-2
+termux-api	0.59.1
+termux-exec	1.9
+termux-keyring	3.15
+termux-licenses	2.1
+termux-tools	3.0.9
+unzip	6.0-10
+util-linux	2.42.1
+xxhash	0.8.3-1
+zlib	1.3.2
+zstd	1.5.7-1
+
+=== 4. ДОСТУПНОСТЬ НУЖНЫХ ПАКЕТОВ ===
+
+--- git ---
+git:
+  Installed: (none)
+  Candidate: 2.54.0
+  Version table:
+     2.54.0 500
+        500 https://termux.net stable/main aarch64 Packages
+
+--- jq ---
+jq:
+  Installed: (none)
+  Candidate: 1.8.2
+  Version table:
+     1.8.2 500
+        500 https://termux.net stable/main aarch64 Packages
+
+--- sqlite ---
+sqlite:
+  Installed: (none)
+  Candidate: 3.53.2
+  Version table:
+     3.53.2 500
+        500 https://termux.net stable/main aarch64 Packages
+
+--- openssl ---
+openssl:
+  Installed: 1:3.6.3
+  Candidate: 1:3.6.3
+  Version table:
+ *** 1:3.6.3 500
+        500 https://termux.net stable/main aarch64 Packages
+        100 /data/data/com.termux/files/usr/var/lib/dpkg/status
+
+--- runit ---
+runit:
+  Installed: (none)
+  Candidate: 2.1.2-4
+  Version table:
+     2.1.2-4 500
+        500 https://termux.net stable/main aarch64 Packages
+
+--- termux-services ---
+termux-services:
+  Installed: (none)
+  Candidate: 0.13-1
+  Version table:
+     0.13-1 500
+        500 https://termux.net stable/main aarch64 Packages
+
+--- cronie ---
+cronie:
+  Installed: (none)
+  Candidate: 1.7.2-4
+  Version table:
+     1.7.2-4 500
+        500 https://termux.net stable/main aarch64 Packages
+
+--- ffmpeg ---
+ffmpeg:
+  Installed: (none)
+  Candidate: 8.1.2
+  Version table:
+     8.1.2 500
+        500 https://termux.net stable/main aarch64 Packages
+
+=== 5. СТАРЫЕ АРХИВЫ, КОТОРЫЕ МОГУТ ПОМОЧЬ ===
+
+--------------------------------------------
+ARCHIVE: /data/data/com.termux/files/home/storage/downloads/termux-backup.tar.gz
+-rw-rw----. 1 u0_a207 media_rw 45M Jun 17 01:55 /data/data/com.termux/files/home/storage/downloads/termux-backup.tar.gz
+READABLE=YES
+ENTRIES=4079
+Интересующие пути:
+
+--------------------------------------------
+ARCHIVE: /data/data/com.termux/files/home/storage/downloads/A18_SYSTEMS_BACKUP_20260702.tar.gz
+-rw-rw----. 1 u0_a207 media_rw 89K Jul  2 16:47 /data/data/com.termux/files/home/storage/downloads/A18_SYSTEMS_BACKUP_20260702.tar.gz
+READABLE=YES
+ENTRIES=80
+Интересующие пути:
+
+--------------------------------------------
+ARCHIVE: /data/data/com.termux/files/home/storage/shared/AntiVavilon_Backups/a18_system_ai_ready_20260721_062613.tar.gz
+-rw-rw----. 1 u0_a207 media_rw 79M Jul 21 06:26 /data/data/com.termux/files/home/storage/shared/AntiVavilon_Backups/a18_system_ai_ready_20260721_062613.tar.gz
+READABLE=YES
+ENTRIES=616
+Интересующие пути:
+AntiVavilon/mustang_depot.db
+AntiVavilon/telegram_core.py
+AntiVavilon/requirements.txt
+AntiVavilon/telegram_core.py.safe_backup_20260720_101908
+AntiVavilon/run_telegram_core.sh
+AntiVavilon/telegram_core.py.bak_dedupe_20260720_103244
+AntiVavilon/telegram_core.py.bak_honest_20260720_104105
+AntiVavilon/telegram_core.py.bak_honest2_20260720_104338
+AntiVavilon/telegram_core.py.bak_auth_20260720_103607
+AntiVavilon/telegram_core.py.bak_today_20260720_105204
+AntiVavilon/telegram_core.py.bak_pending_20260720_202150
+AntiVavilon/data/mustang_depot.db
+AntiVavilon/data/mustang_depot.db.bak
+AntiVavilon/GPT-SoVITS/requirements.txt
+AntiVavilon/GPT-SoVITS/GPT_SoVITS/BigVGAN/requirements.txt
+
+--------------------------------------------
+ARCHIVE: /data/data/com.termux/files/home/storage/shared/AntiVavilon_Backups/a18_system_clean_20260721_045706.tar.gz
+-rw-rw----. 1 u0_a207 media_rw 79M Jul 21 04:57 /data/data/com.termux/files/home/storage/shared/AntiVavilon_Backups/a18_system_clean_20260721_045706.tar.gz
+READABLE=YES
+ENTRIES=615
+Интересующие пути:
+AntiVavilon/mustang_depot.db
+AntiVavilon/telegram_core.py
+AntiVavilon/requirements.txt
+AntiVavilon/telegram_core.py.safe_backup_20260720_101908
+AntiVavilon/run_telegram_core.sh
+AntiVavilon/telegram_core.py.bak_dedupe_20260720_103244
+AntiVavilon/telegram_core.py.bak_honest_20260720_104105
+AntiVavilon/telegram_core.py.bak_honest2_20260720_104338
+AntiVavilon/telegram_core.py.bak_auth_20260720_103607
+AntiVavilon/telegram_core.py.bak_today_20260720_105204
+AntiVavilon/telegram_core.py.bak_pending_20260720_202150
+AntiVavilon/data/mustang_depot.db
+AntiVavilon/data/mustang_depot.db.bak
+AntiVavilon/GPT-SoVITS/requirements.txt
+AntiVavilon/GPT-SoVITS/GPT_SoVITS/BigVGAN/requirements.txt
+
+=== 6. ПОИСК ENV И КОНФИГУРАЦИЙ В ОБЩЕЙ ПАМЯТИ ===
+
+=== 7. БЕЗОПАСНАЯ КАРТА СЕКРЕТОВ ===
+Значения токенов и ключей выводиться не будут.
+/data/data/com.termux/files/home/AntiVavilon/piper_tts.py:4: SyntaxWarning: invalid escape sequence '\~'
+  PIPER_PATH = "/data/data/com.termux/files/home/AntiVavilon/\~/piper/piper/piper"
+SECRET_MAP=/data/data/com.termux/files/home/storage/downloads/A18_SECRET_MAP_20260729_044836.txt
+TOTAL_RECORDS=36
+LITERAL_PRESENT=2
+ENV_REFERENCE=19
+PLACEHOLDER=0
+PARSE_ERRORS=2
+
+Первые безопасные записи:
+a18_lead_notifier.py:13: BOT_TOKEN: NON_LITERAL_OR_COMPUTED
+a18_lead_notifier.py:13: TELEGRAM_BOT_TOKEN: ENV_REFERENCE TELEGRAM_BOT_TOKEN
+a18_model_gateway.py:48: api_key: NON_LITERAL_OR_COMPUTED
+a18_sales_bot.py:15: API_TOKEN: NON_LITERAL_OR_COMPUTED
+a18_scheduler.py:10: TOKEN_PATH: LITERAL_PRESENT length=59 sha256_prefix=4f1d0cca1fe1
+a18_scheduler.py:17: TELEGRAM_BOT_TOKEN: ENV_REFERENCE TELEGRAM_BOT_TOKEN
+a18_scheduler.py:20: token: NON_LITERAL_OR_COMPUTED
+a18_tele_dispatcher.py:34: A18_BOT_TOKEN: ENV_REFERENCE A18_BOT_TOKEN
+a18_tele_dispatcher.py:34: BOT_TOKEN: NON_LITERAL_OR_COMPUTED
+a18_tele_dispatcher.py:34: TELEGRAM_BOT_TOKEN: ENV_REFERENCE TELEGRAM_BOT_TOKEN
+a18_web_server.py:11: BOT_TOKEN: NON_LITERAL_OR_COMPUTED
+a18_web_server.py:11: TELEGRAM_BOT_TOKEN: ENV_REFERENCE TELEGRAM_BOT_TOKEN
+ai_bot_bridge.py:26: _SECRET_PATTERNS: NON_LITERAL_OR_COMPUTED
+andon_bot_worker_v2.py:8: A18_BOT_TOKEN: ENV_REFERENCE A18_BOT_TOKEN
+andon_bot_worker_v2.py:8: BOT_TOKEN: ENV_REFERENCE A18_BOT_TOKEN
+anti_babylon_monetization.py:13: GUMROAD_ACCESS_TOKEN: ENV_REFERENCE GUMROAD_ACCESS_TOKEN
+anti_babylon_monetization.py:14: TELEGRAM_BOT_TOKEN: ENV_REFERENCE TELEGRAM_BOT_TOKEN
+app/a18_guardian.py:15: BOT_TOKEN: ENV_REFERENCE BOT_TOKEN
+app/a18_guardian.py:15: TOKEN: ENV_REFERENCE BOT_TOKEN
+app/a18_sales_bot.py:41: BOT_TOKEN: ENV_REFERENCE BOT_TOKEN
+app/a18_sales_bot.py:41: TOKEN: ENV_REFERENCE BOT_TOKEN
+bot.py:24: API_TOKEN: NON_LITERAL_OR_COMPUTED
+control_gate.sh:2: GUMROAD_ACCESS_TOKEN: LITERAL_PRESENT length=43 sha256_prefix=1ad2f7f5cf06
+db_client.py:33: password: NON_LITERAL_OR_COMPUTED
+depo_bot.py:12: API_TOKEN: NON_LITERAL_OR_COMPUTED
+dispatcher_control.py:19: BOT_TOKEN: NON_LITERAL_OR_COMPUTED
+dispatcher_control.py:19: TELEGRAM_BOT_TOKEN: ENV_REFERENCE TELEGRAM_BOT_TOKEN
+dispatcher_control.py:57: token_valid: NON_LITERAL_OR_COMPUTED
+engine.py:25: HETZNER_API_TOKEN: ENV_REFERENCE HETZNER_API_TOKEN
+engine.py:25: api_token: ENV_REFERENCE HETZNER_API_TOKEN
+fuel_write_bridge.py:225: token: NON_LITERAL_OR_COMPUTED
+fuel_write_bridge.py:257: token: NON_LITERAL_OR_COMPUTED
+telegram_core.py:23: TELEGRAM_BOT_TOKEN: ENV_REFERENCE TELEGRAM_BOT_TOKEN
+telegram_core.py:23: TOKEN: NON_LITERAL_OR_COMPUTED
+telegram_sender.py:10: TELEGRAM_BOT_TOKEN: ENV_REFERENCE TELEGRAM_BOT_TOKEN
+telegram_sender.py:10: token: ENV_REFERENCE TELEGRAM_BOT_TOKEN
+
+=== 8. СОСТОЯНИЕ РАБОЧЕЙ БАЗЫ ===
+DATABASE=/data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+INTEGRITY=ok
+JOURNAL_MODE=wal
+TABLE_COUNT=13
+TABLE=acts
+TABLE=clients
+TABLE=deals
+TABLE=enterprises
+TABLE=event_log
+TABLE=fuel_finance
+TABLE=gsm_inventory
+TABLE=gsm_movements
+TABLE=logistics_grid
+TABLE=pipeline
+TABLE=schema_version
+TABLE=sqlite_sequence
+TABLE=web_leads
+
+=== 9. ФИНАЛ ===
+Ничего не устанавливалось.
+Источники пакетов не менялись.
+Архивы не распаковывались.
+Токены и пароли не выводились.
+Боты не запускались.
+
+REPORT=/data/data/com.termux/files/home/storage/downloads/A18_PHASE3_FORENSICS_20260729_044836.txt
+SECRET_REPORT=/data/data/com.termux/files/home/storage/downloads/A18_SECRET_MAP_20260729_044836.txt
+============================================

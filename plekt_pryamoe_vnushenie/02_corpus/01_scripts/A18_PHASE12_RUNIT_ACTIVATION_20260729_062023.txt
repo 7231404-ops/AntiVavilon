@@ -1,0 +1,87 @@
+============================================
+ A18 PHASE 12 — RUNIT ACTIVATION
+============================================
+Wed Jul 29 06:20:23 +05 2026
+
+=== 1. ПРОВЕРКА PHASE 11 ===
+PHASE11_GATE=PASS
+PHASE11_REPORT=/data/data/com.termux/files/home/storage/downloads/A18_PHASE11_IDENTITY_TEST_20260729_055714.txt
+
+=== 2. ПРЕДВАРИТЕЛЬНЫЕ ПРОВЕРКИ ===
+RUNNER_SYNTAX=PASS
+DATABASE_INTEGRITY=PASS
+ENV_MODE=600
+
+=== 3. ПРОВЕРКА ПРОЦЕССОВ ===
+CORE_PROCESS_COUNT=0
+DUPLICATE_GATE=PASS
+
+=== 4. РЕЗЕРВНАЯ КОПИЯ СЕРВИСА ===
+EXISTING_SERVICE_BACKUP=PASS
+BACKUP=PASS
+BACKUP_PATH=/data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023
+
+=== 5. ПОДГОТОВКА RUNIT-СЕРВИСА ===
+SERVICE_RUN_CREATED=/data/data/com.termux/files/usr/var/service/a18-system-bot/run
+LOG_SERVICE_CREATED=/data/data/com.termux/files/usr/var/service/a18-system-bot/log/run
+LOG_DIRECTORY=/data/data/com.termux/files/home/AntiVavilon/logs/runit/a18-system-bot
+RUNIT_FILES_SYNTAX=PASS
+
+=== 6. ПРОВЕРКА RUNSVDIR ===
+RUNSVDIR=RUNNING
+28858 /data/data/com.termux/files/usr/bin/runsvdir /data/data/com.termux/files/usr/bin/runsvdir /data/data/com.termux/files/usr/var/service
+
+=== 7. АКТИВАЦИЯ СЕРВИСА ===
+SERVICE_STATUS=run: /data/data/com.termux/files/usr/var/service/a18-system-bot: (pid 3208) 2s; run: log: (pid 29295) 526s
+CORE_PROCESS_COUNT=1
+SERVICE_START=PASS
+SINGLE_INSTANCE=PASS
+
+=== 8. ПРОВЕРКА ЖУРНАЛА ===
+--- Последние строки журнала ---
+2026-07-29_01:11:43.69092 ==================================================
+2026-07-29_01:11:43.69119     A18 MONOLITH v3.5 | DIAGNOSTICS & PERIMETER    
+2026-07-29_01:11:43.69126 ==================================================
+2026-07-29_01:20:27.69720 ==================================================
+2026-07-29_01:20:27.69765     A18 MONOLITH v3.5 | DIAGNOSTICS & PERIMETER    
+2026-07-29_01:20:27.69767 ==================================================
+STARTUP_LOG=PASS
+
+=== 9. ПРОВЕРКА TELEGRAM-КОМАНД ===
+
+Сейчас отправьте боту:
+
+  /status
+
+Команда /help для этого ядра не является обязательной.
+Бот теперь работает постоянно под runit.
+
+Бот ответил на /status? [y/N]: STATUS_COMMAND_RESPONSE=YES
+HELP_COMMAND_RESPONSE=NOT_REQUIRED
+
+=== 10. КОНТРОЛЬНЫЙ ПЕРЕЗАПУСК RUNIT ===
+OLD_CORE_PID=3208
+ok: run: /data/data/com.termux/files/usr/var/service/a18-system-bot: (pid 3312) 1s
+NEW_CORE_PID=3312
+CORE_PROCESS_COUNT=1
+SERVICE_STATUS=run: /data/data/com.termux/files/usr/var/service/a18-system-bot: (pid 3312) 1s; run: log: (pid 29295) 539s
+RUNIT_RESTART=PASS
+SINGLE_INSTANCE_AFTER_RESTART=PASS
+
+=== 11. ФИНАЛЬНЫЕ ПРОВЕРКИ ===
+FINAL_DATABASE_INTEGRITY=PASS
+FINAL_CORE_PROCESS_COUNT=1
+FINAL_SERVICE_STATUS=run: /data/data/com.termux/files/usr/var/service/a18-system-bot: (pid 3312) 6s; run: log: (pid 29295) 544s
+FINAL_LOG_CHECK=PASS
+
+============================================
+ PHASE12=FULL_PASS
+ SERVICE=a18-system-bot
+ Runit управляет Telegram Core.
+ Единственный экземпляр подтверждён.
+ Контрольный перезапуск подтверждён.
+ Автозапуск сервиса включён.
+ REPORT=/data/data/com.termux/files/home/storage/downloads/A18_PHASE12_RUNIT_ACTIVATION_20260729_062023.txt
+ BACKUP=/data/data/com.termux/files/home/AntiVavilon/backups/a18_phase12_runit_20260729_062023
+ LOG=/data/data/com.termux/files/home/AntiVavilon/logs/runit/a18-system-bot/current
+============================================

@@ -1,0 +1,33 @@
+{
+  "clusters": {
+    "media_intake": [
+      {"id": "BOT_01", "name": "Voice Injector", "handler": "handle_voice", "dir": "media/radio/user_voices"},
+      {"id": "BOT_02", "name": "Track Requester", "handler": "handle_ytdlp", "dir": "media/radio/tracks"},
+      {"id": "BOT_03", "name": "City Desk", "handler": "handle_announcement", "dir": "media/radio/intros"},
+      {"id": "BOT_04", "name": "Greetings Bot", "handler": "handle_greetings", "dir": "media/radio/comedy"},
+      {"id": "BOT_05", "name": "Anonymous Tip", "handler": "handle_tip", "dir": "media/radio/intros"},
+      {"id": "BOT_06", "name": "Opinion Poll", "handler": "handle_poll", "dir": "db"}
+    ],
+    "ai_generation": [
+      {"id": "BOT_07", "name": "Chastushka Generator", "handler": "generate_chastushka", "dir": "media/radio/comedy"},
+      {"id": "BOT_08", "name": "Standup AI", "handler": "generate_standup", "dir": "media/radio/comedy"},
+      {"id": "BOT_09", "name": "Horoscope AI", "handler": "generate_horoscope", "dir": "media/radio/intros"},
+      {"id": "BOT_10", "name": "Weather Reporter", "handler": "generate_weather", "dir": "media/radio/intros"},
+      {"id": "BOT_11", "name": "Currency Crypto", "handler": "generate_finance", "dir": "media/radio/intros"},
+      {"id": "BOT_12", "name": "AI Cover Bot", "handler": "generate_cover", "dir": "media/radio/covers"},
+      {"id": "BOT_13", "name": "Slogan Jingle", "handler": "generate_jingle", "dir": "media/radio/intros"},
+      {"id": "BOT_14", "name": "Ad Injector", "handler": "handle_ads", "dir": "media/radio/ads"}
+    ],
+    "distribution": [
+      {"id": "BOT_15", "name": "TG Channel Publisher", "handler": "publish_tg", "dir": "media/video/ready_shorts"},
+      {"id": "BOT_16", "name": "VK Video Bot", "handler": "publish_vk", "dir": "media/video/ready_shorts"},
+      {"id": "BOT_17", "name": "YouTube Shorts", "handler": "publish_yt", "dir": "media/video/ready_shorts"},
+      {"id": "BOT_18", "name": "Podcast RSS", "handler": "publish_rss", "dir": "media/radio/intros"}
+    ],
+    "control_monitoring": [
+      {"id": "BOT_23", "name": "Master Admin Control", "handler": "admin_control", "dir": "system"},
+      {"id": "BOT_24", "name": "Watchdog Alert", "handler": "send_alert", "dir": "logs"},
+      {"id": "BOT_25", "name": "Audit Reporter", "handler": "send_audit", "dir": "logs"}
+    ]
+  }
+}

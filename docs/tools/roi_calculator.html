@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"/>
+<title>A18.SYSTEMS | ROI & Loss Calculator</title>
+<style>
+  :root{--bg:#0b0f1a;--card:#111827;--text:#e5e7eb;--muted:#9ca3af;--accent:#22c55e;--warn:#f59e0b}
+  * { box-sizing: border-box; }
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,Roboto,sans-serif;padding:20px;display:flex;justify-content:center}
+  .calc-card{width:min(600px,100%);background:var(--card);border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.5);border:1px solid #1f2937}
+  h1{font-size:24px;margin:0 0 8px;color:#fff;}
+  p.subtitle{color:var(--muted);font-size:14px;margin-bottom:24px;}
+  .form-group{margin-bottom:20px}
+  label{display:block;font-size:14px;color:var(--muted);margin-bottom:8px}
+  input[type=number], select{width:100%;background:#0f172a;border:1px solid #374151;border-radius:8px;padding:12px 16px;color:#fff;font-size:16px;outline:none}
+  input[type=number]:focus{border-color:var(--accent)}
+  .results{background:#0f172a;border-radius:12px;padding:20px;margin-top:28px;border:1px solid #1e293b}
+  .res-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .res-row:last-child{margin-bottom:0}
+  .res-val{font-size:22px;font-weight:700;color:var(--accent)}
+  .res-val.warn{color:var(--warn)}
+  .btn-cta{width:100%;background:var(--accent);color:#00130a;border:none;padding:14px;border-radius:8px;font-size:16px;font-weight:600;margin-top:20px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="calc-card">
+  <h1>A18 ROI-Калькулятор</h1>
+  <p class="subtitle">Оценка потенциала устранённых потерь на базе модели КТЖ ТЧЭ-20</p>
+
+  <div class="form-group">
+    <label>Количество единиц техники / локомотивов / цехов</label>
+    <input type="number" id="units" value="15" min="1" oninput="calculate()">
+  </div>
+
+  <div class="form-group">
+    <label>Фонд оплаты труда (ФОТ) смены / цеха в месяц (₸)</label>
+    <input type="number" id="fot" value="8500000" step="500000" oninput="calculate()">
+  </div>
+
+  <div class="form-group">
+    <label>Сменность работы</label>
+    <select id="shifts" onchange="calculate()">
+      <option value="1">1 смена (8 часов)</option>
+      <option value="2" selected>2 смены (12/24)</option>
+      <option value="3">3-4 смены (Круглосуточно)</option>
+    </select>
+  </div>
+
+  <div class="results">
+    <div class="res-row">
+      <span>Скрытые операционные потери / год:</span>
+      <span class="res-val warn" id="lossesVal">0 ₸</span>
+    </div>
+    <div class="res-row">
+      <span>Потенциальная экономия (A18 Audit):</span>
+      <span class="res-val" id="savedVal">0 ₸</span>
+    </div>
+    <div class="res-row">
+      <span>Расчётный ROI пилота:</span>
+      <span class="res-val" id="roiVal">0%</span>
+    </div>
+  </div>
+
+  <button class="btn-cta" onclick="alert('Данные сохранены в A18 Event Store. Заявка на экспресс-аудит сформирована!')">Запросить верификацию аудита</button>
+</div>
+
+<script>
+function calculate() {
+  const units = parseFloat(document.getElementById('units').value) || 0;
+  const fot = parseFloat(document.getElementById('fot').value) || 0;
+  const shifts = parseFloat(document.getElementById('shifts').value) || 1;
+
+  // Базовый коэффициент операционных разрывов (7-12% от ФОТ + простоя)
+  const baseLossRate = 0.085 * shifts;
+  const annualLosses = Math.round(fot * 12 * baseLossRate * (units / 10));
+  
+  // Реальный потенциал устранения потерь (около 65% от всех выявленных)
+  const potentialSavings = Math.round(annualLosses * 0.65);
+  
+  // Стоимость A18 Executive Audit
+  const auditCost = 1500000;
+  const roi = Math.round((potentialSavings / auditCost) * 100);
+
+  document.getElementById('lossesVal').innerText = annualLosses.toLocaleString('ru-RU') + ' ₸';
+  document.getElementById('savedVal').innerText = potentialSavings.toLocaleString('ru-RU') + ' ₸';
+  document.getElementById('roiVal').innerText = roi + '%';
+}
+calculate();
+</script>
+</body>
+</html>

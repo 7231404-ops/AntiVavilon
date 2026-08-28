@@ -1,0 +1,30 @@
+# Radio102 runtime logs
+logs/
+*.log
+watchdog.log
+loop.log
+
+# Runit runtime state
+**/lock
+**/current
+**/@*
+
+# Runtime state
+state.env
+*.pid
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local backups
+*.backup*
+*_backup_*
+backup_*/
+
+# Stable checkpoints / local snapshots
+stable_v*/
+
+# Temporary files
+*.tmp
+*.temp

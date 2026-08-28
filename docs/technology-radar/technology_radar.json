@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-08-14",
+  "items": [
+    {
+      "ID": "TECH-000",
+      "NAME": "PostgreSQL",
+      "CATEGORY": "Database",
+      "PURPOSE": "Будущая основная СУБД для Sovereign DB",
+      "OWNER": "A18 Core Team",
+      "STATUS": "WATCH",
+      "DECISION": "Внедрить после завершения Step 4 миграционного пилота",
+      "DEPENDENCIES": ["ADR-001"],
+      "SECURITY_IMPACT": "High",
+      "SOVEREIGNTY_IMPACT": "High",
+      "EVIDENCE": null,
+      "ROLLBACK_PLAN": "Оставить SQLite как fallback"
+    },
+    {
+      "ID": "TECH-001",
+      "NAME": "Firecrawl",
+      "CATEGORY": "Web Intelligence",
+      "PURPOSE": "Сбор и структурирование внешних данных",
+      "OWNER": "A18 Core Team",
+      "STATUS": "TAKE",
+      "DECISION": "Интегрировать после Foundation как отдельный сервис",
+      "DEPENDENCIES": [],
+      "SECURITY_IMPACT": "Medium",
+      "SOVEREIGNTY_IMPACT": "Low",
+      "EVIDENCE": null,
+      "ROLLBACK_PLAN": "Отключение сервиса не влияет на ядро"
+    }
+  ]
+}

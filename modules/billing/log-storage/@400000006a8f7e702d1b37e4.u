@@ -1,0 +1,125 @@
+2026-08-26_15:56:38.14143 INFO:     Started server process [15953]
+2026-08-26_15:56:38.14155 INFO:     Waiting for application startup.
+2026-08-26_15:56:38.14156 INFO:     Application startup complete.
+2026-08-26_15:56:38.14156 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-26_15:56:38.14156 INFO:     Waiting for application shutdown.
+2026-08-26_15:56:38.14156 INFO:     Application shutdown complete.
+2026-08-26_15:56:38.14157 INFO:     Started server process [16395]
+2026-08-26_15:56:38.14157 INFO:     Waiting for application startup.
+2026-08-26_15:56:38.14157 INFO:     Application startup complete.
+2026-08-26_15:56:38.14157 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-26_15:56:38.14157 INFO:     Waiting for application shutdown.
+2026-08-26_15:56:38.14157 INFO:     Application shutdown complete.
+2026-08-26_15:56:38.14157 INFO:     Started server process [16501]
+2026-08-26_15:56:38.14158 INFO:     Waiting for application startup.
+2026-08-26_15:56:38.14158 INFO:     Application startup complete.
+2026-08-26_15:56:38.14158 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-26_15:56:38.14158 INFO:     Waiting for application shutdown.
+2026-08-26_15:56:38.14158 INFO:     Application shutdown complete.
+2026-08-26_15:56:38.14158 INFO:     Started server process [16666]
+2026-08-26_15:56:38.14159 INFO:     Waiting for application startup.
+2026-08-26_15:56:38.14160 INFO:     Application startup complete.
+2026-08-26_15:56:38.14160 ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 9000): [errno 98] address already in use
+2026-08-26_15:56:38.14160 INFO:     Waiting for application shutdown.
+2026-08-26_15:56:38.14160 INFO:     Application shutdown complete.
+2026-08-26_15:56:39.29032 INFO:     Started server process [16817]
+2026-08-26_15:56:39.29034 INFO:     Waiting for application startup.
+2026-08-26_15:56:39.29035 INFO:     Application startup complete.
+2026-08-26_15:56:39.29035 INFO:     Uvicorn running on http://127.0.0.1:9000 (Press CTRL+C to quit)
+2026-08-26_16:00:00.51722 INFO:     127.0.0.1:44628 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_16:05:00.96990 INFO:     127.0.0.1:32782 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_16:10:01.05676 INFO:     127.0.0.1:44884 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_16:15:00.14028 INFO:     127.0.0.1:48022 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_16:20:00.41566 INFO:     127.0.0.1:51270 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_16:25:00.54731 INFO:     127.0.0.1:54070 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_16:30:00.72306 INFO:     127.0.0.1:36936 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_16:35:00.84261 INFO:     127.0.0.1:58578 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_16:40:00.98834 INFO:     127.0.0.1:40266 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_16:45:00.04698 INFO:     127.0.0.1:58578 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_16:50:00.16083 INFO:     127.0.0.1:53656 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_16:55:00.28119 INFO:     127.0.0.1:34172 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_17:00:00.38909 INFO:     127.0.0.1:43702 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_17:05:00.24175 INFO:     127.0.0.1:58756 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_17:10:00.43072 INFO:     127.0.0.1:56104 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_17:15:00.49611 INFO:     127.0.0.1:48180 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_17:20:00.55525 INFO:     127.0.0.1:52008 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_17:25:00.61374 INFO:     127.0.0.1:38544 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_17:30:00.67941 INFO:     127.0.0.1:32982 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_17:35:00.81171 INFO:     127.0.0.1:36796 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_17:40:00.92888 INFO:     127.0.0.1:44124 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_17:45:01.07336 INFO:     127.0.0.1:57804 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_17:50:00.17978 INFO:     127.0.0.1:58130 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_17:55:00.28061 INFO:     127.0.0.1:53120 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_18:00:00.35718 INFO:     127.0.0.1:33730 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_18:05:00.63085 INFO:     127.0.0.1:36792 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_18:10:00.76686 INFO:     127.0.0.1:59572 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_18:15:00.83412 INFO:     127.0.0.1:43480 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_18:20:00.90886 INFO:     127.0.0.1:48170 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_18:25:01.01210 INFO:     127.0.0.1:41726 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_18:30:00.11665 INFO:     127.0.0.1:37560 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_18:35:00.22690 INFO:     127.0.0.1:37374 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_18:40:00.36668 INFO:     127.0.0.1:58856 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_18:45:00.49028 INFO:     127.0.0.1:53358 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_18:50:00.68419 INFO:     127.0.0.1:54042 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_18:55:00.79379 INFO:     127.0.0.1:43190 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_19:00:00.89939 INFO:     127.0.0.1:41626 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_19:05:00.11318 INFO:     127.0.0.1:38926 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_19:10:00.21703 INFO:     127.0.0.1:35124 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_19:15:00.33784 INFO:     127.0.0.1:55554 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_19:20:00.47781 INFO:     127.0.0.1:51424 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_19:25:00.59972 INFO:     127.0.0.1:35842 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_19:30:00.71762 INFO:     127.0.0.1:34110 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_19:35:00.84207 INFO:     127.0.0.1:54128 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_19:40:00.95779 INFO:     127.0.0.1:41204 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_19:45:01.05132 INFO:     127.0.0.1:34748 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_19:50:00.13855 INFO:     127.0.0.1:60084 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_19:55:00.21459 INFO:     127.0.0.1:34980 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_20:00:00.29595 INFO:     127.0.0.1:52830 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_20:05:00.71641 INFO:     127.0.0.1:34104 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_20:10:00.81135 INFO:     127.0.0.1:40450 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_20:15:00.91723 INFO:     127.0.0.1:36922 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_20:20:01.04210 INFO:     127.0.0.1:54408 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_20:25:00.14938 INFO:     127.0.0.1:42178 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_20:30:00.20833 INFO:     127.0.0.1:59556 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_20:35:00.29495 INFO:     127.0.0.1:54020 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_20:40:00.41605 INFO:     127.0.0.1:37942 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_20:45:00.50226 INFO:     127.0.0.1:36290 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_20:50:00.59486 INFO:     127.0.0.1:34942 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_20:55:00.79950 INFO:     127.0.0.1:34174 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_21:00:00.90899 INFO:     127.0.0.1:35310 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_21:05:00.12832 INFO:     127.0.0.1:51188 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_21:10:00.24476 INFO:     127.0.0.1:52982 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_21:15:00.36033 INFO:     127.0.0.1:60300 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_21:20:00.47219 INFO:     127.0.0.1:39144 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_21:25:00.59134 INFO:     127.0.0.1:59710 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_21:30:00.71392 INFO:     127.0.0.1:60926 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_21:35:00.84168 INFO:     127.0.0.1:60116 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_21:40:00.96197 INFO:     127.0.0.1:36204 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_21:45:01.08119 INFO:     127.0.0.1:45516 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_21:50:00.18283 INFO:     127.0.0.1:40728 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_21:55:00.30362 INFO:     127.0.0.1:52062 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_22:00:00.38548 INFO:     127.0.0.1:53752 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_22:05:00.88412 INFO:     127.0.0.1:45176 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_22:10:00.97738 INFO:     127.0.0.1:53850 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_22:15:01.07313 INFO:     127.0.0.1:34164 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_22:20:00.18515 INFO:     127.0.0.1:41438 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_22:25:00.30310 INFO:     127.0.0.1:56420 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_22:30:00.39171 INFO:     127.0.0.1:36560 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_22:35:00.51126 INFO:     127.0.0.1:54714 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_22:40:00.62849 INFO:     127.0.0.1:37120 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_22:45:00.74050 INFO:     127.0.0.1:58350 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_22:50:00.83877 INFO:     127.0.0.1:54354 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_22:55:01.00668 INFO:     127.0.0.1:58946 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_23:00:00.10201 INFO:     127.0.0.1:52110 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_23:05:00.29805 INFO:     127.0.0.1:59702 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_23:10:00.41741 INFO:     127.0.0.1:44926 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_23:15:00.60233 INFO:     127.0.0.1:37426 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_23:20:00.69989 INFO:     127.0.0.1:46360 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_23:25:00.81899 INFO:     127.0.0.1:57120 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_23:30:00.93199 INFO:     127.0.0.1:41356 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_23:35:01.05350 INFO:     127.0.0.1:34724 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_23:40:00.16416 INFO:     127.0.0.1:41288 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_23:45:00.30222 INFO:     127.0.0.1:58686 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_23:50:00.40045 INFO:     127.0.0.1:54902 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-26_23:55:00.49296 INFO:     127.0.0.1:35474 - "GET /api/v1/health HTTP/1.1" 200 OK
+2026-08-27_00:00:00.64049 INFO:     127.0.0.1:57752 - "GET /api/v1/health HTTP/1.1" 200 OK

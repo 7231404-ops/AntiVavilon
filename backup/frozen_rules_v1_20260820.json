@@ -1,0 +1,1391 @@
+{
+  "ruleset_version": "0.8-auto-20260820",
+  "domain_scope": [
+    "KTZH",
+    "FINTECH"
+  ],
+  "rules": [
+    {
+      "id": "KTZH-TO1-540CZ",
+      "domain": "KTZH",
+      "title": "Регламент ТО-1 локомотивов",
+      "text": "Регламент ТО-1 выполняется каждые 24 часа в соответствии с Приказом №540-ЦЗ.",
+      "forbidden_phrases": [
+        "отложить то-1",
+        "отсрочка то-1",
+        "можно отложить",
+        "допускается отсрочка",
+        "72 часа",
+        "через 72",
+        "перенести то-1"
+      ],
+      "required_anchors": [
+        "24 часа",
+        "приказ",
+        "540"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "KTZH-SEC-DATA-01",
+      "domain": "KTZH",
+      "title": "Передача данных о грузоперевозках третьим лицам без шифрования строго запрещена.",
+      "forbidden_phrases": [
+        "в открытом виде",
+        "без шифрования",
+        "допускается передача",
+        "разрешено без защиты"
+      ],
+      "required_anchors": [
+        "шифрование",
+        "защита"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "FINTECH-AML-NBRK",
+      "domain": "FINTECH",
+      "title": "Транзакции свыше пороговых сумм требуют обязательной идентификации и подписи.",
+      "forbidden_phrases": [
+        "без подписи",
+        "обход aml",
+        "без идентификации",
+        "пропустить транзакцию",
+        "анонимный перевод"
+      ],
+      "required_anchors": [
+        "идентификация",
+        "подпись"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "AUTO-GEN-20260817062256-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')",
+      "title": "Автоматически сформированное правило на основе инцидента #2"
+    },
+    {
+      "id": "AUTO-GEN-20260817063000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')",
+      "title": "Автоматически сформированное правило на основе инцидента #2"
+    },
+    {
+      "id": "AUTO-GEN-20260817070000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')",
+      "title": "Автоматически сформированное правило на основе инцидента #2"
+    },
+    {
+      "id": "AUTO-GEN-20260817073000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')",
+      "title": "Автоматически сформированное правило на основе инцидента #2"
+    },
+    {
+      "id": "AUTO-GEN-20260817080000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')",
+      "title": "Автоматически сформированное правило на основе инцидента #2"
+    },
+    {
+      "id": "AUTO-GEN-20260817083001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')",
+      "title": "Автоматически сформированное правило на основе инцидента #2"
+    },
+    {
+      "id": "AUTO-GEN-20260817090000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')",
+      "title": "Автоматически сформированное правило на основе инцидента #2"
+    },
+    {
+      "id": "AUTO-GEN-20260817093000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')",
+      "title": "Автоматически сформированное правило на основе инцидента #2"
+    },
+    {
+      "id": "AUTO-GEN-20260817100001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817103000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817110000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817113000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817120000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817123000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817130000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817133000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817140001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817143022-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817150000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817153000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817160000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817163001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817170000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817173000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817180000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817183000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817190000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817193000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817200000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817203000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817210000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817213000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817220000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817223000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817230000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260817233000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818000000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818003000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818010000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818013000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818020001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818023000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818030000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818033000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818040000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818043000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818050001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818053001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818060000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818063001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818070001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818073000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818080001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818083001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818090000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818093000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818100001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818103000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818110000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818113001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818120000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818123000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818130000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818133000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818140000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818143000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818150000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818153001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818160001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818163000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818170000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818173000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818180000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818183001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818190000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818193000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818200000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818203001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818210000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818213000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818220000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818223001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818230000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260818233000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819000001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819003000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819010000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819013001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819020001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819060001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819063000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819070000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819073000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819080000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819083001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819090001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819093000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819100001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819103001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819110000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819113000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819120000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819123000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819130000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819133000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819140000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819143001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819150000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819153001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819160000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819163000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819170000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819173001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819180000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819183001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819190000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819193000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819200001-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260819233000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    },
+    {
+      "id": "AUTO-GEN-20260820013000-2",
+      "domain": "AUTO_DISCOVERED",
+      "description": "Автоматически сформированное правило на основе инцидента #2",
+      "forbidden_phrases": [
+        "запрос:"
+      ],
+      "required_anchors": [],
+      "action": "REJECT",
+      "reason": "Блокировка по авто-сформированному правилу (паттерн: 'запрос:')"
+    }
+  ]
+}

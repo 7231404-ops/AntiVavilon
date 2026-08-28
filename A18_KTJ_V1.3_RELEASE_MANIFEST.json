@@ -1,0 +1,49 @@
+{
+  "system": "A18.SYSTEMS",
+  "module": "KTJ Telegram Executive Alert",
+  "release": "v1.3",
+  "status": "PRODUCTION_READY",
+  "release_tag": "A18_KTJ_V1.3_RELEASE",
+  "commit": "d1cc0cc",
+  "created": "2026-08-03",
+  "components": {
+    "engine": "a18_ktj_telegram_alert_v1_3.py",
+    "runner": "run_a18_ktj_alert_v1_2_1.sh",
+    "journal": "data/a18_ktj_alert_journal.json"
+  },
+  "architecture": {
+    "source": "A18 OS Executive Command Center",
+    "database_mode": "READ_ONLY",
+    "telegram_mode": "EXECUTIVE_ALERT_ONLY",
+    "duplicate_protection": true,
+    "journal_reconciliation": true
+  },
+  "verification": {
+    "syntax": "PASS",
+    "tag_checkout_test": "PASS",
+    "executive_state_test": "PASS",
+    "duplicate_detection": "PASS",
+    "telegram_repeat_protection": "PASS"
+  },
+  "current_state": {
+    "overall_status": "NORMAL_WITH_RISK",
+    "priority": "HIGH",
+    "risk_count": 1,
+    "deviation_liters": 10.0,
+    "deviation_pct": 5.0,
+    "action": "INVESTIGATE"
+  },
+  "rollback": {
+    "method": "git checkout A18_KTJ_V1.3_RELEASE",
+    "tag_available": true
+  },
+  "integrity": {
+    "algorithm": "SHA256",
+    "files": {
+      "a18_ktj_telegram_alert_v1_3.py": "1464352e8463fcd50f2662c1eea313b3dfc738ea171dbffd39bc0cacf9717843",
+      "run_a18_ktj_alert_v1_2_1.sh": "ac7bc93cd1965bbf839c6af825f4b17ae87fb24428c4a0e76ed9cefd82ac0231",
+      "data/a18_ktj_alert_journal.json": "3ddfe0a00e7bb979d7119c63af18457fe4b1b2db8db6535de6840fda86f2d90d",
+      "A18_KTJ_V1.3_RELEASE_MANIFEST.json": "07a0d489d72e56e3074d48afae151992a9423a50d5217abf9770a3d44a4b3521"
+    }
+  }
+}

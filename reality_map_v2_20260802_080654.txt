@@ -1,0 +1,1347 @@
+============================================================
+ A18.SYSTEMS — REALITY MAP V2
+ READ-ONLY AUDIT
+============================================================
+DATE: Sun Aug  2 08:06:54 +05 2026
+ROOT: /data/data/com.termux/files/home/AntiVavilon
+HOST: localhost
+
+
+============================================================
+01. SYSTEM
+============================================================
+PWD: /data/data/com.termux/files/home/AntiVavilon
+USER: unknown
+HOME: /data/data/com.termux/files/home
+SHELL: /data/data/com.termux/files/usr/bin/bash
+TERMUX_PREFIX: /data/data/com.termux/files/usr
+
+--- CPU ---
+8
+
+--- MEMORY ---
+               total        used        free      shared  buff/cache   available
+Mem:           7.2Gi       5.6Gi       110Mi        22Mi       1.5Gi       1.8Gi
+Swap:          6.0Gi       3.8Gi       2.2Gi
+
+--- STORAGE ---
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-56 225G 211G   14G  94% /data/data/com.google.android.gms
+
+============================================================
+02. PROJECT STRUCTURE
+============================================================
+Top-level:
+.env
+.env.dispatcher
+.env.dispatcher.example
+.git
+.gitignore
+.venv-core
+A18_PRODUCT
+A18_RELEASE_v1.0
+B[Cloudflare DNS]
+B[Webhook A18]
+B[Шлюз моделей]
+C[Mustang DB]
+C[Surge]
+DECLARATION.md
+D[Telegram-уведомление]
+Dockerfile
+E[Воронка продаж]
+E[Локальная малая модель]
+GPT-SoVITS
+Mustang_Core_Report.xlsx
+Stream
+_MEDIA_BY_AGE.txt
+_MEDIA_TOP20.txt
+__pycache__
+a18
+a18-content
+a18.bak.20260729_101018
+a18.bak.20260729_110137
+a18.bak.20260729_110841
+a18_analytics.py
+a18_audit_generator.py
+a18_bukvica_weight.py
+a18_control.sh
+a18_control_center.py
+a18_core.py
+a18_core_deploy.sh
+a18_fortress.py
+a18_heartbeat.py
+a18_lead_notifier.py
+a18_matrix_processor.py
+a18_model_gateway.py
+a18_monetization_pack.py
+a18_mustang_pipeline.xlsx
+a18_passport_security.html
+a18_radio_player.py
+a18_sales_bot.py
+a18_scheduler.py
+a18_scheduler.sh
+a18_simulator.p
+a18_simulator.py
+a18_ssh_setup.py
+a18_tele_dispatcher.py
+a18_tele_dispatcher.py.bak_20260720_115311
+a18_tele_dispatcher.py.bak_content_20260720_122600
+a18_tele_dispatcher.py.bak_dispatcher_20260720_120632
+a18_tele_dispatcher.py.bak_env_20260720_120000
+a18_tele_dispatcher.py.bak_web_20260720_115712
+a18_test_suite.py
+a18_triad_3d.py
+a18_triad_core.py
+a18_web_server.py
+a18_web_server.py.bak_20260720_145023
+a18_web_server.py.bak_notify_20260720_152238
+a18_web_server.py.bak_safe_20260720_150807
+ai_bot_bridge.py
+andon_bot_worker.py
+andon_bot_worker_v2.py
+andon_civilian.db
+andon_control_light.py
+andon_resolver.py
+anti_babylon_monetization.py
+app
+apply_nodes.py
+archive
+audit_аоктж-грузовыеперевозки(цуп).txt
+audit_аомангистаумунайгаз(рмз).txt
+audit_казахстанпарамаунтинжиниринг.txt
+audit_осиалтын.txt
+audit_пекарня(основнойцех).txt
+audit_подъезд1(элеваторныйузел).txt
+audit_подъезд2(электрощитовая).txt
+audit_сэзхоргос(сухойпорт).txt
+audit_тоокорпорациясайман.txt
+audit_тоокостанайскиймелькомбинат.txt
+audit_тоосарыаркаавтопром.txt
+audit_я.txt
+b2b_report.xlsx
+backups
+bot.log
+bot.py
+cadence.py
+checker.py
+civic_module.py
+commerce_status_bridge.py
+commercial_pitches
+config
+contacts.json
+content.db
+content.db.bak
+content.db.bard.bak
+content.db.v3.bak
+content.db.v4.bak
+content_factory
+content_intelligence_20260801_205111
+control_channel.log
+control_gate.sh
+control_report.txt
+core
+core_monolith.py
+create_andon_light.py
+cron_backup_20260715.txt
+cron_report.py
+cyber_sheriff_voice.mp3
+daemon.sh
+daily_report_voice.mp3
+data
+database.py
+db_client.py
+deploy.sh
+depo.log
+depo_bot.py
+depo_db.py
+dispatcher.log
+dispatcher_control.py
+dispatcher_control.py.bak_20260720_100304
+engine.py
+espeak_tts.py
+finish_cron.py
+fuel_analyzer.py
+fuel_bot_bridge.py
+fuel_console.py
+fuel_write_bridge.py
+generate_clip.py
+generate_lofi.py
+generate_passport.py
+generate_pipeline.py
+governance
+gtts_tts.py
+health.sh
+index.html
+kazneft_demo_bridge.py
+ktj_module.py
+ktz_data
+ktz_reports
+logs
+loyalty_generator.py
+loyalty_qr.html
+loyalty_qr_v2.html
+main_bot.log
+main_bot.py
+manifest_432hz.wav
+modules
+music
+music_library_20260801_211333
+mustang
+mustang_depot.db
+network_nodes_bridge.py
+neural_sheriff_voice.mp3
+orchestrator.log
+orchestrator.py
+parser.py
+patch_core.py
+piper_tts.py
+populate_mustang_depot.py
+proposals
+public
+radio.mp3
+radio_handler.py
+radio_health_bridge.py
+radio_health_bridge.py.bak_20260801_193015
+radio_live_bridge.py
+raw_voice.mp3
+reality_map_v1.sh
+reality_map_v2.sh
+reality_map_v2_20260802_080654.txt
+report_engine.py
+reports
+reports_history.log
+requirements.txt
+run
+run_a18_lead_notifier.sh
+run_a18_tele_dispatcher.sh
+run_bot.sh
+run_dispatcher_control.sh
+run_orchestrator.sh
+run_telegram_core.sh
+run_telegram_core_safe.sh
+runtime
+rus_t
+saas_sender.py
+saas_sender_client.py
+safe_crossing_bridge.py
+sales_crm.db
+screenrecorder_audit_20260801_203555
+screenrecorder_audit_20260801_204029
+screenrecorder_delete_20260801_203902
+screenrecorder_large_review_20260801_204405
+screenrecorder_smart_audit_20260801_204149
+screenrecorder_triage_20260801_203818
+screenrecorder_triage_20260801_204311
+secrets
+sender.py
+sent_log.json
+sent_log.json.backup-20260715-223101
+sip_bypass.py
+sound_engine.py
+src
+status.sh
+storage
+super_orchestrator.py
+system_monitor.py
+targets.json
+targets.json.backup-20260715-223101
+telegram_core.log
+telegram_core.py
+telegram_core.py.bak
+telegram_core.py.bak_20260801_234836
+telegram_core.py.bak_auth_20260720_103607
+telegram_core.py.bak_dedupe_20260720_103244
+telegram_core.py.bak_honest2_20260720_104338
+telegram_core.py.bak_honest_20260720_104105
+telegram_core.py.bak_pending_20260720_202150
+telegram_core.py.bak_today_20260720_105204
+telegram_core.py.final_backup
+telegram_core.py.safe_backup_20260720_101908
+telegram_sender.py
+test_clip.mp4
+test_key.py
+test_kirill.mp3
+tests
+tmp
+today_bridge.py
+tools
+tts_engine.py
+unified_bot.log
+update_qr.py
+update_qr.s
+update_qr.sh
+update_radio.sh
+update_targets_from_crm.py
+update_test.py
+video_compression_20260801_210142
+video_duplicate_sequence_audit_20260801_205753
+video_intelligence_20260801_204513
+video_triage_20260801_205502
+video_value_catalog_20260801_204755
+voices
+watchdog.log
+watchdog.py
+watchdog.sh
+web
+Журнал
+Код
+твой_файл_бота.py
+
+Directories:
+
+/.git
+/.venv-core
+/.venv-core/bin
+/.venv-core/include
+/.venv-core/include/python3.13
+/.venv-core/lib
+/.venv-core/lib/python3.13
+/.venv-core/lib/python3.13/site-packages
+/.venv-core/lib/python3.13/site-packages/aiohappyeyeballs
+/.venv-core/lib/python3.13/site-packages/aiohappyeyeballs-2.7.1.dist-info
+/.venv-core/lib/python3.13/site-packages/aiohappyeyeballs-2.7.1.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/aiohappyeyeballs/__pycache__
+/.venv-core/lib/python3.13/site-packages/aiohttp
+/.venv-core/lib/python3.13/site-packages/aiohttp-3.14.3.dist-info
+/.venv-core/lib/python3.13/site-packages/aiohttp-3.14.3.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/aiohttp-3.14.3.dist-info/licenses/vendor
+/.venv-core/lib/python3.13/site-packages/aiohttp-3.14.3.dist-info/licenses/vendor/llhttp
+/.venv-core/lib/python3.13/site-packages/aiohttp/__pycache__
+/.venv-core/lib/python3.13/site-packages/aiohttp/_websocket
+/.venv-core/lib/python3.13/site-packages/aiohttp/_websocket/__pycache__
+/.venv-core/lib/python3.13/site-packages/aiosignal
+/.venv-core/lib/python3.13/site-packages/aiosignal-1.4.0.dist-info
+/.venv-core/lib/python3.13/site-packages/aiosignal-1.4.0.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/aiosignal/__pycache__
+/.venv-core/lib/python3.13/site-packages/attr
+/.venv-core/lib/python3.13/site-packages/attr/__pycache__
+/.venv-core/lib/python3.13/site-packages/attrs
+/.venv-core/lib/python3.13/site-packages/attrs-26.1.0.dist-info
+/.venv-core/lib/python3.13/site-packages/attrs-26.1.0.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/attrs/__pycache__
+/.venv-core/lib/python3.13/site-packages/blinker
+/.venv-core/lib/python3.13/site-packages/blinker-1.9.0.dist-info
+/.venv-core/lib/python3.13/site-packages/blinker/__pycache__
+/.venv-core/lib/python3.13/site-packages/certifi
+/.venv-core/lib/python3.13/site-packages/certifi-2026.7.22.dist-info
+/.venv-core/lib/python3.13/site-packages/certifi-2026.7.22.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/certifi/__pycache__
+/.venv-core/lib/python3.13/site-packages/certifi/tests
+/.venv-core/lib/python3.13/site-packages/certifi/tests/__pycache__
+/.venv-core/lib/python3.13/site-packages/charset_normalizer
+/.venv-core/lib/python3.13/site-packages/charset_normalizer-3.4.9.dist-info
+/.venv-core/lib/python3.13/site-packages/charset_normalizer-3.4.9.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/charset_normalizer/__pycache__
+/.venv-core/lib/python3.13/site-packages/charset_normalizer/cli
+/.venv-core/lib/python3.13/site-packages/charset_normalizer/cli/__pycache__
+/.venv-core/lib/python3.13/site-packages/click
+/.venv-core/lib/python3.13/site-packages/click-8.4.2.dist-info
+/.venv-core/lib/python3.13/site-packages/click-8.4.2.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/click/__pycache__
+/.venv-core/lib/python3.13/site-packages/dotenv
+/.venv-core/lib/python3.13/site-packages/dotenv/__pycache__
+/.venv-core/lib/python3.13/site-packages/flask
+/.venv-core/lib/python3.13/site-packages/flask-3.1.3.dist-info
+/.venv-core/lib/python3.13/site-packages/flask-3.1.3.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/flask/__pycache__
+/.venv-core/lib/python3.13/site-packages/flask/json
+/.venv-core/lib/python3.13/site-packages/flask/json/__pycache__
+/.venv-core/lib/python3.13/site-packages/flask/sansio
+/.venv-core/lib/python3.13/site-packages/flask/sansio/__pycache__
+/.venv-core/lib/python3.13/site-packages/frozenlist
+/.venv-core/lib/python3.13/site-packages/frozenlist-1.8.0.dist-info
+/.venv-core/lib/python3.13/site-packages/frozenlist-1.8.0.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/frozenlist/__pycache__
+/.venv-core/lib/python3.13/site-packages/idna
+/.venv-core/lib/python3.13/site-packages/idna-3.18.dist-info
+/.venv-core/lib/python3.13/site-packages/idna-3.18.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/idna/__pycache__
+/.venv-core/lib/python3.13/site-packages/itsdangerous
+/.venv-core/lib/python3.13/site-packages/itsdangerous-2.2.0.dist-info
+/.venv-core/lib/python3.13/site-packages/itsdangerous/__pycache__
+/.venv-core/lib/python3.13/site-packages/jinja2
+/.venv-core/lib/python3.13/site-packages/jinja2-3.1.6.dist-info
+/.venv-core/lib/python3.13/site-packages/jinja2-3.1.6.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/jinja2/__pycache__
+/.venv-core/lib/python3.13/site-packages/markupsafe
+/.venv-core/lib/python3.13/site-packages/markupsafe-3.0.3.dist-info
+/.venv-core/lib/python3.13/site-packages/markupsafe-3.0.3.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/markupsafe/__pycache__
+/.venv-core/lib/python3.13/site-packages/multidict
+/.venv-core/lib/python3.13/site-packages/multidict-6.7.1.dist-info
+/.venv-core/lib/python3.13/site-packages/multidict-6.7.1.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/multidict/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/cachecontrol
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/certifi
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/dependency_groups
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/distlib
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/distro
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/idna
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/msgpack
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/packaging
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/pkg_resources
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/platformdirs
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/pygments
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/pyproject_hooks
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/requests
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/resolvelib
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/rich
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/tomli
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/tomli_w
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/truststore
+/.venv-core/lib/python3.13/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/urllib3
+/.venv-core/lib/python3.13/site-packages/pip/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal
+/.venv-core/lib/python3.13/site-packages/pip/_internal/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/cli
+/.venv-core/lib/python3.13/site-packages/pip/_internal/cli/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/commands
+/.venv-core/lib/python3.13/site-packages/pip/_internal/commands/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/distributions
+/.venv-core/lib/python3.13/site-packages/pip/_internal/distributions/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/index
+/.venv-core/lib/python3.13/site-packages/pip/_internal/index/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/locations
+/.venv-core/lib/python3.13/site-packages/pip/_internal/locations/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/metadata
+/.venv-core/lib/python3.13/site-packages/pip/_internal/metadata/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/metadata/importlib
+/.venv-core/lib/python3.13/site-packages/pip/_internal/metadata/importlib/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/models
+/.venv-core/lib/python3.13/site-packages/pip/_internal/models/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/network
+/.venv-core/lib/python3.13/site-packages/pip/_internal/network/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/operations
+/.venv-core/lib/python3.13/site-packages/pip/_internal/operations/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/operations/build
+/.venv-core/lib/python3.13/site-packages/pip/_internal/operations/build/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/operations/install
+/.venv-core/lib/python3.13/site-packages/pip/_internal/operations/install/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/req
+/.venv-core/lib/python3.13/site-packages/pip/_internal/req/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/resolution
+/.venv-core/lib/python3.13/site-packages/pip/_internal/resolution/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/resolution/legacy
+/.venv-core/lib/python3.13/site-packages/pip/_internal/resolution/legacy/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/resolution/resolvelib
+/.venv-core/lib/python3.13/site-packages/pip/_internal/resolution/resolvelib/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/utils
+/.venv-core/lib/python3.13/site-packages/pip/_internal/utils/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_internal/vcs
+/.venv-core/lib/python3.13/site-packages/pip/_internal/vcs/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/cachecontrol
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/cachecontrol/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/cachecontrol/caches
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/cachecontrol/caches/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/certifi
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/certifi/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/dependency_groups
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/dependency_groups/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/distlib
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/distlib/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/distro
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/distro/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/idna
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/idna/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/msgpack
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/msgpack/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/packaging
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/packaging/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/packaging/licenses
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/packaging/licenses/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/pkg_resources
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/pkg_resources/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/platformdirs
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/platformdirs/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/pygments
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/pygments/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/pygments/filters
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/pygments/filters/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/pygments/formatters
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/pygments/formatters/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/pygments/lexers
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/pygments/lexers/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/pygments/styles
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/pygments/styles/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/requests
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/requests/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/resolvelib
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/resolvelib/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/resolvelib/resolvers
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/resolvelib/resolvers/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/rich
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/rich/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/tomli
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/tomli/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/tomli_w
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/tomli_w/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/truststore
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/truststore/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/urllib3
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/urllib3/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/urllib3/contrib
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/urllib3/contrib/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/urllib3/contrib/_securetransport
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/urllib3/contrib/_securetransport/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/urllib3/packages
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/urllib3/packages/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/urllib3/packages/backports
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/urllib3/packages/backports/__pycache__
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/urllib3/util
+/.venv-core/lib/python3.13/site-packages/pip/_vendor/urllib3/util/__pycache__
+/.venv-core/lib/python3.13/site-packages/propcache
+/.venv-core/lib/python3.13/site-packages/propcache-0.5.2.dist-info
+/.venv-core/lib/python3.13/site-packages/propcache-0.5.2.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/propcache/__pycache__
+/.venv-core/lib/python3.13/site-packages/pytelegrambotapi-4.36.0.dist-info
+/.venv-core/lib/python3.13/site-packages/pytelegrambotapi-4.36.0.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/python_dotenv-1.2.2.dist-info
+/.venv-core/lib/python3.13/site-packages/python_dotenv-1.2.2.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/requests
+/.venv-core/lib/python3.13/site-packages/requests-2.34.2.dist-info
+/.venv-core/lib/python3.13/site-packages/requests-2.34.2.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/requests/__pycache__
+/.venv-core/lib/python3.13/site-packages/telebot
+/.venv-core/lib/python3.13/site-packages/telebot/__pycache__
+/.venv-core/lib/python3.13/site-packages/telebot/asyncio_storage
+/.venv-core/lib/python3.13/site-packages/telebot/asyncio_storage/__pycache__
+/.venv-core/lib/python3.13/site-packages/telebot/ext
+/.venv-core/lib/python3.13/site-packages/telebot/ext/__pycache__
+/.venv-core/lib/python3.13/site-packages/telebot/ext/aio
+/.venv-core/lib/python3.13/site-packages/telebot/ext/aio/__pycache__
+/.venv-core/lib/python3.13/site-packages/telebot/ext/sync
+/.venv-core/lib/python3.13/site-packages/telebot/ext/sync/__pycache__
+/.venv-core/lib/python3.13/site-packages/telebot/states
+/.venv-core/lib/python3.13/site-packages/telebot/states/__pycache__
+/.venv-core/lib/python3.13/site-packages/telebot/states/asyncio
+/.venv-core/lib/python3.13/site-packages/telebot/states/asyncio/__pycache__
+/.venv-core/lib/python3.13/site-packages/telebot/states/sync
+/.venv-core/lib/python3.13/site-packages/telebot/states/sync/__pycache__
+/.venv-core/lib/python3.13/site-packages/telebot/storage
+/.venv-core/lib/python3.13/site-packages/telebot/storage/__pycache__
+/.venv-core/lib/python3.13/site-packages/urllib3
+/.venv-core/lib/python3.13/site-packages/urllib3-2.7.0.dist-info
+/.venv-core/lib/python3.13/site-packages/urllib3-2.7.0.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/urllib3/__pycache__
+/.venv-core/lib/python3.13/site-packages/urllib3/contrib
+/.venv-core/lib/python3.13/site-packages/urllib3/contrib/__pycache__
+/.venv-core/lib/python3.13/site-packages/urllib3/contrib/emscripten
+/.venv-core/lib/python3.13/site-packages/urllib3/contrib/emscripten/__pycache__
+/.venv-core/lib/python3.13/site-packages/urllib3/http2
+/.venv-core/lib/python3.13/site-packages/urllib3/http2/__pycache__
+/.venv-core/lib/python3.13/site-packages/urllib3/util
+/.venv-core/lib/python3.13/site-packages/urllib3/util/__pycache__
+/.venv-core/lib/python3.13/site-packages/werkzeug
+/.venv-core/lib/python3.13/site-packages/werkzeug-3.1.8.dist-info
+/.venv-core/lib/python3.13/site-packages/werkzeug-3.1.8.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/werkzeug/__pycache__
+/.venv-core/lib/python3.13/site-packages/werkzeug/datastructures
+/.venv-core/lib/python3.13/site-packages/werkzeug/datastructures/__pycache__
+/.venv-core/lib/python3.13/site-packages/werkzeug/debug
+/.venv-core/lib/python3.13/site-packages/werkzeug/debug/__pycache__
+/.venv-core/lib/python3.13/site-packages/werkzeug/debug/shared
+/.venv-core/lib/python3.13/site-packages/werkzeug/middleware
+/.venv-core/lib/python3.13/site-packages/werkzeug/middleware/__pycache__
+/.venv-core/lib/python3.13/site-packages/werkzeug/routing
+/.venv-core/lib/python3.13/site-packages/werkzeug/routing/__pycache__
+/.venv-core/lib/python3.13/site-packages/werkzeug/sansio
+/.venv-core/lib/python3.13/site-packages/werkzeug/sansio/__pycache__
+/.venv-core/lib/python3.13/site-packages/werkzeug/wrappers
+/.venv-core/lib/python3.13/site-packages/werkzeug/wrappers/__pycache__
+/.venv-core/lib/python3.13/site-packages/yarl
+/.venv-core/lib/python3.13/site-packages/yarl-1.24.5.dist-info
+/.venv-core/lib/python3.13/site-packages/yarl-1.24.5.dist-info/licenses
+/.venv-core/lib/python3.13/site-packages/yarl/__pycache__
+/A18_PRODUCT
+/A18_PRODUCT/CLIENT_PACK
+/A18_RELEASE_v1.0
+/A18_RELEASE_v1.0/A18_PRODUCT
+/A18_RELEASE_v1.0/A18_PRODUCT/CLIENT_PACK
+/GPT-SoVITS
+/GPT-SoVITS/.github
+/GPT-SoVITS/.github/workflows
+/GPT-SoVITS/Docker
+/GPT-SoVITS/GPT_SoVITS
+/GPT-SoVITS/GPT_SoVITS/AR
+/GPT-SoVITS/GPT_SoVITS/AR/data
+/GPT-SoVITS/GPT_SoVITS/AR/models
+/GPT-SoVITS/GPT_SoVITS/AR/modules
+/GPT-SoVITS/GPT_SoVITS/AR/text_processing
+/GPT-SoVITS/GPT_SoVITS/AR/utils
+/GPT-SoVITS/GPT_SoVITS/BigVGAN
+/GPT-SoVITS/GPT_SoVITS/BigVGAN/alias_free_activation
+/GPT-SoVITS/GPT_SoVITS/BigVGAN/alias_free_activation/cuda
+/GPT-SoVITS/GPT_SoVITS/BigVGAN/alias_free_activation/cuda/build
+/GPT-SoVITS/GPT_SoVITS/BigVGAN/alias_free_activation/torch
+/GPT-SoVITS/GPT_SoVITS/BigVGAN/configs
+/GPT-SoVITS/GPT_SoVITS/BigVGAN/incl_licenses
+/GPT-SoVITS/GPT_SoVITS/BigVGAN/nv-modelcard++
+
+============================================================
+03. FILE COUNTS
+============================================================
+Python:
+1061
+Shell:
+43
+SQLite:
+7
+JSON:
+86
+
+============================================================
+04. RUNNING PROCESSES
+============================================================
+u0_a542   2951     1  0  1970 ?        00:00:00 runsv /data/data/com.termux/files/usr/bin/runsv crond
+u0_a542   2952     1  0  1970 ?        00:00:01 runsv /data/data/com.termux/files/usr/bin/runsv a18-interface
+u0_a542   2953     1  0  1970 ?        00:00:00 runsv /data/data/com.termux/files/usr/bin/runsv a18-radio102-relay
+u0_a542   2955     1  0  1970 ?        00:00:00 runsv /data/data/com.termux/files/usr/bin/runsv nginx
+u0_a542   2960     1  0  1970 ?        00:00:00 runsv /data/data/com.termux/files/usr/bin/runsv a18-radio102-icecast
+u0_a542   2967     1  0  1970 ?        00:00:00 /data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/home/AntiVavilon/logs/runit/a18-system-bot
+u0_a542   2968  2955  0  1970 ?        00:00:00 svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/usr/var/log/sv/nginx
+u0_a542   2973     1  0  1970 ?        00:00:21 /data/data/com.termux/files/usr/bin/cloudflared /data/data/com.termux/files/usr/bin/cloudflared --no-autoupdate --config /data/data/com.termux/files/home/AntiVavilon/config/cloudflared/a18-web-leads.yml tunnel run 06d364a7-7ef5-4fd8-89aa-20efcf6de0a5
+u0_a542   2996     1  0  1970 ?        00:00:06 /data/data/com.termux/files/home/AntiVavilon/.venv-core/bin/python /data/data/com.termux/files/home/AntiVavilon/.venv-core/bin/python /data/data/com.termux/files/home/AntiVavilon/a18_web_server.py
+u0_a542   3747  2960  0  1970 ?        00:00:00 /data/data/com.termux/files/usr/bin/svlogd /data/data/com.termux/files/usr/bin/svlogd -tt /data/data/com.termux/files/home/AntiVavilon/modules/radio102/logs/runit-icecast
+u0_a542   5151  2953  1  1970 ?        00:02:46 /data/data/com.termux/files/usr/bin/ffmpeg /data/data/com.termux/files/usr/bin/ffmpeg -nostdin -hide_banner -loglevel warning -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5 -i https://stream.zeno.fm/ixpuzfvgywztv -map 0:a:0 -vn -c:a copy -content_type audio/mpeg -f mp3 icecast://source:1d28498fe2927e26169c36e7fe9c1a1d7e441fbac76d1dee@127.0.0.1:8000/live
+u0_a542   5160  2960  0  1970 ?        00:00:44 /data/data/com.termux/files/usr/bin/icecast /data/data/com.termux/files/usr/bin/icecast -c /data/data/com.termux/files/home/AntiVavilon/modules/radio102/config/icecast.xml
+u0_a542   8411  2952  0  1970 ?        00:00:05 python3 /data/data/com.termux/files/usr/bin/python3 /data/data/com.termux/files/home/AntiVavilon/modules/a18-interface/a18_interface.py --host 127.0.0.1 --port 8765 --db /data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db --project /data/data/com.termux/files/home/AntiVavilon --runtime /data/data/com.termux/files/home/AntiVavilon/runtime/a18-interface
+u0_a542  27383     1  0  1970 ?        00:00:10 /data/data/com.termux/files/home/AntiVavilon/.venv-core/bin/python /data/data/com.termux/files/home/AntiVavilon/.venv-core/bin/python /data/data/com.termux/files/home/AntiVavilon/telegram_core.py
+
+============================================================
+05. LISTENING PORTS
+============================================================
+State       Recv-Q Send-Q Local Address:Port               Peer Address:Port              
+
+============================================================
+06. RUNIT SERVICES
+============================================================
+Available sv:
+
+Termux runit services:
+a18-interface
+a18-radio102-icecast
+a18-radio102-relay
+a18-system-bot
+a18-web-leads
+a18-web-leads-tunnel
+crond
+nginx
+ssh-agent
+sshd
+
+============================================================
+07. ENVIRONMENT / CONFIG FILES
+============================================================
+/data/data/com.termux/files/home/AntiVavilon/.env
+/data/data/com.termux/files/home/AntiVavilon/.env.dispatcher
+/data/data/com.termux/files/home/AntiVavilon/.env.dispatcher.example
+/data/data/com.termux/files/home/AntiVavilon/runtime/phase13_boot_marker.env
+/data/data/com.termux/files/home/AntiVavilon/secrets/services/radio102-relay.env
+
+IMPORTANT: contents are intentionally NOT printed.
+
+============================================================
+08. DATABASE INVENTORY
+============================================================
+12K | /data/data/com.termux/files/home/AntiVavilon/andon_civilian.db
+24K | /data/data/com.termux/files/home/AntiVavilon/content.db
+32K | /data/data/com.termux/files/home/AntiVavilon/data/kazneft_demo.db
+220K | /data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db
+28K | /data/data/com.termux/files/home/AntiVavilon/mustang_depot.db
+12K | /data/data/com.termux/files/home/AntiVavilon/sales_crm.db
+8.0K | /data/data/com.termux/files/home/AntiVavilon/storage/a18_onboarding.db
+
+============================================================
+09. TELEGRAM / BOT INVENTORY
+============================================================
+--- Telegram-related files ---
+/data/data/com.termux/files/home/AntiVavilon/.env.dispatcher
+/data/data/com.termux/files/home/AntiVavilon/.env.dispatcher.example
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/aiohttp/__pycache__/web_urldispatcher.cpython-313.pyc
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/aiohttp/web_urldispatcher.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/async_telebot.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/werkzeug/middleware/__pycache__/dispatcher.cpython-313.pyc
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/werkzeug/middleware/dispatcher.py
+/data/data/com.termux/files/home/AntiVavilon/D[Telegram-уведомление]
+/data/data/com.termux/files/home/AntiVavilon/__pycache__/telegram_core.cpython-313.pyc
+/data/data/com.termux/files/home/AntiVavilon/a18_sales_bot.py
+/data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py
+/data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py.bak_20260720_115311
+/data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py.bak_content_20260720_122600
+/data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py.bak_dispatcher_20260720_120632
+/data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py.bak_env_20260720_120000
+/data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py.bak_web_20260720_115712
+/data/data/com.termux/files/home/AntiVavilon/ai_bot_bridge.py
+/data/data/com.termux/files/home/AntiVavilon/andon_bot_worker.py
+/data/data/com.termux/files/home/AntiVavilon/andon_bot_worker_v2.py
+/data/data/com.termux/files/home/AntiVavilon/app/a18_sales_bot.py
+/data/data/com.termux/files/home/AntiVavilon/archive/your_main_bot_file.py
+/data/data/com.termux/files/home/AntiVavilon/bot.py
+/data/data/com.termux/files/home/AntiVavilon/depo_bot.py
+/data/data/com.termux/files/home/AntiVavilon/dispatcher.log
+/data/data/com.termux/files/home/AntiVavilon/dispatcher_control.py
+/data/data/com.termux/files/home/AntiVavilon/dispatcher_control.py.bak_20260720_100304
+/data/data/com.termux/files/home/AntiVavilon/fuel_bot_bridge.py
+/data/data/com.termux/files/home/AntiVavilon/logs/telegram_core.log
+/data/data/com.termux/files/home/AntiVavilon/main_bot.py
+/data/data/com.termux/files/home/AntiVavilon/run_a18_tele_dispatcher.sh
+/data/data/com.termux/files/home/AntiVavilon/run_dispatcher_control.sh
+/data/data/com.termux/files/home/AntiVavilon/run_telegram_core.sh
+/data/data/com.termux/files/home/AntiVavilon/run_telegram_core_safe.sh
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.log
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_20260801_234836
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_auth_20260720_103607
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_dedupe_20260720_103244
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_honest2_20260720_104338
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_honest_20260720_104105
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_pending_20260720_202150
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_today_20260720_105204
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py.final_backup
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py.safe_backup_20260720_101908
+/data/data/com.termux/files/home/AntiVavilon/telegram_sender.py
+
+--- Telegram libraries/imports ---
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/__init__.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/apihelper.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/async_telebot.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/asyncio_filters.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/asyncio_handler_backends.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/asyncio_helper.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/asyncio_storage/__init__.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/asyncio_storage/memory_storage.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/asyncio_storage/pickle_storage.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/asyncio_storage/redis_storage.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/callback_data.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/custom_filters.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/ext/aio/webhooks.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/ext/sync/webhooks.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/handler_backends.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/states/__init__.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/states/asyncio/context.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/states/asyncio/middleware.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/states/sync/context.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/states/sync/middleware.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/storage/__init__.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/storage/memory_storage.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/storage/pickle_storage.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/storage/redis_storage.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/types.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/telebot/util.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/__init__.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/apihelper.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/async_telebot.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/asyncio_filters.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/asyncio_handler_backends.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/asyncio_helper.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/asyncio_storage/__init__.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/asyncio_storage/memory_storage.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/asyncio_storage/pickle_storage.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/asyncio_storage/redis_storage.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/callback_data.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/custom_filters.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/ext/aio/webhooks.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/ext/sync/webhooks.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/handler_backends.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/states/__init__.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/states/asyncio/context.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/states/asyncio/middleware.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/states/sync/context.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/states/sync/middleware.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/storage/__init__.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/storage/memory_storage.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/storage/pickle_storage.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/storage/redis_storage.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/types.py
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/telebot/util.py
+/data/data/com.termux/files/home/AntiVavilon/a18_lead_notifier.py
+/data/data/com.termux/files/home/AntiVavilon/a18_sales_bot.py
+/data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py
+/data/data/com.termux/files/home/AntiVavilon/a18_web_server.py
+/data/data/com.termux/files/home/AntiVavilon/andon_bot_worker_v2.py
+/data/data/com.termux/files/home/AntiVavilon/app/a18_guardian.py
+/data/data/com.termux/files/home/AntiVavilon/app/a18_sales_bot.py
+/data/data/com.termux/files/home/AntiVavilon/archive/cold_sender.py
+/data/data/com.termux/files/home/AntiVavilon/archive/cold_sender_v2.py
+/data/data/com.termux/files/home/AntiVavilon/archive/cold_sender_v3.py
+/data/data/com.termux/files/home/AntiVavilon/bot.py
+/data/data/com.termux/files/home/AntiVavilon/depo_bot.py
+/data/data/com.termux/files/home/AntiVavilon/fuel_write_bridge.py
+/data/data/com.termux/files/home/AntiVavilon/saas_sender.py
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py
+/data/data/com.termux/files/home/AntiVavilon/твой_файл_бота.py
+
+--- Telegram environment variable NAMES ---
+A18_BOT_TOKEN
+A18_CLOUDFLARE_MAX_TOKEN
+A18_SYSTEMS_BOT_TOKEN
+A18_TOKEN
+ADMIN_ID
+BOT_TOKEN
+CHAT_ID
+TELEGRAM_ADMIN_ID
+TELEGRAM_API
+TELEGRAM_API_HASH
+TELEGRAM_API_ID
+TELEGRAM_API_URL
+TELEGRAM_BOT_TOKEN
+TELEGRAM_CHAT_ID
+TELEGRAM_ID
+
+============================================================
+10. SERVICES / EXECUTABLES
+============================================================
+python          AVAILABLE  /data/data/com.termux/files/usr/bin/python
+python3         AVAILABLE  /data/data/com.termux/files/usr/bin/python3
+pip             AVAILABLE  /data/data/com.termux/files/usr/bin/pip
+pip3            AVAILABLE  /data/data/com.termux/files/usr/bin/pip3
+ffmpeg          AVAILABLE  /data/data/com.termux/files/usr/bin/ffmpeg
+icecast         AVAILABLE  /data/data/com.termux/files/usr/bin/icecast
+curl            AVAILABLE  /data/data/com.termux/files/usr/bin/curl
+wget            NOT_FOUND
+git             AVAILABLE  /data/data/com.termux/files/usr/bin/git
+node            AVAILABLE  /data/data/com.termux/files/usr/bin/node
+npm             AVAILABLE  /data/data/com.termux/files/usr/bin/npm
+cloudflared     AVAILABLE  /data/data/com.termux/files/usr/bin/cloudflared
+nginx           AVAILABLE  /data/data/com.termux/files/usr/bin/nginx
+uvicorn         NOT_FOUND
+gunicorn        NOT_FOUND
+sv              AVAILABLE  /data/data/com.termux/files/usr/bin/sv
+sqlite3         AVAILABLE  /data/data/com.termux/files/usr/bin/sqlite3
+
+============================================================
+11. IMPORTANT PROJECT FILES
+============================================================
+[FOUND] telegram_core.py
+[FOUND] main_bot.py
+[FOUND] bot.py
+[FOUND] checker.py
+[FOUND] watchdog.py
+[FOUND] dispatcher_control.py
+[FOUND] a18_scheduler.py
+[FOUND] a18_web_server.py
+[FOUND] a18_tele_dispatcher.py
+[FOUND] network_nodes_bridge.py
+[FOUND] fuel_write_bridge.py
+[FOUND] sip_bypass.py
+[FOUND] reality_map_v1.sh
+[FOUND] reality_map_v2.sh
+
+============================================================
+12. URL INVENTORY
+============================================================
+URLs found in active project code:
+
+============================================================
+13. SECURITY — SECRET-LIKE FILES
+============================================================
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/certifi/cacert.pem
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/pip/_vendor/certifi/cacert.pem
+/data/data/com.termux/files/home/AntiVavilon/runtime/a18-interface/a18_interface.token
+
+============================================================
+14. SECURITY — POSSIBLE SECRET REFERENCES
+============================================================
+The audit reports FILE:LINE only.
+Secret values are NOT printed.
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/flask/config.py:66:        SECRET_KEY = 'development key'
+/data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/flask/config.py:66:        SECRET_KEY = 'development key'
+/data/data/com.termux/files/home/AntiVavilon/bot.py:13:BOT_TOKEN = "REDACTED_TG_TOKEN"
+/data/data/com.termux/files/home/AntiVavilon/dispatcher_control.py:19:BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+/data/data/com.termux/files/home/AntiVavilon/anti_babylon_monetization.py:13:GUMROAD_ACCESS_TOKEN = os.getenv("GUMROAD_ACCESS_TOKEN", "")
+/data/data/com.termux/files/home/AntiVavilon/anti_babylon_monetization.py:14:TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
+/data/data/com.termux/files/home/AntiVavilon/andon_bot_worker_v2.py:8:BOT_TOKEN = os.environ.get("A18_BOT_TOKEN", "YOUR_TELEGRAM_BOT_TOKEN")
+/data/data/com.termux/files/home/AntiVavilon/run_telegram_core_safe.sh:54:export BOT_TOKEN=[REDACTED]
+/data/data/com.termux/files/home/AntiVavilon/tools/a18_tg_notify.sh:3:BOT_TOKEN=[REDACTED] .env
+/data/data/com.termux/files/home/AntiVavilon/.env:1:TELEGRAM_BOT_TOKEN=[REDACTED]
+/data/data/com.termux/files/home/AntiVavilon/.env:2:A18_SYSTEMS_BOT_TOKEN=[REDACTED]
+/data/data/com.termux/files/home/AntiVavilon/a18_web_server.py:11:BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+/data/data/com.termux/files/home/AntiVavilon/a18_lead_notifier.py:13:BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+/data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py:34:BOT_TOKEN = (os.environ.get("A18_BOT_TOKEN") or os.environ.get("TELEGRAM_BOT_TOKEN", "")).strip()
+/data/data/com.termux/files/home/AntiVavilon/app/a18_sales_bot.py:168:        f.write("BOT_TOKEN=[REDACTED]
+/data/data/com.termux/files/home/AntiVavilon/.env.dispatcher.example:5:TELEGRAM_BOT_TOKEN=
+/data/data/com.termux/files/home/AntiVavilon/.env.dispatcher:1:TELEGRAM_BOT_TOKEN=[REDACTED]
+/data/data/com.termux/files/home/AntiVavilon/secrets/services/radio102-relay.env:1:RADIO102_SOURCE_PASSWORD=[REDACTED]
+/data/data/com.termux/files/home/AntiVavilon/secrets/services/radio102-relay.env:2:RADIO102_RELAY_PASSWORD=[REDACTED]
+/data/data/com.termux/files/home/AntiVavilon/secrets/services/radio102-relay.env:3:RADIO102_ADMIN_PASSWORD=[REDACTED]
+/data/data/com.termux/files/home/AntiVavilon/checker.py:11:MAIN_BOT_TOKEN = BOT_TOKENS["A18_SYSTEMS_bot"]
+
+============================================================
+15. GIT STATUS
+============================================================
+ M a18
+ M bot.log
+ M bot.py
+ M fuel_bot_bridge.py
+ M fuel_console.py
+ D logs/runit/a18-system-bot/@400000006a695c1228cdbf54.u
+ M logs/runit/a18-system-bot/current
+ M mustang_depot.db
+ M run_bot.sh
+ M runtime/phase13_boot_marker.env
+ M src/backup_db.py
+ M telegram_core.py
+ M watchdog.log
+?? A18_PRODUCT/
+?? A18_RELEASE_v1.0/
+?? _MEDIA_BY_AGE.txt
+?? _MEDIA_TOP20.txt
+?? a18-content
+?? a18.bak.20260729_110137
+?? a18.bak.20260729_110841
+?? apply_nodes.py
+?? backups/a18-interface-install_20260730_103512/
+?? backups/a18-web-leads-tunnel_20260729_175947/
+?? backups/a18-web-leads_dependency_deploy_20260729_121630/
+?? backups/a18_web_leads_public_deploy_runit_fix_20260729_175947.sh
+?? backups/code/
+?? backups/content_factory/
+?? backups/dns/
+?? backups/latest.json
+?? backups/mustang_20260801_015610.db.enc
+?? backups/mustang_20260801_015856.db.enc
+?? backups/mustang_depot_20260730_200807_199971.db
+?? backups/mustang_depot_20260730_200929_716549.db
+?? backups/mustang_depot_20260730_211645_277852.db
+?? backups/mustang_depot_20260731_030000_330396.db
+?? backups/mustang_depot_20260731_132436_907983.db
+?? backups/mustang_depot_20260731_132505_780171.db
+?? backups/mustang_depot_20260801_030023_094227.db
+?? backups/mustang_depot_20260801_193656_062290.db
+?? backups/mustang_depot_20260801_193724_819095.db
+?? backups/mustang_depot_20260802_030000_897136.db
+?? backups/radio102/
+?? backups/runit/
+?? backups/rus_t_SHA256SUMS_v010_20260730_062551
+?? backups/rus_t_execute_v020_body_20260730_062551.txt
+?? backups/rus_t_interpreter_v010_20260730_062551.py
+?? backups/rus_t_v0.1.0_20260730_061457.tar.gz
+?? backups/rus_t_v0.1.0_20260730_061457.tar.gz.sha256
+?? backups/security/
+?? backups/tunnel_finalize_20260729_182010/
+?? backups/tunnel_recovery_20260729_181132/
+?? backups/upgrade_v020.corrupt_20260730_061908.txt
+?? checker.py
+?? commerce_status_bridge.py
+?? config/
+?? content_factory/
+?? content_intelligence_20260801_205111/
+?? data/mustang_depot.db-shm
+?? data/mustang_depot.db-wal
+?? ktj_module.py
+?? logs/boot/A18_BOOT_20260730_224620.log
+?? logs/runit/a18-interface/
+?? logs/runit/a18-system-bot.disabled/
+?? logs/runit/a18-web-leads-tunnel/
+?? logs/runit/a18-web-leads/
+?? main_bot.log
+?? main_bot.py
+?? modules/a18-interface/
+?? modules/content_factory/
+?? modules/radio102/
+?? music_library_20260801_211333/
+?? network_nodes_bridge.py
+?? patch_core.py
+?? radio_health_bridge.py
+?? radio_health_bridge.py.bak_20260801_193015
+?? radio_live_bridge.py
+?? reality_map_v1.sh
+?? reality_map_v2.sh
+?? reality_map_v2_20260802_080654.txt
+?? runtime/A18_DISK_AUDIT_20260801_201008.txt
+?? runtime/A18_MEDIA_DEEP_AUDIT_20260801_201342.txt
+?? runtime/A18_MEDIA_INTELLIGENCE_AUDIT_20260801_201620/
+?? runtime/A18_REALITY_MAP_20260802_075857/
+?? runtime/A18_REALITY_MAP_V2_20260802_080133/
+?? runtime/A18_SAFE_DIAG_20260801_200841.txt
+?? runtime/A18_STORAGE_ROOT_AUDIT_20260801_201150.txt
+?? runtime/a18-interface/
+?? runtime/a18-web-leads-tunnel.connected.pid
+?? runtime/a18_bridge/
+?? runtime/a18_web_leads_e2e_20260729_133042.json
+?? runtime/a18_web_leads_release_20260729_172528.json
+?? runtime/cron_probe_20260730_212320.ok
+?? runtime/dns_monitor/
+?? runtime/dns_route_repair_20260729_183745/
+?? runtime/public_deploy_20260729_175058/
+?? runtime/public_deploy_20260729_175947/
+?? runtime/public_route_audit_20260729_174255/
+?? runtime/public_trace_20260729_182759/
+?? runtime/quarantine/
+?? runtime/radio102/
+?? runtime/real_lead_acceptance_20260729_173029/
+?? runtime/service_recovery_20260729_112530/
+?? runtime/source_recovery_20260729_112845/
+?? runtime/tunnel_finalize_20260729_182010/
+?? runtime/tunnel_recovery_20260729_181132/
+?? runtime/zeno_ipv4_probe.bin
+?? rus_t/
+?? safe_crossing_bridge.py
+?? screenrecorder_audit_20260801_203555/
+?? screenrecorder_audit_20260801_204029/
+?? screenrecorder_delete_20260801_203902/
+?? screenrecorder_large_review_20260801_204405/
+?? screenrecorder_smart_audit_20260801_204149/
+?? screenrecorder_triage_20260801_203818/
+?? screenrecorder_triage_20260801_204311/
+?? secrets/
+?? telegram_core.log
+?? telegram_core.py.bak
+?? telegram_core.py.bak_20260801_234836
+?? telegram_core.py.final_backup
+?? test_kirill.mp3
+?? tests/
+?? today_bridge.py
+?? tools/
+?? video_compression_20260801_210142/
+?? video_duplicate_sequence_audit_20260801_205753/
+?? video_intelligence_20260801_204513/
+?? video_triage_20260801_205502/
+?? video_value_catalog_20260801_204755/
+?? watchdog.py
+
+master
+
+============================================================
+16. LARGE ACTIVE FILES
+============================================================
+464653179 /data/data/com.termux/files/home/AntiVavilon/video_compression_20260801_210142/COMPRESSED/001_Screenrecorder-2026-06-03-11-41-09-372_compressed.mp4
+17180971 /data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/text/ja_userdic/userdict.csv
+13650328 /data/data/com.termux/files/home/AntiVavilon/archive/dist/a18-sales
+13595482 /data/data/com.termux/files/home/AntiVavilon/archive/build/a18-sales/a18-sales.pkg
+11346616 /data/data/com.termux/files/home/AntiVavilon/archive/dist/a18-orchestrator
+11291764 /data/data/com.termux/files/home/AntiVavilon/archive/build/a18-orchestrator/a18-orchestrator.pkg
+
+============================================================
+17. RECENTLY MODIFIED ACTIVE FILES
+============================================================
+1785640016.7532949580 2026-08-02 08:06 /data/data/com.termux/files/home/AntiVavilon/reality_map_v2_20260802_080654.txt
+1785640014.7932949580 2026-08-02 08:06 /data/data/com.termux/files/home/AntiVavilon/reality_map_v2.sh
+1785639697.6172949390 2026-08-02 08:01 /data/data/com.termux/files/home/AntiVavilon/runtime/A18_REALITY_MAP_V2_20260802_080133/REALITY_MAP_V2.txt
+1785639697.5972949390 2026-08-02 08:01 /data/data/com.termux/files/home/AntiVavilon/runtime/A18_REALITY_MAP_V2_20260802_080133/SECURITY_AUDIT.txt
+1785639697.3932949390 2026-08-02 08:01 /data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db-shm
+1785639697.3332949390 2026-08-02 08:01 /data/data/com.termux/files/home/AntiVavilon/data/mustang_depot.db-wal
+1785639697.2612949390 2026-08-02 08:01 /data/data/com.termux/files/home/AntiVavilon/modules/radio102/logs/error.log
+1785639697.2612949390 2026-08-02 08:01 /data/data/com.termux/files/home/AntiVavilon/modules/radio102/logs/access.log
+1785639697.0692949390 2026-08-02 08:01 /data/data/com.termux/files/home/AntiVavilon/runtime/A18_REALITY_MAP_V2_20260802_080133/SERVICE_AUDIT.txt
+1785639696.4012949390 2026-08-02 08:01 /data/data/com.termux/files/home/AntiVavilon/runtime/A18_REALITY_MAP_V2_20260802_080133/CODE_DATABASE_LINKS.txt
+1785639696.0932949390 2026-08-02 08:01 /data/data/com.termux/files/home/AntiVavilon/runtime/A18_REALITY_MAP_V2_20260802_080133/DATABASE_AUDIT.txt
+1785639693.8532949390 2026-08-02 08:01 /data/data/com.termux/files/home/AntiVavilon/runtime/A18_REALITY_MAP_V2_20260802_080133/SIZE_AUDIT.txt
+1785639539.8612949290 2026-08-02 07:58 /data/data/com.termux/files/home/AntiVavilon/runtime/A18_REALITY_MAP_20260802_075857/REALITY_MAP.txt
+1785639536.9812949290 2026-08-02 07:58 /data/data/com.termux/files/home/AntiVavilon/reality_map_v1.sh
+1785636420.9732947440 2026-08-02 07:07 /data/data/com.termux/files/home/AntiVavilon/runtime/dns_monitor/ACTIVE.ok
+1785636420.9652947440 2026-08-02 07:07 /data/data/com.termux/files/home/AntiVavilon/logs/dns_activation_watch.log
+1785634925.0292946540 2026-08-02 06:42 /data/data/com.termux/files/home/AntiVavilon/logs/runit/a18-system-bot/current
+1785634925.0292946540 2026-08-02 06:42 /data/data/com.termux/files/home/AntiVavilon/bot.log
+1785634924.2612946540 2026-08-02 06:42 /data/data/com.termux/files/home/AntiVavilon/runtime/a18-system-bot.lock
+1785627790.2852942290 2026-08-02 04:43 /data/data/com.termux/files/home/AntiVavilon/modules/radio102/logs/runit-icecast/current
+1785627790.2852942290 2026-08-02 04:43 /data/data/com.termux/files/home/AntiVavilon/modules/radio102/icecast.pid
+1785627788.1092942290 2026-08-02 04:43 /data/data/com.termux/files/home/AntiVavilon/logs/a18-web-leads-tunnel.log
+1785627784.6172942290 2026-08-02 04:43 /data/data/com.termux/files/home/AntiVavilon/modules/radio102/logs/runit-relay/current
+1785627723.7652942250 2026-08-02 04:42 /data/data/com.termux/files/home/AntiVavilon/runtime/a18-web-leads-tunnel.connected.pid
+1785627723.0412942250 2026-08-02 04:42 /data/data/com.termux/files/home/AntiVavilon/logs/runit/a18-web-leads/current
+1785627722.1732942250 2026-08-02 04:42 /data/data/com.termux/files/home/AntiVavilon/logs/runit/a18-system-bot/lock
+1785627609.8132942180 2026-08-02 04:40 /data/data/com.termux/files/home/AntiVavilon/telegram_core.py
+1785621600.9652938600 2026-08-02 03:00 /data/data/com.termux/files/home/AntiVavilon/logs/verified_backup.log
+1785611843.0052932790 2026-08-02 00:17 /data/data/com.termux/files/home/AntiVavilon/telegram_core.py.final_backup
+1785611443.3292932550 2026-08-02 00:10 /data/data/com.termux/files/home/AntiVavilon/logs/runit/a18-system-bot.disabled/current
+1785611326.0932932480 2026-08-02 00:08 /data/data/com.termux/files/home/AntiVavilon/logs/runit/a18-system-bot.disabled/@400000006a6e444e30ccd21c.u
+1785611058.2492932320 2026-08-02 00:04 /data/data/com.termux/files/home/AntiVavilon/logs/telegram_core.log
+1785611058.2012932320 2026-08-02 00:04 /data/data/com.termux/files/home/AntiVavilon/run_bot.sh
+1785610116.9932931760 2026-08-01 23:48 /data/data/com.termux/files/home/AntiVavilon/telegram_core.py.bak_20260801_234836
+1785610042.2212931710 2026-08-01 23:47 /data/data/com.termux/files/home/AntiVavilon/ktj_module.py
+1785609591.7172931440 2026-08-01 23:39 /data/data/com.termux/files/home/AntiVavilon/mustang_depot.db
+1785609544.5172931420 2026-08-01 23:39 /data/data/com.termux/files/home/AntiVavilon/modules/radio102/logs/runit-relay/@400000006a6e8460198005d4.u
+1785600986.2252926820 2026-08-01 21:16 /data/data/com.termux/files/home/AntiVavilon/music_library_20260801_211333/originals/yesenin_original.mp3
+1785600850.1892926230 2026-08-01 21:14 /data/data/com.termux/files/home/AntiVavilon/music_library_20260801_211333/music_catalog.csv
+1785600807.3492926210 2026-08-01 21:13 /data/data/com.termux/files/home/AntiVavilon/video_compression_20260801_210142/LOGS/001.log
+1785600805.7972926210 2026-08-01 21:13 /data/data/com.termux/files/home/AntiVavilon/video_compression_20260801_210142/COMPRESSED/001_Screenrecorder-2026-06-03-11-41-09-372_compressed.mp4
+1785599879.6412925650 2026-08-01 20:57 /data/data/com.termux/files/home/AntiVavilon/video_duplicate_sequence_audit_20260801_205753/SEQUENCES/same_day_sequences.txt
+1785599879.6332925650 2026-08-01 20:57 /data/data/com.termux/files/home/AntiVavilon/video_duplicate_sequence_audit_20260801_205753/sorted_videos.txt
+1785599873.3572925650 2026-08-01 20:57 /data/data/com.termux/files/home/AntiVavilon/video_duplicate_sequence_audit_20260801_205753/audit.csv
+1785599708.4652925550 2026-08-01 20:55 /data/data/com.termux/files/home/AntiVavilon/video_triage_20260801_205502/video_triage.csv
+1785599591.1532925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/content_intelligence.csv
+1785599590.9932925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/059/03_end.jpg
+1785599590.2652925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/059/02_middle.jpg
+1785599589.5492925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/059/01_start.jpg
+1785599588.9172925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/058/03_end.jpg
+1785599588.2692925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/058/02_middle.jpg
+1785599587.5532925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/058/01_start.jpg
+1785599587.0892925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/057/03_end.jpg
+1785599586.3892925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/057/02_middle.jpg
+1785599585.7212925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/057/01_start.jpg
+1785599585.1292925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/056/03_end.jpg
+1785599584.4172925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/056/02_middle.jpg
+1785599583.6572925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/056/01_start.jpg
+1785599583.1292925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/055/03_end.jpg
+1785599582.4492925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/055/02_middle.jpg
+1785599581.8372925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/055/01_start.jpg
+1785599581.2652925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/054/03_end.jpg
+1785599580.5412925480 2026-08-01 20:53 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/054/02_middle.jpg
+1785599579.9092925480 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/054/01_start.jpg
+1785599579.3132925480 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/053/03_end.jpg
+1785599578.4972925480 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/053/02_middle.jpg
+1785599577.6532925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/053/01_start.jpg
+1785599577.0612925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/052/03_end.jpg
+1785599576.4332925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/052/02_middle.jpg
+1785599575.7732925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/052/01_start.jpg
+1785599575.1212925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/051/03_end.jpg
+1785599574.3932925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/051/02_middle.jpg
+1785599573.5452925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/051/01_start.jpg
+1785599572.7972925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/050/03_end.jpg
+1785599572.0692925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/050/02_middle.jpg
+1785599571.2252925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/050/01_start.jpg
+1785599570.6532925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/049/03_end.jpg
+1785599569.9092925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/049/02_middle.jpg
+1785599569.1932925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/049/01_start.jpg
+1785599568.6372925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/048/03_end.jpg
+1785599567.8212925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/048/02_middle.jpg
+1785599567.1852925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/048/01_start.jpg
+1785599566.5412925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/047/03_end.jpg
+1785599565.8612925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/047/02_middle.jpg
+1785599565.0052925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/047/01_start.jpg
+1785599564.4892925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/046/03_end.jpg
+1785599563.8172925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/046/02_middle.jpg
+1785599563.0212925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/046/01_start.jpg
+1785599562.4012925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/045/03_end.jpg
+1785599561.5572925470 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/045/02_middle.jpg
+1785599560.7972925460 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/045/01_start.jpg
+1785599560.1372925460 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/044/03_end.jpg
+1785599559.4132925460 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/044/02_middle.jpg
+1785599558.7132925460 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/044/01_start.jpg
+1785599558.1452925460 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/043/03_end.jpg
+1785599557.3932925460 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/043/02_middle.jpg
+1785599556.6172925460 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/043/01_start.jpg
+1785599556.0092925460 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/42/03_end.jpg
+1785599555.3572925460 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/42/02_middle.jpg
+1785599554.6132925460 2026-08-01 20:52 /data/data/com.termux/files/home/AntiVavilon/content_intelligence_20260801_205111/FRAMES/42/01_start.jpg
+
+============================================================
+18. PROJECT MAP
+============================================================
+--- Python entry points ---
+/data/data/com.termux/files/home/AntiVavilon/A18_PRODUCT/generate_a18_report.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/download.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/export_torch_script.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/export_torch_script_v3v4.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/inference_cli.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/inference_gui.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/inference_webui.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/inference_webui_fast.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/onnx_export.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/process_ckpt.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/s1_train.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/s2_train.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/s2_train_v3.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/s2_train_v3_lora.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/stream_v2pro.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/sv.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/GPT_SoVITS/utils.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/api.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/api_v2.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/config.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/tests/test_funasr_asr.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/tools/__init__.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/tools/assets.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/tools/audio_sr.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/tools/cmd-denoise.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/tools/my_utils.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/tools/slice_audio.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/tools/slicer2.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/tools/subfix_webui.py
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/webui.py
+/data/data/com.termux/files/home/AntiVavilon/a18_analytics.py
+/data/data/com.termux/files/home/AntiVavilon/a18_audit_generator.py
+/data/data/com.termux/files/home/AntiVavilon/a18_bukvica_weight.py
+/data/data/com.termux/files/home/AntiVavilon/a18_control_center.py
+/data/data/com.termux/files/home/AntiVavilon/a18_core.py
+/data/data/com.termux/files/home/AntiVavilon/a18_fortress.py
+/data/data/com.termux/files/home/AntiVavilon/a18_heartbeat.py
+/data/data/com.termux/files/home/AntiVavilon/a18_lead_notifier.py
+/data/data/com.termux/files/home/AntiVavilon/a18_matrix_processor.py
+/data/data/com.termux/files/home/AntiVavilon/a18_model_gateway.py
+/data/data/com.termux/files/home/AntiVavilon/a18_monetization_pack.py
+/data/data/com.termux/files/home/AntiVavilon/a18_radio_player.py
+/data/data/com.termux/files/home/AntiVavilon/a18_sales_bot.py
+/data/data/com.termux/files/home/AntiVavilon/a18_scheduler.py
+/data/data/com.termux/files/home/AntiVavilon/a18_simulator.py
+/data/data/com.termux/files/home/AntiVavilon/a18_ssh_setup.py
+/data/data/com.termux/files/home/AntiVavilon/a18_tele_dispatcher.py
+/data/data/com.termux/files/home/AntiVavilon/a18_test_suite.py
+/data/data/com.termux/files/home/AntiVavilon/a18_triad_3d.py
+/data/data/com.termux/files/home/AntiVavilon/a18_triad_core.py
+/data/data/com.termux/files/home/AntiVavilon/a18_web_server.py
+/data/data/com.termux/files/home/AntiVavilon/ai_bot_bridge.py
+/data/data/com.termux/files/home/AntiVavilon/andon_bot_worker.py
+/data/data/com.termux/files/home/AntiVavilon/andon_bot_worker_v2.py
+/data/data/com.termux/files/home/AntiVavilon/andon_control_light.py
+/data/data/com.termux/files/home/AntiVavilon/andon_resolver.py
+/data/data/com.termux/files/home/AntiVavilon/anti_babylon_monetization.py
+/data/data/com.termux/files/home/AntiVavilon/app/a18_bard.py
+/data/data/com.termux/files/home/AntiVavilon/app/a18_excel_gen.py
+/data/data/com.termux/files/home/AntiVavilon/app/a18_guardian.py
+/data/data/com.termux/files/home/AntiVavilon/app/a18_sales_bot.py
+/data/data/com.termux/files/home/AntiVavilon/app/a18_watchdog.py
+/data/data/com.termux/files/home/AntiVavilon/app/clip_maker.py
+/data/data/com.termux/files/home/AntiVavilon/app/config_paths.py
+/data/data/com.termux/files/home/AntiVavilon/apply_nodes.py
+/data/data/com.termux/files/home/AntiVavilon/archive/add_list.py
+/data/data/com.termux/files/home/AntiVavilon/archive/cold_sender.py
+/data/data/com.termux/files/home/AntiVavilon/archive/cold_sender_v2.py
+/data/data/com.termux/files/home/AntiVavilon/archive/cold_sender_v3.py
+/data/data/com.termux/files/home/AntiVavilon/archive/fix_indent.py
+/data/data/com.termux/files/home/AntiVavilon/archive/fix_list.py
+/data/data/com.termux/files/home/AntiVavilon/archive/your_main_bot_file.py
+/data/data/com.termux/files/home/AntiVavilon/bot.py
+/data/data/com.termux/files/home/AntiVavilon/cadence.py
+/data/data/com.termux/files/home/AntiVavilon/checker.py
+/data/data/com.termux/files/home/AntiVavilon/civic_module.py
+/data/data/com.termux/files/home/AntiVavilon/commerce_status_bridge.py
+/data/data/com.termux/files/home/AntiVavilon/core/services.py
+/data/data/com.termux/files/home/AntiVavilon/core_monolith.py
+/data/data/com.termux/files/home/AntiVavilon/create_andon_light.py
+/data/data/com.termux/files/home/AntiVavilon/cron_report.py
+/data/data/com.termux/files/home/AntiVavilon/database.py
+/data/data/com.termux/files/home/AntiVavilon/db_client.py
+/data/data/com.termux/files/home/AntiVavilon/depo_bot.py
+/data/data/com.termux/files/home/AntiVavilon/depo_db.py
+/data/data/com.termux/files/home/AntiVavilon/dispatcher_control.py
+/data/data/com.termux/files/home/AntiVavilon/engine.py
+/data/data/com.termux/files/home/AntiVavilon/espeak_tts.py
+/data/data/com.termux/files/home/AntiVavilon/finish_cron.py
+/data/data/com.termux/files/home/AntiVavilon/fuel_analyzer.py
+/data/data/com.termux/files/home/AntiVavilon/fuel_bot_bridge.py
+/data/data/com.termux/files/home/AntiVavilon/fuel_console.py
+/data/data/com.termux/files/home/AntiVavilon/fuel_write_bridge.py
+/data/data/com.termux/files/home/AntiVavilon/generate_clip.py
+/data/data/com.termux/files/home/AntiVavilon/generate_lofi.py
+/data/data/com.termux/files/home/AntiVavilon/generate_passport.py
+/data/data/com.termux/files/home/AntiVavilon/generate_pipeline.py
+/data/data/com.termux/files/home/AntiVavilon/governance/a18_sam_v4/audit_a18_sam_v4.py
+/data/data/com.termux/files/home/AntiVavilon/governance/a18_sam_v4/audit_a18_sam_v5.py
+/data/data/com.termux/files/home/AntiVavilon/gtts_tts.py
+/data/data/com.termux/files/home/AntiVavilon/kazneft_demo_bridge.py
+/data/data/com.termux/files/home/AntiVavilon/ktj_module.py
+/data/data/com.termux/files/home/AntiVavilon/loyalty_generator.py
+/data/data/com.termux/files/home/AntiVavilon/main_bot.py
+/data/data/com.termux/files/home/AntiVavilon/modules/a18-interface/a18_interface.py
+/data/data/com.termux/files/home/AntiVavilon/modules/content_factory/a18_content_factory.py
+/data/data/com.termux/files/home/AntiVavilon/modules/doctor/watchdog.py
+/data/data/com.termux/files/home/AntiVavilon/network_nodes_bridge.py
+/data/data/com.termux/files/home/AntiVavilon/orchestrator.py
+/data/data/com.termux/files/home/AntiVavilon/parser.py
+/data/data/com.termux/files/home/AntiVavilon/patch_core.py
+/data/data/com.termux/files/home/AntiVavilon/piper_tts.py
+/data/data/com.termux/files/home/AntiVavilon/populate_mustang_depot.py
+/data/data/com.termux/files/home/AntiVavilon/radio_handler.py
+/data/data/com.termux/files/home/AntiVavilon/radio_health_bridge.py
+/data/data/com.termux/files/home/AntiVavilon/radio_live_bridge.py
+/data/data/com.termux/files/home/AntiVavilon/report_engine.py
+/data/data/com.termux/files/home/AntiVavilon/rus_t/interpreter.py
+/data/data/com.termux/files/home/AntiVavilon/rus_t/tests/test_conditions.py
+/data/data/com.termux/files/home/AntiVavilon/rus_t/tests/test_interpreter.py
+/data/data/com.termux/files/home/AntiVavilon/saas_sender.py
+/data/data/com.termux/files/home/AntiVavilon/saas_sender_client.py
+/data/data/com.termux/files/home/AntiVavilon/safe_crossing_bridge.py
+/data/data/com.termux/files/home/AntiVavilon/sender.py
+/data/data/com.termux/files/home/AntiVavilon/sip_bypass.py
+/data/data/com.termux/files/home/AntiVavilon/sound_engine.py
+/data/data/com.termux/files/home/AntiVavilon/src/acts.py
+/data/data/com.termux/files/home/AntiVavilon/src/backup_db.py
+/data/data/com.termux/files/home/AntiVavilon/src/database.py
+/data/data/com.termux/files/home/AntiVavilon/src/export_xlsx.py
+/data/data/com.termux/files/home/AntiVavilon/src/mustang_v20.py
+/data/data/com.termux/files/home/AntiVavilon/src/orchestrator.py
+/data/data/com.termux/files/home/AntiVavilon/src/system_status.py
+/data/data/com.termux/files/home/AntiVavilon/super_orchestrator.py
+/data/data/com.termux/files/home/AntiVavilon/system_monitor.py
+/data/data/com.termux/files/home/AntiVavilon/telegram_core.py
+/data/data/com.termux/files/home/AntiVavilon/telegram_sender.py
+/data/data/com.termux/files/home/AntiVavilon/test_key.py
+/data/data/com.termux/files/home/AntiVavilon/tests/test_commerce_status.py
+/data/data/com.termux/files/home/AntiVavilon/tests/test_fuel_risk_not_evaluated.py
+/data/data/com.termux/files/home/AntiVavilon/tests/test_radio_live.py
+/data/data/com.termux/files/home/AntiVavilon/tests/test_radio_truth.py
+/data/data/com.termux/files/home/AntiVavilon/tests/test_safe_crossing.py
+/data/data/com.termux/files/home/AntiVavilon/tests/test_today_report.py
+/data/data/com.termux/files/home/AntiVavilon/tests/test_verified_backup.py
+/data/data/com.termux/files/home/AntiVavilon/today_bridge.py
+/data/data/com.termux/files/home/AntiVavilon/tts_engine.py
+/data/data/com.termux/files/home/AntiVavilon/update_qr.py
+/data/data/com.termux/files/home/AntiVavilon/update_targets_from_crm.py
+/data/data/com.termux/files/home/AntiVavilon/update_test.py
+/data/data/com.termux/files/home/AntiVavilon/watchdog.py
+/data/data/com.termux/files/home/AntiVavilon/твой_файл_бота.py
+
+--- Shell entry points ---
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/Docker/install_wrapper.sh
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/Docker/miniforge_install.sh
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/docker_build.sh
+/data/data/com.termux/files/home/AntiVavilon/GPT-SoVITS/install.sh
+/data/data/com.termux/files/home/AntiVavilon/a18_control.sh
+/data/data/com.termux/files/home/AntiVavilon/a18_core_deploy.sh
+/data/data/com.termux/files/home/AntiVavilon/a18_scheduler.sh
+/data/data/com.termux/files/home/AntiVavilon/control_gate.sh
+/data/data/com.termux/files/home/AntiVavilon/daemon.sh
+/data/data/com.termux/files/home/AntiVavilon/deploy.sh
+/data/data/com.termux/files/home/AntiVavilon/governance/a18_sam_v4/install.sh
+/data/data/com.termux/files/home/AntiVavilon/governance/a18_sam_v4/release.sh
+/data/data/com.termux/files/home/AntiVavilon/health.sh
+/data/data/com.termux/files/home/AntiVavilon/modules/a18-interface/run.sh
+/data/data/com.termux/files/home/AntiVavilon/modules/doctor/run.sh
+/data/data/com.termux/files/home/AntiVavilon/modules/registry/run.sh
+/data/data/com.termux/files/home/AntiVavilon/reality_map_v1.sh
+/data/data/com.termux/files/home/AntiVavilon/reality_map_v2.sh
+/data/data/com.termux/files/home/AntiVavilon/run_a18_lead_notifier.sh
+/data/data/com.termux/files/home/AntiVavilon/run_a18_tele_dispatcher.sh
+/data/data/com.termux/files/home/AntiVavilon/run_bot.sh
+/data/data/com.termux/files/home/AntiVavilon/run_dispatcher_control.sh
+/data/data/com.termux/files/home/AntiVavilon/run_orchestrator.sh
+/data/data/com.termux/files/home/AntiVavilon/run_telegram_core.sh
+/data/data/com.termux/files/home/AntiVavilon/run_telegram_core_safe.sh
+/data/data/com.termux/files/home/AntiVavilon/status.sh
+/data/data/com.termux/files/home/AntiVavilon/tools/a18_cloudflare_readonly_audit.sh
+/data/data/com.termux/files/home/AntiVavilon/tools/a18_dns_activation_check.sh
+/data/data/com.termux/files/home/AntiVavilon/tools/a18_secure_backup.sh
+/data/data/com.termux/files/home/AntiVavilon/tools/a18_sheets_notify.sh
+/data/data/com.termux/files/home/AntiVavilon/tools/a18_tg_notify.sh
+/data/data/com.termux/files/home/AntiVavilon/tools/a18_tts_notifier.sh
+/data/data/com.termux/files/home/AntiVavilon/tools/a18_web_leads_dns_route_repair.sh
+/data/data/com.termux/files/home/AntiVavilon/tools/a18_web_leads_final_acceptance.sh
+/data/data/com.termux/files/home/AntiVavilon/tools/a18_web_leads_public_deploy.sh
+/data/data/com.termux/files/home/AntiVavilon/tools/a18_web_leads_public_route_audit.sh
+/data/data/com.termux/files/home/AntiVavilon/tools/a18_web_leads_public_trace.sh
+/data/data/com.termux/files/home/AntiVavilon/tools/a18_web_leads_real_lead_acceptance.sh
+/data/data/com.termux/files/home/AntiVavilon/tools/a18_web_leads_tunnel_finalize.sh
+/data/data/com.termux/files/home/AntiVavilon/tools/a18_web_leads_tunnel_recovery.sh
+/data/data/com.termux/files/home/AntiVavilon/update_qr.sh
+/data/data/com.termux/files/home/AntiVavilon/update_radio.sh
+/data/data/com.termux/files/home/AntiVavilon/watchdog.sh
+
+============================================================
+19. FINAL SUMMARY
+============================================================
+Python files : 1061
+Shell files  : 43
+Databases    : 7
+ENV files    : 5
+
+AUDIT REPORT:
+/data/data/com.termux/files/home/AntiVavilon/reality_map_v2_20260802_080654.txt
+
+============================================================
+ REALITY MAP V2 — AUDIT COMPLETE
+============================================================

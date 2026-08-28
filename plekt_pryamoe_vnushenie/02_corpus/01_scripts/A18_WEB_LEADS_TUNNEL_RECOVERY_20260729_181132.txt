@@ -1,0 +1,92 @@
+============================================
+ A18 WEB LEADS — TUNNEL RECOVERY
+============================================
+Wed Jul 29 18:11:32 +05 2026
+SERVICE=a18-web-leads-tunnel
+CONFIG=/data/data/com.termux/files/home/AntiVavilon/config/cloudflared/a18-web-leads.yml
+PUBLIC_URL=https://leads.a18.systems
+REPORT=/data/data/com.termux/files/home/storage/downloads/A18_WEB_LEADS_TUNNEL_RECOVERY_20260729_181132.txt
+
+============================================
+ 1. CURRENT SERVICE STATE
+============================================
+BACKEND_STATUS_BEFORE=run: /data/data/com.termux/files/usr/var/service/a18-web-leads: (pid 31929) 21277s; run: log: (pid 31928) 21277s
+BACKEND_PID_BEFORE=31928
+TUNNEL_STATUS_BEFORE=run: /data/data/com.termux/files/usr/var/service/a18-web-leads-tunnel: (pid 30671) 694s; run: log: (pid 30670) 694s
+TUNNEL_PID_BEFORE=30670
+
+=== TUNNEL RUN SCRIPT ===
+#!/data/data/com.termux/files/usr/bin/bash
+set -Eeuo pipefail
+umask 077
+
+export HOME='/data/data/com.termux/files/home'
+export PREFIX='/data/data/com.termux/files/usr'
+
+exec '/data/data/com.termux/files/usr/bin/cloudflared'     --no-autoupdate     --config '/data/data/com.termux/files/home/AntiVavilon/config/cloudflared/a18-web-leads.yml'     tunnel run '06d364a7-7ef5-4fd8-89aa-20efcf6de0a5'
+
+=== CLOUDFLARED PROCESSES ===
+30671 30669 /data/data/com.termux/files/usr/bin/cloudflared /data/data/com.termux/files/usr/bin/cloudflared --no-autoupdate --config /data/data/com.termux/files/home/AntiVavilon/config/cloudflared/a18-web-leads.yml tunnel run 06d364a7-7ef5-4fd8-89aa-20efcf6de0a5
+
+=== CURRENT TUNNEL LOG ===
+TUNNEL_LOG_CURRENT=NOT_FOUND
+/data/data/com.termux/files/usr/var/service/a18-web-leads-tunnel/log/run
+/data/data/com.termux/files/usr/var/service/a18-web-leads-tunnel/log/supervise/lock
+/data/data/com.termux/files/usr/var/service/a18-web-leads-tunnel/log/supervise/stat
+/data/data/com.termux/files/usr/var/service/a18-web-leads-tunnel/log/supervise/status
+/data/data/com.termux/files/usr/var/service/a18-web-leads-tunnel/log/supervise/pid
+/data/data/com.termux/files/usr/var/service/a18-web-leads-tunnel/run
+/data/data/com.termux/files/usr/var/service/a18-web-leads-tunnel/APPROVED
+/data/data/com.termux/files/usr/var/service/a18-web-leads-tunnel/supervise/lock
+/data/data/com.termux/files/usr/var/service/a18-web-leads-tunnel/supervise/pid
+/data/data/com.termux/files/usr/var/service/a18-web-leads-tunnel/supervise/stat
+/data/data/com.termux/files/usr/var/service/a18-web-leads-tunnel/supervise/status
+
+============================================
+ 2. ORIGIN CONFIGURATION GATE
+============================================
+ORIGIN_URL=http://127.0.0.1:5000
+ORIGIN_HTTP_CODE=200
+ORIGIN_BODY_BYTES=3661
+ORIGIN_CONFIGURATION_GATE=PASS
+
+============================================
+ 3. NETWORK CONNECTIVITY PRECHECK
+============================================
+CHECK=region1.v2.argotunnel.com:7844
+DNS=PASS
+ADDRESSES=2606:4700:a0::10,2606:4700:a0::1,2606:4700:a0::3,2606:4700:a0::7,2606:4700:a0::5,2606:4700:a0::6,2606:4700:a0::9,2606:4700:a0::4
+TCP_CONNECT=PASS address=2606:4700:a0::10
+
+CHECK=region2.v2.argotunnel.com:7844
+DNS=PASS
+ADDRESSES=2606:4700:a8::6,2606:4700:a8::9,2606:4700:a8::4,2606:4700:a8::10,2606:4700:a8::5,2606:4700:a8::1,2606:4700:a8::7,2606:4700:a8::2
+TCP_CONNECT=PASS address=2606:4700:a8::6
+
+CHECK=api.cloudflare.com:443
+DNS=PASS
+ADDRESSES=2606:4700:300a::6813:c0ae,2606:4700:300a::6813:c0b0,2606:4700:300a::6813:c01d,2606:4700:300a::6813:c0b1,2606:4700:300a::6813:c0af,2606:4700:300a::6813:c11d,104.19.192.177,104.19.192.29
+TCP_CONNECT=PASS address=2606:4700:300a::6813:c0ae
+
+CHECK=leads.a18.systems:443
+DNS=FAIL error=[Errno 7] No address associated with hostname
+
+============================================
+ 4. APPLY HTTP2 + IPV4 FALLBACK
+============================================
+CONFIG_NETWORK_FALLBACK=APPLIED
+
+=== PATCHED CONFIGURATION ===
+tunnel: 06d364a7-7ef5-4fd8-89aa-20efcf6de0a5
+credentials-file: [PATH_REDACTED]
+
+# A18_TUNNEL_NETWORK_FALLBACK
+protocol: http2
+edge-ip-version: 4
+
+ingress:
+  - hostname: leads.a18.systems
+    service: http://127.0.0.1:5000
+
+  - service: http_status:404
+expected string found int for edge-ip-version

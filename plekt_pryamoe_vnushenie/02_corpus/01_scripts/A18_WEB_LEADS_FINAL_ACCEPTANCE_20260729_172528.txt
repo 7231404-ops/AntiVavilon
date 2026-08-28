@@ -1,0 +1,44 @@
+============================================
+ A18 WEB LEADS — FINAL ACCEPTANCE V2
+============================================
+Wed Jul 29 17:25:28 +05 2026
+
+PROJECT=/data/data/com.termux/files/home/AntiVavilon
+SERVICE=a18-web-leads
+TARGET=/data/data/com.termux/files/usr/var/service/a18-web-leads
+DOWNLOADS=/data/data/com.termux/files/home/storage/downloads
+
+lrwxrwxrwx. 1 u0_a542 u0_a542 28 Jul 28 23:45 /data/data/com.termux/files/home/storage/downloads -> /storage/emulated/0/Download
+
+SERVICE_STATUS_INITIAL=run: /data/data/com.termux/files/usr/var/service/a18-web-leads: (pid 31929) 18513s; run: log: (pid 31928) 18513s
+MAIN_PID_INITIAL=31929
+SERVICE_STATUS_AFTER_15S=run: /data/data/com.termux/files/usr/var/service/a18-web-leads: (pid 31929) 18528s; run: log: (pid 31928) 18528s
+MAIN_PID_AFTER_15S=31929
+
+E2E_STAMP=20260729_133042
+E2E_JSON=/data/data/com.termux/files/home/AntiVavilon/runtime/a18_web_leads_e2e_20260729_133042.json
+E2E_RESPONSE=/data/data/com.termux/files/home/storage/downloads/A18_WEB_LEADS_E2E_RESPONSE_20260729_133042.html
+E2E_JSON_VALID=PASS
+E2E_JSON_TYPE=dict
+E2E_JSON_KEYS=database_deltas,databases,form,marker,matching_rows,post,root
+E2E_JSON_BYTES=2749
+E2E_REPORT=/data/data/com.termux/files/home/storage/downloads/A18_WEB_LEADS_E2E_20260729_133042.txt
+E2E_REPORT_ORIGIN=ORIGINAL
+
+=== SHA256 EVIDENCE ===
+9cda798e9bfc6cd2196ffcdb3f926e0a3b3e4a6ea873793f359e064ddba957ba  /data/data/com.termux/files/home/AntiVavilon/runtime/a18_web_leads_e2e_20260729_133042.json
+185499670e10a141eb2bfa368381ebc7149e5f7efc6d2bb01e67274f59a6e0a0  /data/data/com.termux/files/home/storage/downloads/A18_WEB_LEADS_E2E_20260729_133042.txt
+eae50a4a575d56b2f2630f24e57349d8863795a92d9f7cf7ef7b9d0c71c37089  /data/data/com.termux/files/home/storage/downloads/A18_WEB_LEADS_E2E_RESPONSE_20260729_133042.html
+RELEASE_MARKER_VALID=PASS
+RELEASE_MARKER=/data/data/com.termux/files/home/AntiVavilon/runtime/a18_web_leads_release_20260729_172528.json
+
+MAIN_PROCESS_ALIVE=PASS
+MAIN_PROCESS_STABILITY=PASS
+E2E_JSON_VALID=PASS
+E2E_RESPONSE_PRESENT=PASS
+E2E_EVIDENCE=PASS
+RELEASE_MARKER_CREATED=PASS
+FINAL_ACCEPTANCE=PASS
+DEPLOYMENT_DECISION=ACCEPTED
+FINAL_REPORT=/data/data/com.termux/files/home/storage/downloads/A18_WEB_LEADS_FINAL_ACCEPTANCE_20260729_172528.txt
+RELEASE_MARKER=/data/data/com.termux/files/home/AntiVavilon/runtime/a18_web_leads_release_20260729_172528.json

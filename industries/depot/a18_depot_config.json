@@ -1,0 +1,7 @@
+{
+  "vertical": "railway_depot",
+  "pain_points": ["fuel_loss", "downtime", "unplanned_repairs"],
+  "data_sources": ["1C_ERP", "fuel_sensors", "repair_logs"],
+  "kpi": ["fuel_consumption_per_hour", "downtime_minutes", "deviation_cost"],
+  "decision_templates": ["block_drain", "reschedule_maintenance", "audit_shift"]
+}

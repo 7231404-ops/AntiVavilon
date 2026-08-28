@@ -1,0 +1,47 @@
+========================================
+ A18 — CORRECTED STATIC AUDIT
+========================================
+STAGE=/data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530
+
+=== a18-web-leads ===
+SOURCE=/data/data/com.termux/files/home/AntiVavilon/a18_web_server.py
+SYNTAX=PASS
+EMBEDDED_TOKEN_LITERALS=0
+ENV_NAMES=TELEGRAM_BOT_TOKEN,TELEGRAM_CHAT_ID
+IMPORTS=flask,os,sqlite3,telebot
+HANDLERS_OR_ROUTES=2
+IMPORT_TIME_CALLS=5
+MAIN_GUARD_CALLS=5
+DANGEROUS_IMPORT_TIME=NONE
+NETWORK_IMPORT_TIME=NONE
+ENV_FILE=/data/data/com.termux/files/home/AntiVavilon/.env.dispatcher
+ENV_MODE=600
+ENV_REQUIRED_VALUES_PRESENT=YES
+ENV_PERMISSIONS_PRIVATE=YES
+APPROVAL_CREATED=YES
+IDENTITY_CONFIRMED=YES
+SECURITY_CONFIRMED=YES
+RESULT=STATIC_AUDIT_PASS
+
+=== a18-surzhik-bot ===
+SOURCE=/data/data/com.termux/files/home/AntiVavilon/a18_sales_bot.py
+SYNTAX=PASS
+EMBEDDED_TOKEN_LITERALS=0
+ENV_NAMES=NONE
+IMPORTS=aiogram,aiogram.filters,aiogram.types,asyncio,datetime,os,re,sqlite3
+HANDLERS_OR_ROUTES=9
+IMPORT_TIME_CALLS=13
+MAIN_GUARD_CALLS=2
+DANGEROUS_IMPORT_TIME=NONE
+NETWORK_IMPORT_TIME=NONE
+APPROVAL_CREATED=NO
+IDENTITY_CONFIRMED=NO
+SECURITY_CONFIRMED=YES
+RESULT=SOURCE_IDENTITY_MISMATCH
+
+=== ИТОГ ===
+a18-web-leads=STATIC_AUDIT_PASS
+a18-surzhik-bot=SOURCE_IDENTITY_MISMATCH
+UPDATED_MANIFEST=/data/data/com.termux/files/home/AntiVavilon/runtime/service_recovery_20260729_112530/manifest.json
+ACTIVE_RUNIT_MODIFIED=NO
+SERVICES_STARTED=NO

@@ -1,0 +1,5 @@
+2026-08-26_10:01:26.72688 INFO:     Started server process [23546]
+2026-08-26_10:01:26.72727 INFO:     Waiting for application startup.
+2026-08-26_10:01:26.72763 INFO:     Application startup complete.
+2026-08-26_10:01:26.72811 INFO:     Uvicorn running on http://127.0.0.1:9000 (Press CTRL+C to quit)
+2026-08-26_10:05:00.86787 INFO:     127.0.0.1:38478 - "GET /api/v1/health HTTP/1.1" 200 OK

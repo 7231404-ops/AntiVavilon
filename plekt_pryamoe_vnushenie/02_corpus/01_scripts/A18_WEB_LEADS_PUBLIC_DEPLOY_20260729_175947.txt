@@ -1,0 +1,139 @@
+
+============================================
+ A18 WEB LEADS — PUBLIC DEPLOYMENT
+============================================
+Wed Jul 29 17:59:47 +05 2026
+PROJECT=/data/data/com.termux/files/home/AntiVavilon
+PUBLIC_SITE=https://a18-systems-kz.surge.sh
+PUBLIC_BACKEND=https://leads.a18.systems
+CONTROL_MARKER=A18-PUBLIC-LEAD-20260729_175947
+REPORT=/data/data/com.termux/files/home/storage/downloads/A18_WEB_LEADS_PUBLIC_DEPLOY_20260729_175947.txt
+
+============================================
+ 1. LOCAL BACKEND GATE
+============================================
+BACKEND_STATUS_INITIAL=run: /data/data/com.termux/files/usr/var/service/a18-web-leads: (pid 31929) 20572s; run: log: (pid 31928) 20572s
+BACKEND_PID_INITIAL=31929
+LOCAL_HTTP_CODE=200
+LOCAL_HTML_BYTES=3661
+LOCAL_BACKEND_GATE=PASS
+
+============================================
+ 2. REQUIRED COMMANDS
+============================================
+CLOUDFLARED_BIN=/data/data/com.termux/files/usr/bin/cloudflared
+cloudflared version 2026.6.1 (built 2026.06.19-10:20 UTC)
+SURGE_BIN=/data/data/com.termux/files/usr/bin/surge
+
+   [90mv0.34.0[39m
+
+
+============================================
+ 3. CLOUDFLARE AUTHORIZATION
+============================================
+CLOUDFLARE_AUTHORIZATION=PASS
+CLOUDFLARE_CERTIFICATE_PRESENT=PASS
+
+============================================
+ 4. NAMED TUNNEL
+============================================
+TUNNEL_NAME=a18-web-leads-public
+TUNNEL_UUID=06d364a7-7ef5-4fd8-89aa-20efcf6de0a5
+TUNNEL_CREDENTIALS_PRESENT=PASS
+
+============================================
+ 5. CLOUDFLARE CONFIGURATION
+============================================
+CONFIG_FILE=/data/data/com.termux/files/home/AntiVavilon/config/cloudflared/a18-web-leads.yml
+Validating rules from /data/data/com.termux/files/home/AntiVavilon/config/cloudflared/a18-web-leads.yml
+OK
+CLOUDFLARE_INGRESS_VALID=PASS
+
+============================================
+ 6. PUBLIC DNS ROUTE
+============================================
+2026-07-29T12:59:52Z INF leads.a18.systems is already configured to route to your tunnel tunnelID=06d364a7-7ef5-4fd8-89aa-20efcf6de0a5
+DNS_ROUTE_CREATED=PASS
+
+============================================
+ 7. RUNIT TUNNEL SERVICE
+============================================
+OLD_TUNNEL_SERVICE_BACKUP=/data/data/com.termux/files/home/AntiVavilon/backups/a18-web-leads-tunnel_20260729_175947
+WAITING_FOR_RUNIT_SUPERVISOR= attempt=1
+WAITING_FOR_RUNIT_SUPERVISOR= attempt=2
+WAITING_FOR_RUNIT_SUPERVISOR= attempt=3
+WAITING_FOR_RUNIT_SUPERVISOR= attempt=4
+RUNIT_SUPERVISOR_READY=PASS
+TUNNEL_STATUS=run: /data/data/com.termux/files/usr/var/service/a18-web-leads-tunnel: (pid 30671) 0s; run: log: (pid 30670) 0s
+TUNNEL_PID_INITIAL=30671
+TUNNEL_RUNIT_SERVICE=PASS
+
+============================================
+ 8. PUBLIC BACKEND VERIFICATION
+============================================
+WAITING_FOR_PUBLIC_BACKEND= attempt=1 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=2 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=3 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=4 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=5 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=6 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=7 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=8 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=9 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=10 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=11 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=12 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=13 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=14 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=15 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=16 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=17 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=18 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=19 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=20 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=21 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=22 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=23 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=24 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=25 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=26 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=27 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=28 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=29 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=30 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=31 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=32 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=33 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=34 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=35 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=36 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=37 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=38 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=39 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=40 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=41 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=42 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=43 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=44 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=45 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=46 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=47 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=48 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=49 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=50 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=51 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=52 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=53 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=54 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=55 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=56 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=57 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=58 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=59 code=000
+WAITING_FOR_PUBLIC_BACKEND= attempt=60 code=000
+PUBLIC_BACKEND_HTTP_CODE=000
+
+PUBLIC_DEPLOY=FAIL
+REASON=public backend is not reachable
+REPORT=/data/data/com.termux/files/home/storage/downloads/A18_WEB_LEADS_PUBLIC_DEPLOY_20260729_175947.txt
+STATE=/data/data/com.termux/files/home/AntiVavilon/runtime/public_deploy_20260729_175947

@@ -1,0 +1,924 @@
+{
+  "corpus": "plekt_pryamoe_vnushenie",
+  "generated_at": "2026-08-09T19:07:21.083396",
+  "total_files": 131,
+  "files": [
+    {
+      "file": "01_source/docx/01_Рабочий_комплект_RU_KZ.docx",
+      "name": "01_Рабочий_комплект_RU_KZ.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 304684
+    },
+    {
+      "file": "01_source/docx/3.docx",
+      "name": "3.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 24523
+    },
+    {
+      "file": "01_source/docx/4.docx",
+      "name": "4.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 23096
+    },
+    {
+      "file": "01_source/docx/4aa9e0fb8bd34bc5a80f7a3ad84bf920.docx",
+      "name": "4aa9e0fb8bd34bc5a80f7a3ad84bf920.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 27667
+    },
+    {
+      "file": "01_source/docx/5.docx",
+      "name": "5.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 24255
+    },
+    {
+      "file": "01_source/docx/6.docx",
+      "name": "6.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 25243
+    },
+    {
+      "file": "01_source/docx/A18_Audit_Growth_OS_Commercial_Proposal.docx",
+      "name": "A18_Audit_Growth_OS_Commercial_Proposal.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 13280
+    },
+    {
+      "file": "01_source/docx/A18_Report_КТЖ_ТЧ-20.docx",
+      "name": "A18_Report_КТЖ_ТЧ-20.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 38339
+    },
+    {
+      "file": "01_source/docx/Kazneft_AI_Console_Pilot_Proposal_RU.docx",
+      "name": "Kazneft_AI_Console_Pilot_Proposal_RU.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 42947
+    },
+    {
+      "file": "01_source/docx/Practical_Kit_Ur3_v22.docx",
+      "name": "Practical_Kit_Ur3_v22.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 38653
+    },
+    {
+      "file": "01_source/docx/Prometey_diplom_azhurnaya_ramka_Sergey_Davydov.docx",
+      "name": "Prometey_diplom_azhurnaya_ramka_Sergey_Davydov.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 395614
+    },
+    {
+      "file": "01_source/docx/Prometey_diplom_pryamoe_vnushenie_Sergey_Davydov.docx",
+      "name": "Prometey_diplom_pryamoe_vnushenie_Sergey_Davydov.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 38130
+    },
+    {
+      "file": "01_source/docx/Prometey_kontrolnyy_list_pryamoe_vnushenie.docx",
+      "name": "Prometey_kontrolnyy_list_pryamoe_vnushenie.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 39681
+    },
+    {
+      "file": "01_source/docx/Prometey_sertifikat_azhurnaya_ramka_Sergey_Davydov.docx",
+      "name": "Prometey_sertifikat_azhurnaya_ramka_Sergey_Davydov.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 395657
+    },
+    {
+      "file": "01_source/docx/d810ef546ae344709a98c67078704e17 (1).docx",
+      "name": "d810ef546ae344709a98c67078704e17 (1).docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 19714
+    },
+    {
+      "file": "01_source/docx/d810ef546ae344709a98c67078704e17.docx",
+      "name": "d810ef546ae344709a98c67078704e17.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 19714
+    },
+    {
+      "file": "01_source/docx/skripty_pryamogo_vnusheniya_akademicheskiy_stil.docx",
+      "name": "skripty_pryamogo_vnusheniya_akademicheskiy_stil.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 44765
+    },
+    {
+      "file": "01_source/docx/whqKWkKVSnCIyu1FGyIC_Чат+gpt.docx",
+      "name": "whqKWkKVSnCIyu1FGyIC_Чат+gpt.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 18744
+    },
+    {
+      "file": "01_source/docx/График_мероприятий_Безопасный_переезд_ТЧЭ20_официальный.docx",
+      "name": "График_мероприятий_Безопасный_переезд_ТЧЭ20_официальный.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 37514
+    },
+    {
+      "file": "01_source/docx/Практический_комплект_урок_3.docx",
+      "name": "Практический_комплект_урок_3.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 57864
+    },
+    {
+      "file": "01_source/docx/Практический_комплект_урок_3_v2.1.docx",
+      "name": "Практический_комплект_урок_3_v2.1.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 62304
+    },
+    {
+      "file": "01_source/docx/Практический_комплект_урок_3_v2.2-1.docx",
+      "name": "Практический_комплект_урок_3_v2.2-1.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 63777
+    },
+    {
+      "file": "01_source/docx/Практический_комплект_урок_3_v2.2.docx",
+      "name": "Практический_комплект_урок_3_v2.2.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 38653
+    },
+    {
+      "file": "01_source/docx/Практический_комплект_урок_3_v2.docx",
+      "name": "Практический_комплект_урок_3_v2.docx",
+      "type": "docx",
+      "category": "source",
+      "size_bytes": 59814
+    },
+    {
+      "file": "01_source/pdf/0MDCUkC3S4OhHAupLJgy_Фракцинация.pdf",
+      "name": "0MDCUkC3S4OhHAupLJgy_Фракцинация.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 407628
+    },
+    {
+      "file": "01_source/pdf/0QI8RkmTQO0CNVeajImN_Синергия+отношений.+Семья,+как+источник+силы+и+вдохновения.pdf",
+      "name": "0QI8RkmTQO0CNVeajImN_Синергия+отношений.+Семья,+как+источник+силы+и+вдохновения.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 2291598
+    },
+    {
+      "file": "01_source/pdf/109548761.pdf",
+      "name": "109548761.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 45193
+    },
+    {
+      "file": "01_source/pdf/1_СЕКРЕТЫ ЗАПУСКА И ВЕДЕНИЯ УСПЕШНОЙ ПРАКТИКИ ГИПНОТЕРАПЕВТА.pdf",
+      "name": "1_СЕКРЕТЫ ЗАПУСКА И ВЕДЕНИЯ УСПЕШНОЙ ПРАКТИКИ ГИПНОТЕРАПЕВТА.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 937649
+    },
+    {
+      "file": "01_source/pdf/2cb5a27f60224a2b881538e5b6e1f831.pdf",
+      "name": "2cb5a27f60224a2b881538e5b6e1f831.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 770724
+    },
+    {
+      "file": "01_source/pdf/2sP2tKdcQFSCcjy5XppQ_Тюрьма+сознания+Как+иррациональные+страхи+управляют+вашей+жизнью.pdf",
+      "name": "2sP2tKdcQFSCcjy5XppQ_Тюрьма+сознания+Как+иррациональные+страхи+управляют+вашей+жизнью.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 3058249
+    },
+    {
+      "file": "01_source/pdf/3saj27rNTkiNcpFkKko9_Урок+2.+Техника+возрастной+регрессии.pdf",
+      "name": "3saj27rNTkiNcpFkKko9_Урок+2.+Техника+возрастной+регрессии.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 1184822
+    },
+    {
+      "file": "01_source/pdf/6KSYTZ0Q4Sjhg4EaHY7w_1_СЕКРЕТЫ+ЗАПУСКА+И+ВЕДЕНИЯ+УСПЕШНОЙ+ПРАКТИКИ+ГИПНОТЕРАПЕВТА.pdf",
+      "name": "6KSYTZ0Q4Sjhg4EaHY7w_1_СЕКРЕТЫ+ЗАПУСКА+И+ВЕДЕНИЯ+УСПЕШНОЙ+ПРАКТИКИ+ГИПНОТЕРАПЕВТА.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 937649
+    },
+    {
+      "file": "01_source/pdf/6UYLxXayQj65oF7Y0IKs_Состояние+Эсдейла+(гипнотическая+кома).pdf",
+      "name": "6UYLxXayQj65oF7Y0IKs_Состояние+Эсдейла+(гипнотическая+кома).pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 381086
+    },
+    {
+      "file": "01_source/pdf/A18 Media Group - The Universe of Meanings.pdf",
+      "name": "A18 Media Group - The Universe of Meanings.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 2106028
+    },
+    {
+      "file": "01_source/pdf/A18_Audit_Package.pdf",
+      "name": "A18_Audit_Package.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 25608
+    },
+    {
+      "file": "01_source/pdf/A18_Audit_Package_КТЖ_ТЧ-20.pdf",
+      "name": "A18_Audit_Package_КТЖ_ТЧ-20.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 25607
+    },
+    {
+      "file": "01_source/pdf/A18_Systems_full_package.pdf",
+      "name": "A18_Systems_full_package.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 5298
+    },
+    {
+      "file": "01_source/pdf/Daily_Report.pdf",
+      "name": "Daily_Report.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 1843
+    },
+    {
+      "file": "01_source/pdf/GEJZlzRiRNChB5VsdMiI_Миф+о+позитивном+мышлении+Как+на+самом+деле+добиваться+успеха.pdf",
+      "name": "GEJZlzRiRNChB5VsdMiI_Миф+о+позитивном+мышлении+Как+на+самом+деле+добиваться+успеха.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 4345812
+    },
+    {
+      "file": "01_source/pdf/Gmail - ✅ Завершите настройку нового аккаунта Google на Xiaomi 12T..pdf",
+      "name": "Gmail - ✅ Завершите настройку нового аккаунта Google на Xiaomi 12T..pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 128597
+    },
+    {
+      "file": "01_source/pdf/Growth_OS_Quest_A18.pdf",
+      "name": "Growth_OS_Quest_A18.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 2600
+    },
+    {
+      "file": "01_source/pdf/Mustang OS v8.6 - The Great Council (1).pdf",
+      "name": "Mustang OS v8.6 - The Great Council (1).pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 2071570
+    },
+    {
+      "file": "01_source/pdf/Mustang OS v8.6 - The Great Council.pdf",
+      "name": "Mustang OS v8.6 - The Great Council.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 2071570
+    },
+    {
+      "file": "01_source/pdf/PAdb7RVQMCuzrDq2zZKF_Урок+1+-+Техники+наведения+гипноза.pdf",
+      "name": "PAdb7RVQMCuzrDq2zZKF_Урок+1+-+Техники+наведения+гипноза.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 523326
+    },
+    {
+      "file": "01_source/pdf/Pamyatka_Bezopasny_pereezd_2026_A6-1.pdf",
+      "name": "Pamyatka_Bezopasny_pereezd_2026_A6-1.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 54750
+    },
+    {
+      "file": "01_source/pdf/Pamyatka_Bezopasny_pereezd_2026_A6-2.pdf",
+      "name": "Pamyatka_Bezopasny_pereezd_2026_A6-2.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 54750
+    },
+    {
+      "file": "01_source/pdf/Pamyatka_Bezopasny_pereezd_2026_A6.pdf",
+      "name": "Pamyatka_Bezopasny_pereezd_2026_A6.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 54750
+    },
+    {
+      "file": "01_source/pdf/Privacy Policy - LTX Platform.pdf",
+      "name": "Privacy Policy - LTX Platform.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 387265
+    },
+    {
+      "file": "01_source/pdf/Prometey_diplom_azhurnaya_ramka_Sergey_Davydov.pdf",
+      "name": "Prometey_diplom_azhurnaya_ramka_Sergey_Davydov.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 356465
+    },
+    {
+      "file": "01_source/pdf/Prometey_diplom_pryamoe_vnushenie_Sergey_Davydov.pdf",
+      "name": "Prometey_diplom_pryamoe_vnushenie_Sergey_Davydov.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 49292
+    },
+    {
+      "file": "01_source/pdf/Prometey_kontrolnyy_list_pryamoe_vnushenie.pdf",
+      "name": "Prometey_kontrolnyy_list_pryamoe_vnushenie.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 83975
+    },
+    {
+      "file": "01_source/pdf/Prometey_sertifikat_azhurnaya_ramka_Sergey_Davydov.pdf",
+      "name": "Prometey_sertifikat_azhurnaya_ramka_Sergey_Davydov.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 356664
+    },
+    {
+      "file": "01_source/pdf/Safe_Crossing_2026_Methodological_Guide (1).pdf",
+      "name": "Safe_Crossing_2026_Methodological_Guide (1).pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 36159
+    },
+    {
+      "file": "01_source/pdf/Safe_Crossing_2026_Methodological_Guide.pdf",
+      "name": "Safe_Crossing_2026_Methodological_Guide.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 36159
+    },
+    {
+      "file": "01_source/pdf/U0McWB1fR3ieRpXu5Wle_Pochemu_vasha_zhizn_ne_menjayetsya.pdf",
+      "name": "U0McWB1fR3ieRpXu5Wle_Pochemu_vasha_zhizn_ne_menjayetsya.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 2149790
+    },
+    {
+      "file": "01_source/pdf/g0erPrFRp2CP2M5zrz9i_Демонстрация+(раздатка+для+учеников).pdf",
+      "name": "g0erPrFRp2CP2M5zrz9i_Демонстрация+(раздатка+для+учеников).pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 275830
+    },
+    {
+      "file": "01_source/pdf/goBDYFxiTUKPbtIz8yN9_2_СЕКРЕТЫ+ЗАПУСКА+И+ВЕДЕНИЯ+УСПЕШНОЙ+ПРАКТИКИ+ГИПНОТЕРАПЕВТА.pdf",
+      "name": "goBDYFxiTUKPbtIz8yN9_2_СЕКРЕТЫ+ЗАПУСКА+И+ВЕДЕНИЯ+УСПЕШНОЙ+ПРАКТИКИ+ГИПНОТЕРАПЕВТА.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 249525
+    },
+    {
+      "file": "01_source/pdf/gold_statement (1).pdf",
+      "name": "gold_statement (1).pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 100669
+    },
+    {
+      "file": "01_source/pdf/gold_statement-1.pdf",
+      "name": "gold_statement-1.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 105378
+    },
+    {
+      "file": "01_source/pdf/gold_statement.pdf",
+      "name": "gold_statement.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 105378
+    },
+    {
+      "file": "01_source/pdf/le5Idq8MQEOaxrOrwLOg_Наведение+через+диссоциацию.pdf",
+      "name": "le5Idq8MQEOaxrOrwLOg_Наведение+через+диссоциацию.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 270797
+    },
+    {
+      "file": "01_source/pdf/ods-python-1.pdf",
+      "name": "ods-python-1.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 1457027
+    },
+    {
+      "file": "01_source/pdf/pdf_statements_1783565075144.pdf",
+      "name": "pdf_statements_1783565075144.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 191615
+    },
+    {
+      "file": "01_source/pdf/pdf_statements_1785292829017.pdf",
+      "name": "pdf_statements_1785292829017.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 175597
+    },
+    {
+      "file": "01_source/pdf/pdf_statements_1785766682649.pdf",
+      "name": "pdf_statements_1785766682649.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 183632
+    },
+    {
+      "file": "01_source/pdf/personal_data_policy__ru.pdf",
+      "name": "personal_data_policy__ru.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 17622737
+    },
+    {
+      "file": "01_source/pdf/tA84SsTpSie9h1MoXwnB_gipnoterapiya_elman.pdf",
+      "name": "tA84SsTpSie9h1MoXwnB_gipnoterapiya_elman.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 2759313
+    },
+    {
+      "file": "01_source/pdf/v1tCYdaaR2q7pQSXRCXw_Истинный+целитель+Раскрой+своё+призвание.pdf",
+      "name": "v1tCYdaaR2q7pQSXRCXw_Истинный+целитель+Раскрой+своё+призвание.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 2513721
+    },
+    {
+      "file": "01_source/pdf/zAjVqnxtQuCkfvHvR5Lc_В+плену+чужих+целей (1).pdf",
+      "name": "zAjVqnxtQuCkfvHvR5Lc_В+плену+чужих+целей (1).pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 3089734
+    },
+    {
+      "file": "01_source/pdf/zAjVqnxtQuCkfvHvR5Lc_В+плену+чужих+целей.pdf",
+      "name": "zAjVqnxtQuCkfvHvR5Lc_В+плену+чужих+целей.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 3089734
+    },
+    {
+      "file": "01_source/pdf/zdyc3XMvTou088Io9Kcj_Нищеброд.+Как+тренинги+по+саморазвитию+и+быстрому+заработку+уничтожат+вашу+жизнь.pdf",
+      "name": "zdyc3XMvTou088Io9Kcj_Нищеброд.+Как+тренинги+по+саморазвитию+и+быстрому+заработку+уничтожат+вашу+жизнь.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 2914719
+    },
+    {
+      "file": "01_source/pdf/Безопасный_переезд_2026_ст_Костанай.pdf",
+      "name": "Безопасный_переезд_2026_ст_Костанай.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 1292254
+    },
+    {
+      "file": "01_source/pdf/Безопасный_переезд_2026_ст_Костанай_актуально.pdf",
+      "name": "Безопасный_переезд_2026_ст_Костанай_актуально.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 1292254
+    },
+    {
+      "file": "01_source/pdf/Доверенности.pdf",
+      "name": "Доверенности.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 962081
+    },
+    {
+      "file": "01_source/pdf/Информация о соц.отчислениях.pdf",
+      "name": "Информация о соц.отчислениях.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 190132
+    },
+    {
+      "file": "01_source/pdf/Практический_комплект_урок_3_v2.1.pdf",
+      "name": "Практический_комплект_урок_3_v2.1.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 360274
+    },
+    {
+      "file": "01_source/pdf/Практический_комплект_урок_3_v2.2.pdf",
+      "name": "Практический_комплект_урок_3_v2.2.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 364048
+    },
+    {
+      "file": "01_source/pdf/Практический_комплект_урок_3_v2.pdf",
+      "name": "Практический_комплект_урок_3_v2.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 327928
+    },
+    {
+      "file": "01_source/pdf/Сигналы негативных эмоций.pdf",
+      "name": "Сигналы негативных эмоций.pdf",
+      "type": "pdf",
+      "category": "source",
+      "size_bytes": 356703
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_CONTROL_20260729_075033.txt",
+      "name": "A18_CONTROL_20260729_075033.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 3980
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_CORE_REQUIREMENTS_20260729_051811.txt",
+      "name": "A18_CORE_REQUIREMENTS_20260729_051811.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 81
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_CORRECTED_STATIC_AUDIT_20260729_120037.txt",
+      "name": "A18_CORRECTED_STATIC_AUDIT_20260729_120037.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 1450
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_FLEET_SOURCE_DISCOVERY_20260729_112000.txt",
+      "name": "A18_FLEET_SOURCE_DISCOVERY_20260729_112000.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 12473
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_KOSTANAY_TRANS_MESSAGE_20260729_083819.txt",
+      "name": "A18_KOSTANAY_TRANS_MESSAGE_20260729_083819.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 665
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_OLD_FLEET_LOCATE_20260729_112217.txt",
+      "name": "A18_OLD_FLEET_LOCATE_20260729_112217.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 19102
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_OLD_SECRET_SCAN_20260729_045552.txt",
+      "name": "A18_OLD_SECRET_SCAN_20260729_045552.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 190
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_OLD_TERMUX_SELECTED_20260729_045552.txt",
+      "name": "A18_OLD_TERMUX_SELECTED_20260729_045552.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 3225
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE10_CONTROLLED_TEST_20260729_053534.txt",
+      "name": "A18_PHASE10_CONTROLLED_TEST_20260729_053534.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 1776
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE11_IDENTITY_TEST_20260729_055714.txt",
+      "name": "A18_PHASE11_IDENTITY_TEST_20260729_055714.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 4164
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE12_FORENSIC_20260729_111720.txt",
+      "name": "A18_PHASE12_FORENSIC_20260729_111720.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 12332
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE12_RUNIT_ACTIVATION_20260729_060453.txt",
+      "name": "A18_PHASE12_RUNIT_ACTIVATION_20260729_060453.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 427
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE12_RUNIT_ACTIVATION_20260729_061139.txt",
+      "name": "A18_PHASE12_RUNIT_ACTIVATION_20260729_061139.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 2053
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE12_RUNIT_ACTIVATION_20260729_061330.txt",
+      "name": "A18_PHASE12_RUNIT_ACTIVATION_20260729_061330.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 737
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE12_RUNIT_ACTIVATION_20260729_062023.txt",
+      "name": "A18_PHASE12_RUNIT_ACTIVATION_20260729_062023.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 3727
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE13_BOOT_SETUP_20260729_063608.txt",
+      "name": "A18_PHASE13_BOOT_SETUP_20260729_063608.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 1754
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE13_POST_REBOOT_20260729_064929.txt",
+      "name": "A18_PHASE13_POST_REBOOT_20260729_064929.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 836
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE13_POST_REBOOT_20260729_065054.txt",
+      "name": "A18_PHASE13_POST_REBOOT_20260729_065054.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 838
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE13_POST_REBOOT_20260729_065212.txt",
+      "name": "A18_PHASE13_POST_REBOOT_20260729_065212.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 1811
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE2_INVENTORY_20260729_044353.txt",
+      "name": "A18_PHASE2_INVENTORY_20260729_044353.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 18139
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE3_FORENSICS_20260729_044836.txt",
+      "name": "A18_PHASE3_FORENSICS_20260729_044836.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 11109
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE4_ARCHIVE_20260729_045552.txt",
+      "name": "A18_PHASE4_ARCHIVE_20260729_045552.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 7591
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE6_CODE_AUDIT_20260729_051436.txt",
+      "name": "A18_PHASE6_CODE_AUDIT_20260729_051436.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 11274
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE7_CORE_GATE_20260729_051811.txt",
+      "name": "A18_PHASE7_CORE_GATE_20260729_051811.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 4228
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE8_CORE_PREPARE_20260729_052046.txt",
+      "name": "A18_PHASE8_CORE_PREPARE_20260729_052046.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 5854
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_PHASE9_ENV_SETUP_20260729_053133.txt",
+      "name": "A18_PHASE9_ENV_SETUP_20260729_053133.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 1601
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_RECOVERY_CHECK_20260729_044120.txt",
+      "name": "A18_RECOVERY_CHECK_20260729_044120.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 5399
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_RECOVERY_ENV_TEMPLATE_20260729_051436.txt",
+      "name": "A18_RECOVERY_ENV_TEMPLATE_20260729_051436.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 538
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_SECRET_MAP_20260729_044836.txt",
+      "name": "A18_SECRET_MAP_20260729_044836.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 2444
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_SERVICE_DISCOVERY_20260729_111345.txt",
+      "name": "A18_SERVICE_DISCOVERY_20260729_111345.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 731
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_SERVICE_REBUILD_STAGE_20260729_112530.txt",
+      "name": "A18_SERVICE_REBUILD_STAGE_20260729_112530.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 3291
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_SERVICE_RECOVERY_20260729_111522.txt",
+      "name": "A18_SERVICE_RECOVERY_20260729_111522.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 1237
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_SOURCE_RESOLUTION_20260729_112845.txt",
+      "name": "A18_SOURCE_RESOLUTION_20260729_112845.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 2091
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_STABLE_BACKUP_20260729_063126.txt",
+      "name": "A18_STABLE_BACKUP_20260729_063126.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 3004
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_TWO_SERVICE_STATIC_AUDIT_20260729_113123.txt",
+      "name": "A18_TWO_SERVICE_STATIC_AUDIT_20260729_113123.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 1469
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_WEB_LEADS_CRASH_DIAG_20260729_121303.txt",
+      "name": "A18_WEB_LEADS_CRASH_DIAG_20260729_121303.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 64325
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_WEB_LEADS_DEPLOY_20260729_120946.txt",
+      "name": "A18_WEB_LEADS_DEPLOY_20260729_120946.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 1979
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_WEB_LEADS_DNS_ROUTE_REPAIR_20260729_183745.txt",
+      "name": "A18_WEB_LEADS_DNS_ROUTE_REPAIR_20260729_183745.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 2463
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_WEB_LEADS_E2E_20260729_133042.txt",
+      "name": "A18_WEB_LEADS_E2E_20260729_133042.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 12326
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_WEB_LEADS_FINAL_ACCEPTANCE_20260729_172152.txt",
+      "name": "A18_WEB_LEADS_FINAL_ACCEPTANCE_20260729_172152.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 540
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_WEB_LEADS_FINAL_ACCEPTANCE_20260729_172528.txt",
+      "name": "A18_WEB_LEADS_FINAL_ACCEPTANCE_20260729_172528.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 2377
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_WEB_LEADS_FINAL_DEPLOY_20260729_121630.txt",
+      "name": "A18_WEB_LEADS_FINAL_DEPLOY_20260729_121630.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 48300
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_WEB_LEADS_PUBLIC_DEPLOY_20260729_175058.txt",
+      "name": "A18_WEB_LEADS_PUBLIC_DEPLOY_20260729_175058.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 7464
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_WEB_LEADS_PUBLIC_DEPLOY_20260729_175947.txt",
+      "name": "A18_WEB_LEADS_PUBLIC_DEPLOY_20260729_175947.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 6003
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_WEB_LEADS_PUBLIC_ROUTE_AUDIT_20260729_174255.txt",
+      "name": "A18_WEB_LEADS_PUBLIC_ROUTE_AUDIT_20260729_174255.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 6506
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_WEB_LEADS_PUBLIC_TRACE_20260729_182759.txt",
+      "name": "A18_WEB_LEADS_PUBLIC_TRACE_20260729_182759.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 2776
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_WEB_LEADS_REAL_LEAD_20260729_173029.txt",
+      "name": "A18_WEB_LEADS_REAL_LEAD_20260729_173029.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 3733
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_WEB_LEADS_TUNNEL_FINALIZE_20260729_182010.txt",
+      "name": "A18_WEB_LEADS_TUNNEL_FINALIZE_20260729_182010.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 11848
+    },
+    {
+      "file": "02_corpus/01_scripts/A18_WEB_LEADS_TUNNEL_RECOVERY_20260729_181132.txt",
+      "name": "A18_WEB_LEADS_TUNNEL_RECOVERY_20260729_181132.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 4169
+    },
+    {
+      "file": "02_corpus/01_scripts/AntiVavilon_STABLE_PHASE12_20260729_063126.tar.gz.manifest.txt",
+      "name": "AntiVavilon_STABLE_PHASE12_20260729_063126.tar.gz.manifest.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 35429
+    },
+    {
+      "file": "02_corpus/01_scripts/gemini-code-1783211052722.php.txt",
+      "name": "gemini-code-1783211052722.php.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 4623
+    },
+    {
+      "file": "02_corpus/01_scripts/gemini_generated_audio_overview_4b5adfcf.txt",
+      "name": "gemini_generated_audio_overview_4b5adfcf.txt",
+      "type": "txt",
+      "category": "Скрипты",
+      "size_bytes": 10986
+    }
+  ]
+}

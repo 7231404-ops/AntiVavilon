@@ -1,0 +1,13 @@
+{
+  "timestamp": "24.08.2026 00:45",
+  "beneficiary": "Давыдов Сергей Петрович",
+  "iban": "KZ35722C000102228506",
+  "invoices_total": 12,
+  "invoices_amount_kzt": 2150000,
+  "paid_total": 6,
+  "paid_amount_kzt": 1100000,
+  "pending_amount_kzt": 1050000,
+  "depot_mustang_reserve_liters": 85000,
+  "depot_mustang_valuation_kzt": 20400000,
+  "active_broadcast_tracks": 50
+}

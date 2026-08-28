@@ -1,0 +1,71 @@
+A18 VERIFICATION CORE v0.1
+==========================
+
+STATUS
+------
+FROZEN
+
+RELEASE GATE
+------------
+PASS 3/3
+
+[1/3] Baseline integrity
+PASS
+
+[2/3] Test suite
+PASS — 9/9
+
+[3/3] Runtime verification
+PASS
+
+Runtime result:
+status=VERIFIED
+closed=True
+
+Evidence identity:
+SHA-256(content)
+
+Runtime evidence SHA256:
+5cd5e62d1d913ec0cbd00b7cd375e6c6acb5789797c10971555b6fece1bd612e
+
+MANIFEST
+--------
+A18_VERIFICATION_CORE_v0.1_MANIFEST.json
+
+Manifest SHA256:
+01762abe051acf8def72d5b4d11ccec2d5dfc0aef15d3df4082a65907ee6081d
+
+CLIENT ARCHIVE
+--------------
+A18_VERIFICATION_CORE_v0.1_CLIENT.tar.gz
+
+Client archive SHA256:
+c79c49af7405661c7c8e99ebd22b9e0781add45d41c57620c089a10d240d6345
+
+DELIVERY VERIFICATION
+---------------------
+SHA256: PASS
+Archive: PASS
+
+CORE PRINCIPLE
+--------------
+No evidence -> no verification -> no automatic closure.
+
+VERSION BOUNDARY
+----------------
+v0.1 is frozen.
+
+Any modification to the verification contract,
+evidence model, verification result, or release gate
+must create a new version.
+
+NEXT DEVELOPMENT TARGET
+-----------------------
+A18 Verification Core v0.2
+
+Focus:
+Independent reproducibility across separate verification runs.
+
+FROZEN ARTIFACT
+---------------
+This release must not be modified after delivery verification.

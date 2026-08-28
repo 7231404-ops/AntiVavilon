@@ -1,0 +1,139 @@
+# PLEKT — Прямое внушение
+
+Дата индексации: 2026-08-09T19:07:21.083396
+
+Всего файлов: **131**
+
+## Файлы
+
+- `01_source/docx/01_Рабочий_комплект_RU_KZ.docx` — source — docx — 304684 bytes
+- `01_source/docx/3.docx` — source — docx — 24523 bytes
+- `01_source/docx/4.docx` — source — docx — 23096 bytes
+- `01_source/docx/4aa9e0fb8bd34bc5a80f7a3ad84bf920.docx` — source — docx — 27667 bytes
+- `01_source/docx/5.docx` — source — docx — 24255 bytes
+- `01_source/docx/6.docx` — source — docx — 25243 bytes
+- `01_source/docx/A18_Audit_Growth_OS_Commercial_Proposal.docx` — source — docx — 13280 bytes
+- `01_source/docx/A18_Report_КТЖ_ТЧ-20.docx` — source — docx — 38339 bytes
+- `01_source/docx/Kazneft_AI_Console_Pilot_Proposal_RU.docx` — source — docx — 42947 bytes
+- `01_source/docx/Practical_Kit_Ur3_v22.docx` — source — docx — 38653 bytes
+- `01_source/docx/Prometey_diplom_azhurnaya_ramka_Sergey_Davydov.docx` — source — docx — 395614 bytes
+- `01_source/docx/Prometey_diplom_pryamoe_vnushenie_Sergey_Davydov.docx` — source — docx — 38130 bytes
+- `01_source/docx/Prometey_kontrolnyy_list_pryamoe_vnushenie.docx` — source — docx — 39681 bytes
+- `01_source/docx/Prometey_sertifikat_azhurnaya_ramka_Sergey_Davydov.docx` — source — docx — 395657 bytes
+- `01_source/docx/d810ef546ae344709a98c67078704e17 (1).docx` — source — docx — 19714 bytes
+- `01_source/docx/d810ef546ae344709a98c67078704e17.docx` — source — docx — 19714 bytes
+- `01_source/docx/skripty_pryamogo_vnusheniya_akademicheskiy_stil.docx` — source — docx — 44765 bytes
+- `01_source/docx/whqKWkKVSnCIyu1FGyIC_Чат+gpt.docx` — source — docx — 18744 bytes
+- `01_source/docx/График_мероприятий_Безопасный_переезд_ТЧЭ20_официальный.docx` — source — docx — 37514 bytes
+- `01_source/docx/Практический_комплект_урок_3.docx` — source — docx — 57864 bytes
+- `01_source/docx/Практический_комплект_урок_3_v2.1.docx` — source — docx — 62304 bytes
+- `01_source/docx/Практический_комплект_урок_3_v2.2-1.docx` — source — docx — 63777 bytes
+- `01_source/docx/Практический_комплект_урок_3_v2.2.docx` — source — docx — 38653 bytes
+- `01_source/docx/Практический_комплект_урок_3_v2.docx` — source — docx — 59814 bytes
+- `01_source/pdf/0MDCUkC3S4OhHAupLJgy_Фракцинация.pdf` — source — pdf — 407628 bytes
+- `01_source/pdf/0QI8RkmTQO0CNVeajImN_Синергия+отношений.+Семья,+как+источник+силы+и+вдохновения.pdf` — source — pdf — 2291598 bytes
+- `01_source/pdf/109548761.pdf` — source — pdf — 45193 bytes
+- `01_source/pdf/1_СЕКРЕТЫ ЗАПУСКА И ВЕДЕНИЯ УСПЕШНОЙ ПРАКТИКИ ГИПНОТЕРАПЕВТА.pdf` — source — pdf — 937649 bytes
+- `01_source/pdf/2cb5a27f60224a2b881538e5b6e1f831.pdf` — source — pdf — 770724 bytes
+- `01_source/pdf/2sP2tKdcQFSCcjy5XppQ_Тюрьма+сознания+Как+иррациональные+страхи+управляют+вашей+жизнью.pdf` — source — pdf — 3058249 bytes
+- `01_source/pdf/3saj27rNTkiNcpFkKko9_Урок+2.+Техника+возрастной+регрессии.pdf` — source — pdf — 1184822 bytes
+- `01_source/pdf/6KSYTZ0Q4Sjhg4EaHY7w_1_СЕКРЕТЫ+ЗАПУСКА+И+ВЕДЕНИЯ+УСПЕШНОЙ+ПРАКТИКИ+ГИПНОТЕРАПЕВТА.pdf` — source — pdf — 937649 bytes
+- `01_source/pdf/6UYLxXayQj65oF7Y0IKs_Состояние+Эсдейла+(гипнотическая+кома).pdf` — source — pdf — 381086 bytes
+- `01_source/pdf/A18 Media Group - The Universe of Meanings.pdf` — source — pdf — 2106028 bytes
+- `01_source/pdf/A18_Audit_Package.pdf` — source — pdf — 25608 bytes
+- `01_source/pdf/A18_Audit_Package_КТЖ_ТЧ-20.pdf` — source — pdf — 25607 bytes
+- `01_source/pdf/A18_Systems_full_package.pdf` — source — pdf — 5298 bytes
+- `01_source/pdf/Daily_Report.pdf` — source — pdf — 1843 bytes
+- `01_source/pdf/GEJZlzRiRNChB5VsdMiI_Миф+о+позитивном+мышлении+Как+на+самом+деле+добиваться+успеха.pdf` — source — pdf — 4345812 bytes
+- `01_source/pdf/Gmail - ✅ Завершите настройку нового аккаунта Google на Xiaomi 12T..pdf` — source — pdf — 128597 bytes
+- `01_source/pdf/Growth_OS_Quest_A18.pdf` — source — pdf — 2600 bytes
+- `01_source/pdf/Mustang OS v8.6 - The Great Council (1).pdf` — source — pdf — 2071570 bytes
+- `01_source/pdf/Mustang OS v8.6 - The Great Council.pdf` — source — pdf — 2071570 bytes
+- `01_source/pdf/PAdb7RVQMCuzrDq2zZKF_Урок+1+-+Техники+наведения+гипноза.pdf` — source — pdf — 523326 bytes
+- `01_source/pdf/Pamyatka_Bezopasny_pereezd_2026_A6-1.pdf` — source — pdf — 54750 bytes
+- `01_source/pdf/Pamyatka_Bezopasny_pereezd_2026_A6-2.pdf` — source — pdf — 54750 bytes
+- `01_source/pdf/Pamyatka_Bezopasny_pereezd_2026_A6.pdf` — source — pdf — 54750 bytes
+- `01_source/pdf/Privacy Policy - LTX Platform.pdf` — source — pdf — 387265 bytes
+- `01_source/pdf/Prometey_diplom_azhurnaya_ramka_Sergey_Davydov.pdf` — source — pdf — 356465 bytes
+- `01_source/pdf/Prometey_diplom_pryamoe_vnushenie_Sergey_Davydov.pdf` — source — pdf — 49292 bytes
+- `01_source/pdf/Prometey_kontrolnyy_list_pryamoe_vnushenie.pdf` — source — pdf — 83975 bytes
+- `01_source/pdf/Prometey_sertifikat_azhurnaya_ramka_Sergey_Davydov.pdf` — source — pdf — 356664 bytes
+- `01_source/pdf/Safe_Crossing_2026_Methodological_Guide (1).pdf` — source — pdf — 36159 bytes
+- `01_source/pdf/Safe_Crossing_2026_Methodological_Guide.pdf` — source — pdf — 36159 bytes
+- `01_source/pdf/U0McWB1fR3ieRpXu5Wle_Pochemu_vasha_zhizn_ne_menjayetsya.pdf` — source — pdf — 2149790 bytes
+- `01_source/pdf/g0erPrFRp2CP2M5zrz9i_Демонстрация+(раздатка+для+учеников).pdf` — source — pdf — 275830 bytes
+- `01_source/pdf/goBDYFxiTUKPbtIz8yN9_2_СЕКРЕТЫ+ЗАПУСКА+И+ВЕДЕНИЯ+УСПЕШНОЙ+ПРАКТИКИ+ГИПНОТЕРАПЕВТА.pdf` — source — pdf — 249525 bytes
+- `01_source/pdf/gold_statement (1).pdf` — source — pdf — 100669 bytes
+- `01_source/pdf/gold_statement-1.pdf` — source — pdf — 105378 bytes
+- `01_source/pdf/gold_statement.pdf` — source — pdf — 105378 bytes
+- `01_source/pdf/le5Idq8MQEOaxrOrwLOg_Наведение+через+диссоциацию.pdf` — source — pdf — 270797 bytes
+- `01_source/pdf/ods-python-1.pdf` — source — pdf — 1457027 bytes
+- `01_source/pdf/pdf_statements_1783565075144.pdf` — source — pdf — 191615 bytes
+- `01_source/pdf/pdf_statements_1785292829017.pdf` — source — pdf — 175597 bytes
+- `01_source/pdf/pdf_statements_1785766682649.pdf` — source — pdf — 183632 bytes
+- `01_source/pdf/personal_data_policy__ru.pdf` — source — pdf — 17622737 bytes
+- `01_source/pdf/tA84SsTpSie9h1MoXwnB_gipnoterapiya_elman.pdf` — source — pdf — 2759313 bytes
+- `01_source/pdf/v1tCYdaaR2q7pQSXRCXw_Истинный+целитель+Раскрой+своё+призвание.pdf` — source — pdf — 2513721 bytes
+- `01_source/pdf/zAjVqnxtQuCkfvHvR5Lc_В+плену+чужих+целей (1).pdf` — source — pdf — 3089734 bytes
+- `01_source/pdf/zAjVqnxtQuCkfvHvR5Lc_В+плену+чужих+целей.pdf` — source — pdf — 3089734 bytes
+- `01_source/pdf/zdyc3XMvTou088Io9Kcj_Нищеброд.+Как+тренинги+по+саморазвитию+и+быстрому+заработку+уничтожат+вашу+жизнь.pdf` — source — pdf — 2914719 bytes
+- `01_source/pdf/Безопасный_переезд_2026_ст_Костанай.pdf` — source — pdf — 1292254 bytes
+- `01_source/pdf/Безопасный_переезд_2026_ст_Костанай_актуально.pdf` — source — pdf — 1292254 bytes
+- `01_source/pdf/Доверенности.pdf` — source — pdf — 962081 bytes
+- `01_source/pdf/Информация о соц.отчислениях.pdf` — source — pdf — 190132 bytes
+- `01_source/pdf/Практический_комплект_урок_3_v2.1.pdf` — source — pdf — 360274 bytes
+- `01_source/pdf/Практический_комплект_урок_3_v2.2.pdf` — source — pdf — 364048 bytes
+- `01_source/pdf/Практический_комплект_урок_3_v2.pdf` — source — pdf — 327928 bytes
+- `01_source/pdf/Сигналы негативных эмоций.pdf` — source — pdf — 356703 bytes
+- `02_corpus/01_scripts/A18_CONTROL_20260729_075033.txt` — Скрипты — txt — 3980 bytes
+- `02_corpus/01_scripts/A18_CORE_REQUIREMENTS_20260729_051811.txt` — Скрипты — txt — 81 bytes
+- `02_corpus/01_scripts/A18_CORRECTED_STATIC_AUDIT_20260729_120037.txt` — Скрипты — txt — 1450 bytes
+- `02_corpus/01_scripts/A18_FLEET_SOURCE_DISCOVERY_20260729_112000.txt` — Скрипты — txt — 12473 bytes
+- `02_corpus/01_scripts/A18_KOSTANAY_TRANS_MESSAGE_20260729_083819.txt` — Скрипты — txt — 665 bytes
+- `02_corpus/01_scripts/A18_OLD_FLEET_LOCATE_20260729_112217.txt` — Скрипты — txt — 19102 bytes
+- `02_corpus/01_scripts/A18_OLD_SECRET_SCAN_20260729_045552.txt` — Скрипты — txt — 190 bytes
+- `02_corpus/01_scripts/A18_OLD_TERMUX_SELECTED_20260729_045552.txt` — Скрипты — txt — 3225 bytes
+- `02_corpus/01_scripts/A18_PHASE10_CONTROLLED_TEST_20260729_053534.txt` — Скрипты — txt — 1776 bytes
+- `02_corpus/01_scripts/A18_PHASE11_IDENTITY_TEST_20260729_055714.txt` — Скрипты — txt — 4164 bytes
+- `02_corpus/01_scripts/A18_PHASE12_FORENSIC_20260729_111720.txt` — Скрипты — txt — 12332 bytes
+- `02_corpus/01_scripts/A18_PHASE12_RUNIT_ACTIVATION_20260729_060453.txt` — Скрипты — txt — 427 bytes
+- `02_corpus/01_scripts/A18_PHASE12_RUNIT_ACTIVATION_20260729_061139.txt` — Скрипты — txt — 2053 bytes
+- `02_corpus/01_scripts/A18_PHASE12_RUNIT_ACTIVATION_20260729_061330.txt` — Скрипты — txt — 737 bytes
+- `02_corpus/01_scripts/A18_PHASE12_RUNIT_ACTIVATION_20260729_062023.txt` — Скрипты — txt — 3727 bytes
+- `02_corpus/01_scripts/A18_PHASE13_BOOT_SETUP_20260729_063608.txt` — Скрипты — txt — 1754 bytes
+- `02_corpus/01_scripts/A18_PHASE13_POST_REBOOT_20260729_064929.txt` — Скрипты — txt — 836 bytes
+- `02_corpus/01_scripts/A18_PHASE13_POST_REBOOT_20260729_065054.txt` — Скрипты — txt — 838 bytes
+- `02_corpus/01_scripts/A18_PHASE13_POST_REBOOT_20260729_065212.txt` — Скрипты — txt — 1811 bytes
+- `02_corpus/01_scripts/A18_PHASE2_INVENTORY_20260729_044353.txt` — Скрипты — txt — 18139 bytes
+- `02_corpus/01_scripts/A18_PHASE3_FORENSICS_20260729_044836.txt` — Скрипты — txt — 11109 bytes
+- `02_corpus/01_scripts/A18_PHASE4_ARCHIVE_20260729_045552.txt` — Скрипты — txt — 7591 bytes
+- `02_corpus/01_scripts/A18_PHASE6_CODE_AUDIT_20260729_051436.txt` — Скрипты — txt — 11274 bytes
+- `02_corpus/01_scripts/A18_PHASE7_CORE_GATE_20260729_051811.txt` — Скрипты — txt — 4228 bytes
+- `02_corpus/01_scripts/A18_PHASE8_CORE_PREPARE_20260729_052046.txt` — Скрипты — txt — 5854 bytes
+- `02_corpus/01_scripts/A18_PHASE9_ENV_SETUP_20260729_053133.txt` — Скрипты — txt — 1601 bytes
+- `02_corpus/01_scripts/A18_RECOVERY_CHECK_20260729_044120.txt` — Скрипты — txt — 5399 bytes
+- `02_corpus/01_scripts/A18_RECOVERY_ENV_TEMPLATE_20260729_051436.txt` — Скрипты — txt — 538 bytes
+- `02_corpus/01_scripts/A18_SECRET_MAP_20260729_044836.txt` — Скрипты — txt — 2444 bytes
+- `02_corpus/01_scripts/A18_SERVICE_DISCOVERY_20260729_111345.txt` — Скрипты — txt — 731 bytes
+- `02_corpus/01_scripts/A18_SERVICE_REBUILD_STAGE_20260729_112530.txt` — Скрипты — txt — 3291 bytes
+- `02_corpus/01_scripts/A18_SERVICE_RECOVERY_20260729_111522.txt` — Скрипты — txt — 1237 bytes
+- `02_corpus/01_scripts/A18_SOURCE_RESOLUTION_20260729_112845.txt` — Скрипты — txt — 2091 bytes
+- `02_corpus/01_scripts/A18_STABLE_BACKUP_20260729_063126.txt` — Скрипты — txt — 3004 bytes
+- `02_corpus/01_scripts/A18_TWO_SERVICE_STATIC_AUDIT_20260729_113123.txt` — Скрипты — txt — 1469 bytes
+- `02_corpus/01_scripts/A18_WEB_LEADS_CRASH_DIAG_20260729_121303.txt` — Скрипты — txt — 64325 bytes
+- `02_corpus/01_scripts/A18_WEB_LEADS_DEPLOY_20260729_120946.txt` — Скрипты — txt — 1979 bytes
+- `02_corpus/01_scripts/A18_WEB_LEADS_DNS_ROUTE_REPAIR_20260729_183745.txt` — Скрипты — txt — 2463 bytes
+- `02_corpus/01_scripts/A18_WEB_LEADS_E2E_20260729_133042.txt` — Скрипты — txt — 12326 bytes
+- `02_corpus/01_scripts/A18_WEB_LEADS_FINAL_ACCEPTANCE_20260729_172152.txt` — Скрипты — txt — 540 bytes
+- `02_corpus/01_scripts/A18_WEB_LEADS_FINAL_ACCEPTANCE_20260729_172528.txt` — Скрипты — txt — 2377 bytes
+- `02_corpus/01_scripts/A18_WEB_LEADS_FINAL_DEPLOY_20260729_121630.txt` — Скрипты — txt — 48300 bytes
+- `02_corpus/01_scripts/A18_WEB_LEADS_PUBLIC_DEPLOY_20260729_175058.txt` — Скрипты — txt — 7464 bytes
+- `02_corpus/01_scripts/A18_WEB_LEADS_PUBLIC_DEPLOY_20260729_175947.txt` — Скрипты — txt — 6003 bytes
+- `02_corpus/01_scripts/A18_WEB_LEADS_PUBLIC_ROUTE_AUDIT_20260729_174255.txt` — Скрипты — txt — 6506 bytes
+- `02_corpus/01_scripts/A18_WEB_LEADS_PUBLIC_TRACE_20260729_182759.txt` — Скрипты — txt — 2776 bytes
+- `02_corpus/01_scripts/A18_WEB_LEADS_REAL_LEAD_20260729_173029.txt` — Скрипты — txt — 3733 bytes
+- `02_corpus/01_scripts/A18_WEB_LEADS_TUNNEL_FINALIZE_20260729_182010.txt` — Скрипты — txt — 11848 bytes
+- `02_corpus/01_scripts/A18_WEB_LEADS_TUNNEL_RECOVERY_20260729_181132.txt` — Скрипты — txt — 4169 bytes
+- `02_corpus/01_scripts/AntiVavilon_STABLE_PHASE12_20260729_063126.tar.gz.manifest.txt` — Скрипты — txt — 35429 bytes
+- `02_corpus/01_scripts/gemini-code-1783211052722.php.txt` — Скрипты — txt — 4623 bytes
+- `02_corpus/01_scripts/gemini_generated_audio_overview_4b5adfcf.txt` — Скрипты — txt — 10986 bytes

@@ -1,0 +1,67 @@
+============================================
+ A18 — CLEAN STABLE BACKUP
+============================================
+Wed Jul 29 06:31:26 +05 2026
+
+=== 1. ПРОВЕРКА РАБОЧЕГО СЕРВИСА ===
+run: /data/data/com.termux/files/usr/var/service/a18-system-bot: (pid 3312) 646s; run: log: (pid 29295) 1184s
+SERVICE_BEFORE_BACKUP=RUNNING
+
+=== 2. ПОДГОТОВКА ЧИСТОЙ КОПИИ ===
+PROJECT_COPY=PASS
+
+=== 3. СОГЛАСОВАННАЯ КОПИЯ SQLITE ===
+DATABASE_BACKUP=PASS
+DATABASE_INTEGRITY=PASS
+
+=== 4. КОПИЯ КОНФИГУРАЦИИ RUNIT ===
+RUNIT_CONFIG_BACKUP=PASS
+
+=== 5. ОТЧЁТЫ И ЗАВИСИМОСТИ ===
+REPORT_INCLUDED=A18_PHASE11_IDENTITY_TEST_20260729_055714.txt
+REPORT_INCLUDED=A18_PHASE12_RUNIT_ACTIVATION_20260729_062023.txt
+DEPENDENCY_LIST=CREATED
+RESTORE_NOTES=CREATED
+
+=== 6. ПРОВЕРКА ОТСУТСТВИЯ СЕКРЕТОВ ===
+SECRET_ENV_FILES=NONE
+TELEGRAM_TOKEN_PATTERN=NONE
+
+=== 7. ПРОВЕРКА КЛЮЧЕВЫХ ФАЙЛОВ ===
+FOUND=AntiVavilon/telegram_core.py
+FOUND=AntiVavilon/run_telegram_core_safe.sh
+FOUND=AntiVavilon/data/mustang_depot.db
+FOUND=TERMUX_SERVICE/a18-system-bot/run
+FOUND=TERMUX_SERVICE/a18-system-bot/log/run
+CRITICAL_CHECKSUMS=CREATED
+
+=== 8. СОЗДАНИЕ АРХИВА ===
+ARCHIVE_CREATED=/data/data/com.termux/files/home/storage/downloads/AntiVavilon_STABLE_PHASE12_20260729_063126.tar.gz
+79M	/data/data/com.termux/files/home/storage/downloads/AntiVavilon_STABLE_PHASE12_20260729_063126.tar.gz
+ARCHIVE_INTEGRITY=PASS
+
+=== 9. ПРОВЕРКА МАНИФЕСТА ===
+ARCHIVE_FOUND=AntiVavilon/telegram_core.py
+ARCHIVE_FOUND=AntiVavilon/run_telegram_core_safe.sh
+ARCHIVE_FOUND=AntiVavilon/data/mustang_depot.db
+ARCHIVE_FOUND=TERMUX_SERVICE/a18-system-bot/run
+ARCHIVE_FOUND=TERMUX_SERVICE/a18-system-bot/log/run
+ARCHIVE_SECRET_FILES=NONE
+
+=== 10. КОНТРОЛЬНАЯ СУММА АРХИВА ===
+cff4484e15b3faae28ca8b50c9f01c6b02766a9befa7966085e7e46a9cf8c5d1  /data/data/com.termux/files/home/storage/downloads/AntiVavilon_STABLE_PHASE12_20260729_063126.tar.gz
+
+=== 11. ПРОВЕРКА, ЧТО БОТ НЕ ОСТАНОВИЛСЯ ===
+run: /data/data/com.termux/files/usr/var/service/a18-system-bot: (pid 3312) 655s; run: log: (pid 29295) 1193s
+SERVICE_AFTER_BACKUP=RUNNING
+
+============================================
+ STABLE_BACKUP=FULL_PASS
+ ARCHIVE=/data/data/com.termux/files/home/storage/downloads/AntiVavilon_STABLE_PHASE12_20260729_063126.tar.gz
+ SHA256=/data/data/com.termux/files/home/storage/downloads/AntiVavilon_STABLE_PHASE12_20260729_063126.tar.gz.sha256
+ MANIFEST=/data/data/com.termux/files/home/storage/downloads/AntiVavilon_STABLE_PHASE12_20260729_063126.tar.gz.manifest.txt
+ REPORT=/data/data/com.termux/files/home/storage/downloads/A18_STABLE_BACKUP_20260729_063126.txt
+ Telegram-токен исключён.
+ SQLite-база сохранена согласованно.
+ Рабочий бот продолжает работать.
+============================================
