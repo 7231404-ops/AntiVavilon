@@ -1,0 +1,8 @@
+tunnel: 08397d2b-9307-4b38-86a0-a39cbe838309
+credentials-file: /data/data/com.termux/files/home/.cloudflared/08397d2b-9307-4b38-86a0-a39cbe838309.json
+ingress:
+  - hostname: api.a18.systems
+    service: http://127.0.0.1:9005
+  - hostname: a18.a18.systems
+    service: http://127.0.0.1:8765
+  - service: http_status:404

@@ -7,8 +7,8 @@ while true; do
         nohup python3 $BASE_DIR/web3d_server.py > $BASE_DIR/data/web3d.log 2>&1 &
     fi
 
-    if ! pgrep -f "cloudflared.*a18-hub" > /dev/null; then
-        nohup cloudflared tunnel --config $CF_CONFIG run a18-hub > $BASE_DIR/data/cloudflared.log 2>&1 &
+    if ! pgrep -f "cloudflared.*a18-prod" > /dev/null; then
+        nohup cloudflared tunnel --config $CF_CONFIG run a18-prod > $BASE_DIR/data/cloudflared.log 2>&1 &
     fi
 
     if ! pgrep -f "a18_admin_bot.py" > /dev/null; then
