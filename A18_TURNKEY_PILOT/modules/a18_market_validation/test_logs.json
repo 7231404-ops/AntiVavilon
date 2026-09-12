@@ -1,3 +1,0 @@
-{"timestamp": "2026-08-10T04:28:18.126480Z", "event": "STAGE_DIFF_ABORTED", "impact": "0%", "root_cause": "Неверный код подтверждения", "action_taken": "Изменения не применены, stage.diff сохранён."}
-{"timestamp": "2026-08-10T04:32:48.244393+00:00Z", "event": "STAGE_DIFF_ABORTED", "impact": "0%", "root_cause": "Неверный код подтверждения", "action_taken": "Изменения не применены, stage.diff сохранён."}
-{"timestamp": "2026-08-10T04:35:34.301194+00:00Z", "event": "STAGE_DIFF_ABORTED", "impact": "0%", "root_cause": "Неверный код подтверждения", "action_taken": "Изменения не применены, stage.diff сохранён."}

@@ -1,1 +1,0 @@
-../a18_market_validation/commercial_closure.py
