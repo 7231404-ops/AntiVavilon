@@ -11,7 +11,7 @@ test -x "$MODULE/a18_interface.py"
 
 exec python3 "$MODULE/a18_interface.py" \
   --host 127.0.0.1 \
-  --port 8766 \
+  --port 8765 \
   --db "$DB" \
   --project "$PROJECT" \
   --runtime "$PROJECT/runtime/a18-interface"

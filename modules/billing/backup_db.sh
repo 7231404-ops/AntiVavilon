@@ -8,7 +8,7 @@ ENV_FILE="/data/data/com.termux/files/home/.config/a18/bot.env"
 
 if [ -f "$ENV_FILE" ]; then set -a; . "$ENV_FILE"; set +a; fi
 
-TOKEN="${BOT_TOKEN:-REDACTED_TG_TOKEN}"
+TOKEN="${BOT_TOKEN:-"${BOT_TOKEN:-вставь}"
 CHAT_ID="1853566764"
 
 # 1. Консистентный снимок SQLite

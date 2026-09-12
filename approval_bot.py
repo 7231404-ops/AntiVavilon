@@ -1,7 +1,8 @@
+import re
 #!/usr/bin/env python3
 import requests, time, subprocess, os
 
-TOKEN = "REDACTED_TG_TOKEN"
+TOKEN = "***REMOVED_A18_OLD_1***"
 CHAT_ID = 1853566764   # <-- замени на свой реальный ID
 
 def handle_callback(callback):

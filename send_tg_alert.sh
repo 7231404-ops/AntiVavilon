@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Укажите ваш Bot Token и Chat ID для алертов
-BOT_TOKEN="REDACTED_TG_TOKEN"
+BOT_TOKEN="***REMOVED_A18_OLD_1***"
 CHAT_ID="1853566764"
 
 MESSAGE="$1"

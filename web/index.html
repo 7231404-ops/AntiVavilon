@@ -1,51 +1,73 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A18 CORE // CONTROL PANEL</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <style>
-        body { background: #0a0a10; color: #00ffcc; font-family: monospace; padding: 15px; margin: 0; }
-        h2 { border-bottom: 2px solid #00ffcc; padding-bottom: 5px; text-transform: uppercase; }
-        .card { background: #12131c; border: 1px solid #1f2338; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
-        .btn { background: #00ffcc; color: #000; border: none; padding: 12px; width: 100%; font-weight: bold; border-radius: 5px; margin-top: 8px; cursor: pointer; }
-        .btn-danger { background: #ff0055; color: #fff; }
-        .status-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #00ffcc; margin-right: 5px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Радио 102 & AntiVavilon</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #090d16; color: #e6edf3; font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 16px; padding: 24px; max-width: 440px; width: 100%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.7); }
+    .badge { display: inline-block; background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); padding: 4px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
+    h1 { font-size: 22px; color: #60a5fa; margin-bottom: 6px; }
+    p.sub { font-size: 13px; color: #9ca3af; margin-bottom: 20px; }
+    .track-info { background: #1f2937; border: 1px solid #374151; border-radius: 10px; padding: 12px; font-size: 14px; color: #38bdf8; font-weight: bold; margin-bottom: 18px; word-break: break-all; }
+    .btn { display: block; width: 100%; background: #2563eb; color: #fff; border: none; padding: 14px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.2s; margin-bottom: 15px; }
+    .btn:hover { background: #1d4ed8; }
+    audio { width: 100%; outline: none; border-radius: 8px; }
+  </style>
 </head>
 <body>
-    <h2>📻 A18 CORE PWA CONTROL</h2>
-    
-    <div class="card">
-        <div><span class="status-dot"></span> ЭФИР: <b id="status">ONLINE</b></div>
-        <div style="margin-top:5px; color:#aaa;">Порт Gateway: 8080</div>
-    </div>
+  <div class="card">
+    <div class="badge">● LIVE // ЭФИР 102 FM</div>
+    <h1>AntiVavilon & Радио-102</h1>
+    <p class="sub">Суверенный узел вещания // Костанай</p>
+    <div class="track-info" id="trackName">▶ Загрузка эфира...</div>
+    <button class="btn" id="playBtn" onclick="togglePlay()">▶ ВКЛЮЧИТЬ ЭФИР</button>
+    <audio id="audioPlayer" controls></audio>
+  </div>
+  <script>
+    let playlist = [];
+    let curIdx = 0;
+    const player = document.getElementById("audioPlayer");
+    const trackLabel = document.getElementById("trackName");
+    const playBtn = document.getElementById("playBtn");
 
-    <div class="card">
-        <h3>⚡ Управление эфиром</h3>
-        <button class="btn" onclick="sendCommand('skip')">⏩ Пропустить текущий трек</button>
-        <button class="btn" onclick="sendCommand('gen_essay')">🎙 Сгенерировать монолог</button>
-    </div>
+    async function loadPlaylist() {
+      try {
+        const res = await fetch("/api/playlist");
+        playlist = await res.json();
+        if (playlist.length > 0) setTrack(0);
+      } catch(e) { trackLabel.innerText = "Ошибка загрузки плейлиста"; }
+    }
 
-    <div class="card">
-        <h3>🎬 Видеоконтент</h3>
-        <button class="btn" onclick="sendCommand('make_shorts')">🎥 Срендерить Shorts MP4</button>
-    </div>
+    function setTrack(idx) {
+      if (playlist.length === 0) return;
+      curIdx = idx % playlist.length;
+      const t = playlist[curIdx];
+      trackLabel.innerText = "🎵 " + t.name;
+      player.src = "/ready_playlist/" + encodeURIComponent(t.name);
+    }
 
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
+    player.onended = function() {
+      setTrack(curIdx + 1);
+      player.play();
+    };
 
-        async function sendCommand(cmd) {
-            try {
-                let res = await fetch('/api/v1/control?action=' + cmd, { method: 'POST' });
-                let data = await res.json();
-                tg.showAlert(data.message || "Команда отправлена!");
-            } catch(e) {
-                tg.showAlert("Ошибка связи с сервером 8080");
-            }
-        }
-    </script>
+    function togglePlay() {
+      if (playlist.length === 0) {
+        loadPlaylist().then(() => { setTrack(0); player.play(); playBtn.innerText = "⏸ ПАУЗА"; });
+        return;
+      }
+      if (player.paused) {
+        player.play();
+        playBtn.innerText = "⏸ ПАУЗА";
+      } else {
+        player.pause();
+        playBtn.innerText = "▶ ВКЛЮЧИТЬ ЭФИР";
+      }
+    }
+    loadPlaylist();
+  </script>
 </body>
 </html>

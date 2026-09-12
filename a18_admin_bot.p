@@ -2,7 +2,7 @@ import telebot, sqlite3, os, subprocess, datetime, random
 from telebot import types
 
 # --- Конфигурация ---
-BOT_TOKEN = os.getenv("REDACTED_TG_TOKEN")
+BOT_TOKEN = os.getenv("***REMOVED_A18_OLD_1***")
 if not BOT_TOKEN:
     # Fallback на старый файл, если переменная не задана
     TOKEN_PATH = os.path.expanduser('~/AntiVavilon/config/bot_token.txt')

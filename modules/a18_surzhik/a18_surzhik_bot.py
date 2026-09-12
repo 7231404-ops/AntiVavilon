@@ -1,3 +1,4 @@
+import re
 # ============================================================
 # A18.SYSTEMS TELEGRAM REGISTRY MARKER
 #
@@ -222,7 +223,7 @@ async def shifrograd_terminal(message: types.Message):
 
 @router.message(Command("encrypt"))
 async def encrypt_handler(message: types.Message):
-    text = message.text.replace("/encrypt", "").strip()
+    text = re.sub(r'[​‌‍﻿ ]', '', message.text).strip().replace("/encrypt", "").strip()
     if not text: return
     await message.answer(f"🔐 **СТЕЛС-КОД СГЕНЕРИРОВАН:**\n\n`{encrypt_a18(text)}`", parse_mode="Markdown")
 

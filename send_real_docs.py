@@ -5,7 +5,7 @@ import json
 import urllib.request
 from datetime import datetime
 
-BOT_TOKEN = "REDACTED_TG_TOKEN"
+BOT_TOKEN = "***REMOVED_A18_OLD_1***"
 CHAT_ID = "5725109693"
 PDF_FILE = "A18_Compliance_Act_TCHE20.pdf"
 

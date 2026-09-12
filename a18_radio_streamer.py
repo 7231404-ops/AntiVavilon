@@ -1,6 +1,7 @@
 import os
 import glob
 import time
+import random
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from socketserver import ThreadingMixIn
 
@@ -12,6 +13,8 @@ class RadioStreamHandler(BaseHTTPRequestHandler):
         if self.path in ['/stream.mp3', '/stream', '/']:
             self.send_response(200)
             self.send_header('Content-Type', 'audio/mpeg')
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.send_header('Accept-Ranges', 'none')
             self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
             self.send_header('Pragma', 'no-cache')
             self.send_header('Expires', '0')
@@ -21,22 +24,26 @@ class RadioStreamHandler(BaseHTTPRequestHandler):
             print(f"[RadioStreamer] 🎙 Подключился слушатель: {self.client_address[0]}")
 
             CHUNK_SIZE = 4096
-            CHUNK_DELAY = 0.24  # Скорость потока 128 kbps (реальное время)
+            CHUNK_DELAY = 0.24  # 128 kbps реального времени
 
             try:
-                # Бесконечный цикл прямого эфира 24/7
                 while True:
-                    # Динамический сбор всех MP3-треков Радио-102
-                    tracks = sorted(glob.glob("media/output/*.mp3") + glob.glob("media/audio/*.mp3"))
-                    
+                    raw_tracks = (
+                        glob.glob("media/output/*.mp3") +
+                        glob.glob("media/audio/*.mp3") +
+                        glob.glob("media/radio/*.mp3")
+                    )
+                    tracks = [t for t in raw_tracks if os.path.exists(t) and os.path.getsize(t) > 1024]
                     if not tracks:
                         time.sleep(1)
                         continue
 
+                    random.shuffle(tracks)
+
                     for track in tracks:
                         if not os.path.exists(track):
                             continue
-                        
+
                         track_name = os.path.basename(track)
                         print(f"[RadioStreamer] ▶ В эфире: {track_name}")
 

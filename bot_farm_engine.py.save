@@ -6,8 +6,8 @@ import aiohttp
 
 # 📋 Список токенов твоих ботов (добавляй сюда остальные токены)
 BOT_TOKENS = [
-    'REDACTED_TG_TOKEN', # Бот #1 - Радио/Интерактив
-    # 'REDACTED_TG_TOKEN',
+    '***REMOVED_A18_OLD_1***', # Бот #1 - Радио/Интерактив
+    # '***REMOVED_A18_OLD_1***',
     # 'TOKEN_БОТА_3',
 ]
 

@@ -4,7 +4,7 @@ import os
 import requests
 
 # ---------- НАСТРОЙКИ TELEGRAM ----------
-TOKEN = "REDACTED_TG_TOKEN"
+TOKEN = "***REMOVED_A18_OLD_1***"
 CHAT_ID = "ВАШ_РЕАЛЬНЫЙ_CHAT_ID"   # <-- замените на настоящий
 
 def send_telegram(text):

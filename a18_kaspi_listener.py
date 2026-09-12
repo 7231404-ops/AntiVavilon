@@ -22,7 +22,7 @@ def load_env():
     return config
 
 ENV = load_env()
-TOKEN = ENV.get("TELEGRAM_BOT_TOKEN", "REDACTED_TG_TOKEN")
+TOKEN = ENV.get("TELEGRAM_BOT_TOKEN", "***REMOVED_A18_OLD_1***")
 ADMIN_ID = ENV.get("TELEGRAM_ADMIN_CHAT_ID", "")
 API_URL = f"https://api.telegram.org/bot{TOKEN}"
 

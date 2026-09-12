@@ -1,3 +1,4 @@
+import re
 import subprocess
 
 # Установка легкого конвертера аудио ffmpeg (если еще не установлен)
@@ -8,7 +9,7 @@ bot_script = """
 import os, json, hashlib, urllib.request, subprocess
 from datetime import datetime
 
-BOT_TOKEN = "REDACTED_TG_TOKEN"
+BOT_TOKEN = "***REMOVED_A18_OLD_1***"
 
 def process_voice_message(file_id, chat_id):
     # 1. Получение пути к файлу голосового сообщения

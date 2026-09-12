@@ -1,1 +1,1 @@
-https://aimed-coffee-preferences-chips.trycloudflare.com
+https://api.trycloudflare.com/tunnel": dial tcp: lookup api.trycloudflare.com

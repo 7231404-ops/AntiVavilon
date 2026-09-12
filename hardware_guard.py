@@ -3,7 +3,7 @@ import subprocess
 import json
 import datetime
 
-TOKEN = "REDACTED_TG_TOKEN"
+TOKEN = "***REMOVED_A18_OLD_1***"
 CHAT_ID = "1853566764"
 
 def check_hardware():

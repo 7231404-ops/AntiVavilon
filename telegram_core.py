@@ -140,9 +140,33 @@ async def cmd_deluser(message: types.Message):
     out = run_cmd(f"/data/data/com.termux/files/home/ctl deluser {target}")
     await message.answer(f"```\n{out}\n```", parse_mode="Markdown")
 
+
+@dp.message(Command("pack"))
+async def cmd_pack(message: types.Message):
+    import os
+    from aiogram.types import FSInputFile
+    pack_path = os.path.expanduser("~/AntiVavilon/A18_MESH_EVIDENCE_PACK_v1.1_GOLD.tar.gz")
+    sha_path = pack_path + ".sha256"
+    h = "UNKNOWN"
+    if os.path.exists(sha_path):
+        with open(sha_path) as sf:
+            h = sf.read().split()[0]
+    if os.path.exists(pack_path):
+        doc = FSInputFile(pack_path)
+        await message.answer_document(
+            doc,
+            caption=f"📦 EVIDENCE PACK v1.1 GOLD\nSHA-256: {h}\nСтатус: TRL 5 PASS (Железорудная)"
+        )
+    else:
+        await message.answer("⚠️ Файл архива не найден на сервере.")
+
+
 async def main():
     logging.info("A18 System Bot запущен с поддержкой deluser...")
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
     asyncio.run(main())
+
+from aiogram.types import FSInputFile
+

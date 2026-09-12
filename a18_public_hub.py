@@ -1,62 +1,108 @@
-import os
-import json
-import glob
-from http.server import SimpleHTTPRequestHandler, HTTPServer
+import http.server, os, json, time, urllib.parse, urllib.request, urllib.error, sqlite3
+from pathlib import Path
+BASE_DIR = Path.home() / "AntiVavilon"
+MEDIA_DIR = BASE_DIR / "media" / "radio"
+DB_PATH = BASE_DIR / "antivavilon.db"
+START_TIME = time.time()
 
-BASE_DIR = os.path.expanduser("~/AntiVavilon")
-PORT = 8888
+def check_balance(token):
+    try:
+        with sqlite3.connect(DB_PATH, timeout=3) as conn:
+            row=conn.execute("SELECT balance_usd,is_active FROM clients WHERE token=?",(token,)).fetchone()
+            if not row: return False, "Invalid token"
+            bal,act=row
+            if not act: return False, "Token banned"
+            if bal<=0: return False, "Insufficient balance"
+            return True, bal
+    except Exception as e:
+        return True, 0 # не блокируем на ошибке БД
 
-class A18PublicHandler(SimpleHTTPRequestHandler):
+def proxy_to_gateway(full_path, method="GET", body=None, req_headers=None):
+    # предпроверка баланса для экономии апстрима
+    if req_headers and "Authorization" in req_headers:
+        auth=req_headers["Authorization"]
+        if auth.startswith("Bearer "):
+            tok=auth.replace("Bearer ","").strip()
+            ok,msg=check_balance(tok)
+            if not ok:
+                return 402, json.dumps({"error":msg,"buy":"@A18SalesBot /buy"}).encode(), {"Content-Type":"application/json"}
+    url = f"http://127.0.0.1:9005{full_path}"
+    h={}
+    if req_headers:
+        for k in ["Authorization","Content-Type"]:
+            if k in req_headers: h[k]=req_headers[k]
+    req = urllib.request.Request(url, data=body, method=method, headers=h)
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return r.status, r.read(), dict(r.headers)
+    except urllib.error.HTTPError as e:
+        return e.code, e.read(), dict(e.headers)
+    except Exception as e:
+        return 502, json.dumps({"error":f"proxy fail {e}","url":url}).encode(), {"Content-Type":"application/json"}
+
+class HubHandler(http.server.SimpleHTTPRequestHandler):
+    def do_OPTIONS(self):
+        self.send_response(200)
+        self.send_header("Access-Control-Allow-Origin","*")
+        self.send_header("Access-Control-Allow-Methods","GET,POST,OPTIONS")
+        self.send_header("Access-Control-Allow-Headers","Authorization,Content-Type")
+        self.end_headers()
     def do_GET(self):
-        if self.path in ["/", "/index.html"]:
-            self.send_response(200)
-            self.send_header("Content-type", "text/html; charset=utf-8")
+        p = urllib.parse.urlparse(self.path).path
+        if p.startswith("/v1/"):
+            status,data,hdrs = proxy_to_gateway(self.path, "GET", None, dict(self.headers))
+            self.send_response(status)
+            self.send_header("Content-Type", hdrs.get("Content-Type","application/json"))
+            self.send_header("Access-Control-Allow-Origin","*")
             self.end_headers()
-            
-            tracks = [os.path.basename(f) for f in glob.glob(os.path.join(BASE_DIR, "media/radio/*.*"))]
-            tracks_html = "".join([f"<li>🎵 {t}</li>" for t in tracks])
+            self.wfile.write(data); return
+        if p == "/api/status":
+            try: plist=len([f for f in os.listdir(MEDIA_DIR) if f.endswith(".mp3")])
+            except: plist=0
+            pub=""
+            try: pub=(BASE_DIR/"CURRENT_PUBLIC_URL.txt").read_text().strip()
+            except: pub=""
+            # проверка gateway
+            gw_online=False
+            try:
+                urllib.request.urlopen("http://127.0.0.1:9005/api/status", timeout=2)
+                gw_online=True
+            except: gw_online=False
+            data={"hub_pid":os.getpid(),"uptime":int(time.time()-START_TIME),"tracks":plist,"gateway_9005_online":gw_online,"status":"GOLD v6 TCH-20 LINKED","public_url":pub,"rate":"0.008/1k"}
+            self.send_response(200)
+            self.send_header("Content-Type","application/json")
+            self.send_header("Access-Control-Allow-Origin","*")
+            self.end_headers()
+            self.wfile.write(json.dumps(data).encode()); return
+        if p == "/api/playlist":
+            try: files=sorted([f for f in os.listdir(MEDIA_DIR) if f.endswith(".mp3")])
+            except: files=[]
+            self.send_response(200); self.send_header("Content-Type","application/json"); self.send_header("Access-Control-Allow-Origin","*"); self.end_headers()
+            self.wfile.write(json.dumps(files).encode()); return
+        if p.startswith("/media/radio/"):
+            fname = urllib.parse.urlparse(self.path).path[len("/media/radio/"):]
+            fpath = MEDIA_DIR / os.path.basename(urllib.parse.unquote(fname))
+            if not fpath.exists(): self.send_error(404); return
+            self.send_response(200); self.send_header("Content-Type","audio/mpeg"); self.send_header("Content-Length", str(fpath.stat().st_size)); self.send_header("Access-Control-Allow-Origin","*"); self.end_headers()
+            with open(fpath,'rb') as fh: self.wfile.write(fh.read()); return
+        if p in ["/","/index.html"]:
+            idx = BASE_DIR / "public" / "index.html"
+            if idx.exists():
+                self.send_response(200); self.send_header("Content-Type","text/html; charset=utf-8"); self.send_header("Access-Control-Allow-Origin","*"); self.end_headers()
+                self.wfile.write(idx.read_bytes()); return
+        return http.server.SimpleHTTPRequestHandler.do_GET(self)
+    def do_POST(self):
+        p = urllib.parse.urlparse(self.path).path
+        if p.startswith("/v1/"):
+            length = int(self.headers.get('Content-Length',0))
+            body = self.rfile.read(length) if length>0 else None
+            status,data,hdrs = proxy_to_gateway(self.path, "POST", body, dict(self.headers))
+            self.send_response(status); self.send_header("Content-Type", hdrs.get("Content-Type","application/json")); self.send_header("Access-Control-Allow-Origin","*"); self.end_headers()
+            self.wfile.write(data); return
+        self.send_error(404)
 
-            html = f"""<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>A18 SYSTEMS • Sovereign Hub</title>
-    <style>
-        body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #090d16; color: #e2e8f0; margin: 0; padding: 20px; text-align: center; }}
-        .card {{ background: #131b2e; border: 1px solid #1e293b; border-radius: 16px; max-width: 540px; margin: 20px auto; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }}
-        .brand {{ font-size: 26px; font-weight: 900; color: #38bdf8; letter-spacing: 2px; }}
-        .badge {{ display: inline-block; background: #065f46; color: #34d399; font-size: 11px; font-weight: bold; padding: 4px 12px; border-radius: 20px; margin-top: 8px; }}
-        audio {{ width: 100%; margin: 20px 0; border-radius: 30px; }}
-        ul {{ text-align: left; background: #0b1120; padding: 15px 30px; border-radius: 10px; font-size: 13px; color: #94a3b8; list-style-type: none; }}
-        li {{ margin-bottom: 8px; }}
-        .footer {{ font-size: 12px; color: #64748b; margin-top: 20px; }}
-    </style>
-</head>
-<body>
-    <div class="card">
-        <div class="brand">A18 SYSTEMS</div>
-        <div class="badge">🟢 LIVE BROADCAST • KOSTANAY NODE</div>
-        <h3 style="margin-top: 20px; color: #f8fafc;">📻 Радио-102 • Суверенный Эфир</h3>
-        <audio controls autoplay loop>
-            <source src="/media/radio/sovereign_engineer_loop.mp3" type="audio/mp3">
-            Ваш браузер не поддерживает аудио.
-        </audio>
-        <div style="font-size: 12px; color: #38bdf8; font-weight: bold; margin-bottom: 8px;">Плейлист ротации:</div>
-        <ul>{tracks_html}</ul>
-        <div class="footer">
-            Давыдов Сергей Петрович • AntiVavilon OS 2026<br>
-            г. Костанай, Республика Казахстан
-        </div>
-    </div>
-</body>
-</html>"""
-            self.wfile.write(html.encode("utf-8"))
-        else:
-            super().do_GET()
-
-if __name__ == "__main__":
+def run_hub(port=8888):
     os.chdir(BASE_DIR)
-    server = HTTPServer(("0.0.0.0", PORT), A18PublicHandler)
-    print(f"🚀 [PUBLIC HUB] Запущен на порту {PORT}")
-    server.serve_forever()
+    print(f"PUBLIC HUB GOLD v6 + /v1 proxy -> 9005 on {port} rate 0.008")
+    http.server.HTTPServer(("0.0.0.0",port), HubHandler).serve_forever()
+if __name__=="__main__": run_hub()

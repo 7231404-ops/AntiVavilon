@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 import asyncio
 import sqlite3
@@ -6,7 +7,7 @@ import subprocess
 import os
 import json
 
-TOKEN = "REDACTED_TG_TOKEN"
+TOKEN = "***REMOVED_A18_OLD_1***"
 CHAT_ID = "1853566764"
 DB_PATH = "/data/data/com.termux/files/home/AntiVavilon/a18os.db"
 

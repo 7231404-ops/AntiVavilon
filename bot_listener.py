@@ -1,10 +1,11 @@
+import re
 #!/usr/bin/env python3
 import time
 import requests
 import json
 import subprocess
 
-TOKEN = "REDACTED_TG_TOKEN"
+TOKEN = "***REMOVED_A18_OLD_1***"
 CHAT_ID = "1853566764"
 URL = f"https://api.telegram.org/bot{TOKEN}/"
 

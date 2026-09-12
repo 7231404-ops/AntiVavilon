@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 import os
 import sys
@@ -12,7 +13,7 @@ sys.path.append(SYS_PATH)
 
 from safe_tts import make_show
 
-TOKEN = "REDACTED_TG_TOKEN"
+TOKEN = "***REMOVED_A18_OLD_1***"
 
 logging.basicConfig(format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', level=logging.INFO)
 

@@ -1,3 +1,4 @@
+import re
 import urllib.request
 import json
 import time
@@ -5,7 +6,7 @@ import os
 import hashlib
 from datetime import datetime
 
-BOT_TOKEN = "REDACTED_TG_TOKEN"
+BOT_TOKEN = "***REMOVED_A18_OLD_1***"
 OFFSET = 0
 
 print("🚀 A18 BOT MULTI-MEDIA POLLING STARTED...")

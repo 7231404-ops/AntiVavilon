@@ -1,3 +1,4 @@
+import re
 import os, sys, subprocess
 
 # 1. Убиваем старые дубли бота

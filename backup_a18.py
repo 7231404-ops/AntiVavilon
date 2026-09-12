@@ -2,7 +2,7 @@
 import subprocess
 import datetime
 
-TOKEN = "REDACTED_TG_TOKEN"
+TOKEN = "***REMOVED_A18_OLD_1***"
 CHAT_ID = "1853566764"
 DB_PATH = "/data/data/com.termux/files/home/AntiVavilon/a18os.db"
 

@@ -19,7 +19,7 @@ def load_env():
     return config
 
 ENV = load_env()
-TOKEN = ENV.get("TELEGRAM_BOT_TOKEN", "REDACTED_TG_TOKEN")
+TOKEN = ENV.get("TELEGRAM_BOT_TOKEN", "").strip()
 ADMIN_ID = ENV.get("TELEGRAM_ADMIN_CHAT_ID", "")
 
 def start_tunnel():

@@ -5,7 +5,7 @@ import subprocess
 import datetime
 import json
 
-TOKEN = "REDACTED_TG_TOKEN"
+TOKEN = "***REMOVED_A18_OLD_1***"
 CHAT_ID = "1853566764"
 BASE_DIR = "/data/data/com.termux/files/home/AntiVavilon"
 DB_PATH = os.path.join(BASE_DIR, "a18os.db")

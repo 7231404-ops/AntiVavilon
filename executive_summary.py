@@ -3,7 +3,7 @@ import datetime
 import subprocess
 import os
 
-TOKEN = "REDACTED_TG_TOKEN"
+TOKEN = "***REMOVED_A18_OLD_1***"
 # Укажите ваш Chat ID в Telegram (или бот отправит в системный лог)
 CHAT_ID = "YOUR_TELEGRAM_CHAT_ID"
 

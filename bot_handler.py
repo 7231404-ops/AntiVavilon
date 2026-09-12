@@ -1,9 +1,57 @@
+
+def make_card_payload(target_id):
+    import sqlite3, subprocess, os
+    db_path = "/data/data/com.termux/files/home/billing.db"
+    
+    tunnel_url = "http://127.0.0.1:9005"
+    for p in [
+        "/data/data/com.termux/files/home/AntiVavilon/modules/billing/log-api-tunnel/current",
+        "/data/data/com.termux/files/home/AntiVavilon/modules/billing/log-tunnel/current"
+    ]:
+        if os.path.exists(p):
+            try:
+                cmd = f"grep -o 'https://[-a-zA-Z0-9@:%._\\+~#=]\\+\\.lhr\\.life' {p} 2>/dev/null | tail -n 1"
+                u = subprocess.check_output(cmd, shell=True, text=True).strip()
+                if u:
+                    tunnel_url = u
+                    break
+            except: pass
+
+    with sqlite3.connect(db_path) as conn:
+        conn.row_factory = sqlite3.Row
+        cur = conn.cursor()
+        cur.execute("SELECT user_id, api_key, balance, currency FROM accounts WHERE user_id = ? OR api_key = ? LIMIT 1;", (target_id, target_id))
+        row = cur.fetchone()
+
+    if not row:
+        return f"❌ Клиент <code>{target_id}</code> не найден в базе биллинга."
+
+    return (
+        f"📋 <b>ДОСТУП К НЕЙРОСЕТЕВОМУ ШЛЮЗУ (B2B)</b>\n"
+        f"━━━━━━━━━━━━━━━━━━━━━\n"
+        f"👤 <b>Клиент:</b> <code>{row['user_id']}</code>\n"
+        f"💰 <b>Депозит:</b> ${float(row['balance']):.2f} {row['currency']}\n"
+        f"🔑 <b>API Key:</b> <code>{row['api_key']}</code>\n"
+        f"🌐 <b>Base URL:</b> <code>{tunnel_url}/v1</code>\n"
+        f"🤖 <b>Модель:</b> <code>qwen3-32b-a18</code>\n\n"
+        f"💻 <b>Пример интеграции (Python):</b>\n"
+        f"<pre>from openai import OpenAI\n\n"
+        f"client = OpenAI(\n"
+        f"    base_url='{tunnel_url}/v1',\n"
+        f"    api_key='{row['api_key']}'\n)\n\n"
+        f"res = client.chat.completions.create(\n"
+        f"    model='qwen3-32b-a18',\n"
+        f"    messages=[{{'role': 'user', 'content': 'Привет!'}}]\n)\n"
+        f"print(res.choices[0].message.content)</pre>"
+    )
+
+import re
 #!/usr/bin/env python3
 import requests, time, subprocess, sys, hashlib, json, tarfile, csv
 from pathlib import Path
 from datetime import datetime, timezone
 
-TOKEN = "REDACTED_TG_TOKEN"
+TOKEN = "***REMOVED_A18_OLD_1***"
 CHAT_ID = "1853566764"
 
 BASE = Path.home() / "AntiVavilon"

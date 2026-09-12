@@ -3,7 +3,7 @@ import urllib.parse
 import json
 import os
 
-BOT_TOKEN = "REDACTED_TG_TOKEN"
+BOT_TOKEN = "***REMOVED_A18_OLD_1***"
 CHAT_ID = "5725109693"
 PDF_PATH = "/data/data/com.termux/files/home/AntiVavilon/Daily_Safety_Act.pdf"
 

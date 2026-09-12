@@ -36,7 +36,7 @@ except Exception as e:
 app = Flask(__name__)
 
 # Токен бота для Webhook
-BOT_TOKEN = "REDACTED_TG_TOKEN"
+BOT_TOKEN = "***REMOVED_A18_OLD_1***"
 
 # =========================================================================
 # 3. ЭНДПОИНТЫ

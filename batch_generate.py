@@ -18,7 +18,7 @@ if neg_file.exists():
         negative_text = f.read().strip()
 
 # Telegram конфигурация (если нужна доставка)
-TG_TOKEN = "REDACTED_TG_TOKEN"
+TG_TOKEN = "***REMOVED_A18_OLD_1***"
 TG_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 
 def send_telegram(file_path, caption):

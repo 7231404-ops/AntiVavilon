@@ -1,120 +1,75 @@
-#!/usr/bin/env python3
-"""A18 Kaspi Webhook → settle_lead (единая точка: БД + pipeline + АВР + Evidence + TG)"""
-
-import os
-import sys
-import json
-import hmac
-import hashlib
+import os, json, re, sqlite3, random, datetime, requests
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
-BASE = "/data/data/com.termux/files/home/AntiVavilon"
-sys.path.insert(0, BASE)
+TOKEN_PATH = os.path.expanduser('~/AntiVavilon/config/bot_token.txt')
+DB_PATH = os.path.expanduser('~/AntiVavilon/data/mustang_depot.db')
+ADMIN_CHAT_ID = "1853566764"
 
-from auto_settle import settle_lead
-
-PORT = 8765
-HOST = "0.0.0.0"
-WEBHOOK_SECRET = os.environ.get("KASPI_WEBHOOK_SECRET", "")
-
-
-def verify_signature(raw_body: bytes, signature: str) -> bool:
-    if not WEBHOOK_SECRET:
-        return True  # без секрета — пропускаем (dev)
-    if not signature:
-        return False
-    expected = "sha256=" + hmac.new(
-        WEBHOOK_SECRET.encode("utf-8"), raw_body, hashlib.sha256
-    ).hexdigest()
-    return hmac.compare_digest(expected, signature.strip())
-
-
-def process_payload(payload: dict) -> bool:
-    event = payload.get("event", "")
-    status = None
-    amount = 0.0
-    order_id = None
-    client = "Клиент Kaspi"
-
-    if event == "invoice.status_changed" or "invoice" in payload:
-        inv = payload.get("invoice", {})
-        status = inv.get("status")
-        amount = float(inv.get("amount", 0) or 0)
-        order_id = inv.get("external_order_id") or inv.get("kaspi_invoice_id") or str(inv.get("id", ""))
-        client = inv.get("client_name") or inv.get("client_phone") or client
-    else:
-        status = (
-            payload.get("status")
-            or payload.get("payment", {}).get("status")
-            or payload.get("data", {}).get("status")
-        )
-        amount = float(
-            payload.get("amount")
-            or payload.get("payment", {}).get("sum", {}).get("amount")
-            or payload.get("data", {}).get("amount")
-            or 0
-        )
-        order_id = (
-            payload.get("orderNumber")
-            or payload.get("order_id")
-            or payload.get("externalId")
-            or payload.get("paymentId")
-            or payload.get("data", {}).get("externalId")
-        )
-        if payload.get("client_name"):
-            client = payload["client_name"]
-
-    status_norm = str(status or "").lower()
-    paid = status_norm in {"paid", "processed", "success", "completed", "approved", "оплачен"}
-
-    if paid and amount > 0:
-        name = client if client != "Клиент Kaspi" else (order_id or "Клиент Kaspi")
-        print(f"💰 [WEBHOOK] {amount:,.2f} ₸ | {name} | order={order_id}")
-        settle_lead(name, amount)
-        return True
-
-    print(f"[WEBHOOK] ignore event={event} status={status} amount={amount}")
-    return False
-
-
-class Handler(BaseHTTPRequestHandler):
-    def log_message(self, fmt, *args):
-        print(f"[HTTP] {args[0] if args else ''}")
-
-    def do_GET(self):
-        self.send_response(200)
-        self.send_header("Content-Type", "application/json")
-        self.end_headers()
-        self.wfile.write(b'{"status":"ok","service":"A18-Kaspi-Webhook"}')
-
+class KaspiHandler(BaseHTTPRequestHandler):
     def do_POST(self):
-        length = int(self.headers.get("Content-Length", 0))
-        body = self.rfile.read(length)
-        sig = self.headers.get("X-Webhook-Signature", "") or self.headers.get("X-Signature", "")
-
-        if not verify_signature(body, sig):
-            self.send_response(401)
-            self.end_headers()
-            self.wfile.write(b'{"error":"invalid signature"}')
-            return
-
+        content_length = int(self.headers.get('Content-Length', 0))
+        post_data = self.rfile.read(content_length).decode('utf-8')
+        
         try:
-            payload = json.loads(body.decode("utf-8") or "{}")
-            ok = process_payload(payload)
+            data = json.loads(post_data)
+            text = data.get("text", "")
+            title = data.get("title", "")
+            full_msg = f"{title} {text}"
+
+            # Парсинг суммы: ищем паттерн вроде "20 000 ₸", "20000 KZT", "20000 T"
+            amount_match = re.search(r'([\d\s]+)\s*(?:₸|тг|тенге|KZT)', full_msg, re.IGNORECASE)
+            amount = amount_match.group(1).replace(" ", "") if amount_match else "0"
+
+            # Парсинг отправителя / комментария
+            sender_match = re.search(r'от\s+([A-Za-zА-Яа-яЁё\s]+)', full_msg, re.IGNORECASE)
+            sender = sender_match.group(1).strip() if sender_match else "Kaspi Клиент"
+
+            # Генерация токена доступа
+            vip_code = f"VIP_{random.randint(10000000, 99999999)}"
+            link = f"https://t.me/A18_SYSTEMS_bot?start={vip_code}"
+            exp = (datetime.date.today() + datetime.timedelta(days=30)).strftime('%Y-%m-%d')
+
+            # Запись в SQLite
+            conn = sqlite3.connect(DB_PATH)
+            cur = conn.cursor()
+            cur.execute(
+                "INSERT INTO subs (phone, amount, link, exp, code, telegram_id) VALUES (?, ?, ?, ?, ?, NULL)",
+                (sender, amount, link, exp, vip_code)
+            )
+            conn.commit()
+            conn.close()
+
+            # Отправка уведомления администратору в Telegram
+            if os.path.exists(TOKEN_PATH):
+                bot_token = open(TOKEN_PATH).read().strip()
+                msg = (
+                    f"⚡ *АВТО-КАССА KASPI: НОВАЯ ОПЛАТА!*\n\n"
+                    f"👤 Отправитель: `{sender}`\n"
+                    f"💰 Сумма: `{amount} ₸`\n"
+                    f"🔑 Токен: `{vip_code}`\n"
+                    f"📅 Срок до: `{exp}`\n\n"
+                    f"🔗 *Ссылка для выдачи:*\n{link}"
+                )
+                requests.post(
+                    f"https://api.telegram.org/bot{bot_token}/sendMessage",
+                    data={"chat_id": ADMIN_CHAT_ID, "text": msg, "parse_mode": "Markdown"},
+                    timeout=5
+                )
+
             self.send_response(200)
-            self.send_header("Content-Type", "application/json")
+            self.send_header('Content-type', 'application/json')
             self.end_headers()
-            self.wfile.write(json.dumps({"received": True, "processed": ok}).encode())
+            self.wfile.write(b'{"status": "ok"}')
+
         except Exception as e:
-            print(f"[WEBHOOK ERROR] {e}")
             self.send_response(400)
             self.end_headers()
+            self.wfile.write(str(e).encode('utf-8'))
 
+    def log_message(self, format, *args):
+        return
 
-def main():
-    print(f"🚀 A18 Webhook → settle_lead на порту {PORT}")
-    HTTPServer((HOST, PORT), Handler).serve_forever()
-
-
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    server = HTTPServer(('127.0.0.1', 8765), KaspiHandler)
+    print("💳 Kaspi Webhook Gateway слушает порт 8765...")
+    server.serve_forever()

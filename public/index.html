@@ -1,129 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Анти-Вавилон — Нейро-Радио</title>
-    <style>
-        body { background: #0b0f1a; color: #e0e0e0; font-family: sans-serif; padding: 20px; max-width: 600px; margin: auto; }
-        .player { background: #1a1f2e; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
-        .controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 15px 0; }
-        button { background: #2a3b5c; border: none; color: white; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
-        button:hover { background: #3a4b6c; }
-        .like-btn { background: #d32f2f; }
-        .like-btn:hover { background: #b71c1c; }
-        .history { background: #1a1f2e; border-radius: 12px; padding: 15px; margin-top: 20px; }
-        .history-item { padding: 8px 0; border-bottom: 1px solid #2a3b5c; }
-        .support { margin-top: 30px; text-align: center; }
-        .support a { background: #fbc02d; color: #1a1f2e; padding: 12px 30px; border-radius: 30px; text-decoration: none; font-weight: bold; }
-        .support a:hover { background: #f9a825; }
-        .status { font-size: 0.9em; color: #aaa; margin-top: 5px; }
-    </style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AntiVavilon GOLD v5.6 — TCH-20 Kostanay</title>
+<style>
+body{font-family:ui-monospace,monospace;background:#0a0a0a;color:#e5e5e5;padding:24px;max-width:900px;margin:auto}
+.card{border:1px solid #333;border-radius:16px;padding:20px;margin:16px 0;background:#111}
+.green{color:#22c55e}.gold{color:#facc15}.dim{color:#888}
+code{background:#1a1a1a;padding:2px 6px;border-radius:6px}
+button{background:#facc15;color:#000;border:0;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+a{color:#facc15}
+</style>
 </head>
 <body>
-    <h1>🎙️ Анти-Вавилон</h1>
-    <div class="player">
-        <audio id="audioPlayer" controls style="width: 100%;">
-            <source src="current_episode.mp3" type="audio/mpeg">
-            Ваш браузер не поддерживает аудио.
-        </audio>
-        <div class="controls">
-            <button onclick="playEpisode()">▶️ Слушать</button>
-            <button onclick="pauseEpisode()">⏸️ Пауза</button>
-            <button class="like-btn" onclick="likeEpisode()">❤️ Лайк</button>
-            <button onclick="showHistory()">📜 История</button>
-        </div>
-        <div class="status" id="status">Сейчас: выпуск #1</div>
-    </div>
+<h1>⚡ AntiVavilon <span class="gold">GOLD v5.6</span> TCH-20 LINKED</h1>
+<div class="card">
+<div class="green">● MESH ACTIVE — api.a18.systems → 127.0.0.1:9005</div>
+<div>Model: <code>deepseek-v3-sovereign</code> sovereign:true</div>
+<div>Tracks: 66 | Billing: SQLite inside node</div>
+<div id="status" class="dim">checking...</div>
+</div>
+<div class="card">
+<h3>Подключение (OpenAI совместимо)</h3>
+<pre><code>from openai import OpenAI
+client = OpenAI(
+  base_url="https://api.a18.systems/v1",
+  api_key="promo_f1f69d"
+)
+print(client.chat.completions.create(
+  model="deepseek-v3-sovereign",
+  messages=[{"role":"user","content":"привет Gold"}]
+).choices[0].message.content)</code></pre>
+<button onclick="navigator.clipboard.writeText('promo_f1f69d')">Скопировать ключ promo_f1f69d</button>
+</div>
+<div class="card">
+<h3>curl</h3>
+<pre><code>curl https://api.a18.systems/v1/models -H "Authorization: Bearer promo_f1f69d"
+curl https://api.a18.systems/v1/chat/completions \
+ -H "Authorization: Bearer promo_f1f69d" \
+ -H "Content-Type: application/json" \
+ -d '{"model":"deepseek-v3-sovereign","messages":[{"role":"user","content":"финал Gold"}]}'</code></pre>
+</div>
+<div class="card dim">
+PROD: https://api.a18.systems<br/>
+QUICK: <span id="quick">loading...</span><br/>
+GATEWAY: 127.0.0.1:9005<br/>
+PUBLIC_HUB: 127.0.0.1:8888<br/>
+Kostanay TCH-20 2026-09-06
+</div>
+<script>
+fetch('/api/status').then(r=>r.json()).then(j=>{
+ document.getElementById('status').innerText = JSON.stringify(j,null,2);
+ document.getElementById('quick').innerText = j.public_url || 'n/a';
+}).catch(e=>{document.getElementById('status').innerText='local only '+e});
+fetch('https://api.a18.systems/v1/models').then(r=>r.json()).then(j=>{
+ document.getElementById('status').innerText += '\n\nPROD MODELS: '+JSON.stringify(j);
+});
+</script>
 
-    <div class="history" id="historyContainer" style="display: none;">
-        <h3>📜 История прослушивания</h3>
-        <div id="historyList"></div>
-    </div>
+<script>
+(function() {
+  const ENDPOINT = "/api/telemetry";
+  function sendLog(action, data = {}) {
+    const payload = JSON.stringify({
+      event: action,
+      meta: data,
+      ts: new Date().toISOString(),
+      url: window.location.href,
+      ref: document.referrer || "direct"
+    });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(ENDPOINT, payload);
+    } else {
+      fetch(ENDPOINT, { method: "POST", body: payload, keepalive: true }).catch(()=>{});
+    }
+  }
 
-    <div class="support">
-        <a href="https://yoomoney.ru/to/410011234567890" target="_blank" style="background:#fbc02d;color:#1a1f2e;padding:12px 30px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px;">☕ YooKassa</a>
-    <a href="https://t.me/A18_SYSTEMS_bot?start=donate" target="_blank" style="background:#2a3b5c;color:white;padding:12px 30px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block;margin:5px;">💬 Telegram Donate</a>
-    </div>
+  // 1. Просмотр главной страницы
+  sendLog("node_view", { screen: "index_main_hub" });
 
-    <script>
-        const API_URL = 'http://localhost:5001';
-        const EPISODE_ID = 'default';
+  // 2. Трекинг копирования/кликов по коду curl
+  document.querySelectorAll("pre, code").forEach(el => {
+    el.addEventListener("copy", () => sendLog("api_code_copied", { snippet: el.innerText.slice(0, 50) }));
+    el.addEventListener("click", () => sendLog("api_code_clicked", { snippet: el.innerText.slice(0, 50) }));
+  });
+})();
+</script>
 
-        async function likeEpisode() {
-            const response = await fetch(`${API_URL}/like`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ episode_id: EPISODE_ID })
-            });
-            const data = await response.json();
-            if (data.status === 'ok') {
-                const likes = await getLikes();
-                document.getElementById('status').innerText = `❤️ Лайков: ${likes}`;
-            }
-        }
-
-        async function getLikes() {
-            const response = await fetch(`${API_URL}/likes?episode_id=${EPISODE_ID}`);
-            const data = await response.json();
-            return data.likes;
-        }
-
-        function playEpisode() {
-            document.getElementById('audioPlayer').play();
-            // Отправляем статистику прослушивания
-            fetch(`${API_URL}/listen`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ episode_id: EPISODE_ID })
-            });
-            document.getElementById('status').innerText = 'Сейчас: выпуск #1 (воспроизведение)';
-        }
-
-        function pauseEpisode() {
-            document.getElementById('audioPlayer').pause();
-            document.getElementById('status').innerText = '⏸️ Пауза';
-        }
-
-        async function showHistory() {
-            const container = document.getElementById('historyContainer');
-            const isHidden = container.style.display === 'none';
-            container.style.display = isHidden ? 'block' : 'none';
-            if (isHidden) {
-                const response = await fetch(`${API_URL}/history?episode_id=${EPISODE_ID}`);
-                const data = await response.json();
-                const list = document.getElementById('historyList');
-                if (data.history.length === 0) {
-                    list.innerHTML = '<div class="history-item">История пуста.</div>';
-                } else {
-                    list.innerHTML = data.history.map(item =>
-                        `<div class="history-item">${new Date(item.timestamp).toLocaleString()} — ${item.user_agent}</div>`
-                    ).join('');
-                }
-            }
-        }
-
-        // Загружаем лайки при старте
-        getLikes().then(likes => {
-            document.getElementById('status').innerText = `❤️ Лайков: ${likes}`;
-        });
-    </script>
 </body>
 </html>
-<script>
-    const audio = document.getElementById('audioPlayer');
-    const source = document.getElementById('mainSource');
-    function switchSource(type) {
-        if (type === 'zeno') {
-            source.src = 'https://stream-179.zeno.fm/ixpuzfvgywztv?zt=eyJhbGciOiJIUzI1NiJ9.eyJzdHJlYW0iOiJpeHB1emZ2Z3l3enR2IiwiaG9zdCI6InN0cmVhbS0xNzkuemVuby5mbSIsInJ0dGwiOjUsImp0aSI6IkxyQnh3Y1BlUkUtbC1fVjE1LVlBRGciLCJpYXQiOjE3NzAzMDI2NTAsImV4cCI6MTc3MDMwMjcxMH0.tTsQU4SE6Q5uZ8Iqa3nb6eIvtS13FX2fgLw9LafPu3c';
-            document.getElementById('btnLocal').style.background = '#2a3b5c';
-            document.getElementById('btnZeno').style.background = '#d32f2f';
-        } else {
-            source.src = 'current_episode.mp3';
-            document.getElementById('btnZeno').style.background = '#2a3b5c';
-            document.getElementById('btnLocal').style.background = '#d32f2f';
-        }
-        audio.load();
-        audio.play();
-    }
-</script>

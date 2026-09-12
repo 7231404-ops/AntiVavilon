@@ -1,6 +1,6 @@
 #!/bin/bash
 URL="http://127.0.0.1:9999/health"
-TOKEN="REDACTED_TG_TOKEN"
+TOKEN="***REMOVED_A18_OLD_1***"
 CHAT_ID="YOUR_CHAT_ID"  # ваш ID чата (можно узнать у @userinfobot)
 
 RESPONSE=$(curl -s $URL)

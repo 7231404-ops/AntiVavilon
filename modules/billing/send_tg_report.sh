@@ -8,7 +8,7 @@ if [ -f "$ENV_FILE" ]; then
     set +a
 fi
 
-TOKEN="${BOT_TOKEN:-REDACTED_TG_TOKEN}"
+TOKEN="${BOT_TOKEN:-"${BOT_TOKEN:-вставь}"
 CHAT_ID="1853566764"
 
 MSG="📋 *АВТОМАТИЧЕСКИЙ ОТЧЕТ (3 РАЗА В ДЕНЬ)*%0A\`\`\`%0A${REPORT_OUT}%0A\`\`\`"

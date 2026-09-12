@@ -3,7 +3,7 @@ import os, sys, json, subprocess, argparse, tempfile, shutil
 import numpy as np
 import requests
 
-TELEGRAM_TOKEN = "REDACTED_TG_TOKEN"
+TELEGRAM_TOKEN = "***REMOVED_A18_OLD_1***"
 TELEGRAM_CHAT_ID = "1853566764"
 TARGET_LUFS = -12.0
 LUFS_TOLERANCE = 2.5

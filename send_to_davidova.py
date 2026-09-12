@@ -4,7 +4,7 @@ import json
 import os
 
 # Telegram Bot Token & Target Chat ID
-BOT_TOKEN = "REDACTED_TG_TOKEN"  # Замените при необходимости на ваш активный токен
+BOT_TOKEN = "***REMOVED_A18_OLD_1***"  # Замените при необходимости на ваш активный токен
 CHAT_ID = "5725109693"
 
 caption_text = """

@@ -1,3 +1,4 @@
+import re
 import os
 import re
 import time
@@ -67,7 +68,7 @@ def process_updates():
                 msg = update.get("message", {})
                 chat_id = msg.get("chat", {}).get("id")
                 user_id = msg.get("from", {}).get("id")
-                text = msg.get("text", "")
+                text = re.sub(r'[​‌‍﻿ ]', '', msg.get("text", "")).strip()
                 
                 if not chat_id:
                     continue

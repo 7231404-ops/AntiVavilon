@@ -859,7 +859,7 @@ The audit reports FILE:LINE only.
 Secret values are NOT printed.
 /data/data/com.termux/files/home/AntiVavilon/.venv-core/lib/python3.13/site-packages/flask/config.py:66:        SECRET_KEY = 'development key'
 /data/data/com.termux/files/home/AntiVavilon/.venv-core/lib64/python3.13/site-packages/flask/config.py:66:        SECRET_KEY = 'development key'
-/data/data/com.termux/files/home/AntiVavilon/bot.py:13:BOT_TOKEN = "REDACTED_TG_TOKEN"
+/data/data/com.termux/files/home/AntiVavilon/bot.py:13:BOT_TOKEN = "***REMOVED_A18_OLD_1***"
 /data/data/com.termux/files/home/AntiVavilon/dispatcher_control.py:19:BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 /data/data/com.termux/files/home/AntiVavilon/anti_babylon_monetization.py:13:GUMROAD_ACCESS_TOKEN = os.getenv("GUMROAD_ACCESS_TOKEN", "")
 /data/data/com.termux/files/home/AntiVavilon/anti_babylon_monetization.py:14:TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")

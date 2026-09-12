@@ -1,18 +1,14 @@
 #!/data/data/com.termux/files/usr/bin/bash
-
-# Захват фонового режима Android
-termux-wake-lock
-
-# 1. Запуск радио-движка
-pkill -9 -f a18_radio_engine.py
-nohup python3 ~/AntiVavilon/a18_radio_engine.py > ~/AntiVavilon/radio_engine.log 2>&1 &
-
-# 2. Запуск Telegram-бота интерактива
-pkill -9 -f tg_radio_bot.py
-nohup python3 ~/AntiVavilon/tg_radio_bot.py > ~/AntiVavilon/tg_bot.log 2>&1 &
-
-# 3. Подключение Cloudflare Tunnel
-pkill -9 -f cloudflared
-nohup cloudflared tunnel --url http://localhost:8000 > ~/AntiVavilon/tunnel.log 2>&1 &
-
-echo "[✓] Все сервисы радиостанции AntiVavilon успешно запущены!"
+source ~/.a18_env 2>/dev/null
+pkill -9 -f ai_gateway.py; pkill -9 -f a18_public_hub.py; pkill -9 -f a18_sales_bot.py
+sleep 1
+mkdir -p ~/AntiVavilon/logs
+nohup python3 -u ~/AntiVavilon/ai_gateway.py > ~/AntiVavilon/logs/gateway.log 2>&1 &
+nohup python3 -u ~/AntiVavilon/a18_public_hub.py > ~/AntiVavilon/logs/public_hub.log 2>&1 &
+nohup python3 -u ~/AntiVavilon/a18_sales_bot.py > ~/AntiVavilon/logs/bot.log 2>&1 &
+sleep 2
+echo "=== GATEWAY 9005 v6 ==="; curl -s http://127.0.0.1:9005/api/status
+echo ""
+echo "=== HUB 8888 v6 ==="; curl -s http://127.0.0.1:8888/api/status | head -c 400
+echo ""
+ps aux | grep -E "ai_gateway|public_hub|sales_bot" | grep -v grep
