@@ -1,0 +1,75 @@
+{
+  "gold": "v5.4 + BRAIN v3 + cache+retry 401",
+  "time": "2026-09-13T20:51:12.717657+03:00",
+  "services": {
+    "utopia-1517": "run: utopia-1517: (pid 22600) 9s",
+    "a18-ai-gateway": "run: a18-ai-gateway: (pid 21880) 142s",
+    "llama-brain": "run: llama-brain: (pid 20646) 218s",
+    "a18-learning": "run: a18-learning: (pid 21750) 148s",
+    "cloudflared": "run: cloudflared: (pid 20835) 193s"
+  },
+  "brain": {
+    "system": "A18.SYSTEMS",
+    "module": "Enterprise Brain v3",
+    "model": "qwen2.5-0.5b",
+    "signals": {
+      "fails": "alert_daemon=29, alert_upstream=2, newkey=1, ban=1, backup=1, alert_resource=1",
+      "clients": {
+        "c": 44,
+        "total": 1633.9944800000003
+      }
+    },
+    "brain": {
+      "similar_cases": 29,
+      "average_effect": "+23%",
+      "best_pattern": "401 -> ротация токена, daemon down -> sv restart + cache",
+      "recommendation": "Кэшировать deepseek в sovereign_core, ретрай 3x при 401",
+      "reason": "29 daemon down доминируют, причина - нестабильный туннель и токены",
+      "next_step": "Патч ai_gateway с exponential backoff"
+    },
+    "status": "LEARNING ACTIVE + LLM v3"
+  },
+  "learning": {
+    "system": "A18.SYSTEMS",
+    "module": "Learning Loop V2 REAL",
+    "time": "2026-09-13T20:31:12.880701",
+    "mode": "OPERATIONAL_V2",
+    "signals": {
+      "fail_patterns": {
+        "alert_upstream": 2,
+        "alert_daemon": 29,
+        "alert_resource": 1,
+        "backup": 1,
+        "newkey": 1,
+        "ban": 1
+      },
+      "ai_cost_usd": -0.000616,
+      "phonetic_learned": 5,
+      "dict_size": 14,
+      "ready_content": 6,
+      "clients": 44
+    },
+    "knowledge": {
+      "total_actions": 2,
+      "completed": 2,
+      "success_rate": 100.0
+    },
+    "recommendations": [
+      {
+        "area": "INFRA",
+        "lesson": "Топ фейл: alert_daemon - 29 раз",
+        "action": "Добавить в watchdog проверку 401 и ретрай токена"
+      },
+      {
+        "area": "COST",
+        "lesson": "AI списания -0.000616 USD за 20 операций",
+        "action": "Кэшировать deepseek ответы для sovereign_core"
+      },
+      {
+        "area": "CONTENT",
+        "lesson": "Ready 6 медиа, фонетика 5 терминов",
+        "action": "Синхронизировать dictionary.json в public/"
+      }
+    ]
+  }
+}
