@@ -33,3 +33,9 @@ log-storage/
 modules/billing/log-*/
 outputs/*.mp4
 .e2e_tmp/
+__pycache__/
+*.pyc
+modules/radio102/media/*.mp3
+modules/radio102/videos*/*.mp4
+modules/a18_market_validation/authority/keys/secret_key.bin
+data/*.log
