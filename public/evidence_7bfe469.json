@@ -1,12 +1,12 @@
 {
-  "gold": "v5.4.1 + BRAIN v3 cache+retry 401 - 5/5 ONLINE",
-  "time": "2026-09-13T20:54:41.452109+03:00",
+  "gold": "v5.5 IMMORTAL + disk-cache + llama-fallback + watchdog v2 - 5/5",
+  "time": "2026-09-13T20:58:18.072320+03:00",
   "services": {
-    "utopia-1517": "run: utopia-1517: (pid 24664) 37s",
-    "a18-ai-gateway": "run: a18-ai-gateway: (pid 24177) 101s",
-    "llama-brain": "run: llama-brain: (pid 24129) 103s",
-    "a18-learning": "run: a18-learning: (pid 24179) 101s",
-    "cloudflared": "run: cloudflared: (pid 24173) 101s"
+    "utopia-1517": "run: utopia-1517: (pid 27861) 8s",
+    "a18-ai-gateway": "run: a18-ai-gateway: (pid 27853) 8s",
+    "llama-brain": "run: llama-brain: (pid 27864) 7s",
+    "a18-learning": "run: a18-learning: (pid 24179) 318s",
+    "cloudflared": "run: cloudflared: (pid 27609) 16s"
   },
   "brain": {
     "system": "A18.SYSTEMS",
@@ -72,5 +72,13 @@
       }
     ]
   },
-  "mesh": "5/5 ONLINE VERIFIED"
+  "mesh": "5/5 IMMORTAL VERIFIED",
+  "hardening": [
+    "disk cache sqlite 24h",
+    "sovereign->llama fallback",
+    "watchdog v2",
+    "runsv fix double python",
+    "healthz.json",
+    "gitignore.env"
+  ]
 }
