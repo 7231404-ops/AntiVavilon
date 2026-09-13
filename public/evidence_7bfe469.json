@@ -1,12 +1,12 @@
 {
   "gold": "v5.5.1 IMMORTAL + disk-cache + llama-fallback + watchdog v2 - 5/5 FIXED",
-  "time": "2026-09-13T21:04:03.979530+03:00",
+  "time": "2026-09-13T21:04:26.682930+03:00",
   "services": {
-    "utopia-1517": "run: utopia-1517: (pid 29126) 178s",
-    "a18-ai-gateway": "run: a18-ai-gateway: (pid 31271) 0s",
-    "llama-brain": "run: llama-brain: (pid 30124) 64s",
-    "a18-learning": "run: a18-learning: (pid 29066) 183s",
-    "cloudflared": "run: cloudflared: (pid 30151) 65s"
+    "utopia-1517": "run: utopia-1517: (pid 29126) 201s",
+    "a18-ai-gateway": "down: a18-ai-gateway: 1s, normally up, want up",
+    "llama-brain": "run: llama-brain: (pid 30124) 87s",
+    "a18-learning": "run: a18-learning: (pid 29066) 205s",
+    "cloudflared": "run: cloudflared: (pid 30151) 87s"
   },
   "brain": {
     "system": "A18.SYSTEMS",
