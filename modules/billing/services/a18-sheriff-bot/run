@@ -1,0 +1,4 @@
+#!/data/data/com.termux/files/usr/bin/sh
+exec 2>&1
+echo "[$(date)] Запуск Sheriff Telegram Bot Controller..."
+exec python3 /data/data/com.termux/files/home/AntiVavilon/sheriff_controller.py

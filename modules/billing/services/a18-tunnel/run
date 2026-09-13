@@ -1,0 +1,8 @@
+#!/data/data/com.termux/files/usr/bin/sh
+exec 2>&1
+echo "[$(date)] Запуск устойчивого SSH-туннеля..."
+exec ssh -T -o StrictHostKeyChecking=no \
+         -o ServerAliveInterval=15 \
+         -o ServerAliveCountMax=3 \
+         -o ExitOnForwardFailure=yes \
+         -R 80:localhost:8888 nokey@localhost.run

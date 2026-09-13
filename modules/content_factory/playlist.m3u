@@ -1,0 +1,5 @@
+#EXTM3U
+#EXTINF:180,Утренний Эфир Радио-102
+/data/data/com.termux/files/home/AntiVavilon/outputs/radio102_morning_20260912_115423.mp4
+#EXTINF:180,Дневной Эфир Радио-102
+/data/data/com.termux/files/home/AntiVavilon/outputs/radio102_day_20260912_115625.mp4

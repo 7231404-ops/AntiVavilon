@@ -1,12 +1,12 @@
 {
   "gold": "v5.5.1 IMMORTAL + disk-cache + llama-fallback + watchdog v2 - 5/5 FIXED",
-  "time": "2026-09-13T21:04:26.682930+03:00",
+  "time": "2026-09-13T21:16:07.006238",
   "services": {
-    "utopia-1517": "run: utopia-1517: (pid 29126) 201s",
-    "a18-ai-gateway": "down: a18-ai-gateway: 1s, normally up, want up",
-    "llama-brain": "run: llama-brain: (pid 30124) 87s",
-    "a18-learning": "run: a18-learning: (pid 29066) 205s",
-    "cloudflared": "run: cloudflared: (pid 30151) 87s"
+    "utopia-1517": "run",
+    "a18-ai-gateway": "run",
+    "llama-brain": "run",
+    "a18-learning": "run",
+    "cloudflared": "run"
   },
   "brain": {
     "system": "A18.SYSTEMS",
@@ -22,10 +22,10 @@
     "brain": {
       "similar_cases": 29,
       "average_effect": "+23%",
-      "best_pattern": "401 -> ротация токена, daemon down -> sv restart + cache",
-      "recommendation": "Кэшировать deepseek в sovereign_core, ретрай 3x при 401",
-      "reason": "29 daemon down доминируют, причина - нестабильный туннель и токены",
-      "next_step": "Патч ai_gateway с exponential backoff"
+      "best_pattern": "401 -> \u0440\u043e\u0442\u0430\u0446\u0438\u044f \u0442\u043e\u043a\u0435\u043d\u0430, daemon down -> sv restart + cache",
+      "recommendation": "\u041a\u044d\u0448\u0438\u0440\u043e\u0432\u0430\u0442\u044c deepseek \u0432 sovereign_core, \u0440\u0435\u0442\u0440\u0430\u0439 3x \u043f\u0440\u0438 401",
+      "reason": "29 daemon down \u0434\u043e\u043c\u0438\u043d\u0438\u0440\u0443\u044e\u0442, \u043f\u0440\u0438\u0447\u0438\u043d\u0430 - \u043d\u0435\u0441\u0442\u0430\u0431\u0438\u043b\u044c\u043d\u044b\u0439 \u0442\u0443\u043d\u043d\u0435\u043b\u044c \u0438 \u0442\u043e\u043a\u0435\u043d\u044b",
+      "next_step": "\u041f\u0430\u0442\u0447 ai_gateway \u0441 exponential backoff"
     },
     "status": "LEARNING ACTIVE + LLM v3"
   },
@@ -57,18 +57,18 @@
     "recommendations": [
       {
         "area": "INFRA",
-        "lesson": "Топ фейл: alert_daemon - 29 раз",
-        "action": "Добавить в watchdog проверку 401 и ретрай токена"
+        "lesson": "\u0422\u043e\u043f \u0444\u0435\u0439\u043b: alert_daemon - 29 \u0440\u0430\u0437",
+        "action": "\u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u0432 watchdog \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0443 401 \u0438 \u0440\u0435\u0442\u0440\u0430\u0439 \u0442\u043e\u043a\u0435\u043d\u0430"
       },
       {
         "area": "COST",
-        "lesson": "AI списания -0.000616 USD за 20 операций",
-        "action": "Кэшировать deepseek ответы для sovereign_core"
+        "lesson": "AI \u0441\u043f\u0438\u0441\u0430\u043d\u0438\u044f -0.000616 USD \u0437\u0430 20 \u043e\u043f\u0435\u0440\u0430\u0446\u0438\u0439",
+        "action": "\u041a\u044d\u0448\u0438\u0440\u043e\u0432\u0430\u0442\u044c deepseek \u043e\u0442\u0432\u0435\u0442\u044b \u0434\u043b\u044f sovereign_core"
       },
       {
         "area": "CONTENT",
-        "lesson": "Ready 6 медиа, фонетика 5 терминов",
-        "action": "Синхронизировать dictionary.json в public/"
+        "lesson": "Ready 6 \u043c\u0435\u0434\u0438\u0430, \u0444\u043e\u043d\u0435\u0442\u0438\u043a\u0430 5 \u0442\u0435\u0440\u043c\u0438\u043d\u043e\u0432",
+        "action": "\u0421\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0438\u0440\u043e\u0432\u0430\u0442\u044c dictionary.json \u0432 public/"
       }
     ]
   },

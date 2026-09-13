@@ -1,0 +1,101 @@
+import os, json, time, hashlib, sqlite3
+from pathlib import Path
+import requests
+
+PRIMARY_URL = os.getenv("UPSTREAM_BASE_URL", "https://api.deepseek.com/v1").rstrip("/")
+BACKUP_URL = os.getenv("BACKUP_BASE_URL", "https://api.deepseek.com/v1").rstrip("/")
+ROOT = Path.home() / "AntiVavilon"
+DB = ROOT / "antivavilon.db"
+
+# Кэш sovereign_core - 24h
+_cache = {}
+
+PRICE = {
+    "deepseek-v3-sovereign": 0.002,
+    "deepseek-chat": 0.0014,
+    "deepseek-reasoner": 0.0028,
+}
+
+def _get_cache_key(payload):
+    h = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:16]
+    return h
+
+def call_upstream_with_retry(payload, headers, max_retries=3):
+    """
+    BRAIN v3: 401 -> ротация токена, daemon down -> sv restart + cache
+    """
+    cache_key = _get_cache_key(payload)
+    # 1. КЭШ
+    if cache_key in _cache:
+        ts, resp = _cache[cache_key]
+        if time.time() - ts < 86400:  # 24h
+            print(f"[GATEWAY CACHE HIT] {cache_key}")
+            return resp
+
+    # 2. РЕТРАЙ 3x с exponential backoff
+    last_err = None
+    for attempt in range(max_retries):
+        try:
+            # токены по очереди
+            tokens = os.getenv("DEEPSEEK_TOKENS", os.getenv("DEEPSEEK_API_KEY","")).split(",")
+            token = tokens[attempt % len(tokens)].strip() if tokens else ""
+            h = {**headers, "Authorization": f"Bearer {token}"}
+            
+            r = requests.post(f"{PRIMARY_URL}/chat/completions", json=payload, headers=h, timeout=20)
+            
+            if r.status_code == 401:
+                print(f"[GATEWAY 401 attempt {attempt+1}/{max_retries}] rotating token")
+                time.sleep(2**attempt)  # exp backoff: 1,2,4
+                continue
+            
+            r.raise_for_status()
+            data = r.json()
+            
+            # сохраняем в кэш
+            _cache[cache_key] = (time.time(), data)
+            # чистим кэш если >1000
+            if len(_cache) > 1000:
+                _cache.pop(next(iter(_cache)))
+            
+            # лог расхода
+            try:
+                conn = sqlite3.connect(DB)
+                conn.execute("INSERT INTO balance_history (amount_change, reason) VALUES (?,?)", (-0.0001, f"deepseek {payload.get('model')} cache_miss"))
+                conn.commit()
+                conn.close()
+            except: pass
+            
+            return data
+            
+        except Exception as e:
+            last_err = e
+            print(f"[GATEWAY ERR attempt {attempt+1}] {e}")
+            time.sleep(2**attempt)
+    
+    # 3. FALLBACK на backup (openrouter)
+    try:
+        backup_payload = {**payload, "model": "deepseek/deepseek-chat"}
+        backup_key = os.getenv("OPENROUTER_KEY","")
+        if backup_key:
+            print("[GATEWAY FALLBACK to OpenRouter]")
+            r = requests.post(f"https://openrouter.ai/api/v1/chat/completions", json=backup_payload, headers={"Authorization": f"Bearer {backup_key}"}, timeout=20)
+            r.raise_for_status()
+            return r.json()
+    except Exception as e:
+        print(f"[GATEWAY BACKUP FAIL] {e}")
+
+    raise last_err or Exception("gateway failed after 3 retries")
+
+# Для совместимости со старым handler
+def gateway_handler(body):
+    requested_model = body.get("model", "deepseek-v3-sovereign")
+    primary_payload = body.copy()
+    if requested_model == "deepseek-v3-sovereign":
+        primary_payload["model"] = "deepseek-chat"
+    return call_upstream_with_retry(primary_payload, {"Content-Type": "application/json"})
+
+# старый список моделей
+MODELS = [
+    {"id": "deepseek-v3-sovereign", "object": "model", "owned_by": "antivavilon"},
+    {"id": "deepseek-chat", "object": "model", "owned_by": "antivavilon"},
+]

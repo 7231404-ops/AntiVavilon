@@ -1,0 +1,4 @@
+#!/data/data/com.termux/files/usr/bin/sh
+exec 2>&1
+echo "[$(date)] Запуск AntiVavilon AI Cloud Gateway (:9005)..."
+exec python3 /data/data/com.termux/files/home/AntiVavilon/ai_gateway.py
