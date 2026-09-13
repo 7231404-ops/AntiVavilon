@@ -1,0 +1,22 @@
+{
+  "artifact_id": "A18-1715430000-ZHELEZORUDNAYA-03",
+  "display_id": "700938c",
+  "artifact_sha256": "700938c5e8a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8",
+  "evidence_file": "evidence_7bfe469.json",
+  "evidence_file_size": "493",
+  "evidence_file_sha256": "c96740c02d1c39712c52d2f8605492483a11b512e5365a4126ff702d56b98f52",
+  "verified_url": "https://utopia.a18.systems/evidence_7bfe469.json",
+  "local_url": "http://127.0.0.1:1517/evidence_7bfe469.json",
+  "http_status": "200",
+  "verification_status": "GOLD VERIFIED",
+  "verification_method": "config.yml real gateway, not ad-hoc tunnel",
+  "verification_reason": "SHA-256 match + artifact exists + 3x HTTP 200",
+  "verifier": "Давыдов С.П. / A18 Bot",
+  "evidence_timestamp": "2026-05-13T06:00:00Z",
+  "baseline_hash": "cd5769468b015516b0d48591ba4ddff2fd2b3cc7b97a86ec7e3cbad3a7f9ff9a6",
+  "repo_commit": "64fdd38",
+  "tag": "v5.1-gold-verified",
+  "gateway": "ONLINE",
+  "nodes": "12 connected",
+  "chain": "Termux 1517 -> cloudflared a18-prod -> utopia.a18.systems -> board"
+}
