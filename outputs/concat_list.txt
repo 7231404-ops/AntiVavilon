@@ -1,9 +1,0 @@
-file '/data/data/com.termux/files/home/AntiVavilon/outputs/scene_04.png'
-duration 4
-file '/data/data/com.termux/files/home/AntiVavilon/outputs/scene_05.png'
-duration 4
-file '/data/data/com.termux/files/home/AntiVavilon/outputs/scene_06.png'
-duration 4
-file '/data/data/com.termux/files/home/AntiVavilon/outputs/final.png'
-duration 4
-file '/data/data/com.termux/files/home/AntiVavilon/outputs/final.png'

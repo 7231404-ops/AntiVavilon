@@ -79,3 +79,5 @@ A18_MESH_EVIDENCE_PACK*
 *.mp4
 *.png
 playlist.m3u
+outputs/
+logs/
