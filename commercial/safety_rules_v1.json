@@ -1,0 +1,154 @@
+[
+  {
+    "rule_id": "BOT-17",
+    "source": {"document": "Инструкция по безопасности и охране труда для начальника ТС", "page": 61},
+    "subject": "начальник ТС",
+    "trigger": {"event": "is_on_territory", "zone": "TS"},
+    "requirement": {"parameter": "PPE", "operator": "==", "value": true},
+    "type": "MANDATORY",
+    "decision": ["RISK", "BLOCK"],
+    "authority": "SOURCE_DOCUMENT"
+  },
+  {
+    "rule_id": "BOT-18",
+    "source": {"document": "Инструкция по безопасности и охране труда", "page": 61},
+    "subject": "персонал",
+    "trigger": {"event": "start_of_shift", "zone": "TS"},
+    "requirement": {"parameter": "briefing_status", "operator": "==", "value": "PASSED"},
+    "type": "MANDATORY",
+    "decision": ["ALLOW", "BLOCK"],
+    "authority": "SOURCE_DOCUMENT"
+  },
+  {
+    "rule_id": "BOT-19",
+    "source": {"document": "Инструкция по безопасности и охране труда", "page": 61},
+    "subject": "персонал",
+    "trigger": {"event": "medical_check", "zone": "checkpoint"},
+    "requirement": {"parameter": "sober_and_fit", "operator": "==", "value": true},
+    "type": "MANDATORY",
+    "decision": ["ALLOW", "BLOCK"],
+    "authority": "SOURCE_DOCUMENT"
+  },
+  {
+    "rule_id": "BOT-20.1",
+    "source": {"document": "Инструкция по безопасности и охране труда", "page": 62},
+    "subject": "персонал_и_водители",
+    "trigger": {"event": "presence_in_work_zone", "zone": "TRK_and_reservoir"},
+    "requirement": {"parameter": "PPE_set", "operator": "==", "value": ["helmet", "antistatic_vest", "safety_shoes"]},
+    "type": "MANDATORY",
+    "decision": ["RISK", "BLOCK"],
+    "authority": "SOURCE_DOCUMENT"
+  },
+  {
+    "rule_id": "BOT-20.2",
+    "source": {"document": "Инструкция по безопасности и охране труда", "page": 62},
+    "subject": "оборудование_ТРК",
+    "trigger": {"event": "fuel_dispensing", "zone": "TRK"},
+    "requirement": {"parameter": "grounding_and_integrity", "operator": "==", "value": true},
+    "violation": {"condition": "grounding == false", "status": "BLOCK"},
+    "type": "MANDATORY",
+    "decision": ["ALLOW", "BLOCK"],
+    "authority": "SOURCE_DOCUMENT"
+  },
+  {
+    "rule_id": "BOT-20.3",
+    "source": {"document": "Инструкция по безопасности и охране труда", "page": 62},
+    "subject": "персонал",
+    "trigger": {"event": "open_flame_risk", "zone": "territory_of_TS"},
+    "requirement": {"parameter": "smoking_and_fire", "operator": "==", "value": false},
+    "violation": {"condition": "fire_detected", "status": "BLOCK"},
+    "type": "MANDATORY",
+    "decision": ["BLOCK"],
+    "authority": "SOURCE_DOCUMENT"
+  },
+  {
+    "rule_id": "BOT-20.4",
+    "source": {"document": "Инструкция по безопасности и охране труда", "page": 62},
+    "subject": "инструмент",
+    "trigger": {"event": "maintenance_work", "zone": "explosion_hazard_zone"},
+    "requirement": {"parameter": "spark_proof", "operator": "==", "value": true},
+    "type": "MANDATORY",
+    "decision": ["ALLOW", "BLOCK"],
+    "authority": "SOURCE_DOCUMENT"
+  },
+  {
+    "rule_id": "BOT-20.5",
+    "source": {"document": "Инструкция по безопасности и охране труда", "page": 62},
+    "subject": "автотранспорт",
+    "trigger": {"event": "vehicle_movement", "zone": "territory_of_TS"},
+    "requirement": {"parameter": "speed", "operator": "<=", "value": 5, "unit": "km/h"},
+    "violation": {"condition": "speed > 5", "status": "RISK"},
+    "evidence_required": ["measurement", "timestamp", "location"],
+    "type": "LIMIT",
+    "decision": ["ALLOW", "RISK", "BLOCK"],
+    "authority": "SOURCE_DOCUMENT"
+  },
+  {
+    "rule_id": "BOT-21",
+    "source": {"document": "Инструкция по безопасности и охране труда", "page": 62},
+    "subject": "бензовоз",
+    "trigger": {"event": "loading_unloading", "zone": "filling_rack"},
+    "requirement": {"parameter": "engine_turned_off", "operator": "==", "value": true},
+    "type": "MANDATORY",
+    "decision": ["ALLOW", "BLOCK"],
+    "authority": "SOURCE_DOCUMENT"
+  },
+  {
+    "rule_id": "BOT-22",
+    "source": {"document": "Инструкция по безопасности и охране труда", "page": 62},
+    "subject": "автотранспорт_и_люди",
+    "trigger": {"event": "traffic_movement", "zone": "territory_of_TS"},
+    "requirement": {"parameter": "route_compliance", "operator": "==", "value": "APPROVED_SCHEME"},
+    "type": "MANDATORY",
+    "decision": ["ALLOW", "RISK"],
+    "authority": "SOURCE_DOCUMENT"
+  },
+  {
+    "rule_id": "BOT-23",
+    "source": {"document": "Инструкция по безопасности и охране труда", "page": 62},
+    "subject": "персонал",
+    "trigger": {"event": "fuel_spill_minor", "zone": "TRK"},
+    "requirement": {"sequence": ["STOP_PUMP", "APPLY_SORBENT", "LOG_INCIDENT"]},
+    "type": "EVENT_RESPONSE",
+    "decision": ["RISK", "BLOCK"],
+    "authority": "SOURCE_DOCUMENT"
+  },
+  {
+    "rule_id": "BOT-24",
+    "source": {"document": "Инструкция по безопасности и охране труда", "page": 62},
+    "type": "EVENT_RESPONSE",
+    "trigger": {"event": ["ACCIDENT", "EMERGENCY"]},
+    "requirement": {"sequence": ["STOP_DANGER", "PROTECT_PEOPLE", "NOTIFY", "FOLLOW_PROCEDURE"]},
+    "authority": "SOURCE_DOCUMENT"
+  },
+  {
+    "rule_id": "BOT-25",
+    "source": {"document": "Инструкция по безопасности и охране труда", "page": 63},
+    "subject": "персонал",
+    "trigger": {"event": "shift_handover", "zone": "TS"},
+    "requirement": {"parameter": "equipment_inspection_log", "operator": "==", "value": "SIGNED"},
+    "type": "PROCEDURE",
+    "decision": ["ALLOW", "RISK"],
+    "authority": "SOURCE_DOCUMENT"
+  },
+  {
+    "rule_id": "BOT-26",
+    "source": {"document": "Инструкция по безопасности и охране труда", "page": 63},
+    "subject": "связь_и_автоматика",
+    "trigger": {"event": "system_status_check", "zone": "control_room"},
+    "requirement": {"parameter": "alarm_system_active", "operator": "==", "value": true},
+    "type": "MANDATORY",
+    "decision": ["ALLOW", "BLOCK"],
+    "authority": "SOURCE_DOCUMENT"
+  },
+  {
+    "rule_id": "BOT-31",
+    "source": {"document": "Инструкция по безопасности и охране труда", "page": 63},
+    "subject": "начальник_ТС_диспетчер",
+    "trigger": {"event": "end_of_day_audit", "zone": "TS"},
+    "requirement": {"parameter": "ledger_reconciliation", "operator": "==", "value": "VERIFIED"},
+    "type": "MANDATORY",
+    "decision": ["ALLOW", "BLOCK"],
+    "authority": "SOURCE_DOCUMENT"
+  }
+]
