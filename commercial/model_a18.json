@@ -1,0 +1,17 @@
+{
+  "TRK-1": {
+    "mean": 150.0,
+    "stdev": 0,
+    "count": 1
+  },
+  "TRK-2": {
+    "mean": 175.0,
+    "stdev": 0,
+    "count": 1
+  },
+  "TRK-3": {
+    "mean": 200.0,
+    "stdev": 0,
+    "count": 1
+  }
+}

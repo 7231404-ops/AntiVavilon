@@ -1,0 +1,86 @@
+#!/bin/bash
+set -u
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT" || exit 1
+
+COMMAND="${1:-help}"
+
+case "$COMMAND" in
+    run)
+        python3 src/orchestrator.py
+        ;;
+
+    status)
+        ./status.sh
+        ;;
+
+    add)
+        python3 src/acts.py add
+        ;;
+
+    list|acts)
+        python3 src/acts.py list
+        ;;
+
+    show)
+        if [ -z "${2:-}" ]; then
+            echo "❌ Укажите ID: ./mustang show 1"
+            exit 2
+        fi
+        python3 src/acts.py show "$2"
+        ;;
+
+    export)
+        python3 src/export_xlsx.py
+        ;;
+
+    backup)
+        python3 src/backup_db.py
+        ;;
+
+    report-path)
+        REPORT="$(find reports -maxdepth 1 -type f -name 'Mustang_acts_*.xlsx' -print 2>/dev/null | sort | tail -1)"
+        if [ -n "$REPORT" ]; then
+            echo "$ROOT/$REPORT"
+        else
+            echo "❌ Отчётов пока нет"
+            exit 1
+        fi
+        ;;
+
+    telegram-check)
+        python3 src/telegram_sender.py check
+        ;;
+
+    telegram-test)
+        python3 src/telegram_sender.py test
+        ;;
+
+    send-report)
+        python3 src/export_xlsx.py &&
+        python3 src/telegram_sender.py report
+        ;;
+
+    help|-h|--help)
+        echo "🐎 MUSTANG CORE v20.1"
+        echo "======================"
+        echo "./mustang run          Проверить и запустить ядро"
+        echo "./mustang status       Полная диагностика"
+        echo "./mustang add          Добавить акт"
+        echo "./mustang list         Показать журнал актов"
+        echo "./mustang show ID      Показать один акт"
+        echo "./mustang export       Создать XLSX"
+        echo "./mustang backup       Создать копию базы"
+        echo "./mustang report-path  Путь к последнему XLSX"
+        echo "./mustang telegram-check  Проверить подключение"
+        echo "./mustang telegram-test   Отправить тест"
+        echo "./mustang send-report     Новый XLSX → Telegram"
+        ;;
+
+    *)
+        echo "❌ Неизвестная команда: $COMMAND"
+        echo "Используйте: ./mustang help"
+        exit 2
+        ;;
+esac
