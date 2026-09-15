@@ -69,3 +69,8 @@ A18_MESH_EVIDENCE_PACK_*/
 # Дубликаты
 *.tar
 *.zip
+
+*.db
+*.session
+cache/
+modules/billing/log-storage/
