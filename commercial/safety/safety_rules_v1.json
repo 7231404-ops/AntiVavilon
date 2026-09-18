@@ -1,0 +1,21 @@
+[
+  {"rule_id": "BOT-17", "page": 61, "type": "MANDATORY", "requirement": "PPE mandatory in all active test zones"},
+  {"rule_id": "BOT-18", "page": 61, "type": "CHECK", "requirement": "Pre-operation perimeter integrity check"},
+  {"rule_id": "BOT-19", "page": 61, "type": "MANDATORY", "requirement": "Emergency stop line-of-sight engagement"},
+  {"rule_id": "BOT-20.1", "page": 62, "type": "LIMIT", "requirement": {"parameter": "linear_velocity_indoor", "value": 1.5, "unit": "m/s"}},
+  {"rule_id": "BOT-20.5", "page": 62, "type": "LIMIT", "requirement": {"parameter": "speed", "value": 5, "unit": "km/h"}},
+  {"rule_id": "BOT-21", "page": 62, "type": "LIMIT", "requirement": {"parameter": "proximity_buffer", "value": 2.0, "unit": "meters"}},
+  {"rule_id": "BOT-22", "page": 63, "type": "INTERLOCK", "requirement": "Payload clamp positive lock confirmation"},
+  {"rule_id": "BOT-23", "page": 63, "type": "LIMIT", "requirement": {"parameter": "max_incline", "value": 15, "unit": "degrees"}},
+  {"rule_id": "BOT-24", "page": 64, "type": "MANDATORY", "requirement": "Acoustic warning prior to reverse motion"},
+  {"rule_id": "BOT-25", "page": 64, "type": "CHECK", "requirement": "Visual LiDAR unobstructed field of view"},
+  {"rule_id": "BOT-26", "page": 65, "type": "TELEMETRY", "requirement": "Heartbeat pulse interval <= 500ms"},
+  {"rule_id": "BOT-27", "page": 65, "type": "LIMIT", "requirement": {"parameter": "battery_min_reserve", "value": 20, "unit": "%"}},
+  {"rule_id": "BOT-28", "page": 66, "type": "INTERLOCK", "requirement": "Fail-safe brake engagement on signal loss"},
+  {"rule_id": "BOT-29", "page": 66, "type": "MANDATORY", "requirement": "Restricted autonomous access to high-voltage bays"},
+  {"rule_id": "BOT-30.1", "page": 67, "type": "EVIDENCE_GATE", "requirement": "Audit trail log immutability via hash seal"},
+  {"rule_id": "BOT-30.2", "page": 67, "type": "EVIDENCE_GATE", "requirement": "Operator authorization token signature match"},
+  {"rule_id": "BOT-30.3", "page": 67, "type": "EVIDENCE_GATE", "requirement": "Telemetry snapshot archive on state transition"},
+  {"rule_id": "BOT-31.1", "page": 68, "type": "POST_CONDITION", "requirement": "Stationary zero-torque confirmation post-task"},
+  {"rule_id": "BOT-31.2", "page": 68, "type": "POST_CONDITION", "requirement": "Log flushing to secure persistent storage"}
+]

@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "vector": "0+0=1",
+  "rules": {
+    "anti_tamper": true,
+    "sovereign_execution_only": true,
+    "max_retries": 3,
+    "enforce_single_instance": true,
+    "ledger_integrity": "STRICT_LOCAL"
+  },
+  "authority_key_path": "modules/a18_market_validation/authority/keys/secret_key.bin"
+}
