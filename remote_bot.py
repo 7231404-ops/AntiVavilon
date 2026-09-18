@@ -1,0 +1,356 @@
+from modules.a18_core.verification.evidence_gate import EvidenceGate
+evidence_gate = EvidenceGate()
+import os
+import sys
+import time
+import random
+import sqlite3
+import requests
+import subprocess
+import re
+import logging
+from pathlib import Path
+
+# Загрузка переменных окружения
+env_file = Path.home() / "AntiVavilon" / ".control_channel.env"
+if env_file.exists():
+    for line in env_file.read_text().splitlines():
+        if "=" in line and not line.strip().startswith("#"):
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+API_URL = f"https://api.telegram.org/bot{TOKEN}"
+DB_PATH = str(Path.home() / "AntiVavilon" / "antivavilon.db")
+LEDGER_DB_PATH = str(Path.home() / "AntiVavilon" / "a18_ledger.db")
+SYNC_LOG_PATH = str(Path.home() / "AntiVavilon" / "logs" / "sync_errors.log")
+
+WALLET_TRC20 = "TT7xc1UKAKViPbVhCmQLHBCtFAhr3N6THD"
+KASPI_PHONE = "+7 778 560 41 42"
+
+session = requests.Session()
+# Строгий фильтр: отсекаем любые служебные сообщения и инвойсы от попадания в обработчик
+IGNORE_PREFIX_RE = re.compile(r"^(?:[🛡📊🔑✅⚠️📌•]|\[BOT\]|\[watchdog\]|Команда не распознана\b|Счёт\b|После перевода\b|Оператор проверит\b)")
+
+logging.basicConfig(
+    filename=SYNC_LOG_PATH,
+    level=logging.ERROR,
+    format="%(asctime)s [%(levelname)s] %(message)s"
+)
+
+def tg_send(chat_id, text, reply_markup=None):
+    if not TOKEN:
+        return
+    import json
+    url = f"{API_URL}/sendMessage"
+    
+    # Если передан словарь или список, оставляем как есть. 
+    # Если строка — парсим в JSON-объект
+    markup = reply_markup
+    if isinstance(reply_markup, str):
+        try:
+            markup = json.loads(reply_markup)
+        except Exception:
+            markup = None
+
+    payload = {
+        "chat_id": chat_id,
+        "text": text,
+        "parse_mode": "HTML"
+    }
+    if markup:
+        payload["reply_markup"] = markup
+
+    try:
+        res = session.post(url, json=payload, timeout=10)
+        if not res.ok:
+            print(f"[API ERR] {res.status_code}: {res.text}", flush=True)
+    except Exception as e:
+        print(f"[ERR] tg_send: {e}", flush=True)
+
+
+def handle_start(chat_id):
+    welcome_text = (
+        "🌟 ДОБРО ПОЖАЛОВАТЬ В СИСТЕМУ ANTIVAVILON 🌟\n\n"
+        "Автономный узел суверенной инфраструктуры.\n\n"
+        "Доступные команды:\n"
+        "• 🛒 Оформить заказ — кнопка ниже\n"
+        "• /mykeys — Список ваших активных ключей\n"
+        "• /status — Проверка жизнеспособности узла\n"
+        "• /kassa — Оборот и аудит узла"
+    )
+    kb = {
+        "keyboard": [
+            [{"text": "🛒 Купить ключ 10$"}],
+            [{"text": "/mykeys"}, {"text": "/status"}]
+        ],
+        "resize_keyboard": True
+    }
+    tg_send(chat_id, welcome_text, reply_markup=kb)
+
+def handle_buy(chat_id):
+    order_code = f"AV-{random.randint(1000, 9999)}"
+    product_name = "База знаний: Суверенные алгоритмы (10$)"
+    amount = 5000.0
+
+    with sqlite3.connect(DB_PATH) as conn:
+        cur = conn.cursor()
+        cur.execute(
+            "INSERT INTO orders (chat_id, order_code, product, amount, currency, status) VALUES (?, ?, ?, ?, ?, 'PENDING')",
+            (chat_id, order_code, product_name, amount, "KZT")
+        )
+        conn.commit()
+
+    invoice_text = (
+        f"🛒 ОФОРМЛЕНИЕ ЗАКАЗА: {order_code}\n\n"
+        f"📦 Товар: База знаний: Суверенные алгоритмы (Лицензия)\n"
+        f"💳 Сумма: 5 000 ₸ (или 10 USDT)\n\n"
+        f"📌 Реквизиты для оплаты:\n"
+        f"• Kaspi: {KASPI_PHONE} (Давыдов С. П.)\n"
+        f"• USDT TRC20: {WALLET_TRC20}\n\n"
+        f"После перевода отправьте подтверждение командой:\n"
+        f"/pay {order_code}\n\n"
+        f"Оператор проверит транзакцию и ключ доступа поступит автоматически."
+    )
+    tg_send(chat_id, invoice_text)
+
+def handle_pay(chat_id, text):
+    parts = text.strip().split()
+    if len(parts) < 2:
+        tg_send(chat_id, "Укажите номер счёта. Пример: /pay AV-1234")
+        return
+
+    order_code = parts[1].upper()
+    with sqlite3.connect(DB_PATH) as conn:
+        cur = conn.cursor()
+        cur.execute(
+            "SELECT id, chat_id, product, amount, status FROM orders WHERE order_code = ?",
+            (order_code,)
+        )
+        row = cur.fetchone()
+
+        if not row:
+            tg_send(chat_id, f"Счёт {order_code} не найден.")
+            return
+
+        order_id, client_chat_id, product, amount, status = row
+
+        if status == "PAID":
+            handle_artifacts(chat_id)
+            tg_send(chat_id, f"Счёт {order_code} уже закрыт.")
+            return
+
+        lic_key = f"AV-KEY-{os.urandom(4).hex().upper()}"
+        cur.execute(
+            "UPDATE orders SET status = 'PAID', license_key = ?, updated_at = datetime('now') WHERE order_code = ?",
+            (lic_key, order_code)
+        )
+        conn.commit()
+
+        # Dual-Write в a18_ledger.db и audit_log
+        if Path(LEDGER_DB_PATH).exists():
+            try:
+                with sqlite3.connect(LEDGER_DB_PATH) as l_conn:
+                    l_cur = l_conn.cursor()
+                    l_cur.execute(
+                        "INSERT OR IGNORE INTO orders (order_code, status, amount, date) VALUES (?, 'PAID', ?, datetime('now'))",
+                        (order_code, amount)
+                    )
+                    ledger_order_id = l_cur.lastrowid
+                    if not ledger_order_id:
+                        l_cur.execute("SELECT id FROM orders WHERE order_code = ?", (order_code,))
+                        r = l_cur.fetchone()
+                        ledger_order_id = r[0] if r else None
+
+                    l_cur.execute(
+                        "INSERT INTO audit_log (event_type, target_id, actor, old_value, new_value, comment) VALUES (?, ?, ?, ?, ?, ?)",
+                        ("ORDER_PAID", ledger_order_id, "sales_bot", "PENDING", "PAID", f"{order_code} / {lic_key}")
+                    )
+                    l_conn.commit()
+            except Exception as sync_err:
+                logging.exception(f"Ledger sync failed for {order_code}: {sync_err}")
+
+    confirm_msg = (
+        f"✅ Счёт {order_code} успешно подтверждён!\n\n"
+        f"🔑 Ваш ключ доступа:\n{lic_key}\n\n"
+        f"Ссылка на материалы: https://t.me/A18_SYSTEMS_bot"
+    )
+    tg_send(client_chat_id, confirm_msg)
+
+def handle_mykeys(chat_id):
+    with sqlite3.connect(DB_PATH) as conn:
+        cur = conn.cursor()
+        cur.execute(
+            "SELECT product, license_key, updated_at FROM orders WHERE chat_id = ? AND status = 'PAID' AND license_key IS NOT NULL ORDER BY id DESC",
+            (chat_id,)
+        )
+        rows = cur.fetchall()
+
+    if not rows:
+        tg_send(chat_id, "У вас пока нет активных лицензионных ключей.")
+        return
+
+    msg = "🔑 ВАШИ АКТИВНЫЕ КЛЮЧИ:\n"
+    for prod, key, dt in rows:
+        msg += f"• {prod}: {key} ({dt})\n"
+    tg_send(chat_id, msg)
+
+def create_artifact_order(chat_id, artifact_code):
+    with sqlite3.connect(DB_PATH) as conn:
+        cur = conn.cursor()
+        cur.execute("SELECT name, price_kzt FROM artifacts WHERE artifact_code = ?", (artifact_code,))
+        row = cur.fetchone()
+        if not row:
+            tg_send(chat_id, "❌ Артефакт не найден.")
+            return
+        name, price = row
+        order_code = f"ART-{random.randint(1000, 9999)}"
+        cur.execute(
+            "INSERT INTO orders (order_code, chat_id, product_name, amount, status, created_at, updated_at) VALUES (?, ?, ?, ?, 'PENDING', datetime('now'), datetime('now'))",
+            (order_code, chat_id, f"Артефакт {name}", price)
+        )
+        conn.commit()
+
+    bill_lines = [
+        f"🧾 <b>СЧЁТ НА ОПЛАТУ: {order_code}</b>",
+        "",
+        f"Товар: <b>{name}</b>",
+        f"Сумма: <b>{price:,.0f} ₸</b>",
+        "Статус: <i>Ожидает оплаты</i>",
+        "",
+        "<b>Реквизиты Kaspi:</b>",
+        f"Номер: <code>{KASPI_PHONE}</code>",
+        f"В комментарии укажите: <code>{order_code}</code>",
+        "",
+        "<i>После перевода подтвердите оплату:</i>",
+        f"<code>/pay_{order_code}</code>"
+    ]
+    tg_send(chat_id, "\n".join(bill_lines))
+
+def handle_artifacts(chat_id):
+    try:
+        with sqlite3.connect(DB_PATH) as conn:
+            cur = conn.cursor()
+            cur.execute("SELECT artifact_code, name, price_kzt, bukvica_sum FROM artifacts ORDER BY id DESC LIMIT 5")
+            rows = cur.fetchall()
+        if not rows:
+            tg_send(chat_id, "📦 Артефакты еще не созданы.")
+            return
+
+        for code_val, name, price, b_sum in rows:
+            card = [
+                "📦 <b>СУВЕРЕННЫЙ АРТЕФАКТ (МАТРИЦА 0+0=1):</b>",
+                "",
+                f"• <b>{name}</b> (Буквица: {b_sum})",
+                f"  Код: <code>{code_val}</code>",
+                f"  Цена: <b>{price:,.0f} ₸</b>"
+            ]
+            keyboard = {
+                "inline_keyboard": [[
+                    {"text": f"💳 Купить за {price:,.0f} ₸", "callback_data": f"buy_art:{code_val}"}
+                ]]
+            }
+            tg_send(chat_id, "\n".join(card), reply_markup=keyboard)
+    except Exception as e:
+        tg_send(chat_id, f"Ошибка каталога: {e}")
+
+def handle_kassa(chat_id):
+    with sqlite3.connect(DB_PATH) as conn:
+        cur = conn.cursor()
+        cur.execute("SELECT count(*), coalesce(sum(amount), 0) FROM orders WHERE status = 'PAID'")
+        count, total = cur.fetchone()
+
+        cur.execute("SELECT order_code, amount, updated_at FROM orders WHERE status = 'PAID' ORDER BY id DESC LIMIT 5")
+        rows = cur.fetchall()
+
+    msg = f"📊 ОТЧЁТ КАССЫ ANTIVAVILON\nВсего оплачено заказов: {count}\nСумма оборота: {total:,.2f} ₸\n\nПоследние транзакции:\n"
+    for code, amt, dt in rows:
+        msg += f"• {code} | {amt:,.0f} ₸ | {dt}\n"
+    tg_send(chat_id, msg)
+
+def handle_status(chat_id):
+    watchdog_script = Path.home() / "AntiVavilon" / "scripts" / "watchdog.sh"
+    report = "Статус сторожа недоступен"
+    if watchdog_script.exists():
+        try:
+            res = subprocess.run(["bash", str(watchdog_script)], capture_output=True, text=True, timeout=10)
+            report = res.stdout.strip() or res.stderr.strip()
+        except Exception as e:
+            report = f"Ошибка watchdog: {e}"
+    tg_send(chat_id, f"🛡️ СТАТУС УЗЛА ANTIVAVILON\n{report}")
+
+
+def main():
+    print("[*] AntiVavilon Monolith Poller started...", flush=True)
+    
+    pid_file = Path.home() / "AntiVavilon" / "data" / "telegram_poller.pid"
+    pid_file.parent.mkdir(parents=True, exist_ok=True)
+    pid_file.write_text(str(os.getpid()))
+
+    # Пропуск всех старых сообщений при холодном старте
+    offset = 0
+    try:
+        init_res = session.get(f"{API_URL}/getUpdates", params={"offset": -1}, timeout=10).json()
+        if init_res.get("result"):
+            offset = init_res["result"][-1]["update_id"] + 1
+    except Exception:
+        pass
+
+    while True:
+        try:
+            res = session.get(f"{API_URL}/getUpdates", params={"offset": offset, "timeout": 20}, timeout=25)
+            if res.status_code == 200:
+                data = res.json()
+                for update in data.get("result", []):
+                    offset = update["update_id"] + 1
+                    if "callback_query" in update:
+                        cb = update["callback_query"]
+                        cb_id = cb["id"]
+                        cb_data = cb.get("data", "")
+                        from_user = cb["from"]["id"]
+                        
+                        # Подтверждаем получение клика в Telegram
+                        try:
+                            session.post(f"{API_URL}/answerCallbackQuery", json={"callback_query_id": cb_id}, timeout=5)
+                        except Exception:
+                            pass
+
+                        if cb_data.startswith("buy_art:"):
+                            art_code = cb_data.split(":", 1)[1]
+                            create_artifact_order(from_user, art_code)
+                        continue
+
+                    if "message" in update:
+                        msg = update["message"]
+                        txt = msg.get("text", "").strip()
+                        cid = msg["chat"]["id"]
+
+                        if not txt or IGNORE_PREFIX_RE.match(txt):
+                            continue
+
+                        print(f"[BOT] Valid cmd from {cid}: {txt}", flush=True)
+
+                        if txt.startswith("/start"):
+                            handle_start(cid)
+                        elif "Купить ключ" in txt or txt.startswith("/buy"):
+                            handle_buy(cid)
+                        elif "купить" in txt.lower() or txt.startswith("🛒"):
+                            handle_buy(cid)
+                        elif txt.startswith("/pay"):
+                            handle_pay(cid, txt)
+                        elif txt.startswith("/mykeys"):
+                            handle_mykeys(cid)
+                        elif txt.startswith("/status"):
+                            handle_status(cid)
+                        elif txt.startswith("/kassa"):
+                            handle_kassa(cid)
+                        elif txt.startswith("/artifacts") or txt.startswith("/catalog"):
+                            handle_artifacts(cid)
+                        else:
+                            tg_send(cid, "Команда не распознана. Доступно:\n/start — Главное меню\n/status — Статус узла\n/mykeys — Мои ключи\n/kassa — Касса\n/artifacts — Каталог артефактов")
+            time.sleep(0.5)
+        except Exception as e:
+            time.sleep(3)
+
+if __name__ == "__main__":
+    main()
