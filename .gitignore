@@ -74,3 +74,15 @@ A18_MESH_EVIDENCE_PACK_*/
 *.session
 cache/
 modules/billing/log-storage/
+.control_channel.env
+admin_chat.id
+.last_alert_ts
+*.lock
+.control_channel.env
+modules/a18_market_validation/authority/keys/secret_key.bin
+backups/*.enc
+*.db
+*.db-wal
+*.db-shm
+data/snapshots/
+logs/*.log
