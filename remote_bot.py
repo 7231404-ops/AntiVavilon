@@ -1,4 +1,27 @@
 
+def run_b2b_audit(cid, command_text):
+    import subprocess
+    parts = command_text.strip().split()
+    if len(parts) < 2:
+        tg_send(cid, "ℹ️ Использование: `/audit domain.kz` или `/audit https://site.kz`")
+        return
+    target_url = parts[1]
+    tg_send(cid, f"🛰 Запущен суверенный аудит узла: `{target_url}`...")
+    try:
+        script_path = Path(__file__).resolve().parent / "scripts" / "audit_lead_funnel.py"
+        res = subprocess.run(
+            ["/data/data/com.termux/files/usr/bin/python3", str(script_path), "B2B Клиент", target_url],
+            capture_output=True, text=True, timeout=30
+        )
+        if res.returncode == 0 and res.stdout:
+            tg_send(cid, res.stdout)
+        else:
+            err = res.stderr or "Сбой формирования отчета"
+            tg_send(cid, f"⚠️ Ошибка аудита: {err}")
+    except Exception as e:
+        tg_send(cid, f"❌ Сбой вызова аудитора: {e}")
+
+
 def handle_audit_command(chat_id: str, text: str):
     """Обработчик команды /audit <домен>"""
     import subprocess
@@ -80,7 +103,7 @@ KASPI_PHONE = "+7 778 560 41 42"
 
 session = requests.Session()
 # Строгий фильтр: отсекаем любые служебные сообщения и инвойсы от попадания в обработчик
-IGNORE_PREFIX_RE = re.compile(r"^(?:[🛡📊🔑✅⚠️📌•]|\[BOT\]|\[watchdog\]|Команда не распознана\b|Счёт\b|После перевода\b|Оператор проверит\b)")
+IGNORE_PREFIX_RE = re.compile(r"^(?:[🛡📊🔑✅⚠️📌•🛰🎯⚡️]|\[BOT\]|\[watchdog\]|Команда не распознана\b|Счёт\b|После перевода\b|Оператор проверит\b)")
 
 logging.basicConfig(
     filename=SYNC_LOG_PATH,
@@ -405,6 +428,8 @@ def main():
                             handle_kassa(cid)
                         elif txt.startswith("/artifacts") or txt.startswith("/catalog"):
                             handle_artifacts(cid)
+                        elif txt.startswith("/audit") or txt.startswith("/аудит"):
+                            run_b2b_audit(cid, txt)
                         else:
                             if not process_bot_input(cid, txt, TOKEN, KASPI_PHONE):
                                 tg_send(cid, "Команда не распознана. Доступно:\n/start — Главное меню\n/status — Статус узла\n/mykeys — Мои ключи\n/kassa — Касса\n/artifacts — Каталог артефактов\n\n💡 Отправьте ваше имя (например: Сергей) для выпуска паспорта артефакта.")
