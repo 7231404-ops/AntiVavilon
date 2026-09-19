@@ -477,7 +477,6 @@ def handle_payment_confirmation(chat_id, order_id):
     except Exception as e:
         return f"[!] Файл сгенерирован, ошибка отправки в TG: {e}"
 
-
 def order_ladomir_artifact(chat_id: str, client_name: str = "Сергей Петрович"):
     """Создает ордер на артефакт ЛАДОМИР через matrix_core и выставляет счет"""
     import sqlite3
@@ -495,28 +494,20 @@ def order_ladomir_artifact(chat_id: str, client_name: str = "Сергей Пет
         order_id = cur.lastrowid
         conn.commit()
         
-    msg = (
-        f"📦 *СЧЕТ НА ОПЛАТУ АРТЕФАКТА #{order_id}*
-"
-        f"━━━━━━━━━━━━━━━━━━━━
-"
-        f"• Артефакт: *{invoice['artifact']}*
-"
-        f"• Артикул: `{invoice['code']}`
-"
-        f"• Мера Буквицы: *{invoice['bukvitsa']}*
-"
-        f"• Сумма к оплате: *{invoice['price']:,} KZT*
-"
-        f"• Заказчик: *{invoice['client']}*
-"
-        f"• Пломба матрицы: `{invoice['seal']}`
-"
-        f"━━━━━━━━━━━━━━━━━━━━
-"
-        f"💳 *Kaspi / Реквизиты:* +7 705 XXX XX XX
-"
+    lines = [
+        f"📦 *СЧЕТ НА ОПЛАТУ АРТЕФАКТА #{order_id}*",
+        "━━━━━━━━━━━━━━━━━━━━",
+        f"• Артефакт: *{invoice['artifact']}*",
+        f"• Артикул: `{invoice['code']}`",
+        f"• Мера Буквицы: *{invoice['bukvitsa']}*",
+        f"• Сумма к оплате: *{invoice['price']:,} KZT*",
+        f"• Заказчик: *{invoice['client']}*",
+        f"• Пломба матрицы: `{invoice['seal']}`",
+        "━━━━━━━━━━━━━━━━━━━━",
+        "💳 *Kaspi / Реквизиты:* +7 705 XXX XX XX",
         f"После перевода подтвердите ордер: `/confirm_{order_id}`"
-    )
+    ]
+    msg = "\n".join(lines)
     send_telegram_message(chat_id, msg)
     return order_id
+
