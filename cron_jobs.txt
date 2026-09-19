@@ -9,3 +9,4 @@
 
 # 4. Ночной оффсайт в облако (03:30)
 30 3 * * * /data/data/com.termux/files/home/AntiVavilon/scripts/run_guarded.sh "OffsiteSync" /data/data/com.termux/files/usr/bin/bash /data/data/com.termux/files/home/AntiVavilon/scripts/offsite_sync.sh
+# Last Sync: 2026-09-19 08:39:34 UTC
