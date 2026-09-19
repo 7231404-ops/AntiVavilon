@@ -1,0 +1,24 @@
+# -------------------------------------------------------------
+# A18 SOVEREIGN NODE: KOSTANAY CORE CRON GRID (0+0=1)
+# -------------------------------------------------------------
+
+# --- Высокочастотный мониторинг и состояние ---
+*/5 * * * * bash $HOME/AntiVavilon/scripts/watchdog.sh >/dev/null 2>&1
+*/15 * * * * python3 /data/data/com.termux/files/home/AntiVavilon/scripts/ledger_summary.py >> /data/data/com.termux/files/home/AntiVavilon/logs/ledger_summary.log 2>&1
+
+# --- Почасовые регламенты ---
+0 * * * * python3 $HOME/AntiVavilon/scripts/process_pending.py >/dev/null 2>&1
+15 * * * * bash $HOME/AntiVavilon/scripts/check_manifest.sh >/dev/null 2>&1
+30 * * * * bash $HOME/AntiVavilon/scripts/rotate_logs.sh >/dev/null 2>&1
+
+# --- Оперативные сводки 3 раза в сутки (Телеметрия + Казна в TG) ---
+0 9,15,21 * * * PYTHONPATH=/data/data/com.termux/files/home/AntiVavilon python3 /data/data/com.termux/files/home/AntiVavilon/scripts/send_shift_report.py >> /data/data/com.termux/files/home/AntiVavilon/logs/shift_reports.log 2>&1
+
+# --- Ночной контур самовосстановления и бэкапов ---
+0 2 * * * bash /data/data/com.termux/files/home/AntiVavilon/scripts/self_healing_engine.sh >> /data/data/com.termux/files/home/AntiVavilon/logs/self_heal.log 2>&1
+0 3 * * * bash $HOME/AntiVavilon/scripts/backup_sovereign.sh >> $HOME/AntiVavilon/logs/backup.log 2>&1
+30 3 * * * bash /data/data/com.termux/files/home/AntiVavilon/scripts/offsite_sync.sh a18remote:AntiVavilon_Backups >> /data/data/com.termux/files/home/AntiVavilon/logs/backup.log 2>&1
+35 3 * * * bash $HOME/AntiVavilon/scripts/federation_sync.sh >> $HOME/AntiVavilon/logs/federation.log 2>&1
+
+# --- Еженедельная оптимизация SQLite WAL ---
+0 4 * * 0 sqlite3 $HOME/AntiVavilon/antivavilon.db 'VACUUM;' >/dev/null 2>&1
