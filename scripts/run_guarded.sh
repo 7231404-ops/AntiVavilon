@@ -6,7 +6,8 @@ TASK_NAME="$1"
 shift
 CMD=("$@")
 
-LOG_TMP="/tmp/cron_fail_${TASK_NAME}_$$.log"
+mkdir -p "$BASE_DIR/logs/tmp"
+LOG_TMP="$BASE_DIR/logs/tmp/cron_fail_${TASK_NAME}_$$.log"
 
 send_error_tg() {
     local err_tail="$1"
