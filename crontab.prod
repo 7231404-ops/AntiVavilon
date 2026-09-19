@@ -1,0 +1,28 @@
+# AntiVavilon Production Crontab v5.3 Diamond
+# Timezone: Asia/Almaty
+
+# === Контур мониторинга и пульса ===
+*/2  * * * * flock -n $HOME/AntiVavilon/.locks/watchdog.lock timeout 40s $HOME/AntiVavilon/scripts/watchdog.sh >/dev/null 2>&1
+*/15 * * * * flock -n $HOME/AntiVavilon/.locks/heartbeat.lock timeout 30s $HOME/AntiVavilon/scripts/ping_heartbeat.sh >/dev/null 2>&1
+*/5  * * * * $HOME/AntiVavilon/scripts/net_watchdog.sh >/dev/null 2>&1
+*/30 * * * * flock -n $HOME/AntiVavilon/.locks/alert.lock timeout 40s $HOME/AntiVavilon/scripts/alert_watchdog.sh >/dev/null 2>&1
+*/30 * * * * flock -n $HOME/AntiVavilon/.locks/watchdog_chain.lock $HOME/AntiVavilon/scripts/watchdog_chain.sh >> $HOME/AntiVavilon/logs/watchdog.log 2>&1
+
+# === Отчёты и пульсы ===
+0 8  * * * $HOME/AntiVavilon/scripts/morning_pulse.sh >/dev/null 2>&1
+0 8,14,20 * * * flock -n $HOME/AntiVavilon/.locks/report.lock $HOME/AntiVavilon/scripts/node_report.sh >> $HOME/AntiVavilon/logs/report.log 2>&1
+0 9,15,21 * * * bash $HOME/AntiVavilon/scripts/send_daily_report.sh >> $HOME/AntiVavilon/logs/cron_reports.log 2>&1
+0 */4 * * * $HOME/AntiVavilon/scripts/dashboard.sh >> $HOME/AntiVavilon/node_health.log 2>&1
+
+# === Автоматика ===
+0 9  * * * $HOME/AntiVavilon/check_hardware.sh && flock -n $HOME/AntiVavilon/.locks/autogen.lock timeout 120s $HOME/AntiVavilon/scripts/auto_generate.sh >/dev/null 2>&1
+0 12 * * * $HOME/AntiVavilon/scripts/runner_autofix.sh $HOME/AntiVavilon/scripts/generated/creative_adaptability.sh >/dev/null 2>&1
+0 21 * * * $HOME/AntiVavilon/check_hardware.sh && flock -n $HOME/AntiVavilon/.locks/stats.lock timeout 60s $HOME/AntiVavilon/scripts/stats.sh >/dev/null 2>&1
+
+# === Ночное обслуживание и бэкап ===
+0 0  * * * $HOME/AntiVavilon/scripts/auto_backup.sh >/dev/null 2>&1
+0 3  * * * flock -n $HOME/AntiVavilon/.locks/rotate.lock python3 $HOME/AntiVavilon/scripts/rotate_evidence.py >> $HOME/AntiVavilon/logs/rotate.log 2>&1
+5 3  * * * python3 $HOME/AntiVavilon/scripts/gate_self_test.py --record-audit >> $HOME/AntiVavilon/logs/node_health.log 2>&1
+15 4 * * * flock -n $HOME/AntiVavilon/.locks/cluster_backup.lock bash $HOME/AntiVavilon/scripts/backup_cluster.sh >> $HOME/AntiVavilon/logs/backup_cluster.log 2>&1
+30 4 * * * flock -n $HOME/AntiVavilon/.locks/backup_maint.lock timeout 60s $HOME/AntiVavilon/scripts/backup_maintenance.sh >/dev/null 2>&1
+45 4 * * * $HOME/AntiVavilon/check_hardware.sh && flock -n $HOME/AntiVavilon/.locks/backup.lock timeout 300s $HOME/AntiVavilon/scripts/rclone_backup.sh >/dev/null 2>&1
