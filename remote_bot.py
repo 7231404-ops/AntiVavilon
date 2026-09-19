@@ -412,7 +412,12 @@ def handle_payment_confirmation(chat_id, order_id):
     # Генерация SVG сертификата
     cert_dir = Path.home() / "AntiVavilon" / "data" / "certificates"
     cert_dir.mkdir(parents=True, exist_ok=True)
-    cert_path = cert_dir / f"certificate_order_{order_id}.svg"
+    # Автоматический вызов расширенного генератора славянской матрицы A18
+    import subprocess
+    subprocess.run(["python3", "commercial/gateway/generate_certificate.py", str(order_id)], check=False)
+    cert_path = cert_dir / f"sovereign_cert_{order_id}.svg"
+    if not cert_path.exists():
+        cert_path = cert_dir / f"certificate_order_{order_id}.svg"
     
     svg_content = (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">\n'
