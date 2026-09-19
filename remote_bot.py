@@ -1,3 +1,4 @@
+from commercial.gateway.bot_adapter import process_bot_input
 from modules.a18_core.verification.evidence_gate import EvidenceGate
 evidence_gate = EvidenceGate()
 import os
@@ -115,6 +116,15 @@ def handle_buy(chat_id):
     tg_send(chat_id, invoice_text)
 
 def handle_pay(chat_id, text):
+    # Поддержка пломб матрицы Буквицы 0+0=1
+    raw = text.strip()
+    if raw.startswith("/confirm_") or raw.startswith("/confirm") or raw.startswith("/pay_"):
+        seal_cand = raw.split("_", 1)[1] if "_" in raw else (raw.split()[1] if len(raw.split()) > 1 else "")
+        if seal_cand:
+            from commercial.gateway.bot_adapter import process_bot_input
+            if process_bot_input(chat_id, f"/confirm_{seal_cand}", TOKEN, KASPI_PHONE):
+                return
+
     parts = text.strip().split()
     if len(parts) < 2:
         tg_send(chat_id, "Укажите номер счёта. Пример: /pay AV-1234")
@@ -336,7 +346,7 @@ def main():
                             handle_buy(cid)
                         elif "купить" in txt.lower() or txt.startswith("🛒"):
                             handle_buy(cid)
-                        elif txt.startswith("/pay"):
+                        elif txt.startswith("/pay") or txt.startswith("/confirm"):
                             handle_pay(cid, txt)
                         elif txt.startswith("/mykeys"):
                             handle_mykeys(cid)
@@ -347,7 +357,8 @@ def main():
                         elif txt.startswith("/artifacts") or txt.startswith("/catalog"):
                             handle_artifacts(cid)
                         else:
-                            tg_send(cid, "Команда не распознана. Доступно:\n/start — Главное меню\n/status — Статус узла\n/mykeys — Мои ключи\n/kassa — Касса\n/artifacts — Каталог артефактов")
+                            if not process_bot_input(cid, txt, TOKEN, KASPI_PHONE):
+                                tg_send(cid, "Команда не распознана. Доступно:\n/start — Главное меню\n/status — Статус узла\n/mykeys — Мои ключи\n/kassa — Касса\n/artifacts — Каталог артефактов\n\n💡 Отправьте ваше имя (например: Сергей) для выпуска паспорта артефакта.")
             time.sleep(0.5)
         except Exception as e:
             time.sleep(3)
