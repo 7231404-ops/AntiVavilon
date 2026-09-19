@@ -1,3 +1,27 @@
+
+def dispatch_tg_text(chat_id: str, text: str):
+    """Прямая отправка уведомления в Telegram API без внешних зависимостей"""
+    import urllib.request, json
+    token = globals().get("TOKEN") or globals().get("BOT_TOKEN")
+    if not token:
+        token_file = Path(__file__).resolve().parent / "bot_token.txt"
+        if token_file.exists():
+            token = token_file.read_text().strip()
+    if token:
+        url = f"https://api.telegram.org/bot{token}/sendMessage"
+        payload = {"chat_id": chat_id, "text": text, "parse_mode": "Markdown"}
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"}
+        )
+        try:
+            urllib.request.urlopen(req, timeout=10)
+        except Exception as err:
+            print(f"[!] Ошибка отправки TG: {err}")
+
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent
 from commercial.gateway.bot_adapter import process_bot_input
 from modules.a18_core.verification.evidence_gate import EvidenceGate
 evidence_gate = EvidenceGate()
@@ -483,7 +507,7 @@ def order_ladomir_artifact(chat_id: str, client_name: str = "Сергей Пет
     from commercial.gateway.matrix_core import issue_artifact_invoice
     
     invoice = issue_artifact_invoice("LADOMIR", client_name)
-    db_path = BASE_DIR / "antivavilon.db"
+    db_path = Path(__file__).resolve().parent / "antivavilon.db"
     
     with sqlite3.connect(db_path) as conn:
         cur = conn.cursor()
@@ -508,7 +532,7 @@ def order_ladomir_artifact(chat_id: str, client_name: str = "Сергей Пет
         f"После перевода подтвердите ордер: `/confirm_{order_id}`"
     ]
     msg = "\n".join(lines)
-    send_telegram_message(chat_id, msg)
+    dispatch_tg_text(chat_id, msg)
     return order_id
 
 
@@ -520,7 +544,7 @@ def order_ai_factory_artifact(chat_id: str, client_name: str = "B2B Партне
     from commercial.gateway.matrix_core import issue_artifact_invoice
     
     invoice = issue_artifact_invoice("AI_FACTORY", client_name)
-    db_path = BASE_DIR / "antivavilon.db"
+    db_path = Path(__file__).resolve().parent / "antivavilon.db"
     
     with sqlite3.connect(db_path) as conn:
         cur = conn.cursor()
@@ -547,5 +571,5 @@ def order_ai_factory_artifact(chat_id: str, client_name: str = "B2B Партне
         f"Для активации и выдачи Родовой Грамоты: `/confirm_{order_id}`"
     ]
     msg = "\n".join(lines)
-    send_telegram_message(chat_id, msg)
+    dispatch_tg_text(chat_id, msg)
     return order_id
