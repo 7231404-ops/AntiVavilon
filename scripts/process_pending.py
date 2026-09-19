@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 import sqlite3
-import json
 from pathlib import Path
 from commercial.gateway.logger import logger
-from commercial.gateway.order_manager import mark_paid
+from commercial.gateway.certificate_renderer import CertificateRenderer
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT_DIR / "antivavilon.db"
@@ -12,20 +11,23 @@ def process_orders():
     if not DB_PATH.exists():
         return
 
+    renderer = CertificateRenderer()
+
     with sqlite3.connect(DB_PATH) as conn:
         cursor = conn.cursor()
         
-        # Получаем заказы, требующие обработки или подтверждения
-        cursor.execute("SELECT id, client, price, seal, status FROM commercial_artifacts WHERE status='ISSUED_UNPAID'")
-        rows = cursor.fetchall()
+        # Обрабатываем все оплаченные заказы, у которых еще нет готового сертификата
+        cursor.execute("SELECT id, client, price, seal, status FROM commercial_artifacts WHERE status='PAID'")
+        paid_orders = cursor.fetchall()
         
-        if not rows:
-            return
-
-        for row in rows:
+        for row in paid_orders:
             order_id, client, price, seal, status = row
-            # В автономном режиме проверяется поступление транзакции или ручной апрув
-            logger.info(f"PROCESSING_ORDER | id={order_id} | client={client} | seal={seal[:16]}")
+            cert_path = ROOT_DIR / "assets" / "certificates" / f"certificate_{seal[:16]}.svg"
+            
+            if not cert_path.exists():
+                rendered = renderer.render(seal)
+                logger.info(f"CERTIFICATE_RENDERED | id={order_id} | client={client} | path={rendered}")
+                print(f"[CERT_ISSUED] ✔️ Для {client}: {rendered.name}")
 
 if __name__ == "__main__":
     process_orders()
