@@ -511,3 +511,41 @@ def order_ladomir_artifact(chat_id: str, client_name: str = "Сергей Пет
     send_telegram_message(chat_id, msg)
     return order_id
 
+
+
+
+def order_ai_factory_artifact(chat_id: str, client_name: str = "B2B Партнер"):
+    """Создает ордер на B2B-комплекс AI-ФАБРИКА и выставляет суверенный счет"""
+    import sqlite3
+    from commercial.gateway.matrix_core import issue_artifact_invoice
+    
+    invoice = issue_artifact_invoice("AI_FACTORY", client_name)
+    db_path = BASE_DIR / "antivavilon.db"
+    
+    with sqlite3.connect(db_path) as conn:
+        cur = conn.cursor()
+        cur.execute("""
+            INSERT INTO commercial_artifacts (client, price, status, seal, created_at)
+            VALUES (?, ?, 'ISSUED_UNPAID', ?, datetime('now'))
+        """, (f"{invoice['artifact']} ({invoice['client']})", invoice["price"], invoice["seal"]))
+        order_id = cur.lastrowid
+        conn.commit()
+        
+    lines = [
+        f"🏭 *КОММЕРЧЕСКИЙ ОФФЕР: {invoice['artifact']}*",
+        "━━━━━━━━━━━━━━━━━━━━",
+        "• *Состав контура:*",
+        "  └ AI-Аудитор воронок и сайтов",
+        "  └ AI-Контент-Завод по крону",
+        "  └ Автономный TG-шлюз с WAL-реестром",
+        f"• Артикул: `{invoice['code']}`",
+        f"• Мера Буквицы: *{invoice['bukvitsa']}*",
+        f"• Стоимость внедрения: *{invoice['price']:,} KZT*",
+        f"• Пломба матрицы: `{invoice['seal']}`",
+        "━━━━━━━━━━━━━━━━━━━━",
+        "💳 *Kaspi / Реквизиты:* +7 705 XXX XX XX",
+        f"Для активации и выдачи Родовой Грамоты: `/confirm_{order_id}`"
+    ]
+    msg = "\n".join(lines)
+    send_telegram_message(chat_id, msg)
+    return order_id

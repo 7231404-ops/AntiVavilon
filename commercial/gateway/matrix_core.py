@@ -66,6 +66,14 @@ def generate_seal_hash(client: str, tariff_code: str, price: int) -> str:
 
 # Реестр суверенных артефактов матрицы 0+0=1
 SOVEREIGN_ARTIFACTS = {
+    "AI_FACTORY": {
+        "title": "СУВЕРЕННАЯ AI-ФАБРИКА",
+        "code": "AV-ART-A18FAB77X",
+        "bukvitsa_value": 318,
+        "price_kzt": 45000,
+        "description": "Автономный B2B-комплекс: AI-аудитор контрагентов + контент-завод + Telegram-шлюз (0+0=1)",
+        "harmonic_ratio": "1:1.618"
+    },
     "LADOMIR": {
         "title": "ЛАДОМИР",
         "code": "AV-ART-3483D2FF2A1C",
