@@ -30,7 +30,7 @@ wa_gateway/node_modules/
 *.m3u
 *.m3u8
 media/
-commercial/
+commercial/*.mp3
 custom_radio/
 intros/
 news_weather/
