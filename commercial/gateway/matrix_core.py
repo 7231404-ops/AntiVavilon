@@ -62,3 +62,36 @@ def generate_seal_hash(client: str, tariff_code: str, price: int) -> str:
     ts = int(time.time())
     payload = f"{client}:{tariff_code}:{price}:{ts}:0+0=1:A18_SOVEREIGN"
     return hashlib.sha256(payload.encode()).hexdigest()[:16].upper()
+
+
+# Реестр суверенных артефактов матрицы 0+0=1
+SOVEREIGN_ARTIFACTS = {
+    "LADOMIR": {
+        "title": "ЛАДОМИР",
+        "code": "AV-ART-3483D2FF2A1C",
+        "bukvitsa_value": 253,
+        "price_kzt": 10000,
+        "description": "Суверенный гармонизатор родовой меры и коммерческого баланса (0+0=1)",
+        "harmonic_ratio": "1:1.618"
+    }
+}
+
+
+def issue_artifact_invoice(artifact_key: str, client_name: str) -> dict:
+    """Генерирует структурированный инвойс для суверенного артефакта"""
+    import hashlib, time
+    art = SOVEREIGN_ARTIFACTS.get(artifact_key.upper(), SOVEREIGN_ARTIFACTS["LADOMIR"])
+    ts = int(time.time())
+    raw = f"{client_name}:{art['code']}:{art['price_kzt']}:{ts}:0+0=1"
+    seal = hashlib.sha256(raw.encode()).hexdigest()[:16].upper()
+    
+    return {
+        "artifact": art["title"],
+        "code": art["code"],
+        "bukvitsa": art["bukvitsa_value"],
+        "price": art["price_kzt"],
+        "client": client_name,
+        "timestamp": ts,
+        "seal": seal,
+        "raw_hash": raw
+    }
