@@ -1,4 +1,29 @@
 
+def handle_audit_command(chat_id: str, text: str):
+    """Обработчик команды /audit <домен>"""
+    import subprocess
+    parts = text.strip().split()
+    if len(parts) < 2:
+        dispatch_tg_text(chat_id, "ℹ️ Использование: `/audit domain.kz` или `/audit https://site.kz`")
+        return
+    
+    target_url = parts[1]
+    dispatch_tg_text(chat_id, f"🛰 Запущен суверенный аудит узла: `{target_url}`...")
+    
+    try:
+        script_path = Path(__file__).resolve().parent / "scripts" / "audit_lead_funnel.py"
+        res = subprocess.run(
+            ["/data/data/com.termux/files/usr/bin/python3", str(script_path), "B2B Клиент", target_url],
+            capture_output=True, text=True, timeout=30
+        )
+        if res.returncode == 0 and res.stdout:
+            dispatch_tg_text(chat_id, res.stdout)
+        else:
+            dispatch_tg_text(chat_id, f"⚠️ Сбой аудита: {res.stderr}")
+    except Exception as e:
+        dispatch_tg_text(chat_id, f"❌ Ошибка вызова аудитора: {e}")
+
+
 def dispatch_tg_text(chat_id: str, text: str):
     """Прямая отправка уведомления в Telegram API без внешних зависимостей"""
     import urllib.request, json
