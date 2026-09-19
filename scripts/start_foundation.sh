@@ -18,17 +18,17 @@ start_http_api() {
 }
 
 start_telegram_poller() {
-    if [ -n "${A18_TELEGRAM_BOT_TOKEN:-}" ]; then
+    if [ -n "${TELEGRAM_BOT_TOKEN:-}" ]; then
         if [ -f "$TELEGRAM_POLLER_PID_FILE" ] && kill -0 $(cat "$TELEGRAM_POLLER_PID_FILE") 2>/dev/null; then
             echo "Telegram Poller already running (pid $(cat "$TELEGRAM_POLLER_PID_FILE"))."
         else
-            echo "Starting Telegram Poller..."
-            nohup python core/interfaces/telegram_poller.py > logs/telegram_poller.out 2>&1 &
+#             echo "Starting Telegram Poller..."
+#             nohup python core/interfaces/telegram_poller.py > logs/telegram_poller.out 2>&1 &
             echo $! > "$TELEGRAM_POLLER_PID_FILE"
             echo "Telegram Poller started (pid $!)."
         fi
     else
-        echo "A18_TELEGRAM_BOT_TOKEN not set, skipping Telegram Poller."
+        echo "TELEGRAM_BOT_TOKEN not set, skipping Telegram Poller."
     fi
 }
 

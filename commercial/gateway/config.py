@@ -4,7 +4,7 @@ from typing import Tuple, List
 class GatewayConfig:
     def __init__(self):
         # Укажите реальные реквизиты при боевом запуске
-        self.kaspi_phone = "87071234567"
+        self.kaspi_phone = "87785604142"
         self.usdt_trc20 = "TYD9yZ3L7XzB6Q4w8vE1mN2kP3rS4tU5vW"
 
     def is_ready(self) -> Tuple[bool, List[str]]:
