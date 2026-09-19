@@ -365,3 +365,109 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def confirm_and_issue_certificate(order_id, chat_id):
+    """Мгновенное закрытие сделки и выдача артефакта"""
+    import sqlite3, subprocess
+    db_path = Path.home() / "AntiVavilon" / "antivavilon.db"
+    
+    with sqlite3.connect(db_path) as conn:
+        conn.execute("UPDATE commercial_artifacts SET status = 'PAID' WHERE id = ?", (order_id,))
+        conn.commit()
+    
+    # Генерация сертификата
+    cert_script = Path.home() / "AntiVavilon" / "commercial" / "gateway" / "generate_certificate.py"
+    if cert_script.exists():
+        subprocess.run(["python3", str(cert_script), str(order_id)], check=False)
+    
+    print(f"[✔] Сделка #{order_id} переведена в PAID, сертификат сгенерирован.")
+    return True
+
+
+
+def handle_payment_confirmation(chat_id, order_id):
+    """Суверенное закрытие сделки 0+0=1 и выдача артефакта"""
+    import sqlite3, os, urllib.request, json
+    from pathlib import Path
+    
+    db_path = Path.home() / "AntiVavilon" / "antivavilon.db"
+    
+    with sqlite3.connect(db_path) as conn:
+        conn.row_factory = sqlite3.Row
+        cur = conn.cursor()
+        order = cur.execute("SELECT * FROM commercial_artifacts WHERE id = ?", (order_id,)).fetchone()
+        
+        if not order:
+            return "[-] Ордер не найден."
+            
+        if order["status"] == "PAID":
+            return "[*] Этот ордер уже оплачен и запечатан."
+            
+        cur.execute("UPDATE commercial_artifacts SET status = 'PAID' WHERE id = ?", (order_id,))
+        conn.commit()
+        
+    print(f"[✔] Ордер #{order_id} ({order['client']}) переведен в PAID.")
+    
+    # Генерация SVG сертификата
+    cert_dir = Path.home() / "AntiVavilon" / "data" / "certificates"
+    cert_dir.mkdir(parents=True, exist_ok=True)
+    cert_path = cert_dir / f"certificate_order_{order_id}.svg"
+    
+    svg_content = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">\n'
+        '  <rect width="800" height="600" fill="#0d1117" rx="15"/>\n'
+        '  <rect x="20" y="20" width="760" height="560" fill="none" stroke="#d4af37" stroke-width="3" rx="10"/>\n'
+        '  <text x="400" y="100" font-family="monospace" font-size="28" fill="#d4af37" text-anchor="middle" font-weight="bold">СЕРТИФИКАТ СУВЕРЕННОГО АРТЕФАКТА</text>\n'
+        '  <text x="400" y="150" font-family="monospace" font-size="18" fill="#58a6ff" text-anchor="middle">Матрица A18 | Алгоритм 0+0=1</text>\n'
+        '  <line x1="100" y1="180" x2="700" y2="180" stroke="#30363d" stroke-width="2"/>\n'
+        f'  <text x="150" y="240" font-family="monospace" font-size="20" fill="#c9d1d9">Владелец: {order["client"]}</text>\n'
+        f'  <text x="150" y="290" font-family="monospace" font-size="20" fill="#c9d1d9">Номинал: {order["price"]} KZT</text>\n'
+        '  <text x="150" y="340" font-family="monospace" font-size="20" fill="#c9d1d9">Статус: ЗАПЕЧАТАНО (PAID)</text>\n'
+        f'  <text x="150" y="390" font-family="monospace" font-size="16" fill="#8b949e">Пломба: {order["seal"]}</text>\n'
+        '  <rect x="520" y="380" width="180" height="120" fill="none" stroke="#238636" stroke-width="2" rx="6"/>\n'
+        '  <text x="610" y="445" font-family="monospace" font-size="16" fill="#238636" text-anchor="middle" font-weight="bold">КАЗНА A18</text>\n'
+        '  <text x="610" y="475" font-family="monospace" font-size="12" fill="#238636" text-anchor="middle">АКТИВИРОВАНО</text>\n'
+        '  <text x="400" y="540" font-family="monospace" font-size="14" fill="#8b949e" text-anchor="middle">Автономный узел Kostanay Core | Славянская мера счета</text>\n'
+        '</svg>'
+    )
+    cert_path.write_text(svg_content, encoding="utf-8")
+    
+    # Отправка через Telegram API (если указан chat_id и токен)
+    token = globals().get("TOKEN")
+    if not token or not chat_id or str(chat_id) == "0":
+        return f"[✔] Сертификат сгенерирован локально: {cert_path.name}"
+        
+    try:
+        boundary = "----A18CertBoundaryFixed"
+        crlf = b"\r\n"
+        body = bytearray()
+        
+        # chat_id
+        body.extend(b"--" + boundary.encode() + crlf)
+        body.extend(b'Content-Disposition: form-data; name="chat_id"' + crlf + crlf)
+        body.extend(str(chat_id).encode() + crlf)
+        
+        # caption
+        caption = f"🏛 Артефакт запечатан!\nОрдер #{order_id} подтвержден.\nКазна: +{order['price']} KZT\nПломба: {order['seal']}"
+        body.extend(b"--" + boundary.encode() + crlf)
+        body.extend(b'Content-Disposition: form-data; name="caption"' + crlf + crlf)
+        body.extend(caption.encode("utf-8") + crlf)
+        
+        # document
+        body.extend(b"--" + boundary.encode() + crlf)
+        body.extend(f'Content-Disposition: form-data; name="document"; filename="certificate_{order_id}.svg"'.encode() + crlf)
+        body.extend(b'Content-Type: image/svg+xml' + crlf + crlf)
+        body.extend(cert_path.read_bytes() + crlf)
+        body.extend(b"--" + boundary.encode() + b"--" + crlf)
+        
+        req = urllib.request.Request(
+            f"https://api.telegram.org/bot{token}/sendDocument",
+            data=body,
+            headers={"Content-Type": f"multipart/form-data; boundary={boundary}"}
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            pass
+        return "[✔] Сертификат успешно отправлен в Telegram."
+    except Exception as e:
+        return f"[!] Файл сгенерирован, ошибка отправки в TG: {e}"
