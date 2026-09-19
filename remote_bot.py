@@ -476,3 +476,47 @@ def handle_payment_confirmation(chat_id, order_id):
         return "[✔] Сертификат успешно отправлен в Telegram."
     except Exception as e:
         return f"[!] Файл сгенерирован, ошибка отправки в TG: {e}"
+
+
+def order_ladomir_artifact(chat_id: str, client_name: str = "Сергей Петрович"):
+    """Создает ордер на артефакт ЛАДОМИР через matrix_core и выставляет счет"""
+    import sqlite3
+    from commercial.gateway.matrix_core import issue_artifact_invoice
+    
+    invoice = issue_artifact_invoice("LADOMIR", client_name)
+    db_path = BASE_DIR / "antivavilon.db"
+    
+    with sqlite3.connect(db_path) as conn:
+        cur = conn.cursor()
+        cur.execute("""
+            INSERT INTO commercial_artifacts (client, price, status, seal, created_at)
+            VALUES (?, ?, 'ISSUED_UNPAID', ?, datetime('now'))
+        """, (f"{invoice['artifact']} ({invoice['client']})", invoice["price"], invoice["seal"]))
+        order_id = cur.lastrowid
+        conn.commit()
+        
+    msg = (
+        f"📦 *СЧЕТ НА ОПЛАТУ АРТЕФАКТА #{order_id}*
+"
+        f"━━━━━━━━━━━━━━━━━━━━
+"
+        f"• Артефакт: *{invoice['artifact']}*
+"
+        f"• Артикул: `{invoice['code']}`
+"
+        f"• Мера Буквицы: *{invoice['bukvitsa']}*
+"
+        f"• Сумма к оплате: *{invoice['price']:,} KZT*
+"
+        f"• Заказчик: *{invoice['client']}*
+"
+        f"• Пломба матрицы: `{invoice['seal']}`
+"
+        f"━━━━━━━━━━━━━━━━━━━━
+"
+        f"💳 *Kaspi / Реквизиты:* +7 705 XXX XX XX
+"
+        f"После перевода подтвердите ордер: `/confirm_{order_id}`"
+    )
+    send_telegram_message(chat_id, msg)
+    return order_id
