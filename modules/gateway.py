@@ -117,6 +117,48 @@ async def handle_chat(request):
  resp_json["billing"]={"cost_usd":actual_cost,"remaining_balance_usd":max(balance-actual_cost,0.0),"total_tokens_billed":total_tokens,"provider":provider_used}
  return web.json_response(resp_json)
 async def handle_status(request): return web.json_response({"status":"online","service":"a18-ai-gateway GOLD v5.4 + BRAIN v3 PATCH cache+retry 401","primary_url":PRIMARY_URL,"cache_size":len(_CACHE)})
+
+# --- SOVEREIGN STOREFRONT & TRON VERIFIER ---
+import sys
+sys.path.insert(0, str(Path.home() / "AntiVavilon"))
+import modules.tron_gate as tron_gate
+
+async def handle_root(request):
+    idx = Path.home() / "AntiVavilon" / "static" / "index.html"
+    if idx.exists():
+        return web.Response(text=idx.read_text(encoding="utf-8"), content_type="text/html")
+    return web.Response(text="[A18] static/index.html not found", status=404)
+
+async def handle_verify_tron(request):
+    txid = request.query.get("txid", "").strip()
+    product = request.query.get("product", "Артефакт").strip()
+    try:
+        price = int(float(request.query.get("price", 15)))
+    except Exception:
+        price = 15
+
+    if not txid:
+        return web.json_response({"status": "ERR", "error": "Empty txid"}, status=400)
+
+    ok, ret = tron_gate.verify_tron_tx(txid, price)
+    if ok:
+        row_id, seal = tron_gate.register_payment(product, price, txid, client_name="Покупатель")
+        return web.json_response({
+            "status": "PAID",
+            "order_id": row_id,
+            "seal": seal,
+            "key": f"SOV-{seal[:16].upper()}",
+            "product": product
+        })
+    return web.json_response({"status": ret})
+
 def make_app():
- app=web.Application();app.router.add_get("/v1/models",handle_models);app.router.add_post("/v1/chat/completions",handle_chat);app.router.add_get("/status",handle_status);return app
+    app = web.Application()
+    app.router.add_get("/", handle_root)
+    app.router.add_get("/api/verify_tron", handle_verify_tron)
+    app.router.add_get("/status", handle_status)
+    app.router.add_get("/v1/models", handle_models)
+    app.router.add_post("/v1/chat/completions", handle_chat)
+    return app
+
 if __name__=="__main__": web.run_app(make_app(),host="127.0.0.1",port=9005)

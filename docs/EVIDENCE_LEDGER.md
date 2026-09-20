@@ -41,3 +41,12 @@
 - **ledger_snapshot**: Paid Orders=6, Total Revenue=75015
 - **supervision**: Orphans=0, All 5 core services UP
 - **result**: PASS
+
+## [2026-09-20 12:48:00] GATEWAY_STOREFRONT_API_LOCK
+- **status**: VERIFIED
+- **port**: 9005 (ai-gateway)
+- **root_route**: HTTP 200 (static/index.html, 9070 bytes)
+- **api_route**: /api/verify_tron -> modules.tron_gate
+- **tg_media_out**: Message ID 11543 (432Hz Shorts)
+- **supervision**: Zero-Intervention, Port 9005 bound
+- **result**: PASS
