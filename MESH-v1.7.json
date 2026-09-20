@@ -1,13 +1,20 @@
 {
   "version": "v2.0-final-4-nodes-permanent",
   "date": "2026-09-21",
+  "public_url": "https://lysenko.a18.systems/mesh/nodes",
   "nodes": {
-    "lysenko_gate": "127.0.0.1:8002 python CLEAN FORWARD threaded 1.5s",
-    "tubeteika": "127.0.0.1:8088 python FINAL_CLEAN_V4",
-    "utopia": "127.0.0.1:1517 python v1.9 runsv permanent",
-    "a18_dashboard": "127.0.0.1:3000 python v2.0"
+    "lysenko_gate": "127.0.0.1:8002",
+    "tubeteika": "127.0.0.1:8088",
+    "utopia": "127.0.0.1:1517",
+    "a18_dashboard": "127.0.0.1:3000"
   },
-  "runsv": "utopia-1517 now python mesh, not darkhttpd - survives reboot",
-  "verified": "V2.0_4_NODES_PERMANENT broadcast to 8088+1517+3000",
-  "status": "PROD 4-NODES"
+  "nodes_info": {
+    "lysenko_gate": "python CLEAN FORWARD threaded 1.5s v5.6-telegram-alert",
+    "tubeteika": "python FINAL_CLEAN_V4",
+    "utopia": "python v1.9 runsv permanent - survives reboot",
+    "a18_dashboard": "python v2.0 Control Center"
+  },
+  "runsv": "utopia-1517 now python mesh, not darkhttpd",
+  "status": "PROD 4-NODES",
+  "verified": "V2.0_PUBLIC_RELEASE_FINAL"
 }
