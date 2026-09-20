@@ -109,4 +109,11 @@ def run_cycle():
     SEEN_FILE.write_text(json.dumps(list(seen_ids)[-100:]))
 
 if __name__ == "__main__":
-    run_cycle()
+    import time
+    print('[*] Kaspi Gateway демон запущен (интервал 5 сек)...', flush=True)
+    while True:
+        try:
+            run_cycle()
+        except Exception as e:
+            print(f'[-] Ошибка цикла шлюза: {e}', flush=True)
+        time.sleep(5)
