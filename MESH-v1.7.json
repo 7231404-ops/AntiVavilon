@@ -1,0 +1,13 @@
+{
+  "version": "v2.0-final-4-nodes-permanent",
+  "date": "2026-09-21",
+  "nodes": {
+    "lysenko_gate": "127.0.0.1:8002 python CLEAN FORWARD threaded 1.5s",
+    "tubeteika": "127.0.0.1:8088 python FINAL_CLEAN_V4",
+    "utopia": "127.0.0.1:1517 python v1.9 runsv permanent",
+    "a18_dashboard": "127.0.0.1:3000 python v2.0"
+  },
+  "runsv": "utopia-1517 now python mesh, not darkhttpd - survives reboot",
+  "verified": "V2.0_4_NODES_PERMANENT broadcast to 8088+1517+3000",
+  "status": "PROD 4-NODES"
+}

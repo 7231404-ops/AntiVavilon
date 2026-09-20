@@ -1,0 +1,19 @@
+{
+  "version": "v1.7-mesh-broadcast",
+  "gate_prod": "https://lysenko.a18.systems",
+  "tunnel_id": "08397d2b-9307-4b38-86a0-a39cbe838309",
+  "prod": "8002 CLEAN NO-RELOAD v5.6 TOKEN_REVOKED",
+  "nodes": {
+    "lysenko_gate": "127.0.0.1:8002",
+    "tubeteika": "127.0.0.1:8080",
+    "utopia": "127.0.0.1:1517",
+    "a18_dashboard": "127.0.0.1:3000"
+  },
+  "mesh": {
+    "broadcast_endpoint": "/mesh/broadcast",
+    "nodes_endpoint": "/mesh/nodes",
+    "evidence_sync": "/mesh/evidence",
+    "gates": "G1-G12 FAIL-CLOSED"
+  },
+  "verified": "700938c evidence_7bfe469.json 3x HTTP 200"
+}
