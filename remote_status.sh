@@ -42,6 +42,17 @@ else
     sleep 1
     echo -e "[RESTORED] PID $(pgrep -f 'scripts/kaspi_gate.py' | head -n 1) \t- kaspi_gate.py"
 fi
+
+# 4. Cron Daemon
+CRON_PID=$(pgrep crond | head -n 1)
+if [ -n "$CRON_PID" ]; then
+    echo -e "[ONLINE]  PID $CRON_PID \t- crond"
+else
+    echo -e "[OFFLINE] \t\t- crond -> ВОССТАНОВЛЕНИЕ..."
+    crond
+    sleep 1
+    echo -e "[RESTORED] PID $(pgrep crond | head -n 1) \t- crond"
+fi
 echo ""
 
 echo "--- 2. СВОДКА КАЗНЫ (antivavilon.db) ---"
