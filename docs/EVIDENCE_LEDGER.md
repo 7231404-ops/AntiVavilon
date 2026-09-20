@@ -61,3 +61,12 @@
 - **ledger_snapshot**: Paid Orders=7, Total Revenue=75040
 - **supervision**: Orphans=0, All 5 core services UP
 - **result**: PASS
+
+## [2026-09-20 12:53:00] AUTONOMOUS_TRAFFIC_PIPELINE_LOCK
+- **status**: VERIFIED
+- **cron_slot**: 0 13 * * * (daily 13:00)
+- **script**: scripts/cron_auto_shorts.sh -> scripts/dispatch_shorts_tg.sh
+- **format**: 720x1280 (9:16), 432 Hz carrier, stream-based curl
+- **crontab_state**: 4 consolidated rules
+- **supervision**: Orphans=0, All 5 core services UP
+- **result**: PASS
