@@ -1,0 +1,14 @@
+{
+  "version": "v1.8-final",
+  "date": "2026-09-21",
+  "gate": "127.0.0.1:8002 CLEAN v1.8 FORWARD threaded timeout=1.5s",
+  "tubeteika": "127.0.0.1:8088 FINAL_CLEAN_V4",
+  "endpoints": {
+    "GET /mesh/nodes": "OK JSON",
+    "GET /mesh/events": "OK JSON",
+    "POST /mesh/event": "OK JSON",
+    "POST /mesh/broadcast": "FORWARD OK"
+  },
+  "verified_events": ["V4_8088_OK","GATE_TO_TUBE_VIA_MESH","FINAL_V1.8","FINAL_CLEAN_V4","GATE_TO_TUBE_FINAL"],
+  "status": "PROD VERIFIED"
+}

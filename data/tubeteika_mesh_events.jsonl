@@ -1,0 +1,6 @@
+{"received_at": 1789946673.0448782, "type": "V4_8088_OK"}
+{"received_at": 1789946678.21907, "ts": 1789946678.195131, "type": "GATE_TO_TUBE_VIA_MESH", "payload": {"type": "GATE_TO_TUBE_VIA_MESH", "payload": "hello 8088"}, "gate": "v5.6-telegram-alert", "nodes": ["lysenko_gate", "tubeteika", "utopia", "a18_dashboard"], "version": "v1.8-forward"}
+{"received_at": 1789946831.9489582, "ts": 1789946831.9379878, "type": "FINAL_V1.8", "payload": {"type": "FINAL_V1.8", "payload": "gate->tube"}, "gate": "v5.6-telegram-alert", "nodes": ["lysenko_gate", "tubeteika", "utopia", "a18_dashboard"], "version": "v1.8-forward"}
+{"received_at": 1789947043.736282, "type": "FINAL_CLEAN_V4"}
+{"received_at": 1789947043.8162537, "ts": 1789947043.807797, "type": "GATE_TO_TUBE_FINAL", "payload": {"type": "GATE_TO_TUBE_FINAL"}, "gate": "v5.6-telegram-alert", "nodes": ["lysenko_gate", "tubeteika", "utopia", "a18_dashboard"], "version": "v1.8-forward"}
+{"received_at": 1789947117.536772, "ts": 1789947117.516616, "type": "V1.8_PROD_LOCKED", "payload": {"type": "V1.8_PROD_LOCKED"}, "gate": "v5.6-telegram-alert", "nodes": ["lysenko_gate", "tubeteika", "utopia", "a18_dashboard"], "version": "v1.8-forward"}
