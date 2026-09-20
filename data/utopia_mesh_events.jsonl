@@ -1,3 +1,5 @@
 {"received_at": 1789947613.3002121, "type": "V1.9_UTOPA_OK"}
 {"received_at": 1789947613.3995764, "ts": 1789947613.3728213, "type": "V1.9_ALL_3_NODES", "payload": {"type": "V1.9_ALL_3_NODES"}, "gate": "v5.6-telegram-alert", "nodes": ["lysenko_gate", "tubeteika", "utopia", "a18_dashboard"], "version": "v1.8-forward"}
 {"received_at": 1789947851.865164, "ts": 1789947851.8168786, "type": "V1.9_FINAL_3_NODES_UP", "payload": {"type": "V1.9_FINAL_3_NODES_UP"}, "gate": "v5.6-telegram-alert", "nodes": ["lysenko_gate", "tubeteika", "utopia", "a18_dashboard"], "version": "v1.8-forward"}
+{"received_at": 1789948288.9819632, "ts": 1789948288.9492996, "type": "V2.0_4_NODES_PERMANENT", "payload": {"type": "V2.0_4_NODES_PERMANENT"}, "gate": "v5.6-telegram-alert", "nodes": ["lysenko_gate", "tubeteika", "utopia", "a18_dashboard"], "version": "v1.8-forward"}
+{"received_at": 1789948329.4112763, "ts": 1789948329.3635561, "type": "V2.0_4_NODES_PERMANENT_FINAL", "payload": {"type": "V2.0_4_NODES_PERMANENT_FINAL"}, "gate": "v5.6-telegram-alert", "nodes": ["lysenko_gate", "tubeteika", "utopia", "a18_dashboard"], "version": "v1.8-forward"}
