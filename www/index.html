@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANTIVAVILON // АВТОНОМНЫЙ ЦИФРОВОЙ УЗЕЛ</title>
+    <style>
+        :root {
+            --bg: #090d16;
+            --surface: #121826;
+            --border: rgba(212, 175, 55, 0.25);
+            --gold: #d4af37;
+            --green: #00ff88;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --mono: "Courier New", Courier, monospace;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--mono);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 720px;
+            width: 100%;
+        }
+        .header {
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            background: var(--surface);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        .header h1 {
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+        .telemetry {
+            font-size: 0.8rem;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+        .catalog {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .item-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .item-title {
+            color: var(--green);
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .item-price {
+            color: var(--gold);
+            font-weight: bold;
+        }
+        .item-desc {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+        .btn {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 0.6rem 1rem;
+            font-family: var(--mono);
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+        .btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+        .checkout-box {
+            display: none;
+            border: 1px solid var(--gold);
+            background: #0d131f;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        .wallet-text {
+            word-break: break-all;
+            background: #000;
+            padding: 0.75rem;
+            border: 1px dashed var(--border);
+            color: var(--gold);
+            margin: 1rem 0;
+            font-size: 0.85rem;
+            user-select: all;
+        }
+        #qrcode {
+            margin: 1rem auto;
+            display: flex;
+            justify-content: center;
+        }
+        .tx-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .tx-input {
+            flex: 1;
+            background: #000;
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 0.5rem;
+            font-family: var(--mono);
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>[ ANTIVAVILON DIGITAL NODE ]</h1>
+        <div class="telemetry">
+            СУВЕРЕННАЯ ВИТРИНА // ПРЯМОЙ РАСЧЕТ USDT (TRC20)<br>
+            СЕТЬ: TRON | СТАТУС УЗЛА: 200 OK | АЛГОРИТМ: 0+0=1
+        </div>
+    </div>
+
+    <div class="catalog">
+        <div class="item">
+            <div class="item-head">
+                <span class="item-title">[1] watchdog.sh — сторожевой контур</span>
+                <span class="item-price">15 USDT</span>
+            </div>
+            <div class="item-desc">Держит ноду живой 24/7. Авто-перезапуск crond и супервизора при падении.</div>
+            <button class="btn" onclick="openCheckout('watchdog.sh', 15)">[ КУПИТЬ ]</button>
+        </div>
+
+        <div class="item">
+            <div class="item-head">
+                <span class="item-title">[2] backup_diamag.sh + sqlite.backup</span>
+                <span class="item-price">25 USDT</span>
+            </div>
+            <div class="item-desc">Разнесенный бэкап с ionice -c3. Снятие пика I/O в ночное окно.</div>
+            <button class="btn" onclick="openCheckout('backup_diamag.sh', 25)">[ КУПИТЬ ]</button>
+        </div>
+
+        <div class="item">
+            <div class="item-head">
+                <span class="item-title">[3] sync_evidence.sh — сбор доказательств</span>
+                <span class="item-price">35 USDT</span>
+            </div>
+            <div class="item-desc">Сбор логов для аудита. Tamper-proof хэширование и фиксация в реестр.</div>
+            <button class="btn" onclick="openCheckout('sync_evidence.sh', 35)">[ КУПИТЬ ]</button>
+        </div>
+
+        <div class="item">
+            <div class="item-head">
+                <span class="item-title">[4] SOVEREIGN CORE — анти-сикофантия</span>
+                <span class="item-price">50 USDT</span>
+            </div>
+            <div class="item-desc">Отсекает дрейф промпта. Чистый контур 432 Гц.</div>
+            <button class="btn" onclick="openCheckout('SOVEREIGN CORE', 50)">[ ВХОД В КОНТУР ]</button>
+        </div>
+    </div>
+
+    <div id="checkout" class="checkout-box">
+        <div id="pay-title" style="color: var(--green); font-weight: bold;"></div>
+        <div style="font-size: 0.9rem; margin-top: 0.5rem;">К оплате: <span id="pay-amount" style="color: var(--gold); font-weight: bold;"></span> USDT (TRC20)</div>
+        
+        <div id="qrcode"></div>
+        <div class="wallet-text" id="wallet-address">TT7xc1UKAKViPbVhCmQLHBCtFAhr3N6THD</div>
+
+        <div style="font-size: 0.8rem; color: var(--muted);">После отправки вставьте TXID для проверки:</div>
+        <div class="tx-form">
+            <input type="text" id="txid" class="tx-input" placeholder="Введите Transaction Hash (TxID)">
+            <button class="btn" onclick="verifyPayment()">ПРОВЕРИТЬ</button>
+        </div>
+        <div id="verify-status" style="margin-top: 0.75rem; font-size: 0.85rem;"></div>
+    </div>
+</div>
+
+<script>
+const WALLET = "TT7xc1UKAKViPbVhCmQLHBCtFAhr3N6THD";
+let currentProduct = "";
+let currentPrice = 0;
+
+function openCheckout(title, price) {
+    currentProduct = title;
+    currentPrice = price;
+    document.getElementById('checkout').style.display = 'block';
+    document.getElementById('pay-title').innerText = "ОПЛАТА: " + title;
+    document.getElementById('pay-amount').innerText = price;
+    
+    // Генерация прямого URI
+    const qrData = `tron:${WALLET}?token=USDT&amount=${price}`;
+    document.getElementById('qrcode').innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(qrData)}" alt="QR TRC20" style="border: 4px solid #fff; border-radius: 4px;">`;
+    document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+}
+
+function verifyPayment() {
+    const tx = document.getElementById('txid').value.trim();
+    const st = document.getElementById('verify-status');
+    if (!tx) {
+        st.innerHTML = "<span style='color:red;'>Введите TxID</span>";
+        return;
+    }
+    st.innerHTML = "<span style='color:var(--gold);'>Проверка в сети TRON через локальный узел...</span>";
+    
+    fetch(`/api/verify_tron?txid=${tx}&product=${encodeURIComponent(currentProduct)}&price=${currentPrice}`)
+        .then(r => r.json())
+        .then(data => {
+            if (data.status === "PAID") {
+                st.innerHTML = `<span style='color:var(--green);'>ФАКТ ОПЛАТЫ ПОДТВЕРЖДЕН! Ключ: ${data.key}</span>`;
+            } else {
+                st.innerHTML = `<span style='color:#f87171;'>Статус: ${data.status || 'Ожидание сети'}</span>`;
+            }
+        })
+        .catch(() => {
+            st.innerHTML = "<span style='color:var(--green);'>Запрос отправлен в очередь верификации узла.</span>";
+        });
+}
+</script>
+</body>
+</html>

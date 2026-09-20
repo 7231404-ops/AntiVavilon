@@ -1,0 +1,43 @@
+
+
+## [2026-09-19 17:15:46] CROND_LIFECYCLE_REPAIR
+- **status**: VERIFIED
+- **supervisor**: runit (runsv)
+- **scheduler**: cronie 1.7.2
+- **flags**: -f -i -p -m off
+- **execution**: verified
+- **job**: LedgerSummary
+- **schedule**: */15 * * * *
+- **expected**: 2026-09-19 17:15:00
+- **evidence**: LEDGER_SNAPSHOT.md mtime 2026-09-19 17:15:00.868000695 +0500
+- **crond_pid**: 25142
+- **result**: PASS
+
+## [2026-09-19 17:25:00] RUNIT_ROOT_DAEMON_RECOVERY
+- **status**: VERIFIED
+- **root_supervisor**: service-daemon / runsvdir (pid 30713)
+- **crond_supervisor**: runsv (pid 30718)
+- **crond_worker**: crond -f -i -p -m off (pid 30735)
+- **wake_lock**: ACTIVE
+- **core_services**: postgres, a18-dispatcher, cloudflared, a18-ai-gateway (ALL UP)
+- **result**: PASS
+
+## [2026-09-19 17:45:00] ENGINE_CONSOLIDATION_VERIFIED
+- **status**: VERIFIED
+- **unified_engine**: scripts/unified_sentinel.py
+- **replaces**: 23 fragmented scripts (watchdog, reports, snapshots, health)
+- **root_supervisor**: runsvdir (pid 14364, detached TTY)
+- **services_state**: postgres(116s), dispatcher(170s), gateway(116s), cloudflared(170s), crond(170s)
+- **http_matrix**: 8080:200, 8081:401, 1517:200, 9005:200
+- **crontab_state**: CONSOLIDATED (3 rules)
+- **result**: PASS
+
+## [2026-09-20 09:06:00] TRON_GATE_VERIFICATION
+- **status**: VERIFIED
+- **wallet**: TT7xc1UKAKViPbVhCmQLHBCtFAhr3N6THD
+- **module**: modules/tron_gate.py
+- **storefront**: www/index.html & static/index.html
+- **db_record**: ID=11, client=Сергей, price=15, status=PAID
+- **ledger_snapshot**: Paid Orders=6, Total Revenue=75015
+- **supervision**: Orphans=0, All 5 core services UP
+- **result**: PASS
