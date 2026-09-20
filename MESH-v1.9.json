@@ -1,0 +1,18 @@
+{
+  "version": "v1.9-final-3-nodes",
+  "date": "2026-09-21",
+  "processes": {
+    "11024": "utopia_mesh_server.py 1517",
+    "12426": "uvicorn gate 8002",
+    "12427": "tubeteika_web_radio.py 8088"
+  },
+  "nodes": {
+    "lysenko_gate": "127.0.0.1:8002 CLEAN FORWARD threaded 1.5s",
+    "tubeteika": "127.0.0.1:8088 FINAL_CLEAN_V4",
+    "utopia": "127.0.0.1:1517 sidecar python + Rust 8070",
+    "a18_dashboard": "127.0.0.1:3000 pending v2.0"
+  },
+  "verified_broadcast": "V1.9_FINAL_3_NODES_UP 1789947851 -> 8088 + 1517",
+  "endpoints": "GET /mesh/nodes OK all 3, POST /mesh/event OK, POST /mesh/broadcast FORWARD verified",
+  "status": "PROD 3-NODES"
+}
