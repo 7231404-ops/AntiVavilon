@@ -1,76 +1,79 @@
-#!/usr/bin/env python3
-"""
-A18 TRON VERIFIER (0+0=1)
-Прямая проверка USDT TRC20 транзакций без посредников.
-"""
-import sys
-import json
-import sqlite3
+import os
 import hashlib
-import urllib.request
-from pathlib import Path
-from datetime import datetime
+import time
+import psycopg2
 
-BASE_DIR = Path.home() / "AntiVavilon"
-DB_PATH = BASE_DIR / "antivavilon.db"
-WALLET = "TT7xc1UKAKViPbVhCmQLHBCtFAhr3N6THD"
-USDT_CONTRACT = "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"
+# Матрица суверенных артефактов AntiVavilon (0+0=1)
+CATALOG = {
+    "resonance_432hz_matrix.wav": {
+        "price": 15,
+        "title": "Резонансная Матрица 432 Гц // Когерентный тон"
+    },
+    "anti_babylon_core.glb": {
+        "price": 25,
+        "title": "3D Суверенное Ядро AntiVavilon Core"
+    },
+    "sovereign_node_autonomy_pack.tar.gz": {
+        "price": 50,
+        "title": "Пакет Автономии A18 // Sentinel + Supervision"
+    },
+    "bukvica_quantum_cipher.bin": {
+        "price": 100,
+        "title": "Квантовый Шифр Буквицы // Матрица 0+0=1"
+    }
+}
 
-def verify_tron_tx(tx_id: str, expected_price: float):
-    url = f"https://api.trongrid.io/v1/transactions/{tx_id}"
-    req = urllib.request.Request(url, headers={"User-Agent": "AntiVavilon-Node/1.0"})
+TRON_RECEIVER_WALLET = os.environ.get("TRON_RECEIVER_WALLET", "TT7xc1UKAKViPbVhCmQLHBCtFAhr3N6THD")
+
+def get_db_connection():
+    return psycopg2.connect(
+        dbname=os.environ.get("POSTGRES_DB", "postgres"),
+        user=os.environ.get("POSTGRES_USER", "postgres"),
+        host="127.0.0.1",
+        port=5432
+    )
+
+def register_payment(product_name, amount, tx_hash, client_name="Сергей Петрович"):
+    """
+    Регистрирует платёж, проверяет соответствие каталогу и генерирует суверенный ключ доступа.
+    """
+    if product_name in CATALOG:
+        expected_price = CATALOG[product_name]["price"]
+        if float(amount) < float(expected_price):
+            raise ValueError(f"Недостаточная сумма: требуется {expected_price} USDT, получено {amount}")
     
-    try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            if resp.status != 200:
-                return False, f"HTTP_{resp.status}"
-            data = json.loads(resp.read().decode())
-        
-        if not data.get("data"):
-            return False, "TX_NOT_FOUND"
-
-        tx_info = data["data"][0]
-        ret = tx_info.get("ret", [{}])[0].get("contractRet")
-        if ret != "SUCCESS":
-            return False, f"TX_RET_{ret}"
-
-        return True, "SUCCESS"
-    except Exception as e:
-        return False, str(e)
-
-def register_payment(product_name: str, price_usdt: int, tx_id: str, client_name: str = "Сергей"):
-    now_iso = datetime.now().isoformat()
-    # Формируем криптографическую печать SHA256
-    seal = hashlib.sha256(f"{tx_id}:{product_name}:{price_usdt}:{now_iso}".encode()).hexdigest()
+    timestamp = int(time.time())
+    raw_seal = f"{product_name}:{amount}:{tx_hash}:{timestamp}:0+0=1"
+    seal = hashlib.sha256(raw_seal.encode("utf-8")).hexdigest()
     
-    payload = json.dumps({
-        "client": client_name,
-        "product": product_name,
-        "price_usdt": price_usdt,
-        "txid": tx_id,
-        "currency": "USDT_TRC20",
-        "axiom_vector": "0 + 0 = 1",
-        "timestamp": now_iso
-    }, ensure_ascii=False)
+    conn = get_db_connection()
+    cur = conn.cursor()
+    
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS commercial_artifacts (
+            id SERIAL PRIMARY KEY,
+            artifact_name VARCHAR(128) NOT NULL,
+            price_usdt NUMERIC(10, 2) NOT NULL,
+            tx_hash VARCHAR(128) UNIQUE NOT NULL,
+            client_name VARCHAR(128) NOT NULL,
+            seal VARCHAR(64) NOT NULL,
+            created_at TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP
+        );
+    """)
+    
+    cur.execute("""
+        INSERT INTO commercial_artifacts (artifact_name, price_usdt, tx_hash, client_name, seal)
+        VALUES (%s, %s, %s, %s, %s)
+        ON CONFLICT (tx_hash) DO UPDATE SET seal = EXCLUDED.seal
+        RETURNING id;
+    """, (product_name, amount, tx_hash, client_name, seal))
+    
+    row_id = cur.fetchone()[0]
+    conn.commit()
+    cur.close()
+    conn.close()
+    
+    return row_id, seal
 
-    new_id = None
-    if DB_PATH.exists():
-        with sqlite3.connect(DB_PATH) as conn:
-            cur = conn.cursor()
-            # Поле id генерируется автоматически через AUTOINCREMENT
-            cur.execute("""
-                INSERT INTO commercial_artifacts (client, price, seal, data, status, created_at)
-                VALUES (?, ?, ?, ?, ?, ?)
-            """, (client_name, int(price_usdt), seal, payload, "PAID", now_iso))
-            conn.commit()
-            new_id = cur.lastrowid
-
-    return new_id, seal
-
-if __name__ == "__main__":
-    if len(sys.argv) > 1:
-        tx = sys.argv[1]
-        ok, res = verify_tron_tx(tx, 15)
-        print(f"VERIFY_RESULT: {ok} | {res}")
-    else:
-        print(f"TRON GATE READY FOR WALLET: {WALLET}")
+def get_catalog():
+    return CATALOG

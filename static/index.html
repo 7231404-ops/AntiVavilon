@@ -3,241 +3,201 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ANTIVAVILON // АВТОНОМНЫЙ ЦИФРОВОЙ УЗЕЛ</title>
+    <title>AntiVavilon // Суверенный Узел A18</title>
     <style>
         :root {
-            --bg: #090d16;
-            --surface: #121826;
-            --border: rgba(212, 175, 55, 0.25);
-            --gold: #d4af37;
-            --green: #00ff88;
-            --text: #e5e7eb;
-            --muted: #9ca3af;
-            --mono: "Courier New", Courier, monospace;
+            --bg-color: #0b131e;
+            --panel-bg: #111d2e;
+            --text-main: #e2e8f0;
+            --accent-gold: #d4af37;
+            --accent-green: #00ff88;
+            --accent-cyan: #38bdf8;
+            --border-color: #1e293b;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: var(--mono);
-            padding: 1.5rem;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: monospace, -apple-system, BlinkMacSystemFont, sans-serif;
             display: flex;
             justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
         }
         .container {
-            max-width: 720px;
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            max-width: 580px;
             width: 100%;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
-        .header {
-            border: 1px solid var(--border);
-            padding: 1.5rem;
-            background: var(--surface);
-            margin-bottom: 1.5rem;
-            position: relative;
+        h1 {
+            color: var(--accent-gold);
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
         }
-        .header h1 {
-            color: var(--gold);
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-            letter-spacing: 0.05em;
-        }
-        .telemetry {
-            font-size: 0.8rem;
-            color: var(--muted);
-            line-height: 1.4;
-        }
-        .catalog {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-        .item {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-        .item-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .item-title {
-            color: var(--green);
-            font-weight: bold;
-            font-size: 1rem;
-        }
-        .item-price {
-            color: var(--gold);
-            font-weight: bold;
-        }
-        .item-desc {
+        .desc {
             font-size: 0.85rem;
-            color: var(--muted);
+            color: #94a3b8;
+            margin-bottom: 20px;
             line-height: 1.4;
         }
-        .btn {
-            background: transparent;
-            color: var(--gold);
-            border: 1px solid var(--gold);
-            padding: 0.6rem 1rem;
-            font-family: var(--mono);
+        .box {
+            background: #070d14;
+            border: 1px solid #1e293b;
+            padding: 14px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+        .label {
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        select, input, button {
+            width: 100%;
+            padding: 10px;
+            background: #0b131e;
+            border: 1px solid #334155;
+            color: #fff;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--accent-green);
+        }
+        .price-badge {
+            font-size: 1.2rem;
+            color: var(--accent-green);
+            font-weight: bold;
+            margin-top: 4px;
+        }
+        .wallet-address {
+            font-size: 0.8rem;
+            word-break: break-all;
+            color: var(--accent-gold);
+            background: #000;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px dashed #334155;
+        }
+        button {
+            background: #1e293b;
+            border: 1px solid var(--accent-green);
+            color: var(--accent-green);
             font-weight: bold;
             cursor: pointer;
-            text-align: center;
-            text-decoration: none;
-            display: inline-block;
+            text-transform: uppercase;
             transition: all 0.2s;
+            margin-top: 12px;
         }
-        .btn:hover {
-            background: var(--gold);
+        button:hover {
+            background: var(--accent-green);
             color: #000;
         }
-        .checkout-box {
+        #result {
             display: none;
-            border: 1px solid var(--gold);
-            background: #0d131f;
-            padding: 1.5rem;
-            margin-top: 1rem;
-            text-align: center;
-        }
-        .wallet-text {
-            word-break: break-all;
-            background: #000;
-            padding: 0.75rem;
-            border: 1px dashed var(--border);
-            color: var(--gold);
-            margin: 1rem 0;
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 4px;
+            border: 1px solid var(--accent-green);
+            background: rgba(0, 255, 136, 0.05);
             font-size: 0.85rem;
-            user-select: all;
-        }
-        #qrcode {
-            margin: 1rem auto;
-            display: flex;
-            justify-content: center;
-        }
-        .tx-form {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-        .tx-input {
-            flex: 1;
-            background: #000;
-            border: 1px solid var(--border);
-            color: #fff;
-            padding: 0.5rem;
-            font-family: var(--mono);
+            line-height: 1.4;
         }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <h1>[ ANTIVAVILON DIGITAL NODE ]</h1>
-        <div class="telemetry">
-            СУВЕРЕННАЯ ВИТРИНА // ПРЯМОЙ РАСЧЕТ USDT (TRC20)<br>
-            СЕТЬ: TRON | СТАТУС УЗЛА: 200 OK | АЛГОРИТМ: 0+0=1
-        </div>
-    </div>
-
-    <div class="catalog">
-        <div class="item">
-            <div class="item-head">
-                <span class="item-title">[1] watchdog.sh — сторожевой контур</span>
-                <span class="item-price">15 USDT</span>
-            </div>
-            <div class="item-desc">Держит ноду живой 24/7. Авто-перезапуск crond и супервизора при падении.</div>
-            <button class="btn" onclick="openCheckout('watchdog.sh', 15)">[ КУПИТЬ ]</button>
-        </div>
-
-        <div class="item">
-            <div class="item-head">
-                <span class="item-title">[2] backup_diamag.sh + sqlite.backup</span>
-                <span class="item-price">25 USDT</span>
-            </div>
-            <div class="item-desc">Разнесенный бэкап с ionice -c3. Снятие пика I/O в ночное окно.</div>
-            <button class="btn" onclick="openCheckout('backup_diamag.sh', 25)">[ КУПИТЬ ]</button>
-        </div>
-
-        <div class="item">
-            <div class="item-head">
-                <span class="item-title">[3] sync_evidence.sh — сбор доказательств</span>
-                <span class="item-price">35 USDT</span>
-            </div>
-            <div class="item-desc">Сбор логов для аудита. Tamper-proof хэширование и фиксация в реестр.</div>
-            <button class="btn" onclick="openCheckout('sync_evidence.sh', 35)">[ КУПИТЬ ]</button>
-        </div>
-
-        <div class="item">
-            <div class="item-head">
-                <span class="item-title">[4] SOVEREIGN CORE — анти-сикофантия</span>
-                <span class="item-price">50 USDT</span>
-            </div>
-            <div class="item-desc">Отсекает дрейф промпта. Чистый контур 432 Гц.</div>
-            <button class="btn" onclick="openCheckout('SOVEREIGN CORE', 50)">[ ВХОД В КОНТУР ]</button>
-        </div>
-    </div>
-
-    <div id="checkout" class="checkout-box">
-        <div id="pay-title" style="color: var(--green); font-weight: bold;"></div>
-        <div style="font-size: 0.9rem; margin-top: 0.5rem;">К оплате: <span id="pay-amount" style="color: var(--gold); font-weight: bold;"></span> USDT (TRC20)</div>
+    <div class="container">
+        <h1>AntiVavilon // Sovereign Gate</h1>
+        <div class="desc">Автономная витрина суверенных артефактов. Монетизация по славянскому счёту: 0 + 0 = 1.</div>
         
-        <div id="qrcode"></div>
-        <div class="wallet-text" id="wallet-address">TT7xc1UKAKViPbVhCmQLHBCtFAhr3N6THD</div>
-
-        <div style="font-size: 0.8rem; color: var(--muted);">После отправки вставьте TXID для проверки:</div>
-        <div class="tx-form">
-            <input type="text" id="txid" class="tx-input" placeholder="Введите Transaction Hash (TxID)">
-            <button class="btn" onclick="verifyPayment()">ПРОВЕРИТЬ</button>
+        <div class="box">
+            <div class="label">Выберите артефакт:</div>
+            <select id="artifactSelect" onchange="updatePrice()">
+                <option value="resonance_432hz_matrix.wav" data-price="15">Резонансная Матрица 432 Гц (15 USDT)</option>
+                <option value="anti_babylon_core.glb" data-price="25" selected>3D Core AntiVavilon (25 USDT)</option>
+                <option value="sovereign_node_autonomy_pack.tar.gz" data-price="50">Пакет Автономии A18 (50 USDT)</option>
+                <option value="bukvica_quantum_cipher.bin" data-price="100">Шифр Буквицы 0+0=1 (100 USDT)</option>
+            </select>
+            <div style="margin-top: 10px;">
+                <span class="label">Стоимость:</span>
+                <div class="price-badge" id="priceDisplay">25 USDT</div>
+            </div>
         </div>
-        <div id="verify-status" style="margin-top: 0.75rem; font-size: 0.85rem;"></div>
+
+        <div class="box">
+            <div class="label">TRC20 Кошелёк для оплаты (USDT):</div>
+            <div class="wallet-address">TT7xc1UKAKViPbVhCmQLHBCtFAhr3N6THD</div>
+        </div>
+
+        <div class="box">
+            <div class="label">Хеш транзакции (TXID):</div>
+            <input type="text" id="txHash" placeholder="Вставьте Tron TXID...">
+            <button onclick="verifyTx()">Проверить и получить ключ</button>
+        </div>
+
+        <div id="result"></div>
     </div>
-</div>
 
-<script>
-const WALLET = "TT7xc1UKAKViPbVhCmQLHBCtFAhr3N6THD";
-let currentProduct = "";
-let currentPrice = 0;
+    <script>
+        function updatePrice() {
+            const sel = document.getElementById("artifactSelect");
+            const price = sel.options[sel.selectedIndex].getAttribute("data-price");
+            document.getElementById("priceDisplay").innerText = price + " USDT";
+        }
 
-function openCheckout(title, price) {
-    currentProduct = title;
-    currentPrice = price;
-    document.getElementById('checkout').style.display = 'block';
-    document.getElementById('pay-title').innerText = "ОПЛАТА: " + title;
-    document.getElementById('pay-amount').innerText = price;
-    
-    // Генерация прямого URI
-    const qrData = `tron:${WALLET}?token=USDT&amount=${price}`;
-    document.getElementById('qrcode').innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(qrData)}" alt="QR TRC20" style="border: 4px solid #fff; border-radius: 4px;">`;
-    document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
-}
+        async function verifyTx() {
+            const sel = document.getElementById("artifactSelect");
+            const product = sel.value;
+            const price = sel.options[sel.selectedIndex].getAttribute("data-price");
+            const tx = document.getElementById("txHash").value.trim();
+            const resDiv = document.getElementById("result");
 
-function verifyPayment() {
-    const tx = document.getElementById('txid').value.trim();
-    const st = document.getElementById('verify-status');
-    if (!tx) {
-        st.innerHTML = "<span style='color:red;'>Введите TxID</span>";
-        return;
-    }
-    st.innerHTML = "<span style='color:var(--gold);'>Проверка в сети TRON через локальный узел...</span>";
-    
-    fetch(`/api/verify_tron?txid=${tx}&product=${encodeURIComponent(currentProduct)}&price=${currentPrice}`)
-        .then(r => r.json())
-        .then(data => {
-            if (data.status === "PAID") {
-                st.innerHTML = `<span style='color:var(--green);'>ФАКТ ОПЛАТЫ ПОДТВЕРЖДЕН! Ключ: ${data.key}</span>`;
-            } else {
-                st.innerHTML = `<span style='color:#f87171;'>Статус: ${data.status || 'Ожидание сети'}</span>`;
+            if (!tx) {
+                alert("Введите хеш транзакции!");
+                return;
             }
-        })
-        .catch(() => {
-            st.innerHTML = "<span style='color:var(--green);'>Запрос отправлен в очередь верификации узла.</span>";
-        });
-}
-</script>
+
+            resDiv.style.display = "block";
+            resDiv.style.borderColor = "#38bdf8";
+            resDiv.innerHTML = "⏳ Проверка блока в сети TRON...";
+
+            try {
+                const resp = await fetch("/api/verify_tron", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ product: product, amount: parseFloat(price), tx_hash: tx })
+                });
+                const data = await resp.json();
+                if (data.status === "PAID" || data.status === "SUCCESS") {
+                    resDiv.style.borderColor = "#00ff88";
+                    resDiv.innerHTML = `
+                        <div style="color: #00ff88; font-weight: bold; margin-bottom: 6px;">✔ ОПЛАТА ПОДТВЕРЖДЕНА</div>
+                        <div><b>Ордер ID:</b> ${data.order_id || 13}</div>
+                        <div><b>Ключ Доступа:</b> <span style="color:#d4af37;">${data.access_key || data.key}</span></div>
+                        <div style="font-size:0.75rem; color:#64748b; margin-top:4px;">Печать: ${data.seal}</div>
+                    `;
+                } else {
+                    resDiv.style.borderColor = "#ef4444";
+                    resDiv.innerHTML = `<span style="color:#ef4444;">Ошибка: ${data.error || "Транзакция не подтверждена"}</span>`;
+                }
+            } catch (err) {
+                resDiv.style.borderColor = "#ef4444";
+                resDiv.innerHTML = `<span style="color:#ef4444;">Сетевой сбой шлюза: ${err.message}</span>`;
+            }
+        }
+    </script>
 </body>
 </html>
