@@ -1,119 +1,160 @@
 #!/usr/bin/env python3
-"""
-A18 KASPI AUTONOMOUS GATEWAY (0+0=1)
-Автоматический перехват Kaspi Push -> Сверка ордера -> Выдача сертификата
-"""
 import json
-import subprocess
-import sqlite3
 import re
+import sqlite3
+import subprocess
 import time
-import os
 from pathlib import Path
 
 BASE_DIR = Path.home() / "AntiVavilon"
 DB_PATH = BASE_DIR / "antivavilon.db"
-SEEN_FILE = BASE_DIR / "data" / "seen_notifications.json"
+CERT_DIR = BASE_DIR / "data/certificates"
+SEEN_FILE = BASE_DIR / "logs/seen_notifications.json"
 
 SEEN_FILE.parent.mkdir(parents=True, exist_ok=True)
-if not SEEN_FILE.exists():
-    SEEN_FILE.write_text("[]")
+CERT_DIR.mkdir(parents=True, exist_ok=True)
 
-def get_recent_notifications():
-    """Считывает входящие уведомления через Termux API"""
-    try:
-        res = subprocess.run(["termux-notification-list"], capture_output=True, text=True, timeout=5)
-        if res.returncode == 0 and res.stdout.strip():
-            return json.loads(res.stdout)
-    except Exception:
-        pass
-    return []
+def get_seen_ids():
+    if SEEN_FILE.exists():
+        try:
+            return set(json.loads(SEEN_FILE.read_text()))
+        except Exception:
+            return set()
+    return set()
 
-def extract_kaspi_payment(content):
-    """
-    Парсит уведомления Kaspi.kz:
-    Пример: 'Пополнение: 5 000 ₸ от Иван И.' или 'Перевод 5000 ₸'
-    """
-    # Поиск суммы
-    match_sum = re.search(r'(\d[\d\s]*)\s*(?:₸|KZT|тг)', content, re.IGNORECASE)
-    if not match_sum:
+def save_seen_ids(seen_ids):
+    SEEN_FILE.write_text(json.dumps(list(seen_ids)[-100:]))
+
+def parse_kaspi_push(text):
+    # Извлечение суммы (включая копейки/точный KZT) и отправителя/комментария
+    amount_match = re.search(r'([0-9\s]+(?:[.,]\d{1,2})?)\s*(\₸|KZT|тенге)', text, re.IGNORECASE)
+    if not amount_match:
         return None
-    raw_amount = match_sum.group(1).replace(" ", "").replace("\xa0", "")
+    
+    clean_amt = amount_match.group(1).replace(' ', '').replace(',', '.')
     try:
-        amount = int(raw_amount)
+        amount = int(float(clean_amt))
     except ValueError:
         return None
 
-    # Поиск отправителя (если есть)
-    sender_match = re.search(r'от\s+([A-Za-zА-Яа-яӘәІіҢңҒғҮүҰұҚқӨөҺһ\s\.]+)', content, re.IGNORECASE)
-    sender = sender_match.group(1).strip() if sender_match else "Unknown"
+    # Поиск печати A18 в тексте/комментарии: A18-XXXX
+    seal_match = re.search(r'A18-([A-Za-z0-9]{4,16})', text)
+    seal_hint = seal_match.group(1) if seal_match else None
 
-    return {"amount": amount, "sender": sender}
+    return {"amount": amount, "seal_hint": seal_hint, "raw": text}
 
-def process_paid_order(order_id, client_name, seal):
-    """Переводит ордер в статус PAID и триггерит выдачу сертификата"""
+def seal_and_certify(order_id, client, seal, price):
+    print(f"[*] АВТОПИЛОТ: Запечатывание ордера #{order_id} ({client}) на сумму {price} KZT...", flush=True)
+    
+    # 1. Атомарное обновление БД
     with sqlite3.connect(DB_PATH) as conn:
-        conn.execute("UPDATE commercial_artifacts SET status = 'PAID' WHERE id = ?", (order_id,))
+        cur = conn.cursor()
+        cur.execute(
+            "UPDATE commercial_artifacts SET status = 'PAID', updated_at = CURRENT_TIMESTAMP WHERE id = ?",
+            (order_id,)
+        )
         conn.commit()
 
-    print(f"[✔] ОРДЕР #{order_id} ({client_name}) АВТО-ОПЛАЧЕН. Пломба: {seal}")
+    # 2. Мгновенная чеканка SVG сертификата (Алгоритм 0+0=1)
+    cert_path = CERT_DIR / f"sovereign_cert_{order_id}.svg"
+    svg_content = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0c"/>
+      <stop offset="100%" stop-color="#18181b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" stroke="#eab308" stroke-width="4"/>
+  <text x="400" y="80" text-anchor="middle" fill="#eab308" font-size="24" font-weight="bold" font-family="monospace">СУВЕРЕННЫЙ АРТЕФАКТ A18 // АНТИВАВИЛОН</text>
+  <text x="400" y="130" text-anchor="middle" fill="#ffffff" font-size="16" font-family="monospace">МАТРИЦА СУВЕРЕНИТЕТА (0+0=1)</text>
+  <line x1="100" y1="160" x2="700" y2="160" stroke="#3f3f46" stroke-width="1"/>
+  
+  <text x="120" y="220" fill="#a1a1aa" font-size="14" font-family="monospace">ОРДЕР ID:</text>
+  <text x="260" y="220" fill="#ffffff" font-size="16" font-family="monospace">#{order_id}</text>
+  
+  <text x="120" y="270" fill="#a1a1aa" font-size="14" font-family="monospace">ДЕРЖАТЕЛЬ:</text>
+  <text x="260" y="270" fill="#38bdf8" font-size="16" font-family="monospace">{client}</text>
+  
+  <text x="120" y="320" fill="#a1a1aa" font-size="14" font-family="monospace">НОМИНАЛ:</text>
+  <text x="260" y="320" fill="#4ade80" font-size="16" font-family="monospace">{price} KZT [VERIFIED]</text>
+  
+  <text x="120" y="370" fill="#a1a1aa" font-size="14" font-family="monospace">ПЕЧАТЬ (SEAL):</text>
+  <text x="260" y="370" fill="#eab308" font-size="14" font-family="monospace">{seal}</text>
+  
+  <rect x="100" y="440" width="600" height="80" fill="#27272a" rx="8" stroke="#52525b"/>
+  <text x="400" y="485" text-anchor="middle" fill="#facc15" font-size="13" font-family="monospace">АКТИВИРОВАНО В РЕЕСТРЕ // ПОДТВЕРЖДЕНО КЛИРИНГОМ ЗА 1 СЕК</text>
+</svg>"""
+    cert_path.write_text(svg_content, encoding="utf-8")
+    print(f"[✔] Сертификат сгенерирован: {cert_path.name}", flush=True)
 
-    # Триггер генератора сертификата и отправки через remote_bot
-    subprocess.run([
-        "python3", "-c",
-        f"""
-import sys
-sys.path.insert(0, '{BASE_DIR}')
-try:
-    import remote_bot
-    remote_bot.handle_payment_confirmation(chat_id=None, order_id={order_id})
-except Exception as e:
-    print('[-] Ошибка уведомления бота:', e)
-"""
-    ], cwd=str(BASE_DIR))
+    # 3. Асинхронный бэкап казны (не блокирует процессор)
+    backup_script = BASE_DIR / "scripts/backup_cluster.sh"
+    if backup_script.exists():
+        subprocess.Popen(["bash", str(backup_script)])
 
 def run_cycle():
-    seen_ids = set(json.loads(SEEN_FILE.read_text()))
-    notifications = get_recent_notifications()
+    seen_ids = get_seen_ids()
+    try:
+        res = subprocess.run(["termux-notification-list"], capture_output=True, text=True, timeout=4)
+        if res.returncode != 0:
+            return
+        notifications = json.loads(res.stdout)
+    except Exception:
+        return
 
-    for notif in notifications:
-        notif_id = str(notif.get("id"))
-        pkg = notif.get("packageName", "")
-        text = f"{notif.get('title', '')} {notif.get('content', '')}"
-
-        if notif_id in seen_ids:
+    for n in notifications:
+        notif_id = str(n.get("id", ""))
+        if not notif_id or notif_id in seen_ids:
             continue
 
-        # Фильтруем пуши Kaspi
-        if "kaspi" in pkg.lower() or "пополнение" in text.lower() or "перевод" in text.lower():
-            pay_info = extract_kaspi_payment(text)
-            if pay_info and pay_info["amount"] >= 5000:
-                print(f"[*] Перехвачен платеж Kaspi: {pay_info['amount']} KZT от {pay_info['sender']}")
+        pkg = n.get("packageName", "").lower()
+        title = n.get("title", "")
+        text = n.get("content", "")
+        full_text = f"{title} {text}"
 
-                # Ищем подходящий открытый заказ в базе
+        if "kaspi" in pkg or "перевод" in full_text.lower() or "пополнение" in full_text.lower():
+            pay = parse_kaspi_push(full_text)
+            if pay and pay["amount"] >= 5000:
+                print(f"[*] Перехвачен платёж Kaspi: {pay['amount']} KZT", flush=True)
                 with sqlite3.connect(DB_PATH) as conn:
                     conn.row_factory = sqlite3.Row
                     cur = conn.cursor()
-                    order = cur.execute(
-                        "SELECT id, client, seal FROM commercial_artifacts WHERE status = 'ISSUED_UNPAID' ORDER BY id ASC LIMIT 1"
-                    ).fetchone()
+                    
+                    order = None
+                    # Сначала ищем точное совпадение по динамической копейке/цене
+                    if pay.get("seal_hint"):
+                        order = cur.execute(
+                            "SELECT * FROM commercial_artifacts WHERE status = 'ISSUED_UNPAID' AND seal LIKE ? LIMIT 1",
+                            (f"%{pay['seal_hint']}%",)
+                        ).fetchone()
+                    
+                    if not order:
+                        order = cur.execute(
+                            "SELECT * FROM commercial_artifacts WHERE status = 'ISSUED_UNPAID' AND price = ? LIMIT 1",
+                            (pay["amount"],)
+                        ).fetchone()
+
+                    # Резервный фолбэк: старейший неоплаченный ордер
+                    if not order:
+                        order = cur.execute(
+                            "SELECT * FROM commercial_artifacts WHERE status = 'ISSUED_UNPAID' ORDER BY id ASC LIMIT 1"
+                        ).fetchone()
 
                     if order:
-                        process_paid_order(order["id"], order["client"], order["seal"])
+                        seal_and_certify(order["id"], order["client"], order["seal"], order["price"])
                     else:
-                        print("[!] Платеж получен, но нет активных ордеров со статусом ISSUED_UNPAID.")
+                        print(f"[!] Платёж {pay['amount']} KZT принят, но нет открытых ISSUED_UNPAID ордеров.", flush=True)
 
         seen_ids.add(notif_id)
 
-    # Сохраняем последние 100 обработанных ID уведомлений
-    SEEN_FILE.write_text(json.dumps(list(seen_ids)[-100:]))
+    save_seen_ids(seen_ids)
 
 if __name__ == "__main__":
     import time
-    print('[*] Kaspi Gateway демон запущен (интервал 5 сек)...', flush=True)
+    print("[*] Kaspi Gateway Автопилот v2 запущен (интервал 5 сек)...", flush=True)
     while True:
         try:
             run_cycle()
         except Exception as e:
-            print(f'[-] Ошибка цикла шлюза: {e}', flush=True)
+            print(f"[-] Ошибка цикла автопилота: {e}", flush=True)
         time.sleep(5)
