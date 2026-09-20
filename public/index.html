@@ -3,26 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A18 Sovereign Monolith | Kostanay TCH-20</title>
+  <title>A18 AI-Контур | Автономный ИИ-сотрудник 24/7</title>
   <style>
     :root {
-      --bg: #0d1117;
-      --card: #161b22;
+      --bg: #0b0f14;
+      --card: #151b23;
       --border: #30363d;
+      --accent: #238636;
       --gold: #d29922;
-      --green: #238636;
+      --kaspi: #f14635;
       --text: #c9d1d9;
       --title: #f0f6fc;
-      --kaspi: #f14635;
     }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       display: flex;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
     }
     .container {
       max-width: 520px;
@@ -33,143 +34,167 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-    }
-    h1 {
-      color: var(--title);
-      font-size: 20px;
-      margin-top: 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
     }
     .badge {
+      display: inline-block;
       font-size: 11px;
-      background: rgba(56, 139, 253, 0.15);
-      color: #58a6ff;
-      padding: 3px 8px;
+      font-weight: 600;
+      color: #3fb950;
+      background: rgba(63, 185, 80, 0.1);
+      border: 1px solid rgba(63, 185, 80, 0.3);
+      padding: 4px 10px;
       border-radius: 20px;
-      border: 1px solid rgba(56, 139, 253, 0.4);
+      margin-bottom: 12px;
     }
-    .qr-container {
+    h1 {
+      font-size: 22px;
+      color: var(--title);
+      margin: 0 0 10px 0;
+      line-height: 1.3;
+    }
+    p.subtitle {
+      font-size: 14px;
+      color: #8b949e;
+      margin: 0 0 20px 0;
+      line-height: 1.5;
+    }
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px 0;
+    }
+    .feature-list li {
+      font-size: 13px;
+      color: #e6edf3;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .btn-test {
+      display: block;
+      width: 100%;
       text-align: center;
-      margin: 20px 0;
-    }
-    .qr-container img {
-      width: 180px;
-      height: 180px;
-      background: #fff;
-      padding: 8px;
+      background: #1f6feb;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px;
       border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: background 0.2s;
     }
-    .addr-box {
+    .btn-test:hover { background: #388bfd; }
+    .price-box {
+      background: rgba(210, 153, 34, 0.08);
+      border: 1px solid rgba(210, 153, 34, 0.3);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .price-title { font-size: 12px; color: #8b949e; margin-bottom: 4px; }
+    .price-val { font-size: 20px; font-weight: 700; color: var(--gold); }
+    .pay-block {
       background: #090d13;
       border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      word-break: break-all;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .pay-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 12px 0;
+      font-size: 13px;
+      margin-top: 6px;
     }
     .copy-btn {
       background: #21262d;
       border: 1px solid var(--border);
-      color: var(--title);
-      padding: 6px 12px;
+      color: #c9d1d9;
+      padding: 5px 10px;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 12px;
-      margin-left: 8px;
-      white-space: nowrap;
+      font-size: 11px;
     }
-    .copy-btn:active {
-      background: var(--green);
+    .copy-btn:active { background: var(--accent); color: #fff; }
+    .qr-center {
+      text-align: center;
+      margin-top: 12px;
     }
-    .kaspi-box {
-      background: rgba(241, 70, 53, 0.08);
-      border: 1px solid rgba(241, 70, 53, 0.3);
-      border-left: 4px solid var(--kaspi);
-      padding: 14px;
+    .qr-center img {
+      width: 150px;
+      height: 150px;
+      background: #fff;
+      padding: 6px;
       border-radius: 6px;
-      margin-top: 16px;
     }
-    .kaspi-title {
-      font-size: 13px;
-      font-weight: bold;
-      color: #f0f6fc;
-      margin-bottom: 6px;
-    }
-    .kaspi-num {
-      font-size: 15px;
-      font-weight: bold;
-      color: #ff7b72;
-      letter-spacing: 0.5px;
-    }
-    .status-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      background: #3fb950;
-      border-radius: 50%;
-      margin-right: 6px;
-    }
-    .price-tag {
-      color: var(--gold);
-      font-weight: bold;
-      font-size: 16px;
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: #484f58;
+      margin-top: 10px;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="card">
-      <h1><span class="status-dot"></span> A18 SOVEREIGN NODE <span class="badge">TCH-20</span></h1>
-      <p style="font-size: 13px; color: #8b949e; margin: 4px 0 16px 0;">Автономный узел инференса и финансовых транзакций.</p>
-      
-      <div style="margin-bottom: 16px;">
-        Тариф активации / Доступ к API: <span class="price-tag">5,000 KZT / 10 USDT</span>
+      <span class="badge">● ГОТОВО К ПОДКЛЮЧЕНИЮ</span>
+      <h1>ИИ-Сотрудник для Вашего Бизнеса 24/7</h1>
+      <p class="subtitle">Принимает заявки клиентов, отвечает на вопросы за 3 секунды и фиксирует заказы без отпусков и больничных.</p>
+
+      <ul class="feature-list">
+        <li>⚡ <b>Моментальный ответ:</b> удерживает клиента, пока конкуренты спят.</li>
+        <li>💬 <b>Работает в Telegram:</b> интеграция с вашим каналом или личкой за 5 минут.</li>
+        <li>🔒 <b>Полная автономность:</b> персональный выделенный узел, данные не сливаются.</li>
+      </ul>
+
+      <a href="https://t.me/A18SovereignBot" target="_blank" class="btn-test">⚡ Протестировать бесплатно в Telegram</a>
+    </div>
+
+    <div class="card">
+      <div class="price-box">
+        <div class="price-title">ТАРИФ «БЕЗЛИМИТНЫЙ БИЗНЕС-АССИСТЕНТ»</div>
+        <div class="price-val">5 000 KZT / мес <span style="font-size:13px; font-weight:normal; color:#8b949e;">(или 10 USDT)</span></div>
       </div>
 
-      <div class="qr-container">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=TT7xc1UKAKViPbVhCmQLHBCtFAhr3N6THD" alt="TRON USDT QR">
-        <div style="font-size: 11px; color: #8b949e; margin-top: 6px;">Сканируйте для оплаты USDT (TRC20)</div>
-      </div>
-
-      <div class="addr-box">
-        <span id="wallet">TT7xc1UKAKViPbVhCmQLHBCtFAhr3N6THD</span>
-        <button class="copy-btn" onclick="copyText('wallet', this)">Скопировать</button>
-      </div>
-
-      <div class="kaspi-box">
-        <div class="kaspi-title">Оплата через Kaspi.kz (KZT):</div>
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span id="kaspi-phone" class="kaspi-num">+7 778 560 41 42</span>
-          <button class="copy-btn" onclick="copyText('kaspi-phone', this)">Скопировать</button>
+      <div class="pay-block" style="border-left: 4px solid var(--kaspi);">
+        <div style="font-size: 12px; color: #8b949e;">Оплата через Kaspi:</div>
+        <div class="pay-row">
+          <b id="kaspi-num" style="color: #ff7b72; font-size: 14px;">+7 778 560 41 42</b>
+          <button class="copy-btn" onclick="copyData('kaspi-num', this)">Скопировать</button>
         </div>
-        <div style="font-size: 12px; color: #8b949e; margin-top: 6px;">В комментарии укажите: <b>A18</b></div>
+        <div style="font-size: 11px; color: #8b949e; margin-top: 4px;">В комментарии перевода укажите ваш @username</div>
+      </div>
+
+      <div class="pay-block">
+        <div style="font-size: 12px; color: #8b949e;">Оплата USDT (TRC-20):</div>
+        <div class="pay-row">
+          <span id="usdt-addr" style="font-size: 11px; word-break: break-all;">TT7xc1UKAKViPbVhCmQLHBCtFAhr3N6THD</span>
+          <button class="copy-btn" onclick="copyData('usdt-addr', this)">Скопировать</button>
+        </div>
+        <div class="qr-center">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=TT7xc1UKAKViPbVhCmQLHBCtFAhr3N6THD" alt="QR TRON">
+        </div>
       </div>
     </div>
 
-    <div style="text-align: center; font-size: 11px; color: #484f58;">
-      A18 Sovereign Monolith Gold • Auto-Ledger SHA256 Sync • Kostanay
-    </div>
+    <footer>
+      A18 Commercial Systems • Kostanay TCH-20 • Автономный контур
+    </footer>
   </div>
 
   <script>
-    function copyText(id, btn) {
+    function copyData(id, btn) {
       const text = document.getElementById(id).innerText;
       navigator.clipboard.writeText(text).then(() => {
-        const orig = btn.innerText;
-        btn.innerText = 'Скопировано!';
-        btn.style.borderColor = '#238636';
-        setTimeout(() => {
-          btn.innerText = orig;
-          btn.style.borderColor = '#30363d';
-        }, 2000);
+        const old = btn.innerText;
+        btn.innerText = '✓ Скопировано';
+        setTimeout(() => { btn.innerText = old; }, 1800);
       });
     }
   </script>
