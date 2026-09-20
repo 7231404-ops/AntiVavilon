@@ -50,3 +50,14 @@
 - **tg_media_out**: Message ID 11543 (432Hz Shorts)
 - **supervision**: Zero-Intervention, Port 9005 bound
 - **result**: PASS
+
+## [2026-09-20 12:51:00] LIVE_COMMERCIAL_VERIFICATION_ORDER_12
+- **status**: VERIFIED
+- **product**: anti_babylon_core.glb
+- **price**: 25 USDT
+- **order_id**: 12
+- **seal**: ac4e313bdf9a452857e95bcd293b7d0f7ef6dbb975c01d8ed2c1332eb1368d73
+- **access_key**: SOV-AC4E313BDF9A4528
+- **ledger_snapshot**: Paid Orders=7, Total Revenue=75040
+- **supervision**: Orphans=0, All 5 core services UP
+- **result**: PASS
