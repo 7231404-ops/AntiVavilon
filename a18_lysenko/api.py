@@ -3,9 +3,10 @@ from pydantic import BaseModel
 from typing import Dict, Any, List
 from datetime import datetime
 import hashlib, os, sqlite3
-from .gate import EvidenceGate
+from.gate import EvidenceGate
+from.telegram_alert import send_alert
 
-app = FastAPI(title="A18 Lysenko MVP - AntiVavilon GOLD", version="5.4-lean")
+app = FastAPI(title="A18 Lysenko MVP - AntiVavilon GOLD", version="5.6-telegram-alert")
 gate = EvidenceGate()
 
 class EvidenceIn(BaseModel):
@@ -21,6 +22,7 @@ class EvidenceIn(BaseModel):
     verification_level: int = 3
     corroborated_by: List = []
     legally_admissible: bool = True
+
     def __init__(self, **data):
         super().__init__(**data)
         if self.created_at is None:
@@ -42,7 +44,7 @@ def save_to_db(ev: dict):
 
 @app.get("/")
 def root():
-    return {"status": "A18 Lysenko Gate is UP", "gate": "G1-G12 FAIL-CLOSED", "version": "v5.4-lean DB-WRITE", "db": gate.db_path}
+    return {"status": "A18 Lysenko Gate is UP", "gate": "G1-G12 FAIL-CLOSED", "version": "v5.6-telegram-alert", "db": gate.db_path}
 
 @app.get("/health")
 def health():
@@ -55,9 +57,12 @@ def verify_evidence(data: EvidenceIn):
     except:
         ev = data.dict()
     result = gate.run(ev)
+    d = result.to_dict()
     if result.verdict == "ACCEPTED":
         save_to_db(ev)
-    return result.to_dict()
+    else:
+        send_alert(d)
+    return d
 
 @app.post("/evidence/verify/quick")
 def verify_quick(payload: str):
@@ -75,6 +80,9 @@ def verify_quick(payload: str):
         "legally_admissible": True
     }
     result = gate.run(ev)
+    d = result.to_dict()
     if result.verdict == "ACCEPTED":
         save_to_db(ev)
-    return result.to_dict()
+    else:
+        send_alert(d)
+    return d
