@@ -50,7 +50,7 @@ def seal_and_certify(order_id, client, seal, price):
     with sqlite3.connect(DB_PATH) as conn:
         cur = conn.cursor()
         cur.execute(
-            "UPDATE commercial_artifacts SET status = 'PAID', updated_at = CURRENT_TIMESTAMP WHERE id = ?",
+            "UPDATE commercial_artifacts SET status = 'PAID' WHERE id = ?",
             (order_id,)
         )
         conn.commit()
@@ -90,7 +90,7 @@ def seal_and_certify(order_id, client, seal, price):
     # 3. Асинхронный бэкап казны (не блокирует процессор)
     backup_script = BASE_DIR / "scripts/backup_cluster.sh"
     if backup_script.exists():
-        subprocess.Popen(["bash", str(backup_script)])
+        subprocess.Popen(["nice", "-n", "19", "bash", str(backup_script)])
 
 def run_cycle():
     seen_ids = get_seen_ids()
