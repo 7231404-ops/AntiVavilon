@@ -1,92 +1,157 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>AntiVavilon GOLD v5.6 — TCH-20 Kostanay</title>
-<style>
-body{font-family:ui-monospace,monospace;background:#0a0a0a;color:#e5e5e5;padding:24px;max-width:900px;margin:auto}
-.card{border:1px solid #333;border-radius:16px;padding:20px;margin:16px 0;background:#111}
-.green{color:#22c55e}.gold{color:#facc15}.dim{color:#888}
-code{background:#1a1a1a;padding:2px 6px;border-radius:6px}
-button{background:#facc15;color:#000;border:0;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}
-a{color:#facc15}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A18 Sovereign Monolith | Kostanay TCH-20</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --gold: #d29922;
+      --green: #238636;
+      --text: #c9d1d9;
+      --title: #f0f6fc;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 520px;
+      width: 100%;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    h1 {
+      color: var(--title);
+      font-size: 20px;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 11px;
+      background: rgba(56, 139, 253, 0.15);
+      color: #58a6ff;
+      padding: 3px 8px;
+      border-radius: 20px;
+      border: 1px solid rgba(56, 139, 253, 0.4);
+    }
+    .qr-container {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .qr-container img {
+      width: 180px;
+      height: 180px;
+      background: #fff;
+      padding: 8px;
+      border-radius: 8px;
+    }
+    .addr-box {
+      background: #090d13;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      word-break: break-all;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 0;
+    }
+    .copy-btn {
+      background: #21262d;
+      border: 1px solid var(--border);
+      color: var(--title);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      margin-left: 8px;
+      white-space: nowrap;
+    }
+    .copy-btn:active {
+      background: var(--green);
+    }
+    .kaspi-box {
+      border-left: 3px solid #f14635;
+      padding-left: 12px;
+      margin-top: 16px;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #3fb950;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .price-tag {
+      color: var(--gold);
+      font-weight: bold;
+      font-size: 16px;
+    }
+  </style>
 </head>
 <body>
-<h1>⚡ AntiVavilon <span class="gold">GOLD v5.6</span> TCH-20 LINKED</h1>
-<div class="card">
-<div class="green">● MESH ACTIVE — api.a18.systems → 127.0.0.1:9007</div>
-<div>Model: <code>deepseek-v3-sovereign</code> sovereign:true</div>
-<div>Tracks: 66 | Billing: SQLite inside node</div>
-<div id="status" class="dim">checking...</div>
-</div>
-<div class="card">
-<h3>Подключение (OpenAI совместимо)</h3>
-<pre><code>from openai import OpenAI
-client = OpenAI(
-  base_url="https://api.a18.systems/v1",
-  api_key="promo_f1f69d"
-)
-print(client.chat.completions.create(
-  model="deepseek-v3-sovereign",
-  messages=[{"role":"user","content":"привет Gold"}]
-).choices[0].message.content)</code></pre>
-<button onclick="navigator.clipboard.writeText('promo_f1f69d')">Скопировать ключ promo_f1f69d</button>
-</div>
-<div class="card">
-<h3>curl</h3>
-<pre><code>curl https://api.a18.systems/v1/models -H "Authorization: Bearer promo_f1f69d"
-curl https://api.a18.systems/v1/chat/completions \
- -H "Authorization: Bearer promo_f1f69d" \
- -H "Content-Type: application/json" \
- -d '{"model":"deepseek-v3-sovereign","messages":[{"role":"user","content":"финал Gold"}]}'</code></pre>
-</div>
-<div class="card dim">
-PROD: https://api.a18.systems<br/>
-QUICK: <span id="quick">loading...</span><br/>
-GATEWAY: 127.0.0.1:9007<br/>
-PUBLIC_HUB: 127.0.0.1:8888<br/>
-Kostanay TCH-20 2026-09-20
-</div>
-<script>
-fetch('/api/status').then(r=>r.json()).then(j=>{
- document.getElementById('status').innerText = JSON.stringify(j,null,2);
- document.getElementById('quick').innerText = j.public_url || 'n/a';
-}).catch(e=>{document.getElementById('status').innerText='local only '+e});
-fetch('https://api.a18.systems/v1/models').then(r=>r.json()).then(j=>{
- document.getElementById('status').innerText += '\n\nPROD MODELS: '+JSON.stringify(j);
-});
-</script>
+  <div class="container">
+    <div class="card">
+      <h1><span class="status-dot"></span> A18 SOVEREIGN NODE <span class="badge">TCH-20</span></h1>
+      <p style="font-size: 13px; color: #8b949e; margin: 4px 0 16px 0;">Автономный узел инференса и финансовых транзакций.</p>
+      
+      <div style="margin-bottom: 16px;">
+        Тариф активации / Доступ к API: <span class="price-tag">5,000 KZT / 10 USDT</span>
+      </div>
 
-<script>
-(function() {
-  const ENDPOINT = "/api/telemetry";
-  function sendLog(action, data = {}) {
-    const payload = JSON.stringify({
-      event: action,
-      meta: data,
-      ts: new Date().toISOString(),
-      url: window.location.href,
-      ref: document.referrer || "direct"
-    });
-    if (navigator.sendBeacon) {
-      navigator.sendBeacon(ENDPOINT, payload);
-    } else {
-      fetch(ENDPOINT, { method: "POST", body: payload, keepalive: true }).catch(()=>{});
+      <div class="qr-container">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=TT7xc1UKAKViPbVhCmQLHBCtFAhr3N6THD" alt="TRON USDT QR">
+        <div style="font-size: 11px; color: #8b949e; margin-top: 6px;">Сканируйте для оплаты USDT (TRC20)</div>
+      </div>
+
+      <div class="addr-box">
+        <span id="wallet">TT7xc1UKAKViPbVhCmQLHBCtFAhr3N6THD</span>
+        <button class="copy-btn" onclick="copyAddr()">Скопировать</button>
+      </div>
+
+      <div class="kaspi-box">
+        <div style="font-size: 13px; font-weight: bold; color: #f0f6fc;">Оплата Kaspi KZT:</div>
+        <div style="font-size: 12px; color: #8b949e; margin-top: 4px;">Перевод на номер: <b>+7 (777) 123-45-67</b> (с пометкой A18)</div>
+      </div>
+    </div>
+
+    <div style="text-align: center; font-size: 11px; color: #484f58;">
+      A18 Sovereign Monolith Gold • Auto-Ledger SHA256 Sync • Kostanay
+    </div>
+  </div>
+
+  <script>
+    function copyAddr() {
+      const addr = document.getElementById('wallet').innerText;
+      navigator.clipboard.writeText(addr).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.innerText = 'Скопировано!';
+        btn.style.borderColor = '#238636';
+        setTimeout(() => {
+          btn.innerText = 'Скопировать';
+          btn.style.borderColor = '#30363d';
+        }, 2000);
+      });
     }
-  }
-
-  // 1. Просмотр главной страницы
-  sendLog("node_view", { screen: "index_main_hub" });
-
-  // 2. Трекинг копирования/кликов по коду curl
-  document.querySelectorAll("pre, code").forEach(el => {
-    el.addEventListener("copy", () => sendLog("api_code_copied", { snippet: el.innerText.slice(0, 50) }));
-    el.addEventListener("click", () => sendLog("api_code_clicked", { snippet: el.innerText.slice(0, 50) }));
-  });
-})();
-</script>
-
+  </script>
 </body>
 </html>
