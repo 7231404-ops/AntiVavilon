@@ -151,10 +151,10 @@ def run_cycle():
 
 if __name__ == "__main__":
     import time
-    print("[*] Kaspi Gateway Автопилот v2 запущен (интервал 5 сек)...", flush=True)
+    print("[*] Kaspi Gateway Автопилот v2 запущен (интервал 15 сек)...", flush=True)
     while True:
         try:
             run_cycle()
         except Exception as e:
             print(f"[-] Ошибка цикла автопилота: {e}", flush=True)
-        time.sleep(5)
+        time.sleep(15)
