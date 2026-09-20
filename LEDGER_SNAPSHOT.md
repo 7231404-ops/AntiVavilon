@@ -1,15 +1,15 @@
 # A18 LEDGER SNAPSHOT
-Updated: 2026-09-20 16:00:04
+Updated: 2026-09-20 22:30:01
 
 ## Financial Summary
-- **Paid Orders**: 9
-- **Total Revenue**: 75155
+- **Paid Orders**: 15
+- **Total Revenue**: 150166
 
 ## Core Supervision
 - **Postgres**: OK
-- **Runsvdir**: DOWN
-- **Crond**: DOWN
-- **Orphan runsv**: 0
+- **Runsvdir**: UP
+- **Crond**: UP
+- **Orphan runsv**: 9
 
 ## HTTP Matrix
 - **8080 (webapp)**: 200
