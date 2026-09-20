@@ -1,10 +1,24 @@
-#!/bin/bash
-echo "=================================================="
-echo "          A18 MESH v5.1 — SYSTEM STATUS           "
-echo "=================================================="
-echo "1. ДЕМОНЫ И ШЛЮЗЫ:"
-pm2 status 2>/dev/null || pgrep -fl "node\|bash"
-echo "--------------------------------------------------"
-echo "2. ГОТОВНОСТЬ МЕДИА-СЕТКИ (7/7):"
-ls -lh /sdcard/DCIM/*remix*CINEMA_FINAL.mp4 /sdcard/DCIM/*station_remix_cold_start.mp4 2>/dev/null
-echo "=================================================="
+#!/data/data/com.termux/files/usr/bin/sh
+echo "=== A18 PULSE $(date '+%Y-%m-%d %H:%M:%S') ==="
+echo -n "Postgres SQL: "
+psql -U $(whoami) -d postgres -t -A -c "SELECT 'OK (pid=' || pg_backend_pid() || ')'" 2>/dev/null || echo "FAIL"
+
+echo "=== FUNCTIONAL HTTP ==="
+printf "8080 webapp:    "
+curl -s -o /dev/null -w "%{http_code}\n" --max-time 2 http://127.0.0.1:8080/
+
+printf "8081 auth:      "
+curl -s -o /dev/null -w "%{http_code}\n" --max-time 2 http://127.0.0.1:8081/
+
+printf "1517 utopia:    "
+curl -s -o /dev/null -w "%{http_code}\n" --max-time 2 http://127.0.0.1:1517/
+
+printf "9005 gateway:   "
+curl -s -o /dev/null -w "%{http_code}\n" --max-time 2 http://127.0.0.1:9005/status
+
+echo "=== RUNIT CORE STATUS ==="
+sv status "$PREFIX/var/service/postgres" \
+          "$PREFIX/var/service/a18-dispatcher" \
+          "$PREFIX/var/service/a18-ai-gateway" \
+          "$PREFIX/var/service/cloudflared" \
+          "$PREFIX/var/service/crond"

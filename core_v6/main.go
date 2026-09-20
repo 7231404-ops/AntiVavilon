@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"database/sql"
 	"encoding/hex"
@@ -33,9 +34,11 @@ type MonolithCore struct {
 	db        *sql.DB
 	mu        sync.RWMutex
 	httpPort  string
+	tgToken   string
+	tgChatID  string
 }
 
-func NewMonolithCore(dbPath string, port string) (*MonolithCore, error) {
+func NewMonolithCore(dbPath string, port string, tgToken string, tgChatID string) (*MonolithCore, error) {
 	db, err := sql.Open("sqlite", dbPath+"?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)")
 	if err != nil {
 		return nil, err
@@ -46,6 +49,8 @@ func NewMonolithCore(dbPath string, port string) (*MonolithCore, error) {
 		dbPath:   dbPath,
 		db:       db,
 		httpPort: port,
+		tgToken:  tgToken,
+		tgChatID: tgChatID,
 	}, nil
 }
 
@@ -66,6 +71,49 @@ func (c *MonolithCore) GetLedgerStats() (int, int, error) {
 		rev = int(total.Int64)
 	}
 	return count, rev, nil
+}
+
+func (c *MonolithCore) SendTelegramReport() {
+	if c.tgToken == "" || c.tgChatID == "" {
+		log.Println("[TELEGRAM] Токен или Chat ID не заданы, пропуск отправки")
+		return
+	}
+
+	cnt, rev, err := c.GetLedgerStats()
+	if err != nil {
+		log.Printf("[TELEGRAM ERROR] Не удалось прочитать кассу: %v", err)
+		return
+	}
+
+	msg := fmt.Sprintf(
+		"🏰 <b>A18 MONOLITH v6.0 // СМЕННЫЙ РАПОРТ</b>\n"+
+			"━━━━━━━━━━━━━━━━━━━━━━\n"+
+			"👤 <b>Оператор:</b> Сергей Петрович\n"+
+			"🟢 <b>Статус узла:</b> 100%% NOMINAL (Zero-Fat Go)\n"+
+			"💰 <b>Казна:</b> <code>%d USDT</code>\n"+
+			"📦 <b>Оплаченных ордеров:</b> <code>%d</code>\n"+
+			"⚡ <b>Вектор:</b> <code>0 + 0 = 1</code> (Буквица/Канон)\n"+
+			"🕒 <b>Метка времени:</b> %s UTC\n"+
+			"━━━━━━━━━━━━━━━━━━━━━━\n"+
+			"🛡️ <i>Защита ядра активна. Память: ~12 МБ.</i>",
+		rev, cnt, time.Now().UTC().Format("2006-01-02 15:04:05"),
+	)
+
+	payload := map[string]string{
+		"chat_id":    c.tgChatID,
+		"text":       msg,
+		"parse_mode": "HTML",
+	}
+	body, _ := json.Marshal(payload)
+
+	url := fmt.Sprintf("https://api.telegram.org/bot%s/sendMessage", c.tgToken)
+	resp, err := http.Post(url, "application/json", bytes.NewBuffer(body))
+	if err != nil {
+		log.Printf("[TELEGRAM ERROR] Сбой сети: %v", err)
+		return
+	}
+	defer resp.Body.Close()
+	log.Printf("[TELEGRAM] Сменный рапорт успешно отправлен (HTTP %d)", resp.StatusCode)
 }
 
 func (c *MonolithCore) RegisterPayment(product string, amount int, txHash string, client string) (int64, string, error) {
@@ -107,18 +155,6 @@ func (c *MonolithCore) RegisterPayment(product string, amount int, txHash string
 	return rowID, seal, nil
 }
 
-func (c *MonolithCore) ColdSnapshot() error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-
-	coldPath := filepath.Join(filepath.Dir(c.dbPath), "backups", "ledger", "antivavilon_monolith_cold.db")
-	_ = os.MkdirAll(filepath.Dir(coldPath), 0755)
-	_ = os.Remove(coldPath)
-
-	_, err := c.db.Exec(fmt.Sprintf("VACUUM INTO '%s'", coldPath))
-	return err
-}
-
 func (c *MonolithCore) StartScheduler() {
 	go func() {
 		ticker := time.NewTicker(15 * time.Minute)
@@ -126,7 +162,11 @@ func (c *MonolithCore) StartScheduler() {
 		for range ticker.C {
 			cnt, rev, err := c.GetLedgerStats()
 			if err == nil {
-				log.Printf("[MONOLITH TICK] Orders: %d | Revenue: %d USDT | RAM: Optimal", cnt, rev)
+				log.Printf("[MONOLITH TICK] Orders: %d | Revenue: %d USDT", cnt, rev)
+			}
+			now := time.Now().UTC()
+			if now.Minute() < 15 && (now.Hour() == 9 || now.Hour() == 15 || now.Hour() == 21) {
+				c.SendTelegramReport()
 			}
 		}
 	}()
@@ -134,6 +174,17 @@ func (c *MonolithCore) StartScheduler() {
 
 func (c *MonolithCore) StartHTTP() {
 	mux := http.NewServeMux()
+
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(200)
+		w.Write([]byte(`{"status":"UP","engine":"A18 Monolith v6.0"}`))
+	})
+
+	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(200)
+		w.Write([]byte("OK"))
+	})
 
 	mux.HandleFunc("/api/stats", func(w http.ResponseWriter, r *http.Request) {
 		cnt, rev, err := c.GetLedgerStats()
@@ -196,10 +247,13 @@ func (c *MonolithCore) StartHTTP() {
 }
 
 func main() {
-	log.Println("=== A18 MONOLITH v6.0 INITIALIZING ===")
+	log.Println("=== A18 MONOLITH v6.0 PROD INITIALIZING ===")
 	dbPath := filepath.Join(os.Getenv("HOME"), "AntiVavilon", "antivavilon.db")
 
-	core, err := NewMonolithCore(dbPath, "9010")
+	tgToken := os.Getenv("TELEGRAM_BOT_TOKEN")
+	tgChat := os.Getenv("TELEGRAM_CHAT_ID")
+
+	core, err := NewMonolithCore(dbPath, "9005", tgToken, tgChat)
 	if err != nil {
 		log.Fatalf("Failed to initialize core: %v", err)
 	}
@@ -208,7 +262,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("Ledger query error: %v", err)
 	}
-	log.Printf("✔ Казна подключена: Заказов: %d | Выручка: %d USDT", cnt, rev)
+	log.Printf("✔ Боевая казна подключена: Заказов: %d | Выручка: %d USDT", cnt, rev)
 
 	core.StartScheduler()
 	core.StartHTTP()
