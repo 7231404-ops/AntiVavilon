@@ -53,6 +53,17 @@ else
     sleep 1
     echo -e "[RESTORED] PID $(pgrep crond | head -n 1) \t- crond"
 fi
+
+# 5. Telegram Remote Bot
+BOT_PID=$(pgrep -f "scripts/telegram_bot.py" | head -n 1)
+if [ -n "$BOT_PID" ]; then
+    echo -e "[ONLINE]  PID $BOT_PID \t- telegram_bot.py"
+else
+    echo -e "[OFFLINE] \t\t- telegram_bot.py -> ВОССТАНОВЛЕНИЕ..."
+    nohup python3 -u scripts/telegram_bot.py > logs/telegram_bot.log 2>&1 &
+    sleep 1
+    echo -e "[RESTORED] PID $(pgrep -f 'scripts/telegram_bot.py' | head -n 1) \t- telegram_bot.py"
+fi
 echo ""
 
 echo "--- 2. СВОДКА КАЗНЫ (antivavilon.db) ---"
