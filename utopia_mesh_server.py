@@ -12,7 +12,7 @@ def get_mesh():
     try:
         return json.loads(pathlib.Path(MESH_PATH).read_text())
     except:
-        return {"version":"v3.0-health"}
+        return {"version":"v4.2-health"}
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -44,7 +44,7 @@ class Handler(SimpleHTTPRequestHandler):
             info = {
                 "node": "utopia",
                 "port": 1517,
-                "mesh": "v3.0-health",
+                "mesh": "v4.2-health",
                 "status": "UP",
                 "uptime_sec": int(time.time()-START),
                 "pid": os.getpid(),
@@ -61,7 +61,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.wfile.write(json.dumps({
                 "node":"utopia",
                 "port":1517,
-                "mesh":"v3.0-health",
+                "mesh":"v4.2-health",
                 "status":"UP",
                 "rust":8070,
                 "version": mesh.get("version"),
@@ -86,5 +86,5 @@ class Handler(SimpleHTTPRequestHandler):
 class ThreadedHTTPServer(ThreadingMixIn, HTTPServer):
     daemon_threads = True
 
-print(f"Utopia MESH v3.0-health on 1517 serving {PUBLIC_DIR}")
+print(f"Utopia MESH v4.2-health on 1517 serving {PUBLIC_DIR}")
 ThreadedHTTPServer(("127.0.0.1", 1517), Handler).serve_forever()

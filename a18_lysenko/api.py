@@ -1,8 +1,9 @@
+from .mesh import get_mesh, broadcast_event
 from fastapi import FastAPI
 from pydantic import BaseModel
 from typing import Dict, Any, List
 from datetime import datetime
-import hashlib, os, sqlite3
+import hashlib, os, sqlite3, time
 from.gate import EvidenceGate
 from.telegram_alert import send_alert
 
@@ -22,7 +23,6 @@ class EvidenceIn(BaseModel):
     verification_level: int = 3
     corroborated_by: List = []
     legally_admissible: bool = True
-
     def __init__(self, **data):
         super().__init__(**data)
         if self.created_at is None:
@@ -42,9 +42,35 @@ def save_to_db(ev: dict):
     except Exception as e:
         print(f"DB save error: {e}")
 
+_START = time.time()
+
 @app.get("/")
 def root():
     return {"status": "A18 Lysenko Gate is UP", "gate": "G1-G12 FAIL-CLOSED", "version": "v5.6-telegram-alert", "db": gate.db_path}
+
+@app.get("/mesh/nodes")
+def mesh_nodes():
+    return get_mesh()
+
+@app.get("/mesh/health")
+def mesh_health():
+    m = get_mesh()
+    return {
+        "node": "lysenko_gate",
+        "port": 8002,
+        "mesh": "v4.2-health",
+        "status": "UP",
+        "version": m.get("version"),
+        "uptime_sec": int(time.time()-_START),
+        "pid": os.getpid(),
+        "ts": time.time(),
+        "runsv": True,
+        "gate": "v5.6-telegram-alert"
+    }
+
+@app.post("/mesh/broadcast")
+def mesh_broadcast(event: dict):
+    return broadcast_event(event.get("type","UNKNOWN"), event)
 
 @app.get("/health")
 def health():

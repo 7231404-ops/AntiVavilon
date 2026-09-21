@@ -11,7 +11,7 @@ def get_mesh():
     try:
         return json.loads(pathlib.Path(MESH_PATH).read_text())
     except:
-        return {"version":"v3.0-health"}
+        return {"version":"v4.2-health"}
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -43,7 +43,7 @@ class Handler(SimpleHTTPRequestHandler):
             info = {
                 "node": "a18_dashboard",
                 "port": 3000,
-                "mesh": "v3.0-health",
+                "mesh": "v4.2-health",
                 "status": "UP",
                 "dashboard": "A18.SYSTEMS Control Center",
                 "uptime_sec": int(time.time()-START),
@@ -61,7 +61,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.wfile.write(json.dumps({
                 "node":"a18_dashboard",
                 "port":3000,
-                "mesh":"v3.0-health",
+                "mesh":"v4.2-health",
                 "status":"UP",
                 "dashboard":"A18.SYSTEMS Control Center",
                 "version": mesh.get("version"),
@@ -86,5 +86,5 @@ class Handler(SimpleHTTPRequestHandler):
 class ThreadedHTTPServer(ThreadingMixIn, HTTPServer):
     daemon_threads = True
 
-print(f"A18 Dashboard MESH v3.0-health on 3000 serving {PUBLIC_DIR}")
+print(f"A18 Dashboard MESH v4.2-health on 3000 serving {PUBLIC_DIR}")
 ThreadedHTTPServer(("127.0.0.1", 3000), Handler).serve_forever()
