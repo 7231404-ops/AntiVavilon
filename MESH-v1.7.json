@@ -1,5 +1,5 @@
 {
-  "version": "v2.0-final-4-nodes-permanent-runsv",
+  "version": "v3.0-health-4-nodes-runsv",
   "date": "2026-09-21",
   "public_url": "https://lysenko.a18.systems/mesh/nodes",
   "nodes": {
@@ -9,12 +9,13 @@
     "a18_dashboard": "127.0.0.1:3000"
   },
   "nodes_info": {
-    "lysenko_gate": "python CLEAN FORWARD runsv permanent",
-    "tubeteika": "python FINAL_CLEAN_V4 runsv permanent",
-    "utopia": "python v1.9 runsv permanent",
-    "a18_dashboard": "python v2.0 runsv permanent"
+    "lysenko_gate": "python CLEAN FORWARD runsv permanent v3.0-health",
+    "tubeteika": "python v3.0-health runsv permanent + /mesh/health",
+    "utopia": "python v3.0-health runsv permanent + /mesh/health",
+    "a18_dashboard": "python v3.0-health runsv permanent + /mesh/health"
   },
+  "endpoints": ["/mesh/nodes", "/mesh/health", "/mesh/events", "/mesh/event"],
   "runsv": "ALL 4 nodes runsv permanent - survive reboot",
-  "status": "PROD 4-NODES RUNSV",
-  "verified": "V2.0_RUNSV_4_NODES_PERMANENT"
+  "status": "PROD 4-NODES RUNSV HEALTH",
+  "verified": "V3.0_HEALTH"
 }
