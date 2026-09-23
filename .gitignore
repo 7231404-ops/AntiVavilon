@@ -75,3 +75,21 @@ A18_MESH_EVIDENCE_PACK*
 *.zip
 *.pdf
 utopia/
+
+# --- PII / КЛИЕНТСКИЕ ДАННЫЕ И ЧАТЫ ---
+clients.json
+leads_tracker.csv
+closed_deals.csv
+telegram_chat_ids.txt
+data/last_chat_id.txt
+data/tunnel_url.txt
+data/mustang_leads_clean.csv
+card.html
+kaspi_showcase.html
+outreach_log.csv
+
+# --- СЕССИИ АВТОРИЗАЦИИ WHATSAPP И TELEGRAM ---
+wa_gateway/
+wa_gateway/auth_info_baileys/
+*.session
+*.session-journal
