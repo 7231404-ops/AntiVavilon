@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>EXECUTIVE // TCH-20</title>
+<style>
+:root{--bg:#0b0e14;--card:#151b26;--border:#232d3f;--text:#e0e6ed;--sub:#8b9bb4;--green:#38ef7d}
+body{background:var(--bg);color:var(--text);font-family:monospace;max-width:700px;margin:0 auto;padding:20px;line-height:1.5}
+.header{border-bottom:2px solid var(--border);padding-bottom:14px;margin-bottom:20px;display:flex;justify-content:space-between}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.kpi-item{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:12px}
+.total{background:#151b26;border:1px solid var(--green);border-radius:8px;padding:16px;margin:20px 0}
+@media print {
+  body { background: #fff !important; color: #000 !important; padding: 0 !important; max-width: 100% !important; }
+  .header, .kpi-item, .total { border-color: #000 !important; background: #fff !important; color: #000 !important; }
+  h1, div, span, b { color: #000 !important; }
+  .total { border: 2px solid #000 !important; }
+  .btn-row { display: none !important; }
+  @page { margin: 12mm; size: A4 portrait; }
+}
+</style></head>
+<body>
+<div class="header"><div><h1 style="font-size:20px;margin:0;color:#fff">EXECUTIVE LOSS CONTROL<br>TCH-20 Incident #204</h1><div style="font-size:12px;color:var(--sub)">AntiVavilon Evidence Gate v5.5 FINAL</div></div><div style="text-align:center"><img src="qr-tch20-audit.png" style="width:96px;height:96px;border:2px solid #fff;border-radius:6px"><br><span style="font-size:9px;color:var(--sub)">SCAN AUDIT</span></div></div>
+<div class="kpi">
+<div class="kpi-item"><div style="font-size:11px;color:var(--sub)">VERIFIED</div><div style="font-size:22px;font-weight:800">46 часов</div><div style="font-size:11px;color:var(--sub)">TU-1 + TU-152</div></div>
+<div class="kpi-item"><div style="font-size:11px;color:var(--sub)">CALCULATED</div><div style="font-size:22px;font-weight:800">312 000 T</div><div style="font-size:11px;color:var(--sub)">46h x 4520 x 1.5</div></div>
+<div class="kpi-item"><div style="font-size:11px;color:#ff5252">31 ч до отказа</div><div style="font-size:11px;color:var(--sub)">Регламент не подтвержден</div></div>
+<div class="kpi-item"><div style="display:flex;gap:8px"><img src="qr-tch20-pay.png" style="width:54px;height:54px;border:1px solid #fff;border-radius:4px"><div style="font-size:11px">Оплата пилота<br><b>50 000 T</b><br>INV-SAP-2609211953</div></div></div>
+</div>
+<div class="total"><div style="font-size:12px;color:var(--sub)">Экономия / смена</div><div style="font-size:26px;color:var(--green);font-weight:900">до 1 200 000 T / до 1 650 000 T</div><div style="font-size:11px;margin-top:6px">Нет доказательства — нет закрытого риска. Пилот оцифровывает разрыв за 14 дней.</div></div>
+<div class="btn-row" style="display:flex;gap:10px;margin-top:20px"><a href="index.html" style="flex:1;text-align:center;background:#fff;color:#000;padding:12px;border-radius:6px;font-weight:800;text-decoration:none">ОТКРЫТЬ АУДИТ</a><a href="pay/INV-SAP-2609211953.html" style="flex:1;text-align:center;background:var(--green);color:#000;padding:12px;border-radius:6px;font-weight:800;text-decoration:none">ОПЛАТИТЬ 50 000 T</a></div>
+<div style="margin-top:20px;font-size:10px;color:var(--sub);border-top:1px solid var(--border);padding-top:10px">SOVEREIGN + QR-BRIDGE + VIDEO | Kaspi Gold +7 778 560 41 42</div>
+</body></html>
