@@ -1,110 +1,14 @@
-
-"{status:*"
-# Gradle & cache
-# Local artifacts & media builds
-# Local secrets & credentials
-# Logs & temporary runtime files
-# SQLite runtime locks and journals
-# Базы данных и кэш
-# Медиа-материалы радиовещания и видео
-# Отчеты и временные данные
-# Сборки, релизы и архивы
-# Системный шум и дампы
-# Специфический мусор
-*.aac
 *.bak
-*.bak_*
-*.bin
-*.db
-*.db-journal
-*.db-shm
-*.db-wal
-*.enc
-*.env
-*.log
-*.log.*
-*.log.gz
-*.m3u
-*.m3u8
-*.m4a
-*.mp3
-*.mp4
-*.ogg
-*.pdf
-*.pickle
-*.pid
-*.pyc
-*.session
-*.sha256
-*.sqlite3
-*.tar.gz
-*.tmp
-*.u
-*.wav
-*.zip
-.*_token*
-.cache/
-.control_channel.env
-.current_track
-.dash_auth
-.env*
-.gradle/
-.locks/
-/tmp/
-__pycache__/
-app/.gradle/
-assets/certificates/
-bot_token.txt
-broadcast_output/
-cache/
-client_secrets.json
-commercial/*.mp3
-custom_radio/
-data/artifacts/
-data/certificates/
-data/last_chat_id.txt
-data/seen_notifications.json
-data/telemetry_state.json
-delivery/
-docs/acts/
-docs/evidence/
-docs/forensic/
-docs/prod/
-effects/
-frozen_release/
-intros/
+*.py.bak
+*.quarantined*
+*.save*
+*~
+{ok:true}*
+JSON*
+lhr.life*
 logs/
-media/
-media_quarantine/
-modules/billing/log-*/
-modules/billing/services/*/log/supervise/
-modules/billing/services/*/supervise/
-news_weather/
-night_special/
+backups/
+tmp/
+__pycache__/
 node_modules/
-pids/
-ready_playlist/
-release_archives/
-releases/
-reports/charts/
-reports/evidence_acts/
-reports/media/
-run/
-runtime/
-scripts/имя_скрипта.sh
-secrets/
-shows_standup/
-station_id/
-storage/
-stream/
-stream_public/
-studio/
-telegram_bot_token.txt
-tokens.txt
-video_clips/
-voices/
-wa_auth_backup_*
-wa_gateway/auth_info_baileys/
-wa_gateway/node_modules/
-web_backup_*/
-youtube_export/
+*.db-journal
