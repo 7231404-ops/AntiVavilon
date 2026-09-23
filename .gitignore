@@ -1,4 +1,4 @@
-# --- СЕКРЕТЫ, ТОКЕНЫ, АВТОРИЗАЦИЯ ---
+# --- Секреты и токены ---
 .env*
 *.env
 *.bot_token*
@@ -11,19 +11,23 @@ client_secrets.json
 secrets/
 .locks/
 .e2e_tmp/
+.current_track
 
-# --- БАЗЫ ДАННЫХ И СНАПШОТЫ ---
+# --- Базы данных и бэкапы ---
 *.db
 *.db-journal
 *.sqlite
 *.sqlite3
+*.tar.gz*
+*.zip
 backups/
 backup/
 release_archives/
 frozen_release/
 data/*.db
+data/certificates/
 
-# --- МЕДИА И БИНАРНЫЕ АРТЕФАКТЫ ---
+# --- Медиа и стримы ---
 *.mp3
 *.mp4
 *.wav
@@ -32,6 +36,7 @@ data/*.db
 *.m4a
 *.glb
 *.ttf
+*.bin
 media/
 commercial/
 audio/
@@ -42,11 +47,13 @@ broadcast_output/
 video_clips/
 ready_playlist/
 outputs/
+stream/
+stream_public/
+voices/
 
-# --- ЛОГИ И СИСТЕМНЫЙ МУСОР ---
+# --- Логи и рантайм ---
 *.log
 *.tmp
-*.bin
 *.bak*
 *.quarantined*
 *.save*
@@ -54,3 +61,8 @@ outputs/
 __pycache__/
 node_modules/
 .gradle/
+modules/billing/log-*
+pids/
+run/
+runtime/
+storage/
