@@ -23,12 +23,12 @@
   "runsv": "ALL 4 nodes runsv permanent - survive reboot",
   "status": "PROD 4-NODES RUNSV HEALTH",
   "verified": "V4.2_AUTOHEAL_ALL_HEALTH",
-  "last_watchdog_check": "2026-09-23T21:03:07.995951",
+  "last_watchdog_check": "2026-09-23T21:19:42.822454",
   "watchdog_status": {
-    "8002": "UP 139354s pid 11070 mesh v4.2-health",
-    "8088": "UP 139840s pid 7105 mesh v4.2-health",
-    "1517": "UP 139841s pid 7102 mesh v4.2-health",
-    "3000": "UP 139987s pid 4175 mesh v4.2-health"
+    "8002": "UP 140349s pid 11070 mesh v4.2-health",
+    "8088": "UP 140835s pid 7105 mesh v4.2-health",
+    "1517": "UP 140836s pid 7102 mesh v4.2-health",
+    "3000": "UP 140982s pid 4175 mesh v4.2-health"
   },
   "watchdog": "mesh-watchdog-9999 every 15s v4.2 all /mesh/health"
 }
