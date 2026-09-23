@@ -66,3 +66,12 @@ pids/
 run/
 runtime/
 storage/
+delivery/
+llama.cpp/
+dist/
+passport*
+A18_MESH_EVIDENCE_PACK*
+*.tar.gz
+*.zip
+*.pdf
+utopia/

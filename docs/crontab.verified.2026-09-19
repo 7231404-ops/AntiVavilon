@@ -1,0 +1,12 @@
+# 1. Ревизия кассы каждые 15 минут (с обновлением LEDGER_SNAPSHOT.md)
+*/15 * * * * /data/data/com.termux/files/home/AntiVavilon/scripts/run_guarded.sh "LedgerSummary" /data/data/com.termux/files/usr/bin/python3 /data/data/com.termux/files/home/AntiVavilon/scripts/ledger_summary.py
+
+# 2. Сменные рапорты 3 раза в день (09:00, 15:00, 21:00) с авто-алертом при падении
+0 9,15,21 * * * /data/data/com.termux/files/home/AntiVavilon/scripts/run_guarded.sh "ShiftReport" /data/data/com.termux/files/usr/bin/python3 /data/data/com.termux/files/home/AntiVavilon/scripts/send_shift_report.py
+
+# 3. Сторож crond и авто-ротация логов каждые 10 минут
+*/10 * * * * /data/data/com.termux/files/usr/bin/bash /data/data/com.termux/files/home/AntiVavilon/scripts/alert_watchdog.sh
+
+# 4. Ночной оффсайт в облако (03:30)
+30 3 * * * /data/data/com.termux/files/home/AntiVavilon/scripts/run_guarded.sh "OffsiteSync" /data/data/com.termux/files/usr/bin/bash /data/data/com.termux/files/home/AntiVavilon/scripts/offsite_sync.sh
+# Last Sync: 2026-09-19 08:39:34 UTC

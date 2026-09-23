@@ -1,0 +1,13 @@
+ID | TIMESTAMP | NODE | STATUS | PROOF_LEVEL | CHECKSUM | FACT
+--------------------------------------------------------------------------------
+1 | 2026-09-01 11:55:38 UTC | LOCAL | FROZEN | FACT | 7106ff82ef9b39ae | sales_bot.py остановлен в Termux; локальные токены дают 401. TV Box недоступен удаленно.
+2 | 2026-09-01 11:59:17 UTC | LOCAL | FROZEN | FACT | 7106ff82ef9b39ae | sales_bot.py остановлен в Termux; локальные токены дают 401. TV Box недоступен удаленно.
+3 | 2026-09-01 12:03:11 UTC | LOCAL | PASS | FACT | e7d23caef7bcbaae | Активные службы локального узла: gateway.py, cloudflared.
+4 | 2026-09-01 12:08:02 UTC | LOCAL | PASS | FACT | a5b0986193945652 | Таблица evidence_reports верифицирована. Колонки ['raw_evidence', 'enforced_mode'] активны и валидны.
+5 | 2026-09-01 12:11:28 UTC | LOCAL | PASS | FACT | 9f8ffe31d273083a | Таблица evidence_reports верифицирована. Колонки ['raw_evidence', 'enforced_mode'] активны и валидны.
+6 | 2026-09-01 12:14:16 UTC | LOCAL | PASS | FACT | 11b74259af6ed873 | [CYCLE] Таблица evidence_reports верифицирована. Колонки ['raw_evidence', 'enforced_mode'] активны.
+7 | 2026-09-01 12:16:00 UTC | LOCAL | PASS | CYCLE | 183dc910a2be904c | Таблица evidence_reports верифицирована. Колонки ['raw_evidence', 'enforced_mode', 'proof_level'] активны.
+8 | 2026-09-01 12:23:02 UTC | LOCAL | PASS | VERIFIED | e7d23caef7bcbaae | Активные службы локального узла: gateway.py, cloudflared.
+9 | 2026-09-01 12:39:21 UTC | LOCAL | PASS | CYCLE | 86791e9a1990939b | Аудит Mustang Depot: Парк 8 ед. (топливо: 26,600 л). CBDC-контракты: 3 шт. (объем: 4,950,000 л, выделено: 1350.0 млн ₸). Лиды воронки: 0 контактов. Склад: 0 позиций.
+10 | 2026-09-01 12:43:30 UTC | LOCAL | PASS | CYCLE | 86791e9a1990939b | Аудит Mustang Depot: Парк 8 ед. (топливо: 26,600 л). CBDC-контракты: 3 шт. (объем: 4,950,000 л, выделено: 1350.0 млн ₸). Лиды воронки: 0 контактов. Склад: 0 позиций.
+11 | 2026-09-01 12:47:31 UTC | LOCAL | PASS | CYCLE | 86791e9a1990939b | Аудит Mustang Depot: Парк 8 ед. (топливо: 26,600 л). CBDC-контракты: 3 шт. (объем: 4,950,000 л, выделено: 1350.0 млн ₸). Лиды воронки: 0 контактов. Склад: 0 позиций.

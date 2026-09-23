@@ -1,0 +1,8 @@
+count: 242
+size: 55920
+in-pack: 1911
+packs: 2
+size-pack: 8705
+prune-packable: 0
+garbage: 0
+size-garbage: 0

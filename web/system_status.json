@@ -1,0 +1,55 @@
+{
+  "updated_at": "2026-09-18T14:48:01",
+  "services": [
+    {
+      "name": "remote_bot",
+      "pattern": "remote_bot.py",
+      "running": true
+    },
+    {
+      "name": "tron_watcher",
+      "pattern": "tron_watcher.py",
+      "running": true
+    },
+    {
+      "name": "cloudflared",
+      "pattern": "cloudflared tunnel run",
+      "running": true
+    },
+    {
+      "name": "darkhttpd_static",
+      "pattern": "darkhttpd . --port 8080",
+      "running": true
+    },
+    {
+      "name": "darkhttpd_api",
+      "pattern": "darkhttpd . --port 1517",
+      "running": true
+    },
+    {
+      "name": "gateway",
+      "pattern": "gateway.py",
+      "running": false
+    },
+    {
+      "name": "watchdog",
+      "pattern": "watchdog_v2.py",
+      "running": true
+    },
+    {
+      "name": "learning_loop",
+      "pattern": "a18_learning_loop_v2.py",
+      "running": false
+    },
+    {
+      "name": "v1_proxy",
+      "pattern": "v1_proxy.py",
+      "running": true
+    },
+    {
+      "name": "ai_gateway",
+      "pattern": "a18-ai-gateway",
+      "running": true
+    }
+  ]
+}

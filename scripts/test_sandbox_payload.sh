@@ -1,0 +1,4 @@
+#!/bin/bash
+DB_TARGET="$1"
+sqlite3 "$DB_TARGET" "CREATE TABLE IF NOT EXISTS sandbox_test_table (id INTEGER PRIMARY KEY);"
+echo "SANDBOX_PAYLOAD_EXECUTED_OK"

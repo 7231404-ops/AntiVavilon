@@ -1,0 +1,125 @@
+ M .env
+ M A18_TURNKEY_PILOT/modules/a18_adapters/__pycache__/evaluator_v0_8.cpython-313.pyc
+ M A18_TURNKEY_PILOT/modules/a18_market_validation/authority/canonical_writer_guard.jsonl
+ M A18_TURNKEY_PILOT/modules/a18_rag_radar/__pycache__/pilot_evidence_adapter.cpython-313.pyc
+ M A18_TURNKEY_PILOT/modules/a18_rag_radar/__pycache__/pilot_evidence_loader.cpython-313.pyc
+ M A18_TURNKEY_PILOT/modules/a18_rag_radar/__pycache__/pilot_rag_api.cpython-313.pyc
+ M A18_TURNKEY_PILOT/modules/a18_rag_radar/__pycache__/pilot_rag_service.cpython-313.pyc
+ M __pycache__/a18_control_center.cpython-313.pyc
+ D a18_bot_listener.py
+ M a18_docflow.db
+ M app.log
+ M auto_miner.log
+ M bot.log
+ M core/__pycache__/__init__.cpython-313.pyc
+ M core/ai_editor.py
+ D core_bot.log
+ M daemon.log
+ M engine.py
+ M index.html
+ M logs/a18-web-leads-tunnel.log
+ M logs/a18_ktj_alert_v1_2_1.log
+ M logs/dns_activation_watch.log
+ M logs/tg.log
+ M media/radio/01_morning_start_ru.mp3
+ M media/radio/02_morning_kk.mp3
+ M media/radio/03_news_kostanay_ru.mp3
+ M media/radio/04_ktj_logistics_ru.mp3
+ M media/radio/05_weather_kostanay_ru.mp3
+ M media/radio/06_engineer_coffee_ru.mp3
+ M media/radio/07_engineer_truth_ru.mp3
+ M media/radio/09_qazaqsha_music_kk.mp3
+ M media/radio/11_tch20_story_ru.mp3
+ M media/radio/13_gift_sergey_petrovich_ru.mp3
+ M media/radio/15_night_shifrograd_ru.mp3
+ M modules/a18_market_validation/authority/canonical_writer_guard.jsonl
+ M playlist.m3u
+ M rules/frozen_rules_v1.json
+ M runtime/a18-web-leads-tunnel.connected.pid
+ M runtime/phase13_boot_marker.env
+ M server_8888.log
+ D server_9000.log
+ M start_all.sh
+ M step0_final.sh
+ M telegram_core.py
+ D test_guard_unauthorized.py
+ D test_key.py
+ D test_telegram_send.py
+ D test_yt.py
+ M watchdog.log
+?? A18_CORE_SHA256.tx
+?? A18_CORE_SHA256.txt
+?? STATUS.md
+?? a18_radio_engine.py
+?? a19_crm_dashboard.py
+?? a20_pdf_kp_generator.py
+?? a21_qwen_agent.py
+?? a22_isp_relay.py
+?? a23_watcher.py
+?? auto_outreach.py
+?? backup/
+?? batch_video_builder.py
+?? bot_handler.p
+?? bot_handler.py
+?? collect_contacts.py
+?? core/db_manager.py
+?? core/decision_evidence.p
+?? core/local_ai.py
+?? core/pdf_generator.py
+?? delivery/A18_VERIFICATION_CORE_v0.1/
+?? delivery/A18_VERIFICATION_CORE_v0.2/
+?? delivery/A18_VERIFICATION_CORE_v0.3/
+?? deploy_sovereign_node.sh
+?? docs/audit/
+?? find_leads.py
+?? gen_kostanay_info.py
+?? gen_time_pips.py
+?? generate_from_csv.py
+?? get_chat_id.py
+?? infinite_streamer.p
+?? infinite_streamer.py
+?? leads_found.json
+?? make_doc.py
+?? make_doc_v2.py
+?? media/radio/00_system_pips_top_hour.mp3
+?? media/radio/mega_temp/
+?? migrations/
+?? modules/__init__.py
+?? modules/a18_rag_radar/core_adapter.py
+?? modules/a18_rag_radar/verification_core_adapter.py
+?? modules/a18_verification_core/
+?? modules/a18_verification_core_v0_2/
+?? modules/a18_verification_core_v0_3/
+?? modules/a18_verification_core_v0_4/
+?? modules/a18_verification_core_v0_5/
+?? modules/a18_verification_core_v0_5_1/
+?? modules/weight_control/
+?? package-lock.json
+?? package.json
+?? pytest.ini
+?? radio_episode_01.mp4
+?? radio_server.py
+?? radio_streamer.py
+?? radio_web_station.py
+?? ready_playlist/
+?? releases/a18_verification_core_v0_5_1/
+?? sales/
+?? scripts/test_guard_unauthorized.py
+?? scripts/test_key.py
+?? scripts/test_telegram_send.py
+?? scripts/test_yt.py
+?? send_telegram.py
+?? send_whatsapp_now.py
+?? server.js
+?? src/index.js
+?? src/index.ts
+?? static/
+?? telegram_bot_token.txt
+?? telegram_chat_ids.txt
+?? verify_doc.py
+?? wa_gateway/
+?? whatsapp_outreach.py
+?? worker.js
+?? wrangler.toml
+?? youtube_export/
+?? ~/

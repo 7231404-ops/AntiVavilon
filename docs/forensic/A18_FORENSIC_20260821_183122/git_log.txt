@@ -1,0 +1,38 @@
+1051e8a (HEAD -> master) feat: complete WhatsApp AI sales engine and S905 deployer scripts
+e161a1e feat: WhatsApp AI sales bot engine and automated S905 TV box deployer script
+bd08bc6 fix(daemon): add RotatingFileHandler with flush and crash guard
+3fdf1fb chore: add gitignore
+bd990c4 Fix decision state machine: strict verify, reproduce, confirm
+8020cad (tag: a18-core-v1.0) A18 CORE v1.0 release baseline
+1a9a28b feat: complete A18 flight check diagnostics and updated operator console
+c1468a6 feat: batch video publisher to Telegram channel
+025011a feat: social media auto-publisher and viral content plan for video series
+4b99fa1 feat: complete batch video theatre series for TikTok and Telegram channels
+8fb1139 feat: automated video theatre generator for social media viral posts
+0778f11 feat: multilingual folk & science radio theatre with household items, nature and classic folklore
+22ddb60 feat: commercial radio pool expansion and official Media Kit price list 2026
+441b4fb feat: royalty-free character passports registry and science standup engine
+022d9cc feat: infinite radio content engine with dynamic shows, ads, greetings and bilingual dialogs
+73d94d0 feat: deploy automated public Cloudflare tunnel for external HTTPS access
+2f1dba3 fix: enforce process singleton via flock and register /tools /merch commands
+a612a75 fix: eliminate duplicate response triggers on radio and outreach buttons
+84e8c50 feat: implement legal act generator (AVR) and automated log rotator
+0c77ddd feat: deploy battery guard, auto-kaspi notification listener, and live public hub
+e4899da feat: integrate device hardware telemetry and 1-click automated delivery engine
+589e61c feat: implement 1-click WhatsApp B2B outreach hub and nightly Fortress backup
+987c24b feat: complete unified deployment of AntiVavilon OS (Finance, Leads, Radio-102, Control Bot)
+6d9ac74 feat: complete pure-FFmpeg autonomous sound synthesis for Radio-102
+90a17e7 feat: expand Radio-102 rotation with automated jingles and synth tracks
+766fc0b feat: real music playlist integration with custom audio controls for Radio-102
+d79ca4f feat: Kostanay B2B lead generation engine with ready-to-send messages
+5aafb1c feat: embed verified Kaspi IBAN banking details into payment gate
+ff2259c feat: payment gatekeeper with verified invoice settlement logic
+61c610d feat: commercial payment gatekeeper and invoice verification engine
+58eb6c3 feat: 1-click telegram client zip delivery module and updated operator menu
+6ba261f feat: automated client zip exporter with SHA256 verification
+a512dfe feat: add 02_LETTER_TO_DIRECTOR to executive package
+3d0a730 feat: executive briefing and client delivery package 2026
+ed8ae6b feat: B2B CRM messenger integration proposal for Kostanay enterprises
+3166ac4 feat: complete A18 DocFlow OS with SQLite ledger and web integration
+2d5e846 feat: master control script and telegram reporter
+5fe2674 feat: initial commit of A18 Systems and KTZ AI commercial offer v1.0

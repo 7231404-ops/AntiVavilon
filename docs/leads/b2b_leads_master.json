@@ -1,0 +1,166 @@
+[
+  {
+    "company": "ТОО «СарыаркаАвтоПром»",
+    "city": "Костанай",
+    "role": "Руководство / Закупки",
+    "phone": "+77142391004",
+    "status": "invoiced",
+    "kp_text": "Здравствуйте! Направляем коммерческое предложение по автоматизации промзон и дефектовки AntiVavilon OS для ТОО «СарыаркаАвтоПром».",
+    "updated_at": "2026-09-21",
+    "invoice_id": "INV-SAP-2609211953",
+    "amount_kzt": 50000.0
+  },
+  {
+    "company": "ТОО «SD Trade In» (Barik.kz)",
+    "city": "Алматы",
+    "role": "Руководство / Закупки",
+    "phone": "+70340028491",
+    "status": "in_progress",
+    "kp_text": "Приветствуем! Готовы показать пилотный шлюз учета логистики и минимаркетов для ТОО «SD Trade In» (Barik.kz).",
+    "updated_at": "2026-09-21"
+  },
+  {
+    "company": "Arbuz.kz (Складской хаб)",
+    "city": "Алматы",
+    "role": "Руководство / Закупки",
+    "phone": "+77717657087",
+    "status": "in_progress",
+    "kp_text": "Здравствуйте! Предлагаем решение по интеграции складских ТСД, касс и Active Directory AntiVavilon OS для Arbuz.kz (Складской хаб).",
+    "updated_at": "2026-09-21"
+  },
+  {
+    "company": "ТОО «Tandem TVS»",
+    "city": "Астана",
+    "role": "Руководство / Закупки",
+    "phone": "+77051807488",
+    "status": "in_progress",
+    "kp_text": "Здравствуйте! Предлагаем локальный On-Premise шлюз и авто-выписку АВР/Счетов AntiVavilon OS для ТОО «Tandem TVS».",
+    "updated_at": "2026-09-21"
+  },
+  {
+    "company": "АО «QazIndustry»",
+    "city": "Астана",
+    "role": "Руководство / Закупки",
+    "phone": "+77764576611",
+    "status": "in_progress",
+    "kp_text": "Здравствуйте! Предлагаем локальный On-Premise шлюз и авто-выписку АВР/Счетов AntiVavilon OS для АО «QazIndustry».",
+    "updated_at": "2026-09-21"
+  },
+  {
+    "company": "ТОО Tech Flow",
+    "city": "Атырау",
+    "role": "Руководство / Закупки",
+    "phone": "+77081283878",
+    "status": "in_progress",
+    "kp_text": "Здравствуйте! Предлагаем локальный On-Premise шлюз и авто-выписку АВР/Счетов AntiVavilon OS для ТОО Tech Flow.",
+    "updated_at": "2026-09-21"
+  },
+  {
+    "company": "OSP Computers (Kostanay)",
+    "city": "Костанай",
+    "role": "Руководство / Закупки",
+    "phone": "+73190004148",
+    "status": "in_progress",
+    "kp_text": "Здравствуйте! Предлагаем решение по интеграции складских ТСД, касс и Active Directory AntiVavilon OS для OSP Computers (Kostanay).",
+    "updated_at": "2026-09-21"
+  },
+  {
+    "company": "OSP Техно (Kostanay)",
+    "city": "Костанай",
+    "role": "Руководство / Закупки",
+    "phone": "+77142502423",
+    "status": "in_progress",
+    "kp_text": "Приветствуем! Готовы показать пилотный шлюз учета логистики и минимаркетов для OSP Техно (Kostanay).",
+    "updated_at": "2026-09-21"
+  },
+  {
+    "company": "Комфорт (Kostanay)",
+    "city": "Костанай",
+    "role": "Руководство / Закупки",
+    "phone": "+77142261538",
+    "status": "in_progress",
+    "kp_text": "Приветствуем! Готовы показать пилотный шлюз учета логистики и минимаркетов для Комфорт (Kostanay).",
+    "updated_at": "2026-09-21"
+  },
+  {
+    "company": "Техмаркет (Astana)",
+    "city": "Астана",
+    "role": "Руководство / Закупки",
+    "phone": "+77172317437",
+    "status": "in_progress",
+    "kp_text": "Здравствуйте! Предлагаем решение по интеграции складских ТСД, касс и Active Directory AntiVavilon OS для Техмаркет (Astana).",
+    "updated_at": "2026-09-21"
+  },
+  {
+    "company": "Лайнер (Astana)",
+    "city": "Астана",
+    "role": "Руководство / Закупки",
+    "phone": "+78010380519",
+    "status": "in_progress",
+    "kp_text": "Приветствуем! Готовы показать пилотный шлюз учета логистики и минимаркетов для Лайнер (Astana).",
+    "updated_at": "2026-09-21"
+  },
+  {
+    "company": "Компьютеры Soft Master (Karaganda)",
+    "city": "Караганда",
+    "role": "Руководство / Закупки",
+    "phone": "+77710675848",
+    "status": "in_progress",
+    "kp_text": "Приветствуем! Готовы показать пилотный шлюз учета логистики и минимаркетов для Компьютеры Soft Master (Karaganda).",
+    "updated_at": "2026-09-21"
+  },
+  {
+    "company": "ВТИ компьютеры (Karaganda)",
+    "city": "Караганда",
+    "role": "Руководство / Закупки",
+    "phone": "+77010523943",
+    "status": "in_progress",
+    "kp_text": "Приветствуем! Готовы показать пилотный шлюз учета логистики и минимаркетов для ВТИ компьютеры (Karaganda).",
+    "updated_at": "2026-09-21"
+  },
+  {
+    "company": "Алмаком компьютеры (Karaganda)",
+    "city": "Караганда",
+    "role": "Руководство / Закупки",
+    "phone": "+76613566969",
+    "status": "in_progress",
+    "kp_text": "Приветствуем! Готовы показать пилотный шлюз учета логистики и минимаркетов для Алмаком компьютеры (Karaganda).",
+    "updated_at": "2026-09-21"
+  },
+  {
+    "company": "StarCom (Shymkent)",
+    "city": "Шымкент",
+    "role": "Руководство / Закупки",
+    "phone": "+71432733205",
+    "status": "in_progress",
+    "kp_text": "Здравствуйте! Предлагаем решение по интеграции складских ТСД, касс и Active Directory AntiVavilon OS для StarCom (Shymkent).",
+    "updated_at": "2026-09-21"
+  },
+  {
+    "company": "Дарком (Shymkent)",
+    "city": "Шымкент",
+    "role": "Руководство / Закупки",
+    "phone": "+70440015998",
+    "status": "in_progress",
+    "kp_text": "Приветствуем! Готовы показать пилотный шлюз учета логистики и минимаркетов для Дарком (Shymkent).",
+    "updated_at": "2026-09-21"
+  },
+  {
+    "company": "Avacom (Shymkent)",
+    "city": "Шымкент",
+    "role": "Руководство / Закупки",
+    "phone": "+77017666786",
+    "status": "in_progress",
+    "kp_text": "Здравствуйте! Предлагаем решение по интеграции складских ТСД, касс и Active Directory AntiVavilon OS для Avacom (Shymkent).",
+    "updated_at": "2026-09-21"
+  },
+  {
+    "company": "ТЧЭ-20 (Костанайское отделение КТЖ)",
+    "city": "Костанай",
+    "role": "Руководство депо",
+    "phone": "+77142900101",
+    "status": "contacted",
+    "kp_text": "Здравствуйте! КП по электронным картам ТО-1 и регламентам КТЖ для ТЧЭ-20.",
+    "updated_at": "2026-09-14"
+  }
+]
