@@ -1,0 +1,48 @@
+{
+  "evidence_type": "A18_TELEGRAM_PAYMENT_BOUNDARY",
+  "version": "v1",
+  "status": "VERIFIED",
+  "timestamp_utc": "2026-09-25T16:57:49.139016+00:00",
+  "git": {
+    "commit": "616c00f38d5c02c38b11fd5e0ecf6be3e328bf4b",
+    "branch": "main",
+    "status_porcelain": "M MESH-v2.0.json\n M PROD.txt\n D auto_pay_watcher.py\n M data/mesh_v4_watchdog.jsonl\n M index.html\n M modules/radio102/watchdog/radio102_watchdog.sh\n D scripts/kaspi_gate.py\n M scripts/telegram_remote.py\n M status.sh\n D tron_watcher.py\n M web/index.html\n M web/playlist.json\n?? README.md\n?? a18.sh\n?? a18_omnipost.py\n?? a18_omnipost_generator.py\n?? a18_rules_config.json\n?? a18_sovereign_agent.py\n?? add_agro_contract.py\n?? antivavilon-cron-router/\n?? api_playlist.json\n?? astana_hub_fields.txt\n?? astana_hub_package/\n?? auto_pay_watcher.py.disabled\n?? backup.sh\n?? bridge_vavilon_to_slavic.py\n?? config.json\n?? crontab.execution_gate_base.txt\n?? dictionary.json\n?? evidence/AUDIT_SHIFT_REPORT_1300.txt\n?? evidence/evidence_manifest.json\n?? evidence_real_v5.1.1.json\n?? gold_evidence.json\n?? install_tch20_v2.sh\n?? installed.json\n?? kaspi_linker.py\n?? keep_alive.sh\n?? modules/artifact_forge.py\n?? offsite_backup.py\n?? overlay.txt\n?? schema.sql\n?? seal_manifest_to_slavic.py\n?? slavic_engine.py\n?? sovereign_core.py\n?? tch20_v2/\n?? telegram_chat_ids.txt\n?? telegram_gateway.py\n?? tron_watcher.py.disabled\n?? web/system_passport_a18.json"
+  },
+  "tests": {
+    "result": "PASS",
+    "return_code": 0,
+    "output": "..................                                                       [100%]\n18 passed in 0.45s"
+  },
+  "ast_boundary": {
+    "result": "PASS",
+    "production_files_checked": 4,
+    "test_files_excluded": true,
+    "violations": [],
+    "allowed_dependency": "core.payment_claim"
+  },
+  "production_database": {
+    "result": "PASS",
+    "path": "data/tch20_ledger.db",
+    "integrity_check": "ok",
+    "orders_stage_snapshot": {
+      "LOCAL_EVIDENCE_VERIFIED": 1,
+      "PAID": 6,
+      "PAYMENT_PENDING_VERIFICATION": 4,
+      "PROVENANCE_VERIFIED": 3
+    }
+  },
+  "boundary_files_sha256": {
+    "core/payment_claim.py": "111f183576dfed3d5082bd1ea3ebd57aa7d4e2aae845af94511a418106e7d143",
+    "telegram_tch20_v2/boundary_adapter.py": "fd17cf29b5d5484847019b1aaf074b0c8ff444045ac4a235dc95d5192f809443",
+    "telegram_tch20_v2/dispatcher.py": "b72e6c2018eb68ff53ac12636a3b021921e130d01c26bc74108c6ad8a955d269",
+    "telegram_tch20_v2/policy.py": "2f5278d76a65f843ca7a7117a9cee344c8c2d8e4bede63ff82d5949f810f40fb"
+  },
+  "invariants": {
+    "telegram_can_submit_claim": true,
+    "telegram_can_set_paid": false,
+    "telegram_can_set_gold": false,
+    "telegram_can_set_trusted_gold": false,
+    "telegram_can_generate_act": false,
+    "telegram_can_process_independent_payment": false
+  }
+}
