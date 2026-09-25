@@ -111,3 +111,50 @@ ADR-*
 RUNIT
 VERSION
 snap.jpg
+
+# Текстовые аудиты и клиентские выгрузки
+audit_*.txt
+03_news_kostanay_ru.txt
+kostanay_report.txt
+outreach_log.csv
+leads_tracker.csv
+closed_deals.csv
+clients.json
+registry.json
+checksums.sha256
+CURRENT_PUBLIC_URL.txt
+last_tunnel_url.txt
+
+# Локальные html-витрины и дашборды
+card.html
+certificate_*.html
+executive_summary.html
+kaspi_showcase.html
+viewer.html
+
+# Вспомогательные скрипты генерации и тестов
+generate_*.py
+generatePassportPdf.ts
+test-*.ts
+bot-passport-service.ts
+dedup-network.ts
+run-dedup.ts
+fix_*.py
+build_clean_radio.py
+update_radio.py
+setup_rotator.py
+home_worker.js
+ffmpeg_concat.txt
+
+# Модели и сторонние каталоги
+llama.cpp/
+models/
+federation/
+tubeteika_public/
+news_weather/
+night_special/
+prompts/
+config/
+static/
+data/
+scripts/
