@@ -1,0 +1,29 @@
+A18 PAYMENT STATE SNAPSHOT
+Generated: 2026-09-25 13:13:41 +0500
+
+=== PAYMENT STATE ===
+   doc_number           counterparty       amount_kzt  status  amount_received            tx_id                source             verification_status              audit_created_at
+-----------------  ----------------------  ----------  ------  ---------------  -------------------------  --------------  ---------------------------------  --------------------------
+INV-2026-001       ТОО Контакт-Север          85000.0  PAID    -                -                          -               NO_AUDIT_RECORD                    -
+INV-2026-002       ИП Вектор-Юг              120000.0  PAID    -                -                          -               NO_AUDIT_RECORD                    -
+INV-20260925-1039  ТОО Базис-Трейд            85000.0  PAID    -                -                          -               NO_AUDIT_RECORD                    -
+INV-20260925-AGRO  ТОО Агро-Север-Трейд      210000.0  PAID           210000.0  <РЕАЛЬНЫЙ_RRN_ИЗ_ВЫПИСКИ>  BANK_STATEMENT  LOCAL_VERIFIED_PENDING_PROVENANCE  2026-09-25T13:02:39.783569
+INV-20260925-L002  ТОО Степь-Автодоставка     85000.0  PAID            10000.0  TEST-ATTACK-001            CLI             REJECTED_AMOUNT_MISMATCH           2026-09-25T12:44:23.272847
+INV-20260925-L002  ТОО Степь-Автодоставка     85000.0  PAID            85000.0  RRN-ИЛИ-TXID-ИЗ-БАНКА      KASPI_PAY       LOCAL_VERIFIED_PENDING_PROVENANCE  2026-09-25T12:51:22.539450
+
+=== COUNTS ===
+PAID|5|585000.0
+
+=== PENDING ===
+0
+
+=== DATABASE SHA256 ===
+66620a3afbeadac4e3f7ce7ad7f93db6e5bc53600d9d832093b150443c2c7072  a18_docflow.db
+596571ba1e2a16a97d67fdc1eb74e2bcb9b866392ac4bea7d26e0b5cffa86d8c  slavic_sovereign.db
+081e0dc9a8beb62d4c1be51382818e91766effe4e7fe4a32b5335d4c7cf88e4a  antivavilon_node.db
+
+=== EXISTING MANIFEST PRESERVED ===
+8b793b01b24a0169232cb6e9777e7a89c6185e8fba2cd25e27996b36e59052dd  evidence/evidence_manifest.json
+
+=== SNAPSHOT FILE SHA256 ===
+Snapshot: evidence/payment_state_snapshot_2026-09-25_13-13-41+0500.txt
