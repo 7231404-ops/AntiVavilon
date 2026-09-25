@@ -158,3 +158,10 @@ config/
 static/
 data/
 scripts/
+
+# Local credentials & tokens safety
+*.token
+*.tmp
+.token_drop*
+utopia/.env
+utopia/data/secret.key
