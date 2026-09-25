@@ -28,13 +28,12 @@ for FILE in "${FILES[@]}"; do
         mv "${FILE}" "${ARCHIVE_DIR}/${FILENAME}.${TIMESTAMP}.processed"
         echo "[$(date '+%Y-%m-%d %H:%M:%S')] Файл успешно архивирован."
         
-        # Если в выписке был произведен расчет со статусом PAID
+        # 1. Кейс: Успешный расчет со статусом PAID
         if grep -q "КАЗНАЧЕЙСКИЙ РАСЧЕТ УСПЕШЕН" "${TMP_OUT}"; then
             ACT_NAME=$(grep -o "Act=[^ ]*" "${TMP_OUT}" | head -n 1 | cut -d'=' -f2)
             ACT_FILE="${ACTS_DIR}/${ACT_NAME}"
             
-            MSG="🏛 <b>ТЧ-20: Казначейский клиринг выписки</b>%0A"
-            MSG="🏛 <b>ТЧ-20: Казначейский клиринг выписки</b>\n"
+            MSG="🏛 <b>ТЧ-20: Казначейский клиринг УСПЕШЕН</b>\n"
             MSG+="├ <b>Файл:</b> <code>${FILENAME}</code>\n"
             MSG+="├ <b>Статус:</b> Заказ закрыт (PAID)\n"
             MSG+="├ <b>Шлюзы:</b> Evidence + Provenance + Gold (OK)\n"
@@ -46,13 +45,28 @@ for FILE in "${FILES[@]}"; do
                 python3 "${NOTIFIER}" "${MSG}" || true
             fi
         fi
+
+        # 2. Кейс: Отклонение шлюзами (EvidenceGate / Несовпадение суммы / Отсутствие в orders)
+        if grep -q -E "отклонено [1-9]|EvidenceGate отклонен|ERROR|WARNING" "${TMP_OUT}"; then
+            REASON=$(grep -E "отклонен|ERROR|WARNING" "${TMP_OUT}" | head -n 2 | sed 's/^[ \t]*//' | tr '\n' ' ')
+            
+            ALERT="⚠️ <b>ТЧ-20: ОТКЛОНЕНИЕ КЛИРИНГА (REJECTED)</b>\n"
+            ALERT+="├ <b>Файл:</b> <code>${FILENAME}</code>\n"
+            ALERT+="├ <b>Результат:</b> Платеж не принят казначейством\n"
+            ALERT+="└ <b>Причина:</b> <code>${REASON:-Проверка шлюзов не пройдена}</code>"
+            
+            python3 "${NOTIFIER}" "${ALERT}" || true
+        fi
+
         rm -f "${TMP_OUT}"
     else
         cat "${TMP_OUT}" >&2
         rm -f "${TMP_OUT}"
-        echo "[$(date '+%Y-%m-%d %H:%M:%S')] Ошибка обработки ${FILE}, оставлен в inbox." >&2
+        echo "[$(date '+%Y-%m-%d %H:%M:%S')] Критическая ошибка обработки ${FILE}, оставлен в inbox." >&2
         
-        ERR_MSG="⚠️ <b>ТЧ-20: Отказ клиринга банковской выписки</b>\n└ <b>Файл:</b> <code>${FILENAME}</code> требует ручной ревизии."
-        python3 "${NOTIFIER}" "${ERR_MSG}" || true
+        CRIT_MSG="🚨 <b>ТЧ-20: КРИТИЧЕСКИЙ СБОЙ ВЫПИСКИ</b>\n"
+        CRIT_MSG+="├ <b>Файл:</b> <code>${FILENAME}</code>\n"
+        CRIT_MSG+="└ <b>Действие:</b> Файл оставлен в inbox для ручной ревизии."
+        python3 "${NOTIFIER}" "${CRIT_MSG}" || true
     fi
 done
