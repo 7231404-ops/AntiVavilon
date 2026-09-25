@@ -139,6 +139,16 @@ ACT CONTENT SHA256:
 """
 
     path.write_text(content, encoding="utf-8")
+    
+    # Регистрация в реестре актов closing_acts
+    try:
+        conn.execute("""
+            INSERT OR REPLACE INTO closing_acts (act_number, order_id, amount_kzt, act_hash, file_path)
+            VALUES (?, ?, ?, ?, ?)
+        """, (f"ACT-{act_id}", order_id, float(row["amount_kzt"]), file_digest, str(path)))
+        conn.commit()
+    except Exception as exc:
+        pass
 
     # SHA256 именно записанного ACT-файла.
     content_hash = hashlib.sha256(path.read_bytes()).hexdigest().upper()
