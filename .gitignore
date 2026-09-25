@@ -25,3 +25,48 @@ env/
 personal/
 data/telemetry_state.json
 data/seen_notifications.json
+
+# Мультимедиа и вещательный контент
+*.mp3
+*.mp4
+*.m4a
+*.wav
+*.aac
+*.ogg
+media/
+audio/
+audio_tracks/
+commercial/
+broadcast_output/
+stream/
+stream_public/
+custom_radio/
+shows_standup/
+voices/
+video_clips/
+youtube_export/
+
+# Пакеты данных, дампы и архивы релизов
+*.tar.gz
+*.tar.gz.sha256
+*.zip
+*.bin
+release_archives/
+releases/
+delivery/
+frozen_release/
+
+# Зависимости и сборщики
+node_modules/
+app/.gradle/
+dist/
+runtime/
+storage/
+.locks/
+.e2e_tmp/
+
+# Шрифты и служебные файлы окружения
+*.ttf
+.control_channel.env
+.current_track
+.token_drop.tmp
