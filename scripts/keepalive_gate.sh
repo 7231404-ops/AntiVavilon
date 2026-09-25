@@ -16,7 +16,7 @@ if ! pgrep -f "telegram_remote.py" >/dev/null 2>&1; then
     nohup python3 -u ~/AntiVavilon/scripts/telegram_remote.py > ~/AntiVavilon/logs/tg_remote.log 2>&1 &
 fi
 
-# 4. Проверка TRON Watcher
-if ! pgrep -f "tron_watcher.py" >/dev/null 2>&1; then
-    nohup python3 -u ~/AntiVavilon/tron_watcher.py > ~/AntiVavilon/logs/tron_watcher.log 2>&1 &
-fi
+# 4. TRON Watcher — ДЕАКТИВИРОВАН В РАМКАХ ONE PAYMENT STATE MACHINE
+# if ! pgrep -f "tron_watcher.py" >/dev/null 2>&1; then
+#     nohup python3 -u ~/AntiVavilon/tron_watcher.py > ~/AntiVavilon/logs/tron_watcher.log 2>&1 &
+# fi
