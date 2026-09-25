@@ -70,3 +70,44 @@ storage/
 .control_channel.env
 .current_track
 .token_drop.tmp
+
+# Сервисные логи и супервизоры
+modules/billing/
+wa_gateway/
+reports/
+telemetry/
+backups/
+web_backup_*/
+api/
+interface/
+a18-interface/
+studio/
+service/
+utopia/
+station_id/
+
+# Плейлисты и радио-конфиги
+playlist*
+tracks.json
+current_playlist.txt
+icecast.xml
+
+# Документы, акты и сертификаты
+*.pdf
+*.glb
+*.png
+*.jpg
+*.bak*
+passport*
+acts/
+leads/
+contracts/
+docs/
+assets/certificates/
+A18_*
+ADR-*
+
+# Вспомогательные скрипты и раннеры
+RUNIT
+VERSION
+snap.jpg
