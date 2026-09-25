@@ -15,9 +15,13 @@ from telegram_tch20_v2.policy import TelegramAction
 
 REAL_DB = Path("data/tch20_ledger.db")
 
+def get_conn():
+    return core.db.get_conn()
+
 
 @pytest.fixture
 def test_db(monkeypatch):
+    import sys
     tmpdir = Path(tempfile.mkdtemp(prefix="tch20_telegram_regression_"))
     db_path = tmpdir / "tch20_ledger.db"
 
@@ -32,9 +36,9 @@ def test_db(monkeypatch):
         return conn
 
     monkeypatch.setattr(core.db, "get_conn", test_conn)
+    monkeypatch.setattr(core.db, "DB_FILE", db_path)
     monkeypatch.setattr(core.evidence_gate, "get_conn", test_conn)
 
-    # payment_claim imports StateMachine, which uses evidence_gate.get_conn.
     monkeypatch.setattr(
         payment_claim,
         "StateMachine",
