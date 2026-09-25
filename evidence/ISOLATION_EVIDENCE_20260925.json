@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-09-25T13:37:18.871915",
+  "node": "AntiVavilon A18",
+  "git_commit": "725556ea03a896cf7a50d191df38cabca2b6bbc7",
+  "git_commit_msg": "sec(contour): isolate legacy payment writers and prevent automated execution",
+  "operational_status": {
+    "runsvdir_active": true,
+    "services": {
+      "dashboard-3000": "run: /data/data/com.termux/files/usr/var/service/dashboard-3000: (pid 17004) 6203s; run: log: (pid 17003) 6203s",
+      "lysenko-8002": "run: /data/data/com.termux/files/usr/var/service/lysenko-8002: (pid 17184) 6193s; run: log: (pid 16989) 6203s",
+      "mesh-watchdog-9999": "run: /data/data/com.termux/files/usr/var/service/mesh-watchdog-9999: (pid 16457) 6227s; run: log: (pid 16456) 6227s",
+      "tubeteika-8088": "run: /data/data/com.termux/files/usr/var/service/tubeteika-8088: (pid 17160) 6193s; run: log: (pid 17009) 6203s",
+      "utopia-1517": "run: /data/data/com.termux/files/usr/var/service/utopia-1517: (pid 17007) 6204s; run: log: (pid 17006) 6204s"
+    }
+  },
+  "payment_writers_isolation": {
+    "tron_watcher_py_disabled": {
+      "status": "ISOLATED",
+      "sha256": "a4d5440538ec882998dcf37a155ef53cba8ae6fa8c798019253a0343ece7f36e",
+      "autostart_keepalive_gate": "DISABLED_COMMENTED"
+    },
+    "auto_pay_watcher_py_disabled": {
+      "status": "ISOLATED",
+      "sha256": "b71feb73a64b762645e09f39c4eb9e5071461578435e61d9bd44241147ca03a5",
+      "autostart_watchdog": "DISABLED_COMMENTED"
+    },
+    "legacy_kaspi_gate_py_disabled": {
+      "status": "ISOLATED",
+      "sha256": "c508b7543c60ec1568d40c770530d130e1dc4831eff59199cafa6393d1cb3fc6"
+    },
+    "a18_kaspi_listener_py": {
+      "status": "DORMANT_NO_AUTOSTART",
+      "sha256": "d844e04a7b6d2eba4dc750d0ffc4d6864c2b8d91fdf005a9cb5401e3a5455351"
+    }
+  },
+  "active_payment_gate": {
+    "canonical_script": "confirm_pay.py",
+    "sha256": "01e8cb844fcef0593e00db7c8585d95a1299568d28126525bcdb0137bf2a67c4",
+    "rules": [
+      "PENDING_CHECK_ENFORCED",
+      "EXACT_AMOUNT_MATCH_ENFORCED",
+      "REPLAY_PROTECTION_AUDIT_LOG_ENFORCED",
+      "EXTERNAL_BANK_PROVENANCE_REQUIRED_FOR_GOLD"
+    ]
+  },
+  "treasury_evidence_summary": {
+    "total_paid_kzt": 585000.0,
+    "bronze_historical_kzt": 290000.0,
+    "bronze_historical_pct": 49.6,
+    "silver_local_pending_kzt": 295000.0,
+    "silver_local_pending_pct": 50.4,
+    "gold_bank_verified_kzt": 0.0,
+    "gold_bank_verified_pct": 0.0
+  }
+}
