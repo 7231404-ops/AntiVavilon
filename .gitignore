@@ -1,95 +1,27 @@
-# --- Секреты и токены ---
-.env*
-*.env
-*.bot_token*
-*token*.txt
-tokens.txt
-token.pickle
-.dash_auth
-client_secrets.json
-*.session
-secrets/
-.locks/
-.e2e_tmp/
-.current_track
-
-# --- Базы данных и бэкапы ---
+# Локальные базы данных (суверенный контур)
 *.db
-*.db-journal
 *.sqlite
 *.sqlite3
-*.tar.gz*
-*.zip
-backups/
-backup/
-release_archives/
-frozen_release/
-data/*.db
-data/certificates/
 
-# --- Медиа и стримы ---
-*.mp3
-*.mp4
-*.wav
-*.aac
-*.ogg
-*.m4a
-*.glb
-*.ttf
-*.bin
-media/
-commercial/
-audio/
-audio_tracks/
-shows_standup/
-custom_radio/
-broadcast_output/
-video_clips/
-ready_playlist/
-outputs/
-stream/
-stream_public/
-voices/
-
-# --- Логи и рантайм ---
+# Логи и временные дампы
 *.log
-*.tmp
-*.bak*
-*.quarantined*
-*.save*
-*~
+logs/
+*.pid
+gateway.log
+
+# Локальные артефакты заявок и аудитов
+preview_audit_*.txt
+incoming_payments.csv
+
+# Окружение Python
 __pycache__/
-node_modules/
-.gradle/
-modules/billing/log-*
-pids/
-run/
-runtime/
-storage/
-delivery/
-llama.cpp/
-dist/
-passport*
-A18_MESH_EVIDENCE_PACK*
-*.tar.gz
-*.zip
-*.pdf
-utopia/
+*.py[cod]
+*$py.class
+.venv/
+env/
 
-# --- PII / КЛИЕНТСКИЕ ДАННЫЕ И ЧАТЫ ---
-clients.json
-leads_tracker.csv
-closed_deals.csv
-telegram_chat_ids.txt
-data/last_chat_id.txt
-data/tunnel_url.txt
-data/mustang_leads_clean.csv
-card.html
-kaspi_showcase.html
-outreach_log.csv
-
-# --- СЕССИИ АВТОРИЗАЦИИ WHATSAPP И TELEGRAM ---
-wa_gateway/
-wa_gateway/auth_info_baileys/
-*.session
-*.session-journal
+# Персональные и инфраструктурные ключи
+.env
+personal/
+data/telemetry_state.json
+data/seen_notifications.json
