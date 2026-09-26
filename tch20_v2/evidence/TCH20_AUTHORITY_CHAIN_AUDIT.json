@@ -1,0 +1,74 @@
+{
+  "report": "TCH20 Authority Chain Audit",
+  "generated_at_utc": "2026-09-26T09:26:02.861337+00:00",
+  "commit": "e8d8eb82a0d0e1d117df4ec81753b6afda31f6bb",
+  "commit_subject": "TCH20: add runtime authority proof",
+  "production_db_mutation": "NOT_PERFORMED",
+  "checks": {
+    "ingress_does_not_close_paid": {
+      "pass": true,
+      "calls": []
+    },
+    "treasury_calls_close_paid": {
+      "pass": true,
+      "calls": [
+        "settle_order"
+      ]
+    },
+    "treasury_calls_generate_act": {
+      "pass": true,
+      "calls": [
+        "settle_order"
+      ]
+    },
+    "treasury_calls_trusted_gold": {
+      "pass": true,
+      "calls": [
+        "settle_order"
+      ]
+    },
+    "evidence_gate_defines_close_paid": {
+      "pass": true,
+      "functions": [
+        "close_paid"
+      ]
+    },
+    "ingress_boundary_markers": {
+      "pass": true,
+      "provenance_verified_present": true,
+      "paid_boundary_documented": true,
+      "gold_boundary_documented": true
+    },
+    "treasury_order": {
+      "pass": true,
+      "positions": {
+        "trusted_gold": 1807,
+        "act_preflight": 2440,
+        "close_paid": 2866,
+        "generate_act": 3237
+      },
+      "required_order": [
+        "TRUSTED_GOLD",
+        "ACT_PREFLIGHT",
+        "PAID",
+        "ACT"
+      ]
+    },
+    "legacy_gold_gate_absent": {
+      "pass": true,
+      "hits": []
+    },
+    "runtime_authority_test_present": {
+      "pass": true,
+      "path": "tests/test_runtime_authority.py"
+    },
+    "full_test_suite": {
+      "returncode": 0,
+      "passed": true,
+      "stdout_tail": ".................................................................        [100%]\n65 passed in 4.04s\n",
+      "stderr_tail": ""
+    }
+  },
+  "overall": "PASS",
+  "failed_checks": []
+}
