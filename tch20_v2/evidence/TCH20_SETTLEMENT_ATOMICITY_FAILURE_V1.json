@@ -1,0 +1,40 @@
+{
+  "report": "TCH20_SETTLEMENT_ATOMICITY_FAILURE_V1",
+  "mode": "isolated_failure_injection_evidence",
+  "database_mutated": false,
+  "production_db_touched": false,
+  "test": {
+    "path": "tests/test_settlement_atomicity_failure.py",
+    "command": "PYTHONPATH=. pytest -q tests/test_settlement_atomicity_failure.py -s",
+    "result": "1 passed",
+    "failure_injection_stage": "PAID",
+    "failure_injection_act_count": 0,
+    "injected_failure": "ACT_GENERATION_FAILURE"
+  },
+  "observed_behavior": {
+    "precondition": "PROVENANCE_VERIFIED",
+    "trusted_gold": "TRUSTED_GOLD_ESTABLISHED",
+    "paid_commit": true,
+    "act_generation": "FAILED",
+    "final_stage": "PAID",
+    "closing_act_created": false
+  },
+  "finding": {
+    "type": "CONFIRMED_ATOMICITY_GAP",
+    "statement": "PAID is committed before ACT generation completes. If ACT generation fails after the PAID commit, the order remains PAID without a closing ACT.",
+    "evidence_level": "FAILURE_INJECTION_PROVEN"
+  },
+  "architectural_implication": {
+    "current_chain": "PROVENANCE_VERIFIED -> TRUSTED_GOLD -> ACT_PREFLIGHT -> PAID COMMIT -> ACT GENERATION",
+    "gap": "PAID and ACT are committed in separate transactions.",
+    "runtime_change_authorized": false
+  },
+  "control_chain": [
+    "FORENSIC EVIDENCE",
+    "FAILURE-INJECTION PROOF",
+    "ARCHITECTURAL FINDING",
+    "DESIGN DECISION",
+    "ONLY THEN RUNTIME CHANGE"
+  ],
+  "conclusion": "The current settlement flow has a confirmed atomicity gap. This evidence was produced against an isolated temporary SQLite database. No production database mutation occurred. No runtime change is authorized by this evidence alone."
+}
