@@ -1,0 +1,61 @@
+{
+  "evidence_type": "TELEGRAM_TREASURY_BOUNDARY",
+  "version": "v2",
+  "status": "SEALED_AND_VERIFIED",
+  "timestamp_utc": "2026-09-26T06:14:20.130075+00:00",
+  "scope": {
+    "telegram_is_interface_layer": true,
+    "telegram_may_submit": [
+      "PAYMENT_CLAIM",
+      "RECEIPT_SUBMITTED",
+      "STATUS_REQUEST"
+    ],
+    "telegram_must_not_establish": [
+      "PAID",
+      "GOLD",
+      "TRUSTED_GOLD",
+      "ACT"
+    ]
+  },
+  "boundary": {
+    "telegram_to_treasury": "PAYMENT_PENDING_VERIFICATION",
+    "independent_ingress_stop": "PROVENANCE_VERIFIED",
+    "paid_authority": "StateMachine.close_paid()"
+  },
+  "checks": {
+    "telegram_tests": {
+      "returncode": 0,
+      "stdout": "....................                                                     [100%]\n20 passed in 1.33s\n",
+      "stderr": ""
+    },
+    "full_suite": {
+      "returncode": 0,
+      "stdout": "........................................                                 [100%]\n40 passed in 2.21s\n",
+      "stderr": ""
+    },
+    "sqlite_integrity": {
+      "returncode": 0,
+      "stdout": "ok\n",
+      "stderr": ""
+    },
+    "active_paid_writer_scan": {
+      "returncode": 0,
+      "count": 1,
+      "writers": [
+        "core/evidence_gate.py:604"
+      ]
+    }
+  },
+  "production_db": {
+    "modified_by_this_audit": false
+  },
+  "git": {
+    "head": "a6c2ae5c4cdb63b2073497fac34e2bf7afc4e3fb",
+    "expected_head": "a6c2ae5c4cdb63b2073497fac34e2bf7afc4e3fb"
+  },
+  "limitations": [
+    "This evidence verifies the tested Telegram-to-treasury boundary only.",
+    "It is not a claim of full system security.",
+    "ORD-102 artifacts are excluded because they are synthetic ingress test artifacts."
+  ]
+}
