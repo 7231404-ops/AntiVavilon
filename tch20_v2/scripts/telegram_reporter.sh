@@ -48,8 +48,7 @@ if [[ -n "$LATEST_BACKUP" ]]; then
     BACKUP_NAME=$(basename "$LATEST_BACKUP" .sha256)
     SHORT_HASH="${BACKUP_HASH:0:16}...${BACKUP_HASH: -8}"
 else
-    BACKUP_HASH="НЕТ СЛЕПКА"
-    BACKUP_NAME="—"
+    BACKUP_NAME="НЕТ СЛЕПКА"
     SHORT_HASH="НЕТ СЛЕПКА"
 fi
 
@@ -81,7 +80,10 @@ MSG="📊 <b>СУВЕРЕННЫЙ ДОКЛАД ТЧ-20: ${LABEL}</b>
 • Слепок: <code>${BACKUP_NAME}</code>
 • SHA-256: <code>${SHORT_HASH}</code>"
 
-RESPONSE=$(curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage"     -d "chat_id=${CHAT_ID}"     -d "parse_mode=HTML"     --data-urlencode "text=${MSG}")
+RESPONSE=$(curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+    -d "chat_id=${CHAT_ID}" \
+    -d "parse_mode=HTML" \
+    --data-urlencode "text=${MSG}")
 
 if echo "$RESPONSE" | grep -q '"ok":true'; then
     echo "[$(date '+%H:%M:%S')] Доклад '${LABEL}' успешно доставлен в Telegram (чат ${CHAT_ID})."
