@@ -11,7 +11,11 @@ from pathlib import Path
 from .db import get_conn
 from .evidence_gate import StateMachine
 from .trusted_gold_gate import establish_trusted_gold, TrustedGoldGateViolation
-from .act_generator import generate_signed_act, ActGenerationBlocked
+from .act_generator import (
+    generate_signed_act,
+    validate_act_preflight,
+    ActGenerationBlocked,
+)
 
 
 class TreasuryViolation(Exception):
@@ -65,7 +69,21 @@ class TreasuryController:
         if gold_result.get("gold_status") != "TRUSTED_GOLD_ESTABLISHED":
             raise TreasuryViolation("Trusted Gold не установлен.")
 
-        # 2. Единственная физическая точка перехода в PAID.
+        # 2. ACT preflight ДО физического перехода в PAID.
+        #
+        # Это исключает известные причины отказа ACT
+        # до необратимого бухгалтерского закрытия.
+        try:
+            validate_act_preflight(
+                order_id=order_id,
+                trusted_gold_result=gold_result,
+            )
+        except ActGenerationBlocked as exc:
+            raise TreasuryViolation(
+                f"ACT preflight отказал до PAID: {exc}"
+            ) from exc
+
+        # 3. Единственная физическая точка перехода в PAID.
         # Treasury НЕ пишет stage напрямую.
         try:
             paid_result = StateMachine.close_paid(
@@ -78,11 +96,16 @@ class TreasuryController:
                 f"PAID Gate отказал: {exc}"
             ) from exc
 
-        # 3. Выпуск юридически значимого акта
+        # 4. Выпуск юридически значимого акта.
+        #
+        # generate_signed_act() сохраняет собственные проверки
+        # как второй защитный контур после PAID.
         try:
-            act_result = generate_signed_act(order_id)
+            act_result = generate_signed_act(order_id, gold_result)
         except ActGenerationBlocked as exc:
-            raise TreasuryViolation(f"Ошибка выпуска акта после подтверждения оплаты: {exc}") from exc
+            raise TreasuryViolation(
+                f"Ошибка выпуска акта после подтверждения оплаты: {exc}"
+            ) from exc
 
         return {
             "status": "SETTLED",

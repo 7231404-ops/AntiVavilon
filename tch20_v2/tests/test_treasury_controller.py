@@ -52,6 +52,7 @@ def test_treasury_settle_success():
     with patch("core.treasury_controller.get_conn") as mock_conn, \
          patch("core.treasury_controller.establish_trusted_gold") as mock_gold, \
          patch("core.treasury_controller.generate_signed_act") as mock_act, \
+            patch("core.treasury_controller.validate_act_preflight") as mock_preflight, \
          patch("core.treasury_controller.StateMachine._audit") as mock_audit, \
          patch("core.treasury_controller.StateMachine.close_paid") as mock_close_paid:
 
@@ -68,7 +69,8 @@ def test_treasury_settle_success():
 
         mock_gold.return_value = {
             "gold_status": "TRUSTED_GOLD_ESTABLISHED",
-            "transaction_id": "TX-999888"
+            "transaction_id": "TX-999888",
+                "signature_verified": True
         }
         mock_act.return_value = {
             "act_number": "ACT-2026-001",
@@ -97,4 +99,7 @@ def test_treasury_settle_success():
             verifier="chief_accountant",
             trusted_gold_result=mock_gold.return_value,
         )
-        mock_act.assert_called_once_with("ORD-TEST-OK")
+        mock_act.assert_called_once_with(
+            "ORD-TEST-OK",
+            mock_gold.return_value,
+        )

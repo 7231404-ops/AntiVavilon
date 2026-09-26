@@ -9,9 +9,102 @@ class ActGenerationBlocked(Exception):
     pass
 
 
-def generate_signed_act(order_id):
+def _validate_trusted_gold(trusted_gold_result):
+    if not isinstance(trusted_gold_result, dict):
+        raise ActGenerationBlocked(
+            "ACT BLOCKED: TrustedGold result отсутствует."
+        )
+
+    if trusted_gold_result.get("gold_status") != "TRUSTED_GOLD_ESTABLISHED":
+        raise ActGenerationBlocked(
+            "ACT BLOCKED: TrustedGold не подтверждён."
+        )
+
+    if trusted_gold_result.get("signature_verified") is not True:
+        raise ActGenerationBlocked(
+            "ACT BLOCKED: TrustedGold signature не подтверждён."
+        )
+
+
+def validate_act_preflight(order_id, trusted_gold_result):
+    """
+    Предварительная проверка условий ACT ДО физического перехода в PAID.
+
+    Не меняет stage.
+    Не пишет PAID.
+    Не создаёт ACT.
+    Не создаёт audit transition.
+
+    Цель:
+    исключить ситуацию, когда PAID уже закрыт,
+    а ACT впоследствии блокируется из-за несоответствия
+    TrustedGold и фактического Evidence.
+    """
+    _validate_trusted_gold(trusted_gold_result)
+
     with get_conn() as conn:
-        row = conn.execute("""
+        row = conn.execute(
+            """
+            SELECT
+                o.stage,
+                e.rrn_or_hash,
+                p.provenance_ref
+            FROM orders o
+            JOIN evidence_records e
+                ON e.order_id = o.order_id
+            JOIN provenance_records p
+                ON p.order_id = o.order_id
+            WHERE o.order_id = ?
+            """,
+            (str(order_id),),
+        ).fetchone()
+
+        if not row:
+            raise ActGenerationBlocked(
+                "ACT PREFLIGHT BLOCKED: требуется Evidence + Provenance."
+            )
+
+        if row["stage"] != "PROVENANCE_VERIFIED":
+            raise ActGenerationBlocked(
+                "ACT PREFLIGHT BLOCKED: требуется "
+                "PROVENANCE_VERIFIED до PAID."
+            )
+
+        txid = trusted_gold_result.get("transaction_id")
+
+        if txid and row["rrn_or_hash"] != str(txid):
+            raise ActGenerationBlocked(
+                "ACT PREFLIGHT BLOCKED: TrustedGold transaction_id "
+                "не совпадает с Evidence."
+            )
+
+
+def generate_signed_act(order_id, trusted_gold_result):
+    """
+    ACT Generator v2.
+
+    Предусловия:
+        - Evidence существует
+        - Provenance существует
+        - order.stage == PAID
+        - существует физический PAID closure
+        - TrustedGold подтверждён вызывающей стороной
+
+    ACT Generator:
+        - НЕ меняет stage
+        - НЕ устанавливает PAID
+        - НЕ устанавливает GOLD
+        - НЕ создаёт audit transition
+        - создаёт ACT-файл
+        - создаёт SHA256 sidecar
+        - регистрирует ACT в closing_acts
+    """
+
+    _validate_trusted_gold(trusted_gold_result)
+
+    with get_conn() as conn:
+        row = conn.execute(
+            """
             SELECT
                 o.order_id,
                 o.client_id,
@@ -32,14 +125,17 @@ def generate_signed_act(order_id):
                 ON p.order_id = o.order_id
             WHERE o.order_id = ?
               AND o.stage = 'PAID'
-        """, (order_id,)).fetchone()
+            """,
+            (str(order_id),),
+        ).fetchone()
 
         if not row:
             raise ActGenerationBlocked(
                 "ACT BLOCKED: требуется PAID + Evidence + Provenance."
             )
 
-        closure = conn.execute("""
+        closure = conn.execute(
+            """
             SELECT actor, timestamp
             FROM audit_log
             WHERE order_id = ?
@@ -47,7 +143,9 @@ def generate_signed_act(order_id):
               AND new_stage = 'PAID'
             ORDER BY id DESC
             LIMIT 1
-        """, (order_id,)).fetchone()
+            """,
+            (str(order_id),),
+        ).fetchone()
 
         if not closure:
             raise ActGenerationBlocked(
@@ -55,47 +153,58 @@ def generate_signed_act(order_id):
                 "не найден в audit trail."
             )
 
-    gold = conn.execute("""
-        SELECT actor, timestamp, reason
-        FROM audit_log
-        WHERE order_id = ?
-          AND old_stage = 'PAID'
-          AND new_stage = 'GOLD_ESTABLISHED'
-        ORDER BY id DESC
-        LIMIT 1
-    """, (order_id,)).fetchone()
+        # TrustedGold result должен соответствовать фактической оплате.
+        txid = trusted_gold_result.get("transaction_id")
+        if txid:
+            evidence_tx = conn.execute(
+                """
+                SELECT rrn_or_hash
+                FROM evidence_records
+                WHERE order_id = ?
+                ORDER BY id DESC
+                LIMIT 1
+                """,
+                (str(order_id),),
+            ).fetchone()
 
-    if not gold:
-        raise ActGenerationBlocked(
-            "ACT BLOCKED: GOLD_ESTABLISHED не найден в audit trail."
+            if evidence_tx and str(evidence_tx["rrn_or_hash"]) != str(txid):
+                raise ActGenerationBlocked(
+                    "ACT BLOCKED: TrustedGold transaction_id "
+                    "не совпадает с Evidence."
+                )
+
+        now = datetime.now()
+        deadline = now + timedelta(days=1)
+
+        digest = hashlib.sha256(
+            (
+                f"{row['order_id']}:"
+                f"{row['evidence_ref']}:"
+                f"{row['amount_kzt']}:"
+                f"{row['provenance_ref']}:"
+                f"{closure['timestamp']}:"
+                f"{trusted_gold_result.get('trusted_payload_hash', '')}"
+            ).encode("utf-8")
+        ).hexdigest().upper()
+
+        short_hash = digest[:12]
+
+        acts_dir = (
+            Path(__file__).resolve().parent.parent / "acts"
+        )
+        acts_dir.mkdir(parents=True, exist_ok=True)
+
+        path = acts_dir / (
+            f"ACT_{row['order_id']}_{short_hash}.txt"
         )
 
-    now = datetime.now()
-    deadline = now + timedelta(days=1)
-
-    digest = hashlib.sha256(
-        f"{row['order_id']}:{row['evidence_ref']}:"
-        f"{row['amount_kzt']}:{row['provenance_ref']}:"
-        f"{closure['timestamp']}"
-        .encode()
-    ).hexdigest().upper()
-
-    short_hash = digest[:12]
-
-    path = (
-        Path(__file__).resolve().parent.parent
-        / "acts"
-        / f"ACT_{row['order_id']}_{short_hash}.txt"
-    )
-
-    gold_status = "ESTABLISHED"
-
-    content = f"""================================================================================
+        content = f"""================================================================================
 АКТ ПРИЕМА-ПЕРЕДАЧИ ОБЯЗАТЕЛЬСТВ И ВНЕДРЕНИЯ ТЧ-20
-Суверенный контур «АнтиВавилон» | v2
+Суверенный контур «АнтиВавилон» | ACT v2
+================================================================================
 Номер акта:      ACT-{row['order_id']}-{short_hash}
 Дата выпуска:    {now:%d.%m.%Y %H:%M:%S}
-================================================================================
+
 ЗАКАЗЧИК:        {row['client_id']}
 ОБЪЕКТ:          ТЧ-20 / ТУ-1 / ТУ-152
 СЕРВИС:          {row['service_code']}
@@ -118,45 +227,62 @@ PAYMENT CLOSURE
 Закрытие:        {closure['timestamp']}
 Основание:       PROVENANCE_VERIFIED -> PAID
 
-GOLD
-Статус:          {gold_status}
-Валидатор:       {gold['actor']}
-Верификация:     {gold['timestamp']}
-Основание:       {gold['reason']}
+TRUSTED GOLD
+Статус:          {trusted_gold_result['gold_status']}
+Транзакция:      {trusted_gold_result.get('transaction_id', '')}
+Источник:        {trusted_gold_result.get('source', '')}
+External ref:    {trusted_gold_result.get('external_reference', '')}
+Валидатор:       {trusted_gold_result.get('verifier', '')}
+Signature:       {trusted_gold_result.get('signature_verified')}
+Payload hash:    {trusted_gold_result.get('trusted_payload_hash', '')}
 
-СРОК:
+СРОК
 Инспекционный срез: {deadline:%d.%m.%Y} 12:00
 
-GOLD SCOPE:
-GOLD_ESTABLISHED означает согласованность локальной доказательной цепочки
-Evidence + Provenance + canonical hash + audit trail.
-Независимое подтверждение происхождения банковского документа
-внешним доверенным источником не установлено.
+ARCHITECTURE
+TrustedGold -> PAID -> ACT
+
+ACT Generator не устанавливает PAID и не создаёт GOLD transition.
 
 ACT CONTENT SHA256:
-см. отдельный sidecar-файл ACT_*.sha256
+см. отдельный sidecar-файл {path.name}.sha256
 ================================================================================
 """
 
-    path.write_text(content, encoding="utf-8")
-    
-    # Регистрация в реестре актов closing_acts
-    try:
-        conn.execute("""
-            INSERT OR REPLACE INTO closing_acts (act_number, order_id, amount_kzt, act_hash, file_path)
+        path.write_text(content, encoding="utf-8")
+
+        content_hash = hashlib.sha256(
+            path.read_bytes()
+        ).hexdigest().upper()
+
+        sidecar = path.with_suffix(".sha256")
+        sidecar.write_text(
+            f"{content_hash}  {path.name}\n",
+            encoding="utf-8",
+        )
+
+        act_number = f"ACT-{row['order_id']}-{short_hash}"
+
+        conn.execute(
+            """
+            INSERT OR REPLACE INTO closing_acts
+                (act_number, order_id, amount_kzt, act_hash, file_path)
             VALUES (?, ?, ?, ?, ?)
-        """, (f"ACT-{act_id}", order_id, float(row["amount_kzt"]), file_digest, str(path)))
+            """,
+            (
+                act_number,
+                str(order_id),
+                float(row["amount_kzt"]),
+                content_hash,
+                str(path),
+            ),
+        )
         conn.commit()
-    except Exception as exc:
-        pass
 
-    # SHA256 именно записанного ACT-файла.
-    content_hash = hashlib.sha256(path.read_bytes()).hexdigest().upper()
+        return path
 
-    sidecar = path.with_suffix(".sha256")
-    sidecar.write_text(
-        f"{content_hash}  {path.name}\n",
-        encoding="utf-8",
-    )
 
-    return path
+__all__ = [
+    "ActGenerationBlocked",
+    "generate_signed_act",
+]
