@@ -2,39 +2,32 @@ import os, sys, glob, json, urllib.request, urllib.parse
 
 # 1. Читаем токен шерифа или бота управления
 token = None
-chat_id = None
+chat_id = "1853566764"
 
-cfg_paths = [
-    os.path.expanduser('~/AntiVavilon/config/bot_config.json'),
-    os.path.expanduser('~/AntiVavilon/.env'),
-    os.path.expanduser('~/AntiVavilon/sheriff_controller.py')
-]
+# Приоритет 1: боевой контроллер шерифа
+try:
+    sys.path.insert(0, os.path.expanduser('~/AntiVavilon'))
+    import sheriff_controller
+    if getattr(sheriff_controller, 'BOT_TOKEN', None) and 'HERE' not in sheriff_controller.BOT_TOKEN:
+        token = sheriff_controller.BOT_TOKEN
+    if getattr(sheriff_controller, 'ADMIN_CHAT_ID', None):
+        chat_id = str(sheriff_controller.ADMIN_CHAT_ID)
+except Exception:
+    pass
 
-# Ищем chat_id и bot_token в окружении или файлах
-for p in cfg_paths:
-    if os.path.exists(p):
-        try:
-            with open(p, 'r', encoding='utf-8', errors='ignore') as f:
-                content = f.read()
-                if 'BOT_TOKEN' in content or 'token' in content:
-                    for line in content.splitlines():
-                        if 'BOT_TOKEN' in line and '=' in line and not token:
-                            token = line.split('=', 1)[1].strip().strip('\"\'')
-                        if 'ADMIN_ID' in line and '=' in line and not chat_id:
-                            chat_id = line.split('=', 1)[1].strip().strip('\"\'')
-        except Exception:
-            pass
-
-# Если не нашли в .env, пробуем извлечь из sheriff_controller
-if not token or not chat_id:
-    sc = os.path.expanduser('~/AntiVavilon/sheriff_controller.py')
-    if os.path.exists(sc):
-        with open(sc, 'r', encoding='utf-8', errors='ignore') as f:
-            for l in f:
-                if 'BOT_TOKEN' in l and '=' in l and not token:
-                    token = l.split('=', 1)[1].strip().strip('\"\'')
-                if ('ADMIN_ID' in l or 'MASTER_ID' in l or 'CHAT_ID' in l) and '=' in l and not chat_id:
-                    chat_id = l.split('=', 1)[1].strip().strip('\"\'')
+# Приоритет 2: переменные окружения и .env
+if not token:
+    env_file = os.path.expanduser('~/AntiVavilon/.env')
+    if os.path.exists(env_file):
+        with open(env_file, 'r', encoding='utf-8', errors='ignore') as f:
+            for line in f:
+                line = line.strip()
+                if (line.startswith('TELEGRAM_BOT_TOKEN=') or line.startswith('BOT_TOKEN=')) and not token:
+                    val = line.split('=', 1)[1].strip('"\'')
+                    if 'HERE' not in val and len(val) > 20:
+                        token = val
+                if (line.startswith('ADMIN_ID=') or line.startswith('CHAT_ID=')) and not chat_id:
+                    chat_id = line.split('=', 1)[1].strip('"\'')
 
 # 2. Находим самый свежий отчет смены
 reports = glob.glob(os.path.expanduser('~/AntiVavilon/reports/shifts/shift_*.log'))
@@ -55,6 +48,21 @@ for block in text.split('=======================================================
         for l in lines:
             if l.startswith('ФАКТ:'):
                 summary.append("• " + l.replace('ФАКТ:', '').strip())
+
+# Сверка целостности расчетов TCH20
+try:
+    tch20_path = os.path.expanduser('~/AntiVavilon/tch20_v2')
+    if tch20_path not in sys.path:
+        sys.path.insert(0, tch20_path)
+    from core.recovery_worker import run_reconciliation
+    tch20_acts = os.path.expanduser('~/AntiVavilon/tch20_v2/evidence/acts')
+    recon = run_reconciliation(acts_dir=Path(tch20_acts))
+    if recon['healed_count'] == 0:
+        summary.append("⚖️ TCH20 Settlement: <b>CLEAN (0 gaps)</b>")
+    else:
+        summary.append(f"🚨 TCH20 Settlement: <b>HEALED ({recon['healed_count']} orders restored)</b>")
+except Exception as _e:
+    summary.append(f"⚠️ TCH20 Settlement Check: <i>{_e}</i>")
 
 summary.append(f"\n📁 <i>Файл: {os.path.basename(latest_report)}</i>")
 msg_text = "\n".join(summary)
