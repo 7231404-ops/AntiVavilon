@@ -37,6 +37,14 @@ def mark_paid(seal_prefix: str) -> bool:
         conn.commit()
 
         logger.info(f"ORDER_MARKED_PAID | id={order_id} | client={client} | seal={full_seal[:16]} | price={price}")
+        try:
+            import os, sys, subprocess
+            price_val = f"{int(price)} KZT" if price else "5000 KZT"
+            tag_msg = f"INV-{order_id} PAID {price_val} | hash {full_seal[:8]}..."
+            script_path = os.path.expanduser("~/AntiVavilon/scripts/push_shift_report.py")
+            subprocess.Popen([sys.executable, script_path, tag_msg], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception:
+            pass
         return True
 
 def get_order_by_seal(seal_prefix: str):
