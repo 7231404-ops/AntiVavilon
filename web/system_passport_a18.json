@@ -1,23 +1,26 @@
 {
   "node": "A18-KOSTANAY-TCH20",
-  "timestamp": "2026-09-26T17:36:16.654186",
+  "timestamp": "2026-09-26T17:57:28.949579",
   "matrix_standard": "0+0=1",
   "clearing": {
     "status": "OPERATIONAL",
-    "total_orders": 22,
-    "paid_orders": 19,
-    "treasury_confirmed_kzt": 170166,
-    "treasury_pending_kzt": 60072,
-    "liquidity_ratio": 73.91
+    "b2b_treasury_paid_kzt": 776000,
+    "retail_paid_kzt": 170166,
+    "total_confirmed_treasury_kzt": 946166,
+    "treasury_pending_kzt": 500072,
+    "total_orders_cleared": 29,
+    "liquidity_ratio": 65.42
   },
   "telemetry": {
     "gateway_bot": "@A18_SYSTEMS_bot",
     "shift_protocol": "TCH-20 (0 gaps)",
     "sheriff_channel": "1853566764",
-    "watchdog": "scripts/watchdog_showcase.sh (crontab */5 + @reboot)"
+    "watchdog": "scripts/watchdog_showcase.sh (crontab */5 + @reboot)",
+    "bank_feed": "tch20_v2/scripts/watchdog_bank_feed.sh (crontab */10)"
   },
   "security": {
     "credentials_masked": true,
-    "audit_passed": true
+    "audit_passed": true,
+    "trusted_gold_gate": "ENFORCED"
   }
 }
