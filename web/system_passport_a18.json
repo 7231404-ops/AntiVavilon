@@ -1,15 +1,15 @@
 {
   "node": "A18-KOSTANAY-TCH20",
-  "timestamp": "2026-09-26T17:57:28.949579",
+  "timestamp": "2026-09-26T18:02:14.329889",
   "matrix_standard": "0+0=1",
   "clearing": {
     "status": "OPERATIONAL",
-    "b2b_treasury_paid_kzt": 776000,
+    "b2b_treasury_paid_kzt": 861000,
     "retail_paid_kzt": 170166,
-    "total_confirmed_treasury_kzt": 946166,
-    "treasury_pending_kzt": 500072,
-    "total_orders_cleared": 29,
-    "liquidity_ratio": 65.42
+    "total_confirmed_treasury_kzt": 1031166,
+    "treasury_pending_kzt": 415072,
+    "total_orders_cleared": 30,
+    "liquidity_ratio": 71.3
   },
   "telemetry": {
     "gateway_bot": "@A18_SYSTEMS_bot",
