@@ -52,6 +52,22 @@ def init_schema():
             timestamp TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY(order_id) REFERENCES orders(order_id)
         );
+
+        CREATE TRIGGER IF NOT EXISTS trg_prevent_direct_insert_paid
+        BEFORE INSERT ON orders
+        FOR EACH ROW
+        WHEN NEW.stage = 'PAID'
+        BEGIN
+            SELECT RAISE(ABORT, 'INVARIANT_VIOLATION: direct insert into PAID stage is strictly forbidden');
+        END;
+
+        CREATE TRIGGER IF NOT EXISTS trg_enforce_provenance_before_paid
+        BEFORE UPDATE OF stage ON orders
+        FOR EACH ROW
+        WHEN NEW.stage = 'PAID' AND OLD.stage != 'PROVENANCE_VERIFIED'
+        BEGIN
+            SELECT RAISE(ABORT, 'INVARIANT_VIOLATION: order cannot transition to PAID without PROVENANCE_VERIFIED');
+        END;
         """)
 
 if __name__ == "__main__":
