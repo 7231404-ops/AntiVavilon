@@ -1,0 +1,7 @@
+# Local runtime & test artifacts
+var/*
+!var/.gitkeep
+evidence/*.json
+!evidence/.gitkeep
+__pycache__/
+*.pyc
