@@ -1,0 +1,49 @@
+{
+  "report": "TCH20_SETTLEMENT_ATOMICITY_DECISION_V1",
+  "mode": "architecture_decision",
+  "basis": {
+    "forensic_report": "TCH20_SETTLEMENT_INTEGRITY_FORENSIC_V1",
+    "failure_injection_report": "TCH20_SETTLEMENT_ATOMICITY_FAILURE_V1",
+    "failure_injection_result": "PAID_WITHOUT_ACT_CONFIRMED"
+  },
+  "decision": {
+    "selected_pattern": "PREPARE_ACT_BEFORE_PAID",
+    "status": "DESIGN_SELECTED",
+    "runtime_change_authorized": false
+  },
+  "target_flow": [
+    "PROVENANCE_VERIFIED",
+    "TRUSTED_GOLD",
+    "ACT_PREPARE",
+    "ACT_AND_SHA256_READY",
+    "DB_TRANSACTION",
+    "PAID",
+    "CLOSING_ACT_METADATA",
+    "AUDIT_LOG",
+    "COMMIT"
+  ],
+  "target_invariants": [
+    "ACT_PREPARE_FAILURE_MUST_NOT_CREATE_PAID",
+    "PAID_REQUIRES_VALID_PREPARED_ACT",
+    "PAID_AND_CLOSING_ACT_METADATA_COMMIT_IN_ONE_DB_TRANSACTION",
+    "PRODUCTION_DB_MUST_NOT_BE_USED_BY_FAILURE_INJECTION_TESTS"
+  ],
+  "rejected_for_current_design": {
+    "paid_then_act": {
+      "status": "REJECTED",
+      "reason": "Confirmed atomicity gap."
+    },
+    "paid_then_compensating_rollback": {
+      "status": "REJECTED",
+      "reason": "PAID may become externally observable before rollback and creates a second business state transition."
+    }
+  },
+  "filesystem_boundary": {
+    "filesystem_and_sqlite_are_not_one_acid_transaction": true,
+    "prepared_orphan_act_must_be_recoverable": true,
+    "preferred_failure_state": "ACT_PREPARED_WITHOUT_PAID",
+    "forbidden_failure_state": "PAID_WITHOUT_VALID_ACT"
+  },
+  "next_control_step": "WRITE_DESIGN_LEVEL_FAILURE_INJECTION_TESTS",
+  "conclusion": "The settlement flow shall prepare and validate the ACT before committing PAID. PAID, closing_acts metadata and the PAID audit transition shall be committed together in one SQLite transaction. Runtime implementation is deferred until design-level tests exist."
+}
