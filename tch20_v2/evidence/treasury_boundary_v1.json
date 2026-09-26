@@ -1,0 +1,23 @@
+{
+  "layer": "treasury_boundary_v1",
+  "status": "SEALED_AND_VERIFIED",
+  "timestamp_utc": "2026-09-26T10:00:00Z",
+  "test_suite": {
+    "total_passed": 39,
+    "failed": 0,
+    "execution_command": "PYTHONPATH=. python3 -m pytest -q"
+  },
+  "commit_chain": [
+    "3ada7f3 TCH20: enforce treasury close_paid boundary and stage transition invariants",
+    "1311072 TCH20: seal independent ingress evidence",
+    "183653b TCH20: harden independent ingress rejection paths",
+    "c607918 TCH20: prove independent ingress stops before PAID"
+  ],
+  "proven_invariants": {
+    "paid_monopoly": "PAID stage is strictly accessible only via StateMachine.close_paid()",
+    "prerequisite_stage": "Transition to PAID is strictly rejected unless current stage is PROVENANCE_VERIFIED",
+    "relational_integrity": "close_paid() requires physical existence of record in provenance_records",
+    "zero_active_callers": "No background pollers, bots, or ingress adapters invoke close_paid() automatically"
+  },
+  "production_db_status": "UNTOUCHED"
+}
