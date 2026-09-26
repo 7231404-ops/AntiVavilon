@@ -10,7 +10,7 @@ from pathlib import Path
 BASE_DIR = Path("/data/data/com.termux/files/home/AntiVavilon/tch20_v2")
 DB_PATH = BASE_DIR / "data" / "tch20_ledger.db"
 
-BOT_TOKEN = "REDACTED_TG_TOKEN"
+BOT_TOKEN = "***REMOVED_A18_OLD_3***"
 
 def send_msg(chat_id, text):
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"

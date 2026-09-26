@@ -27,7 +27,7 @@ def get_tg_credentials():
 
     # Резервный хардкод токена контура при отсутствии в env
     if not token:
-        token = "REDACTED_TG_TOKEN"
+        token = "***REMOVED_A18_OLD_3***"
 
     # 2. Считывание Chat ID из telegram_chat_ids.txt
     chats_file = parent_dir / "telegram_chat_ids.txt"
