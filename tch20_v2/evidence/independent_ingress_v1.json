@@ -1,0 +1,28 @@
+{
+  "layer": "independent_ingress_v1",
+  "status": "SEALED_AND_VERIFIED",
+  "timestamp_utc": "2026-09-26T09:43:00Z",
+  "test_suite": {
+    "total_passed": 34,
+    "failed": 0,
+    "execution_command": "PYTHONPATH=. python3 -m pytest -q"
+  },
+  "commit_chain": [
+    "183653b1 TCH20: harden independent ingress rejection paths",
+    "c607918b TCH20: prove independent ingress stops before PAID",
+    "b96094f7 fix(tch20): set 644 mode for poller.py",
+    "7a8b68cb TCH20: harden treasury state invariants and strictly isolate close_paid boundary"
+  ],
+  "proven_invariants": {
+    "zero_trust_stop_gate": "Independent Ingress physically stops at PROVENANCE_VERIFIED and cannot issue PAID",
+    "isolation_boundary": "PAID state is strictly restricted to StateMachine.close_paid()",
+    "rejection_matrix": [
+      "UNAPPROVED_SOURCE_BLOCKED",
+      "AMOUNT_MISMATCH_BLOCKED",
+      "INVALID_INITIAL_STAGE_BLOCKED",
+      "REPLAY_TRANSACTION_ID_BLOCKED",
+      "EVIDENCE_GATE_SOURCE_POLICY_ENFORCED"
+    ]
+  },
+  "production_db_status": "UNTOUCHED"
+}
