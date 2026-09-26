@@ -8,7 +8,6 @@ sys.path.insert(0, str(BASE))
 from core.db import init_schema, get_conn
 from core.evidence_gate import StateMachine
 from core.act_generator import generate_signed_act, ActGenerationBlocked
-from core.gold_gate import verify_gold, GoldGateBlocked
 
 
 def usage():
@@ -87,15 +86,12 @@ def main():
             sys.exit(2)
 
         elif cmd == "gold":
-            try:
-                result = verify_gold(sys.argv[2], sys.argv[3])
-                print("OK: GOLD POLICY PASSED")
-                print(f"ORDER: {result['order_id']}")
-                print(f"SOURCE: {result['source']}")
-                print(f"VERIFIER: {result['verifier']}")
-            except GoldGateBlocked as e:
-                print(f"BLOCKED: {e}")
-                sys.exit(2)
+            print("BLOCKED: direct GOLD command is disabled.")
+            print(
+                "GOLD may only be established through TreasuryController "
+                "after independent Evidence + Provenance + TrustedGold verification."
+            )
+            sys.exit(2)
 
         elif cmd == "log":
             with get_conn() as conn:
