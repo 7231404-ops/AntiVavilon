@@ -1,5 +1,6 @@
+import tempfile
 import hashlib
-from datetime import datetime, timedelta
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 from .db import get_conn
@@ -286,3 +287,68 @@ __all__ = [
     "ActGenerationBlocked",
     "generate_signed_act",
 ]
+
+
+def prepare_act_payload(order_id: str, trusted_gold_result: dict, tmp_dir: Path = None) -> dict:
+    """
+    Фаза 1 (PREPARE): Сборка реквизитов и генерация временного файла акта.
+    Разрешена на стадии PROVENANCE_VERIFIED. Не проводит изменений в БД.
+    """
+    _validate_trusted_gold(trusted_gold_result)
+    
+    with get_conn() as conn:
+        row = conn.execute(
+            """
+            SELECT 
+                o.order_id,
+                o.client_id,
+                o.service_code,
+                o.amount_kzt,
+                o.stage,
+                o.evidence_ref,
+                e.verified_at AS evidence_verified_at,
+                e.verifier AS evidence_verifier,
+                p.provenance_type,
+                p.provenance_ref,
+                p.verified_at AS provenance_verified_at,
+                p.verifier AS provenance_verifier
+            FROM orders o
+            JOIN evidence_records e ON e.order_id = o.order_id
+            JOIN provenance_records p ON p.order_id = o.order_id
+            WHERE o.order_id = ?
+              AND o.stage IN ('PROVENANCE_VERIFIED', 'PAID')
+            """,
+            (str(order_id),),
+        ).fetchone()
+
+        if not row:
+            raise ActGenerationBlocked(
+                "ACT PREPARE BLOCKED: требуется PROVENANCE_VERIFIED или PAID + Evidence + Provenance."
+            )
+
+        act_number = f"ACT_{row['order_id']}_{hashlib.sha256(row['order_id'].encode()).hexdigest()[:12].upper()}"
+        
+        target_dir = Path(tmp_dir) if tmp_dir else Path(tempfile.gettempdir())
+        target_dir.mkdir(parents=True, exist_ok=True)
+        tmp_file_path = target_dir / f"{act_number}.txt"
+
+        act_content = f"""=== CLOSING ACT {act_number} ===
+Order ID: {row['order_id']}
+Client ID: {row['client_id']}
+Amount: {row['amount_kzt']} KZT
+Evidence Ref: {row['evidence_ref']}
+Provenance Ref: {row['provenance_ref']}
+Status: PREPARED
+"""
+        
+        tmp_file_path.write_text(act_content, encoding="utf-8")
+        act_hash = hashlib.sha256(act_content.encode("utf-8")).hexdigest()
+
+        return {
+            "act_number": act_number,
+            "order_id": row["order_id"],
+            "amount_kzt": row["amount_kzt"],
+            "act_hash": act_hash,
+            "tmp_file_path": str(tmp_file_path),
+            "created_at": datetime.now(timezone.utc).isoformat()
+        }

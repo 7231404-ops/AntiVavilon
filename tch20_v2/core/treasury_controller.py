@@ -12,6 +12,7 @@ from .db import get_conn
 from .evidence_gate import StateMachine
 from .trusted_gold_gate import establish_trusted_gold, TrustedGoldGateViolation
 from .act_generator import (
+    prepare_act_payload,
     generate_signed_act,
     validate_act_preflight,
     ActGenerationBlocked,
@@ -83,8 +84,15 @@ class TreasuryController:
                 f"ACT preflight отказал до PAID: {exc}"
             ) from exc
 
-        # 3. Единственная физическая точка перехода в PAID.
-        # Treasury НЕ пишет stage напрямую.
+        # 3. Phase 1: Подготовка юридически значимого акта ДО записи PAID (PREPARE_ACT_BEFORE_PAID)
+        try:
+            act_payload = prepare_act_payload(order_id, gold_result)
+        except ActGenerationBlocked as exc:
+            raise TreasuryViolation(
+                f"Ошибка выпуска акта после подтверждения оплаты: {exc}"
+            ) from exc
+
+        # 4. Phase 2: Единственная физическая точка перехода в PAID
         try:
             paid_result = StateMachine.close_paid(
                 order_id=order_id,
@@ -96,10 +104,6 @@ class TreasuryController:
                 f"PAID Gate отказал: {exc}"
             ) from exc
 
-        # 4. Выпуск юридически значимого акта.
-        #
-        # generate_signed_act() сохраняет собственные проверки
-        # как второй защитный контур после PAID.
         try:
             act_result = generate_signed_act(order_id, gold_result)
         except ActGenerationBlocked as exc:

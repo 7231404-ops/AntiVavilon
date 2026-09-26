@@ -52,6 +52,7 @@ def test_treasury_settle_success():
     with patch("core.treasury_controller.get_conn") as mock_conn, \
          patch("core.treasury_controller.establish_trusted_gold") as mock_gold, \
          patch("core.treasury_controller.generate_signed_act") as mock_act, \
+         patch("core.treasury_controller.prepare_act_payload") as mock_prep_act, \
             patch("core.treasury_controller.validate_act_preflight") as mock_preflight, \
          patch("core.treasury_controller.StateMachine._audit") as mock_audit, \
          patch("core.treasury_controller.StateMachine.close_paid") as mock_close_paid:
