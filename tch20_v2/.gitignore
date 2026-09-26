@@ -5,3 +5,7 @@ evidence/*.json
 !evidence/.gitkeep
 __pycache__/
 *.pyc
+evidence/telegram_boundary/
+evidence/acts/
+*.db-journal
+*.db-wal
