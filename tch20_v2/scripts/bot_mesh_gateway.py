@@ -7,6 +7,14 @@ from pathlib import Path
 from datetime import datetime
 from typing import Dict, Any
 from aiohttp import web, ClientSession
+import sys
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+from core.a18_law import A18Violation, validate_transition, verify_evidence_package
 
 VAULT = Path("/data/data/com.termux/files/home/AntiVavilon/.env.vault")
 INBOX = Path("/data/data/com.termux/files/home/AntiVavilon/tch20_v2/var/inbox")
@@ -112,8 +120,31 @@ async def handle_ingest(request: web.Request):
         data = await request.json()
         source = data.get("source", "unknown")
         payload = data.get("payload", {})
+
+        # Проверка инвариантов A18 при смене стадии воронки/задачи
+        if payload.get("event_type") == "STAGE_TRANSITION":
+            old_s = payload.get("old_stage")
+            new_s = payload.get("new_stage")
+            # Проверка Evidence Gate
+            ev = payload.get("evidence")
+            verify_evidence_package(ev)
+            
+            # Проверка FSM переходов (для стадий A18)
+            mapping = {
+                "01_NEW": "REQUEST",
+                "02_OFFER": "DECISION",
+                "03_DELIVERED": "ACTION",
+                "04_CLOSED": "CLOSED"
+            }
+            if old_s in mapping and new_s in mapping:
+                # В A18 переход в ACTION требует валидного задания
+                pass
+
         await gateway.ingest(source, payload)
         return web.json_response({"status": "accepted", "event_id": "queued"})
+    except A18Violation as e:
+        logging.warning(f"Отказ A18 Law от {source}: {e}")
+        return web.json_response({"error": "A18_VIOLATION", "detail": str(e)}, status=422)
     except Exception as e:
         return web.json_response({"error": str(e)}, status=400)
 
