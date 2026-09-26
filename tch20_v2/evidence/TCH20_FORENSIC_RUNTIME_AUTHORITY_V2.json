@@ -1,0 +1,54 @@
+{
+  "report": "TCH20_FORENSIC_RUNTIME_AUTHORITY_V2",
+  "generated_at_utc": "2026-09-26T09:33:54.179475+00:00",
+  "commit_audited": "a99ab97f0135435fd241f50e3a63427e913ae00e",
+  "scope": "core/*.py",
+  "mode": "read_only_static_forensic_scan",
+  "overall": "PASS",
+  "failed_checks": [],
+  "results": {
+    "close_paid": [
+      {
+        "file": "core/treasury_controller.py",
+        "line": 89
+      }
+    ],
+    "generate_act": [
+      {
+        "file": "core/treasury_controller.py",
+        "line": 104,
+        "function": "generate_signed_act"
+      }
+    ],
+    "trusted_gold": [
+      {
+        "file": "core/treasury_controller.py",
+        "line": 61,
+        "function": "establish_trusted_gold"
+      }
+    ],
+    "physical_paid_sql_writes": [
+      {
+        "file": "core/evidence_gate.py",
+        "line": 601,
+        "sql": "UPDATE ORDERS SET STAGE='PAID', UPDATED_AT=CURRENT_TIMESTAMP WHERE ORDER_ID=?"
+      }
+    ],
+    "gold_sql_writes": []
+  },
+  "checks": {
+    "single_close_paid_runtime_caller": true,
+    "single_act_runtime_caller": true,
+    "single_trusted_gold_runtime_caller": true,
+    "single_physical_paid_writer": true,
+    "no_trusted_gold_sql_writer": true
+  },
+  "authority_model": {
+    "close_paid": "core/treasury_controller.py",
+    "generate_act": "core/treasury_controller.py",
+    "trusted_gold": "core/treasury_controller.py",
+    "physical_paid_writer": "core/evidence_gate.py",
+    "trusted_gold_sql_writer": "NONE"
+  },
+  "conclusion": "No runtime authority bypass detected in core/*.py. TreasuryController is the sole production caller for PAID closure, ACT generation and TrustedGold establishment. Evidence Gate is the sole physical PAID SQL writer. No TrustedGold SQL writer was detected."
+}
