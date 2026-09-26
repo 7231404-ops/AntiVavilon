@@ -539,13 +539,28 @@ class StateMachine:
             }
 
     @staticmethod
-    def close_paid(order_id, verifier):
+    def close_paid(order_id, verifier, trusted_gold_result):
         """
-        LEVEL 3.
+        LEVEL 3 — единственная физическая точка перехода в PAID.
+
+        Требует:
+            PROVENANCE_VERIFIED
+            +
+            TRUSTED_GOLD_ESTABLISHED
 
         Только:
-        PROVENANCE_VERIFIED -> PAID
+            PROVENANCE_VERIFIED -> PAID
         """
+
+        if not isinstance(trusted_gold_result, dict):
+            raise EvidenceGateViolation(
+                "PAID запрещён: TrustedGold result отсутствует."
+            )
+
+        if trusted_gold_result.get("gold_status") != "TRUSTED_GOLD_ESTABLISHED":
+            raise EvidenceGateViolation(
+                "PAID запрещён: TrustedGold не подтверждён."
+            )
 
         with get_conn() as conn:
 

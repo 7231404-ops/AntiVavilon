@@ -69,7 +69,14 @@ def test_invariant_no_provenance_no_paid(mock_db_conn):
     
     with patch("core.evidence_gate.get_conn", side_effect=get_conn_fn):
         with pytest.raises(Exception):
-            StateMachine.close_paid(order_id="ORD-INV-001", verifier="unauthorized_actor")
+            StateMachine.close_paid(
+                order_id="ORD-INV-001",
+                verifier="unauthorized_actor",
+                trusted_gold_result={
+                    "gold_status": "TRUSTED_GOLD_ESTABLISHED",
+                    "transaction_id": "TX-INV-001",
+                },
+            )
     
     conn = get_conn_fn()
     stage = conn.execute("SELECT stage FROM orders WHERE order_id = 'ORD-INV-001'").fetchone()["stage"]
@@ -82,7 +89,14 @@ def test_invariant_provenance_to_paid_success(mock_db_conn):
     get_conn_fn, _ = mock_db_conn
     
     with patch("core.evidence_gate.get_conn", side_effect=get_conn_fn):
-        StateMachine.close_paid(order_id="ORD-INV-002", verifier="chief_accountant")
+        StateMachine.close_paid(
+            order_id="ORD-INV-002",
+            verifier="chief_accountant",
+            trusted_gold_result={
+                "gold_status": "TRUSTED_GOLD_ESTABLISHED",
+                "transaction_id": "TX-INV-002",
+            },
+        )
     
     conn = get_conn_fn()
     stage = conn.execute("SELECT stage FROM orders WHERE order_id = 'ORD-INV-002'").fetchone()["stage"]
@@ -101,7 +115,14 @@ def test_invariant_replay_paid_blocked(mock_db_conn):
     
     with patch("core.evidence_gate.get_conn", side_effect=get_conn_fn):
         with pytest.raises(Exception):
-            StateMachine.close_paid(order_id="ORD-INV-003", verifier="replay_actor")
+            StateMachine.close_paid(
+                order_id="ORD-INV-003",
+                verifier="replay_actor",
+                trusted_gold_result={
+                    "gold_status": "TRUSTED_GOLD_ESTABLISHED",
+                    "transaction_id": "TX-INV-003",
+                },
+            )
     
     conn = get_conn_fn()
     stage = conn.execute("SELECT stage FROM orders WHERE order_id = 'ORD-INV-003'").fetchone()["stage"]

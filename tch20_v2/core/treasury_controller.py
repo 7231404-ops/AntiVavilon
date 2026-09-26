@@ -65,34 +65,18 @@ class TreasuryController:
         if gold_result.get("gold_status") != "TRUSTED_GOLD_ESTABLISHED":
             raise TreasuryViolation("Trusted Gold не установлен.")
 
-        # 2. Атомарный перевод статуса в PAID
-        with get_conn() as conn:
-            conn.execute(
-                """
-                UPDATE orders
-                SET stage = 'PAID',
-                    updated_at = CURRENT_TIMESTAMP
-                WHERE order_id = ?
-                """,
-                (order_id,),
+        # 2. Единственная физическая точка перехода в PAID.
+        # Treasury НЕ пишет stage напрямую.
+        try:
+            paid_result = StateMachine.close_paid(
+                order_id=order_id,
+                verifier=treasury_officer,
+                trusted_gold_result=gold_result,
             )
-
-            StateMachine._audit(
-                conn,
-                order_id,
-                "PROVENANCE_VERIFIED",
-                "PAID",
-                treasury_officer,
-                f"Treasury Gate: оплата окончательно подтверждена (GOLD verified, txid={gold_result.get('transaction_id')}).",
-            )
-            StateMachine._audit(
-                conn,
-                order_id,
-                "PAID",
-                "GOLD_ESTABLISHED",
-                treasury_officer,
-                f"TrustedGoldGate: gold_status={gold_result.get('gold_status')}, txid={gold_result.get('transaction_id')}.",
-            )
+        except Exception as exc:
+            raise TreasuryViolation(
+                f"PAID Gate отказал: {exc}"
+            ) from exc
 
         # 3. Выпуск юридически значимого акта
         try:
@@ -103,7 +87,7 @@ class TreasuryController:
         return {
             "status": "SETTLED",
             "order_id": order_id,
-            "stage": "PAID",
+            "stage": paid_result["stage"],
             "gold_status": gold_result["gold_status"],
             "act": act_result,
         }

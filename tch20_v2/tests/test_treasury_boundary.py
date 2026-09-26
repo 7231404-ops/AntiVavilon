@@ -77,7 +77,14 @@ def test_treasury_close_success(treasury_db, monkeypatch):
     get_conn = treasury_db
     monkeypatch.setattr("core.evidence_gate.get_conn", get_conn)
 
-    res = StateMachine.close_paid("ORD-PROV-OK", verifier="chief_treasurer")
+    res = StateMachine.close_paid(
+        "ORD-PROV-OK",
+        verifier="chief_treasurer",
+        trusted_gold_result={
+            "gold_status": "TRUSTED_GOLD_ESTABLISHED",
+            "transaction_id": "TX-PROV-OK",
+        },
+    )
 
     assert res["stage"] == "PAID"
     assert res["order_id"] == "ORD-PROV-OK"
@@ -99,7 +106,14 @@ def test_reject_close_from_pending(treasury_db, monkeypatch):
     monkeypatch.setattr("core.evidence_gate.get_conn", get_conn)
 
     with pytest.raises(EvidenceGateViolation, match="PAID запрещён: текущий stage = PAYMENT_PENDING_VERIFICATION"):
-        StateMachine.close_paid("ORD-PENDING", verifier="chief_treasurer")
+        StateMachine.close_paid(
+            "ORD-PENDING",
+            verifier="chief_treasurer",
+            trusted_gold_result={
+                "gold_status": "TRUSTED_GOLD_ESTABLISHED",
+                "transaction_id": "TX-PENDING",
+            },
+        )
 
 def test_reject_close_from_local_evidence(treasury_db, monkeypatch):
     """Отказ: Запрещен прямой перевод в PAID из LOCAL_EVIDENCE_VERIFIED (пропуск Provenance Gate)."""
@@ -107,7 +121,14 @@ def test_reject_close_from_local_evidence(treasury_db, monkeypatch):
     monkeypatch.setattr("core.evidence_gate.get_conn", get_conn)
 
     with pytest.raises(EvidenceGateViolation, match="PAID запрещён: текущий stage = LOCAL_EVIDENCE_VERIFIED"):
-        StateMachine.close_paid("ORD-LOCAL", verifier="chief_treasurer")
+        StateMachine.close_paid(
+            "ORD-LOCAL",
+            verifier="chief_treasurer",
+            trusted_gold_result={
+                "gold_status": "TRUSTED_GOLD_ESTABLISHED",
+                "transaction_id": "TX-LOCAL",
+            },
+        )
 
 def test_reject_replay_on_already_paid(treasury_db, monkeypatch):
     """Отказ: Повторный вызов close_paid на заказе в статусе PAID блокируется."""
@@ -115,7 +136,14 @@ def test_reject_replay_on_already_paid(treasury_db, monkeypatch):
     monkeypatch.setattr("core.evidence_gate.get_conn", get_conn)
 
     with pytest.raises(EvidenceGateViolation, match="PAID запрещён: текущий stage = PAID"):
-        StateMachine.close_paid("ORD-PAID", verifier="chief_treasurer")
+        StateMachine.close_paid(
+            "ORD-PAID",
+            verifier="chief_treasurer",
+            trusted_gold_result={
+                "gold_status": "TRUSTED_GOLD_ESTABLISHED",
+                "transaction_id": "TX-PAID",
+            },
+        )
 
 def test_reject_nonexistent_order(treasury_db, monkeypatch):
     """Отказ: Заказ отсутствует в реестре."""
@@ -123,4 +151,11 @@ def test_reject_nonexistent_order(treasury_db, monkeypatch):
     monkeypatch.setattr("core.evidence_gate.get_conn", get_conn)
 
     with pytest.raises(EvidenceGateViolation, match="Заказ ORD-GHOST не найден"):
-        StateMachine.close_paid("ORD-GHOST", verifier="chief_treasurer")
+        StateMachine.close_paid(
+            "ORD-GHOST",
+            verifier="chief_treasurer",
+            trusted_gold_result={
+                "gold_status": "TRUSTED_GOLD_ESTABLISHED",
+                "transaction_id": "TX-GHOST",
+            },
+        )

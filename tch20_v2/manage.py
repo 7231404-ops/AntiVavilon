@@ -73,11 +73,10 @@ def main():
             print(f"PROVENANCE REF: {result['provenance_ref']}")
 
         elif cmd == "paid":
-            result = StateMachine.close_paid(
-                sys.argv[2],
-                sys.argv[3]
-            )
-            print(f"OK: {result['stage']}")
+            print("BLOCKED: direct PAID command is disabled.")
+            print("PAID may only be established through TreasuryController")
+            print("after Evidence + Provenance + TrustedGold verification.")
+            sys.exit(2)
 
         elif cmd == "act":
             try:

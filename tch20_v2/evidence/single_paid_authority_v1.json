@@ -1,0 +1,96 @@
+{
+  "evidence_type": "SINGLE_PHYSICAL_PAID_AUTHORITY",
+  "version": "v1",
+  "status": "SEALED_AND_VERIFIED",
+  "timestamp_utc": "2026-09-26T05:40:58.584036+00:00",
+  "invariants": {
+    "single_active_paid_writer": true,
+    "paid_writer": "core/evidence_gate.py:604",
+    "paid_authority": "StateMachine.close_paid()",
+    "telegram_cannot_establish_paid": true,
+    "independent_ingress_cannot_establish_paid": true,
+    "manage_py_paid_blocked": true,
+    "treasury_direct_paid_sql_absent": true,
+    "production_db_untouched_by_audit": true
+  },
+  "checks": {
+    "manage_py_compile": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "manage_py_paid_boundary": {
+      "returncode": 2,
+      "stdout": "BLOCKED: direct PAID command is disabled.\nPAID may only be established through TreasuryController\nafter Evidence + Provenance + TrustedGold verification.",
+      "stderr": ""
+    },
+    "pytest": {
+      "returncode": 0,
+      "stdout": "........................................                                 [100%]\n40 passed in 3.37s",
+      "stderr": ""
+    },
+    "sqlite_integrity": {
+      "returncode": 0,
+      "stdout": "ok",
+      "stderr": ""
+    },
+    "active_paid_writer_scan": {
+      "returncode": 0,
+      "stdout": "core/evidence_gate.py:604:                SET stage='PAID',",
+      "stderr": ""
+    }
+  },
+  "git": {
+    "head": {
+      "returncode": 0,
+      "stdout": "d0581061869ecbde2cb36b0a78fc80f16ea177c4",
+      "stderr": ""
+    },
+    "status": {
+      "returncode": 0,
+      "stdout": "M ../.gitignore\n M ../MESH-v2.0.json\n M ../PROD.txt\n D ../auto_pay_watcher.py\n M ../data/mesh_v4_watchdog.jsonl\n M ../index.html\n M ../modules/radio102/watchdog/radio102_watchdog.sh\n D ../scripts/kaspi_gate.py\n M ../scripts/telegram_remote.py\n M ../status.sh\n M core/evidence_gate.py\n M core/treasury_controller.py\n M manage.py\n M tests/test_ingress_e2e.py\n M tests/test_invariants.py\n M tests/test_treasury_boundary.py\n M tests/test_treasury_controller.py\n D ../tron_watcher.py\n M ../update_bot_voice.py\n M ../web/index.html\n M ../web/playlist.json\n?? ../README.md\n?? ../a18.sh\n?? ../a18_omnipost.py\n?? ../a18_omnipost_generator.py\n?? ../a18_rules_config.json\n?? ../a18_sovereign_agent.py\n?? ../add_agro_contract.py\n?? ../antivavilon-cron-router/\n?? ../api_playlist.json\n?? ../astana_hub_fields.txt\n?? ../astana_hub_package/\n?? ../auto_pay_watcher.py.disabled\n?? ../backup.sh\n?? ../bridge_vavilon_to_slavic.py\n?? ../config.json\n?? ../crontab.execution_gate_base.txt\n?? ../dictionary.json\n?? ../evidence/AUDIT_SHIFT_REPORT_1300.txt\n?? ../evidence/evidence_manifest.json\n?? ../evidence_real_v5.1.1.json\n?? ../gold_evidence.json\n?? ../install_tch20_v2.sh\n?? ../installed.json\n?? ../kaspi_linker.py\n?? ../keep_alive.sh\n?? ../modules/artifact_forge.py\n?? ../offsite_backup.py\n?? ../overlay.txt\n?? ../schema.sql\n?? ../seal_manifest_to_slavic.py\n?? ../slavic_engine.py\n?? ../sovereign_core.py\n?? evidence/telegram_boundary/\n?? tests/test_single_paid_authority.py\n?? ../telegram_chat_ids.txt\n?? ../telegram_gateway.py\n?? ../tron_watcher.py.disabled\n?? ../update_kostanay_news.py\n?? ../web/system_passport_a18.json",
+      "stderr": ""
+    }
+  },
+  "sha256": {
+    "core/evidence_gate.py": "96d02dcdbda208016045b1aba13e8fdbdc8d93a9cdd8d92d5255191bc68fa0c9",
+    "core/treasury_controller.py": "0971886c5ae6d31bfe263438c5a76fa7e926345371131fb3fa5a5f99fada3f8b",
+    "core/ingress_adapter.py": "01bfdf1fe91914c912af254d8b388f3fdbf89f3c0762560c8796ce9da422debf",
+    "core/payment_claim.py": "111f183576dfed3d5082bd1ea3ebd57aa7d4e2aae845af94511a418106e7d143",
+    "telegram_tch20_v2/boundary_adapter.py": "fd17cf29b5d5484847019b1aaf074b0c8ff444045ac4a235dc95d5192f809443",
+    "telegram_tch20_v2/dispatcher.py": "b72e6c2018eb68ff53ac12636a3b021921e130d01c26bc74108c6ad8a955d269",
+    "manage.py": "5416582aaecf20f956b24de2ceeb7e59dc1e53c9747e2ea94400e15c08396c77"
+  },
+  "interpretation": {
+    "active_writer_count": 1,
+    "active_writer": "core/evidence_gate.py:604",
+    "read_only_paid_references": [
+      "core/act_generator.py",
+      "scripts/telegram_reporter.sh",
+      "telegram_tch20_v2/poller.py"
+    ],
+    "excluded_non_active_backup": [
+      "core/evidence_gate.py.bak_20260925_200240"
+    ]
+  },
+  "scan_policy": {
+    "method": "Python filesystem scan",
+    "scope": [
+      "core",
+      "scripts",
+      "telegram_tch20_v2",
+      "manage.py"
+    ],
+    "extensions": [
+      ".py",
+      ".sh"
+    ],
+    "excluded_directories": [
+      ".git",
+      "tests",
+      "__pycache__"
+    ],
+    "excluded_filename_rule": "any filename containing .bak",
+    "rule": "Only active executable source is considered."
+  }
+}

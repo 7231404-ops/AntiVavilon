@@ -52,7 +52,8 @@ def test_treasury_settle_success():
     with patch("core.treasury_controller.get_conn") as mock_conn, \
          patch("core.treasury_controller.establish_trusted_gold") as mock_gold, \
          patch("core.treasury_controller.generate_signed_act") as mock_act, \
-         patch("core.treasury_controller.StateMachine._audit") as mock_audit:
+         patch("core.treasury_controller.StateMachine._audit") as mock_audit, \
+         patch("core.treasury_controller.StateMachine.close_paid") as mock_close_paid:
 
         mock_order = {
             "order_id": "ORD-TEST-OK",
@@ -74,6 +75,11 @@ def test_treasury_settle_success():
             "sha256": "FEDCBA0987654321"
         }
 
+        mock_close_paid.return_value = {
+            "order_id": "ORD-TEST-OK",
+            "stage": "PAID",
+        }
+
         res = TreasuryController.settle_order(
             order_id="ORD-TEST-OK",
             trusted_evidence_path=Path("/dev/null"),
@@ -86,6 +92,9 @@ def test_treasury_settle_success():
         assert res["gold_status"] == "TRUSTED_GOLD_ESTABLISHED"
         assert res["act"]["act_number"] == "ACT-2026-001"
 
-        # Проверяем факт фиксации аудита и перевода статуса
-        assert mock_audit.call_count == 2
+        mock_close_paid.assert_called_once_with(
+            order_id="ORD-TEST-OK",
+            verifier="chief_accountant",
+            trusted_gold_result=mock_gold.return_value,
+        )
         mock_act.assert_called_once_with("ORD-TEST-OK")

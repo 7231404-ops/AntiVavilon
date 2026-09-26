@@ -104,7 +104,14 @@ def test_full_real_ingress_chain_and_treasury_close(e2e_db_conn, tmp_path):
         assert prov_record is not None
 
         # 2. Изолированное закрытие казначейством
-        StateMachine.close_paid("ORD-E2E-001", verifier="e2e_chief_accountant")
+        StateMachine.close_paid(
+            "ORD-E2E-001",
+            verifier="e2e_chief_accountant",
+            trusted_gold_result={
+                "gold_status": "TRUSTED_GOLD_ESTABLISHED",
+                "transaction_id": "TX-REAL-E2E-999",
+            },
+        )
 
         # ПРОВЕРКА 2: Итоговое зачисление в БД и проверка последнего лога аудита
         conn = get_conn_fn()
