@@ -21,7 +21,7 @@ SERVICES = {
 }
 
 def init_sto_db():
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=15.0)
     cur = conn.cursor()
     cur.execute("""
     CREATE TABLE IF NOT EXISTS sto_orders (
@@ -47,7 +47,7 @@ def create_order(phone, car, service_key):
     title, price = SERVICES[service_key]
     order_num = f"STO-{datetime.now().strftime('%y%m%d-%H%M')}"
     
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(DB_PATH, timeout=15.0)
     cur = conn.cursor()
     cur.execute("""
     INSERT INTO sto_orders (order_num, client_phone, car_model, service_title, amount, status, created_at)
