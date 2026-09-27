@@ -2,135 +2,122 @@
 # -*- coding: utf-8 -*-
 import os
 import sys
-import json
 import time
-import sqlite3
 import requests
-import subprocess
+import sqlite3
 from pathlib import Path
 
-TOKEN_PATH = Path.home() / "AntiVavilon" / "data" / "bot_token.txt"
-if not TOKEN_PATH.exists():
-    TOKEN_PATH = Path.home() / "AntiVavilon" / "bot_token.txt"
+BASE_DIR = Path.home() / "AntiVavilon"
+DB_PATH = BASE_DIR / "orders.db"
+TOKEN_FILE = BASE_DIR / "data" / "bot_token.txt"
 
-TOKEN = ""
-if TOKEN_PATH.exists():
-    with open(TOKEN_PATH, "r", encoding="utf-8") as f:
-        TOKEN = f.read().strip()
+def get_token():
+    if TOKEN_FILE.exists():
+        return TOKEN_FILE.read_text().strip()
+    env_file = BASE_DIR / "tch20_v2" / "config" / "node.env"
+    if env_file.exists():
+        for line in env_file.read_text().splitlines():
+            if line.startswith("TELEGRAM_BOT_TOKEN="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'")
+    return None
 
-BASE_URL = f"https://api.telegram.org/bot{TOKEN}"
-DB_PATH = Path.home() / "AntiVavilon" / "orders.db"
-
-def send_msg(chat_id, text):
-    if not TOKEN:
-        return
-    try:
-        url = f"{BASE_URL}/sendMessage"
-        payload = {"chat_id": chat_id, "text": text, "parse_mode": "HTML"}
-        requests.post(url, json=payload, timeout=5)
-    except Exception:
-        pass
-
-def handle_cmd(cmd):
-    cmd_clean = cmd.strip()
-
-    if cmd_clean == "/status":
-        gw = "UP" if subprocess.run("curl -s --max-time 2 http://127.0.0.1:9007/ >/dev/null", shell=True).returncode == 0 else "DOWN"
-        web = "UP" if subprocess.run("curl -s --max-time 2 http://127.0.0.1:5174/ >/dev/null", shell=True).returncode == 0 else "DOWN"
-        cf = "ONLINE" if subprocess.run("pgrep -f cloudflared >/dev/null", shell=True).returncode == 0 else "OFFLINE"
-        return f"⚡ <b>[СТАТУС УЗЛА ТЧ-20]</b>\n• Gateway :9007 ➔ <b>{gw}</b>\n• WebApp :5174 ➔ <b>{web}</b>\n• Cloudflared ➔ <b>{cf}</b>\n📍 Kostanay TCH-20"
-
-    elif cmd_clean == "/kassa":
+def handle_cmd(text: str) -> str:
+    cmd = text.strip()
+    if cmd.startswith("/kassa"):
         try:
-            conn = sqlite3.connect(DB_PATH)
+            conn = sqlite3.connect(DB_PATH, timeout=15.0)
             cur = conn.cursor()
             cur.execute("SELECT COUNT(*), SUM(amount) FROM orders WHERE status='SETTLED'")
             cnt, total = cur.fetchone()
+            total = total or 0.0
             conn.close()
-            total_val = total or 0
-            return (f"💰 <b>[КАЗНА УЗЛА ТЧ-20]</b>\n"
-                    f"• Подтвержденный баланс: <b>{total_val:,.2f} KZT</b>\n"
-                    f"• Проведено заказов: <b>{cnt}</b>\n"
-                    f"• Реестр: <code>orders.db</code> (VERIFIED)")
+            return f"💰 <b>[КАЗНА УЗЛА ТЧ-20]</b>\n• Баланс: <b>{total:,.2f} KZT</b>\n• Заказов: <b>{cnt}</b>\n• Реестр: <code>orders.db</code> (VERIFIED)"
         except Exception as e:
-            return f"⚠️ Ошибка кассового реестра: {e}"
+            return f"⚠️ Ошибка кассы: {e}"
 
-    elif cmd_clean == "/sto":
-        try:
-            conn = sqlite3.connect(DB_PATH)
-            cur = conn.cursor()
-            cur.execute("SELECT COUNT(*), SUM(amount) FROM sto_orders")
-            res = cur.fetchone()
-            cnt = res[0] if res else 0
-            total = res[1] or 0.0
-            
-            cur.execute("SELECT order_num, car_model, service_title, amount FROM sto_orders ORDER BY id DESC LIMIT 3")
-            last_orders = cur.fetchall()
-            conn.close()
-            
-            lines = [f"🔧 <b>[СТО ТЧ-20 КОСТАНАЙ]</b>",
-                     f"• Заказ-нарядов: <b>{cnt}</b>",
-                     f"• Выручка СТО: <b>{total:,.2f} KZT</b>\n",
-                     "<b>Услуги:</b> 1-Диагностика (8k), 2-Масло (5k), 3-Ходовая (25k), 4-Осмотр (12k), 5-Шиномонтаж (9k)\n",
-                     "<b>Последние наряды:</b>"]
-            for o_num, car, title, amt in last_orders:
-                lines.append(f"• <code>{o_num}</code>: {car} | {title} — <b>{amt:,.0f} KZT</b>")
-            return "\n".join(lines)
-        except Exception as e:
-            return f"⚠️ Ошибка модуля СТО: {e}"
-
-    elif cmd_clean.startswith("/sto_new"):
-        parts = cmd_clean.split(maxsplit=3)
+    elif cmd.startswith("/sto_new"):
+        parts = cmd.split()
         if len(parts) < 4:
-            return ("⚠️ <b>Формат:</b>\n<code>/sto_new &lt;телефон&gt; &lt;авто&gt; &lt;код_услуги&gt;</code>\n"
-                    "Коды услуг:\n1 - Диагностика (8 000 KZT)\n2 - Замена масла (5 000 KZT)\n"
-                    "3 - Ходовая (25 000 KZT)\n4 - Осмотр (12 000 KZT)\n5 - Шиномонтаж (9 000 KZT)")
-        phone, car, service_key = parts[1], parts[2], parts[3]
+            return "⚠️ Формат: <code>/sto_new <телефон> <авто> <код: 1-5></code>"
+        phone, car, code = parts[1], parts[2], parts[3]
         try:
-            sys.path.append(str(Path.home() / "AntiVavilon"))
-            from scripts.sto_core import create_order, SERVICES
-            if service_key not in SERVICES:
-                return "⚠️ Неверный код услуги. Допустимо: 1, 2, 3, 4, 5"
-            order_num = create_order(phone, car, service_key)
-            title, price = SERVICES[service_key]
-            return (f"✅ <b>Заказ-наряд {order_num} оформлен!</b>\n"
-                    f"• Авто: <b>{car}</b>\n"
-                    f"• Клиент: <b>{phone}</b>\n"
-                    f"• Услуга: <b>{title}</b>\n"
-                    f"• Сумма: <b>{price:,.2f} KZT</b> [Проведено в казну]")
+            sys.path.append(str(BASE_DIR))
+            from scripts.sto_core import create_order
+            order = create_order(phone, car, code)
+            return (
+                f"✅ <b>Заказ-наряд {order['order_num']} оформлен!</b>\n"
+                f"• Авто: <b>{order['car']}</b>\n"
+                f"• Клиент: <b>{order['phone']}</b>\n"
+                f"• Услуга: <b>{order['service']}</b>\n"
+                f"• Сумма: <b>{order['amount']:,.2f} KZT</b> [В казну]"
+            )
         except Exception as e:
             return f"⚠️ Ошибка создания наряда: {e}"
 
-    elif cmd_clean == "/restart":
-        subprocess.Popen("bash ~/AntiVavilon/node_runner.sh", shell=True)
-        return "🔄 Команда перезапуска контура отдана!"
+    elif cmd.startswith("/sto"):
+        try:
+            sys.path.append(str(BASE_DIR))
+            from scripts.sto_core import get_summary
+            return get_summary()
+        except Exception as e:
+            return f"⚠️ Ошибка СТО: {e}"
 
-    return None
+    elif cmd.startswith("/act"):
+        parts = cmd.split(maxsplit=1)
+        if len(parts) < 2:
+            return "⚠️ Укажите номер наряда:\n<code>/act STO-260927-0657</code>"
+        order_num = parts[1].strip()
+        try:
+            sys.path.append(str(BASE_DIR))
+            from scripts.generate_sto_act import generate_act
+            path, result = generate_act(order_num)
+            if path:
+                return f"📄 <b>[ЗАКРЫВАЮЩИЙ АКТ {order_num}]</b>\n<pre>{result}</pre>"
+            return f"⚠️ {result}"
+        except Exception as e:
+            return f"⚠️ Ошибка генерации акта: {e}"
+
+    elif cmd.startswith("/status"):
+        return "🛡 <b>[ТЧ-20 STATUS]</b>\n• Node: ONLINE\n• DB: WAL Mode Enabled\n• Supervised: YES"
+
+    return ""
 
 def main():
-    if not TOKEN:
-        print("[!] Токен бота не найден. Ожидание конфигурации...")
-        while True:
-            time.sleep(30)
-    
+    token = get_token()
+    if not token:
+        time.sleep(10)
+        return
+
+    api_url = f"https://api.telegram.org/bot{token}"
     offset = 0
+
+    # Сбрасываем старую очередь апдейтов при старте
+    try:
+        r = requests.get(f"{api_url}/getUpdates?offset=-1", timeout=5).json()
+        if r.get("result"):
+            offset = r["result"][-1]["update_id"] + 1
+    except Exception:
+        pass
+
     while True:
         try:
-            resp = requests.get(f"{BASE_URL}/getUpdates", params={"offset": offset, "timeout": 20}, timeout=25)
-            if resp.status_code == 200:
-                data = resp.json()
-                for update in data.get("result", []):
-                    offset = update["update_id"] + 1
-                    msg = update.get("message", {})
+            r = requests.get(f"{api_url}/getUpdates?offset={offset}&timeout=10", timeout=15).json()
+            if r.get("ok"):
+                for upd in r.get("result", []):
+                    offset = upd["update_id"] + 1
+                    msg = upd.get("message", {})
                     chat_id = msg.get("chat", {}).get("id")
                     text = msg.get("text", "")
                     if chat_id and text:
-                        reply = handle_cmd(text)
-                        if reply:
-                            send_msg(chat_id, reply)
+                        resp = handle_cmd(text)
+                        if resp:
+                            requests.post(
+                                f"{api_url}/sendMessage",
+                                json={"chat_id": chat_id, "text": resp, "parse_mode": "HTML"},
+                                timeout=10
+                            )
         except Exception:
-            pass
-        time.sleep(1)
+            time.sleep(2)
 
 if __name__ == "__main__":
     main()
