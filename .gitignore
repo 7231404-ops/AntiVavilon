@@ -1,167 +1,139 @@
-# Локальные базы данных (суверенный контур)
-*.db
-*.sqlite
-*.sqlite3
+# --- Системные секреты и ключи ---
+.env
+*.env
+*.pem
+*.key
+*token*
+!api_playlist.json
 
-# Логи и временные дампы
-*.log
-logs/
-*.pid
-gateway.log
-
-# Локальные артефакты заявок и аудитов
-preview_audit_*.txt
-incoming_payments.csv
-
-# Окружение Python
+# --- Временные файлы и базы рантайма ---
+*.db-journal
+*.db-wal
+*.db-shm
 __pycache__/
 *.py[cod]
-*$py.class
-.venv/
-env/
 
-# Персональные и инфраструктурные ключи
-.env
-personal/
-data/telemetry_state.json
-data/seen_notifications.json
+# --- Логи и телеметрия ---
+logs/
+*.log
+data/mesh_v4_watchdog.jsonl
 
-# Мультимедиа и вещательный контент
+# --- Очереди и почтовые ящики клиринга ---
+tch20_v2/var/inbox/*
+!tch20_v2/var/inbox/.gitkeep
+tch20_v2/var/archive/*
+!tch20_v2/var/archive/.gitkeep
+
+# --- Бэкапы и дампы ---
+backups/
+*.tar.gz
+*.tar.gz.sha256
+
+# --- Разрешаем исполняемые скрипты ---
+!scripts/
+!scripts/*
+!tch20_v2/scripts/
+!tch20_v2/scripts/*
+
+# === Базы данных и данные ===
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+data/*.db
+**/data/*.db
+
+# === Бэкапы ===
+backup/
+backups/
+*.bak
+*.bak_*
+*.sha256
+*.tar.gz
+*.zip
+
+# === Медиа и аудио ===
 *.mp3
-*.mp4
 *.m4a
 *.wav
-*.aac
 *.ogg
+*.aac
+*.mp4
+*.webm
 media/
 audio/
 audio_tracks/
 commercial/
+music/
+voices/
 broadcast_output/
+radio_out/
 stream/
 stream_public/
-custom_radio/
-shows_standup/
-voices/
-video_clips/
-youtube_export/
 
-# Пакеты данных, дампы и архивы релизов
-*.tar.gz
-*.tar.gz.sha256
-*.zip
-*.bin
-release_archives/
-releases/
-delivery/
-frozen_release/
-
-# Зависимости и сборщики
-node_modules/
-app/.gradle/
-dist/
-runtime/
-storage/
+# === Runtime / PID / locks ===
+*.pid
 .locks/
+pids/
+.run/
+runtime/
+cache/
+.tmp/
 .e2e_tmp/
+node_modules/
+dist/
+__pycache__/
+*.pyc
 
-# Шрифты и служебные файлы окружения
-*.ttf
-.control_channel.env
-.current_track
-.token_drop.tmp
+# === Логи ===
+*.log
+*.jsonl
+modules/billing/log-storage/
+**/log/
+**/logs/
 
-# Сервисные логи и супервизоры
-modules/billing/
-wa_gateway/
-reports/
-telemetry/
-backups/
-web_backup_*/
-api/
-interface/
-a18-interface/
-studio/
-service/
-utopia/
-station_id/
-
-# Плейлисты и радио-конфиги
-playlist*
-tracks.json
-current_playlist.txt
-icecast.xml
-
-# Документы, акты и сертификаты
-*.pdf
-*.glb
-*.png
-*.jpg
-*.bak*
-passport*
+# === Evidence и отчёты (обычно не в git) ===
+evidence/
 acts/
-leads/
-contracts/
-docs/
-assets/certificates/
-A18_*
-ADR-*
+reports/
+A18_MESH_EVIDENCE_PACK*/
 
-# Вспомогательные скрипты и раннеры
-RUNIT
-VERSION
-snap.jpg
+# === Секреты ===
+.env
+.env.*
+*.pem
+*.key
+config.local.json
+telegram_chat_ids.txt
 
-# Текстовые аудиты и клиентские выгрузки
-audit_*.txt
-03_news_kostanay_ru.txt
-kostanay_report.txt
-outreach_log.csv
-leads_tracker.csv
-closed_deals.csv
+# === Шрифты и тяжёлые ассеты ===
+*.ttf
+*.otf
+*.glb
+*.pdf
+
+# === Прочее ===
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Дополнительно
+*.bak*
+*.bak.*
+app/.gradle/
+config.json
 clients.json
-registry.json
-checksums.sha256
-CURRENT_PUBLIC_URL.txt
-last_tunnel_url.txt
-
-# Локальные html-витрины и дашборды
-card.html
-certificate_*.html
-executive_summary.html
-kaspi_showcase.html
-viewer.html
-
-# Вспомогательные скрипты генерации и тестов
-generate_*.py
-generatePassportPdf.ts
-test-*.ts
-bot-passport-service.ts
-dedup-network.ts
-run-dedup.ts
-fix_*.py
-build_clean_radio.py
-update_radio.py
-setup_rotator.py
-home_worker.js
-ffmpeg_concat.txt
-
-# Модели и сторонние каталоги
-llama.cpp/
-models/
-federation/
-tubeteika_public/
-news_weather/
-night_special/
-prompts/
-config/
-static/
-data/
-scripts/
-
-# Local credentials & tokens safety
-*.token
-*.tmp
-.token_drop*
-utopia/.env
-utopia/data/secret.key
+closed_deals.csv
+data/last_chat_id.txt
+data/mustang_leads_clean.csv
+data/*.csv
+current_playlist.txt
+api_playlist.json
+crontab.execution_gate_base.txt
+.current_track
+audit_*.txt
+tch20_v2/config/node.env
+data/bot_token.txt
