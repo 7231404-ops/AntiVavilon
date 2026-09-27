@@ -43,13 +43,23 @@ def handle_cmd(text: str) -> str:
         try:
             sys.path.append(str(BASE_DIR))
             from scripts.sto_core import create_order
-            order = create_order(phone, car, code)
+            order_num = create_order(phone, car, code)
+            
+            # Извлекаем подтвержденные данные наряда
+            conn = sqlite3.connect(DB_PATH, timeout=15.0)
+            cur = conn.cursor()
+            cur.execute("SELECT car_model, service_title, amount FROM sto_orders WHERE order_num=?", (order_num,))
+            row = cur.fetchone()
+            conn.close()
+            
+            car_m, serv_t, amt = row if row else (car, "Услуга СТО", 0.0)
             return (
-                f"✅ <b>Заказ-наряд {order['order_num']} оформлен!</b>\n"
-                f"• Авто: <b>{order['car']}</b>\n"
-                f"• Клиент: <b>{order['phone']}</b>\n"
-                f"• Услуга: <b>{order['service']}</b>\n"
-                f"• Сумма: <b>{order['amount']:,.2f} KZT</b> [В казну]"
+                f"✅ <b>Заказ-наряд {order_num} оформлен!</b>\n"
+                f"• Авто: <b>{car_m}</b>\n"
+                f"• Клиент: <b>{phone}</b>\n"
+                f"• Услуга: <b>{serv_t}</b>\n"
+                f"• Сумма: <b>{amt:,.2f} KZT</b> [Проведено в казну]\n\n"
+                f"Сформировать акт: <code>/act {order_num}</code>"
             )
         except Exception as e:
             return f"⚠️ Ошибка создания наряда: {e}"
@@ -91,7 +101,6 @@ def main():
     api_url = f"https://api.telegram.org/bot{token}"
     offset = 0
 
-    # Сбрасываем старую очередь апдейтов при старте
     try:
         r = requests.get(f"{api_url}/getUpdates?offset=-1", timeout=5).json()
         if r.get("result"):
