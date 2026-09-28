@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AntiVavilon // ТЧ-20 - Evidence Gate</title>
+<style>
+:root{--bg:#0b0e14;--card:#151b26;--border:#232d3f;--fact:#38ef7d;--calc:#00b4d8;--loss:#ff5252;--hyp:#ffb703;--text:#e0e6ed;--subtext:#8b9bb4;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,monospace;padding:16px;margin:0;line-height:1.4;max-width:600px;margin:0 auto}
+.header{border-bottom:2px solid var(--border);padding-bottom:12px;margin-bottom:20px}
+.header h1{font-size:18px;text-transform:uppercase;letter-spacing:1.5px;margin:0 0 4px 0;color:#fff}
+.header .meta{font-size:12px;color:var(--subtext)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:14px;margin-bottom:14px;position:relative}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:6px 0 0 6px}
+.card-fact::before{background:var(--fact)} .card-calc::before{background:var(--calc)} .card-loss::before{background:var(--loss)} .card-hyp::before{background:var(--hyp)}
+.layer-title{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:bold;margin-bottom:8px}
+.badge{font-size:10px;padding:2px 6px;border-radius:3px;font-weight:700}
+.badge-fact{background:rgba(56,239,125,.15);color:var(--fact)} .badge-calc{background:rgba(0,180,216,.15);color:var(--calc)} .badge-loss{background:rgba(255,82,82,.15);color:var(--loss)} .badge-hyp{background:rgba(255,183,3,.15);color:var(--hyp)}
+.metric-val{font-size:20px;font-weight:bold;color:#fff;margin:4px 0}
+.source-tag{font-size:11px;color:var(--subtext);margin-top:6px}
+.gate-quote{background:#11151c;border-left:3px solid var(--calc);padding:10px;font-size:12px;color:var(--text);border-radius:4px;margin-top:20px}
+.cta{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.btn{flex:1;min-width:140px;text-align:center;padding:14px 12px;border-radius:6px;font-weight:800;font-size:13px;text-decoration:none;text-transform:uppercase;letter-spacing:.5px}
+.btn-primary{background:var(--fact);color:#000} .btn-secondary{background:transparent;border:1px solid var(--border);color:var(--text)}
+</style>
+</head>
+<body>
+<div class="header"><h1>Executive Loss Control // ТЧ-20</h1><div class="meta">Evidence Gate Audit: Участок маневровой тяги | Инцидент #204</div></div>
+
+<div class="card card-fact"><div class="layer-title"><span style="color:var(--fact)">1. ФАКТ (СОБЫТИЕ)</span><span class="badge badge-fact">VERIFIED</span></div><div class="metric-val">46 часов сверхурочных</div><div class="source-tag">Источник: Табель учёта ТУ-1 + Запись бортового журнала ТУ-152</div></div>
+
+<div class="card card-calc"><div class="layer-title"><span style="color:var(--calc)">2. РАСЧЁТ (ФОТ)</span><span class="badge badge-calc">CALCULATED</span></div><div class="metric-val">312 000 ₸</div><div class="source-tag">Формула: 46 ч × 4 520 ₸/ч × 1.5 (аварийный коэффициент бригады из 8 чел)</div></div>
+
+<div class="card card-loss"><div class="layer-title"><span style="color:var(--loss)">3. ЗОНА ПОТЕРИ (РАЗРЫВ)</span><span class="badge badge-loss">NEEDS EVIDENCE</span></div><div class="metric-val">31 ч до отказа</div><div>Телеметрический сигнал зафиксировал температурный градиент узла.</div><div style="margin-top:4px;color:#ff8585;font-size:12px">Статус: Регламентная реакция не подтверждена</div><div class="source-tag">Разрыв: Отсутствует документ подтверждения планового вмешательства</div></div>
+
+<div class="card card-hyp"><div class="layer-title"><span style="color:var(--hyp)">4. ГИПОТЕЗА (СЦЕНАРИЙ)</span><span class="badge badge-hyp">HYPOTHESIS</span></div><div class="metric-val">до 1 200 000 ₸ / смена</div><div class="source-tag">Оценка: Предотвращение срыва графика подачи составов при плановой замене узла</div></div>
+
+<div class="gate-quote"><b>Принцип AntiVavilon:</b> Нет объективного первичного доказательства — нет закрытого риска. Пилотный контур оцифровывает разрыв между табелем и реакцией на предикторы за 14 дней.</div>
+
+<div class="cta">
+<a class="btn btn-primary" href="/pay/INV-SAP-2609211953.html">Оцифровать разрыв → 50 000 ₸</a>
+<a class="btn btn-secondary" href="https://wa.me/77088167639?text=ТЧ-20%20Инцидент%20%23204%20-%20запрос%20на%20пилот%20AntiVavilon">WhatsApp ТЧ-20</a>
+</div>
+</body>
+</html>
