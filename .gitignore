@@ -137,3 +137,7 @@ crontab.execution_gate_base.txt
 audit_*.txt
 tch20_v2/config/node.env
 data/bot_token.txt
+
+# Внешние репозитории (не часть проекта)
+llama.cpp/
+utopia/
