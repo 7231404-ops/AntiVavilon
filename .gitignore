@@ -141,3 +141,10 @@ data/bot_token.txt
 # Внешние репозитории (не часть проекта)
 llama.cpp/
 utopia/
+
+# Runtime state files
+MESH-v2.0.json
+PROD.txt
+MESH-v1.7.json
+LEDGER_SNAPSHOT.md
+data/*.jsonl
