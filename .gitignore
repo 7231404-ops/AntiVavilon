@@ -148,3 +148,20 @@ PROD.txt
 MESH-v1.7.json
 LEDGER_SNAPSHOT.md
 data/*.jsonl
+
+# Sensitive runtime data (PII, sessions, payment)
+wa_gateway/
+incoming_payments.csv
+leads_tracker.csv
+outreach_log.csv
+data/admin_chat_id.txt
+data/tunnel_url.txt
+data/telemetry_state.json
+data/seen_notifications.json
+card.html
+kaspi_showcase.html
+web/kaspi_showcase.html
+modules/billing/log-*/
+modules/billing/services/
+*.session
+*.token

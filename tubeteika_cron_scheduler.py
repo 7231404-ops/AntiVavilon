@@ -5,18 +5,24 @@ import json
 import random
 import urllib.request
 import asyncio
-from datetime import datetime, timedelta
+import subprocess
+from datetime import datetime, timedelta, timezone
 import edge_tts
 
 MEDIA_DIR = "/data/data/com.termux/files/home/AntiVavilon/media"
 STAGING_FILE = os.path.join(MEDIA_DIR, "00_LIVE_BEACON_STAGING.mp3")
 TARGET_FILE = os.path.join(MEDIA_DIR, "00_LIVE_BEACON_CURRENT.mp3")
+RAW_VOICE = os.path.join(MEDIA_DIR, "00_RAW_VOICE_TEMP.mp3")
+
+# Единый часовой пояс Казахстана / Костанай (UTC+5)
+TZ_KOSTANAY = timezone(timedelta(hours=5))
+VOICES = ["ru-RU-SvetlanaNeural", "ru-RU-DmitryNeural"]
 
 os.makedirs(MEDIA_DIR, exist_ok=True)
 
 def get_kostanay_weather():
     try:
-        url = "https://api.open-meteo.com/v1/forecast?latitude=53.2198&longitude=63.6354&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Asia%2FQyzylorda"
+        url = "https://api.open-meteo.com/v1/forecast?latitude=53.2198&longitude=63.6354&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto"
         req = urllib.request.Request(url, headers={'User-Agent': 'TubeteikaRadio/2.0'})
         with urllib.request.urlopen(req, timeout=5) as resp:
             data = json.loads(resp.read().decode('utf-8'))
@@ -46,40 +52,68 @@ def format_ru_temp(t):
     return f"{sign} {val} {deg}"
 
 async def prepare_and_verify_beacon():
-    # Прогнозируем время с упреждением в 2 минуты
-    target_time = datetime.now() + timedelta(minutes=2)
-    h, m = target_time.hour, target_time.minute
-    
-    time_phrase = format_ru_time(h, m)
+    now = datetime.now(TZ_KOSTANAY)
+    time_phrase = format_ru_time(now.hour, now.minute)
     temp = get_kostanay_weather()
-    weather_phrase = f"В Костанае {format_ru_temp(temp)}." if temp is not None else ""
+    temp_phrase = format_ru_temp(temp)
 
-    phrases = [
-        ("ru-RU-DmitryNeural", f"Салам, Костанай! Радио Тюбитейка на связи. На часах около {time_phrase}. {weather_phrase} Слушаем отличную музыку и держим отличный настрой!"),
-        ("ru-RU-SvetlanaNeural", f"Привет, любимый город! В эфире Радио Тюбитейка. Время — {time_phrase}. {weather_phrase} Желаем вам прекрасного дня и легких дорог!"),
-        ("kk-KZ-DauletNeural", f"Қайырлы күн, Қостанай! Толқында Төбетейка радиосы. Сағат {h} болды. Күндеріңіз керемет өтсін!")
+    greetings = ["Доброе утро", "Здравствуйте", "В эфире Радио Тюбетейка"]
+    if 5 <= now.hour < 12: greetings = ["Доброе утро", "С добрым утром, Костанай"]
+    elif 12 <= now.hour < 18: greetings = ["Добрый день", "Хорошего дня, Костанай"]
+    elif 18 <= now.hour < 23: greetings = ["Добрый вечер", "Уютного вечера"]
+    else: greetings = ["Доброй ночи", "Ночной эфир Радио Тюбетейка"]
+
+    greet = random.choice(greetings)
+    weather_part = f", за окном {temp_phrase}" if temp_phrase else ""
+    text = f"{greet}! В Костанае {time_phrase}{weather_part}. Оставайтесь на волне Тюбетейки."
+
+    voice = random.choice(VOICES)
+    try:
+        communicate = edge_tts.Communicate(text, voice)
+        await communicate.save(RAW_VOICE)
+    except Exception as e:
+        print("[TTS Error]:", e)
+        return False
+
+    if not os.path.isfile(RAW_VOICE) or os.path.getsize(RAW_VOICE) < 10000:
+        return False
+
+    # Пре-рендер подложки (Pre-rendered Ducking): голос + тихая фоновая музыка
+    bed_candidates = [
+        os.path.join(MEDIA_DIR, "music", "track_steppe_ambient_1.mp3"),
+        os.path.join(MEDIA_DIR, "music", "covers", "cover_piano_chill_2.mp3"),
+        os.path.join(MEDIA_DIR, "music", "beat_chill_2.mp3")
     ]
+    bed_track = None
+    for cand in bed_candidates:
+        if os.path.isfile(cand):
+            bed_track = cand
+            break
 
-    voice, text = random.choice(phrases)
+    if bed_track:
+        # Микшируем голос поверх музыки с плавным фейдаутом подложки
+        cmd = [
+            "ffmpeg", "-y", "-i", RAW_VOICE, "-i", bed_track,
+            "-filter_complex",
+            "[1:a]volume=0.18[bg]; [0:a][bg]amix=inputs=2:duration=first:dropout_transition=2[out]",
+            "-map", "[out]", "-ar", "44100", "-ac", "2", "-b:a", "128k", STAGING_FILE
+        ]
+        res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if res.returncode != 0 or not os.path.isfile(STAGING_FILE):
+            os.replace(RAW_VOICE, STAGING_FILE)
+    else:
+        os.replace(RAW_VOICE, STAGING_FILE)
 
-    # 1. Генерация в теневой файл (Staging)
-    comm = edge_tts.Communicate(text, voice, rate="+5%", pitch="+1Hz")
-    await comm.save(STAGING_FILE)
+    if os.path.isfile(RAW_VOICE):
+        try: os.remove(RAW_VOICE)
+        except: pass
 
-    # 2. Проверка валидности (Sanity Check)
-    if not os.path.exists(STAGING_FILE):
-        print("[ERROR] Файл предгенерации не создался.")
-        return False
-
-    size = os.path.getsize(STAGING_FILE)
-    if size < 25000:  # Меньше 25 КБ — подозрение на битый файл
-        print(f"[REJECT] Файл забракован по размеру: {size} байт.")
-        return False
-
-    # 3. Атомарная подмена файла (Atomic Swap) — без блокировки чтения оркестратором
-    os.replace(STAGING_FILE, TARGET_FILE)
-    print(f"[{datetime.now().strftime('%H:%M:%S')}] [VERIFIED OK] Подготовлена и верифицирована отбивка на {h}:{m:02d} | Погода: {temp}°C | Голос: {voice}")
-    return True
+    # Атомарная замена файла маяка
+    if os.path.isfile(STAGING_FILE) and os.path.getsize(STAGING_FILE) > 10000:
+        os.replace(STAGING_FILE, TARGET_FILE)
+        print(f"[{datetime.now(TZ_KOSTANAY).strftime('%H:%M:%S')}] Маяк с подложкой успешно обновлен: {text}")
+        return True
+    return False
 
 async def loop_runner():
     while True:
@@ -87,8 +121,8 @@ async def loop_runner():
             await prepare_and_verify_beacon()
         except Exception as e:
             print("[Scheduler Exception]:", e)
-        # Каждые 8 минут обновляем и предзагружаем свежий блок
-        await asyncio.sleep(480)
+        # Каждые 6 минут проверяем и обновляем маяк
+        await asyncio.sleep(360)
 
 if __name__ == "__main__":
     asyncio.run(loop_runner())

@@ -4,9 +4,11 @@ import glob
 import time
 import json
 import random
+import shutil
 import sqlite3
 import subprocess
 import threading
+from pathlib import Path
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from socketserver import ThreadingMixIn
 
@@ -15,6 +17,36 @@ JINGLE_DIR = "/data/data/com.termux/files/home/AntiVavilon/media/jingles"
 ADS_DIR = "/data/data/com.termux/files/home/AntiVavilon/media/ads"
 PLAYLIST_FILE = "/data/data/com.termux/files/home/AntiVavilon/current_playlist.txt"
 DB_PATH = "/data/data/com.termux/files/home/AntiVavilon/tubeteika_admin.db"
+
+MAX_INCOMING_PER_BLOCK = 5
+
+def log_engine(msg):
+    ts = time.strftime("%Y-%m-%d %H:%M:%S")
+    line = f"[{ts}] {msg}"
+    print(line)
+    try:
+        log_file = "/data/data/com.termux/files/home/AntiVavilon/data/tubeteika_mesh_events.jsonl"
+        with open(log_file, "a", encoding="utf-8") as lf:
+            lf.write(json.dumps({"event": "engine_log", "time": ts, "message": msg}, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
+def is_valid_audio(path_str):
+    if not os.path.isfile(path_str) or os.path.getsize(path_str) < 8192:
+        return False
+    try:
+        r = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_name", "-of", "json", path_str],
+            capture_output=True, text=True, timeout=5
+        )
+        if r.returncode != 0:
+            return False
+        data = json.loads(r.stdout)
+        dur = float(data.get("format", {}).get("duration", 0))
+        return dur >= 1.0
+    except Exception:
+        return False
+
 
 HTML_PAGE = """<!DOCTYPE html>
 <html lang="ru">
@@ -259,40 +291,92 @@ def get_shuffled_item(deck, source_list):
     return deck.pop(0)
 
 def build_smart_playlist():
-    global music_deck, songs_deck, covers_deck, folk_deck
-    all_songs = [f for f in glob.glob(f"{MEDIA_DIR}/music/songs/*.mp3") if os.path.isfile(f) and os.path.getsize(f) > 50000]
-    all_covers = [f for f in glob.glob(f"{MEDIA_DIR}/music/covers/*.mp3") if os.path.isfile(f) and os.path.getsize(f) > 50000]
-    all_folk = [f for f in glob.glob(f"{MEDIA_DIR}/music/folk/*.mp3") if os.path.isfile(f) and os.path.getsize(f) > 50000]
-    all_general = [f for f in glob.glob(f"{MEDIA_DIR}/music/*.mp3") if os.path.isfile(f) and os.path.getsize(f) > 50000]
-    jingles = [f for f in glob.glob(f"{JINGLE_DIR}/*.mp3") if os.path.isfile(f)]
+    song_patterns = [
+        f"{MEDIA_DIR}/music/songs/*.mp3",
+        f"{MEDIA_DIR}/music/songs/**/*.mp3",
+        f"{MEDIA_DIR}/music/*.mp3",
+        f"{MEDIA_DIR}/playlist/*.mp3",
+        "/sdcard/Download/*.mp3",
+        "/sdcard/Music/*.mp3"
+    ]
+    all_songs = []
+    for pat in song_patterns:
+        for f in glob.glob(pat, recursive=True):
+            if os.path.isfile(f) and os.path.getsize(f) > 1500000:
+                all_songs.append(f)
+    all_songs = list(set(all_songs))
+    random.shuffle(all_songs)
+
+    jingles = [f for f in glob.glob(f"{JINGLE_DIR}/**/*.mp3", recursive=True) if os.path.isfile(f) and os.path.getsize(f) < 200000]
     ads = [f for f in glob.glob(f"{ADS_DIR}/*.mp3") if os.path.isfile(f)]
     beacon_file = os.path.join(MEDIA_DIR, "00_LIVE_BEACON_CURRENT.mp3")
 
-    playlist = []
-    for _ in range(8):
-        if os.path.isfile(beacon_file) and os.path.getsize(beacon_file) > 20000:
-            playlist.append(beacon_file)
+    incoming_dir = os.path.join(MEDIA_DIR, "incoming")
+    os.makedirs(incoming_dir, exist_ok=True)
+    
+    # FIFO сортировка по mtime и строгий фильтр
+    raw_incoming = [
+        f for f in glob.glob(f"{incoming_dir}/*.mp3")
+        if os.path.isfile(f) and not f.endswith((".tmp.mp3", ".part"))
+    ]
+    raw_incoming.sort(key=lambda x: os.path.getmtime(x))
 
-        if ads:
-            playlist.append(random.choice(ads))
+    valid_incoming = []
+    for inc in raw_incoming:
+        if len(valid_incoming) >= MAX_INCOMING_PER_BLOCK:
+            break
+        if is_valid_audio(inc):
+            valid_incoming.append(inc)
+        else:
+            log_engine(f"REJECT: битый входящий трек {os.path.basename(inc)}")
+            try:
+                os.remove(inc)
+            except Exception as e:
+                log_engine(f"REMOVE FAIL: {inc}: {e}")
 
-        song = get_shuffled_item(songs_deck, all_songs) or get_shuffled_item(music_deck, all_general)
-        if song: playlist.append(song)
+    playlist = list(valid_incoming)
+    log_engine(f"Блок формируется: {len(valid_incoming)} входящих заявок включено в ротацию.")
 
-        cover = get_shuffled_item(covers_deck, all_covers) or get_shuffled_item(music_deck, all_general)
-        if cover: playlist.append(cover)
+    for idx, song in enumerate(all_songs):
+        if idx % 6 == 0:
+            if os.path.isfile(beacon_file) and is_valid_audio(beacon_file):
+                playlist.append(beacon_file)
+            if ads and idx > 0 and idx % 12 == 0:
+                playlist.append(random.choice(ads))
 
-        if jingles: playlist.append(random.choice(jingles))
+        if is_valid_audio(song):
+            playlist.append(song)
 
-        folk = get_shuffled_item(folk_deck, all_folk) or get_shuffled_item(music_deck, all_general)
-        if folk: playlist.append(folk)
+        if idx % 3 == 0 and jingles:
+            playlist.append(random.choice(jingles))
 
     if not playlist:
-        playlist = [f for f in glob.glob(f"{MEDIA_DIR}/**/*.mp3", recursive=True) if os.path.isfile(f)]
+        playlist = [f for f in glob.glob(f"{MEDIA_DIR}/**/*.mp3", recursive=True) if is_valid_audio(f)]
+
+    silence = os.path.join(MEDIA_DIR, "silence_1s.mp3")
+    if os.path.isfile(silence):
+        playlist.append(silence)
 
     with open(PLAYLIST_FILE, "w", encoding="utf-8") as f:
         for track in playlist:
             f.write(f"file '{track}'\n")
+
+def cleanup_incoming():
+    incoming_dir = os.path.join(MEDIA_DIR, "incoming")
+    processed_dir = os.path.join(incoming_dir, "processed")
+    os.makedirs(processed_dir, exist_ok=True)
+    for f in glob.glob(f"{incoming_dir}/*.mp3"):
+        if os.path.isfile(f) and not f.endswith((".tmp.mp3", ".part")):
+            dst = os.path.join(processed_dir, os.path.basename(f))
+            try:
+                shutil.move(f, dst)
+                log_engine(f"ARCHIVE: {os.path.basename(f)} -> processed/")
+                # Перенос сопутствующего sidecar json, если есть
+                sidecar = f.rsplit(".", 1)[0] + ".json"
+                if os.path.isfile(sidecar):
+                    shutil.move(sidecar, os.path.join(processed_dir, os.path.basename(sidecar)))
+            except Exception as e:
+                log_engine(f"MOVE FAIL: {f} -> {dst}: {e}")
 
 def ffmpeg_streamer():
     while True:
@@ -316,9 +400,11 @@ def ffmpeg_streamer():
                 for d in dead:
                     if d in subscribers: subscribers.remove(d)
         proc.wait()
+        cleanup_incoming()
         time.sleep(1)
 
-class ThreadedHTTPServer(ThreadingMixIn, HTTPServer):
+class ThreadedHTTPServer(
+ThreadingMixIn, HTTPServer):
     daemon_threads = True
 
 class RadioHandler(BaseHTTPRequestHandler):

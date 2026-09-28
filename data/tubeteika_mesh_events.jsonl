@@ -10,3 +10,27 @@
 {"received_at": 1789948120.1091983, "ts": 1789948120.0861082, "type": "V2.0_4_NODES_FINAL", "payload": {"type": "V2.0_4_NODES_FINAL"}, "gate": "v5.6-telegram-alert", "nodes": ["lysenko_gate", "tubeteika", "utopia", "a18_dashboard"], "version": "v1.8-forward"}
 {"received_at": 1789948204.7669914, "ts": 1789948204.7507832, "type": "V2.0_4_NODES_FINAL_FIXED", "payload": {"type": "V2.0_4_NODES_FINAL_FIXED"}, "gate": "v5.6-telegram-alert", "nodes": ["lysenko_gate", "tubeteika", "utopia", "a18_dashboard"], "version": "v1.8-forward"}
 {"received_at": 1789948329.3941934, "ts": 1789948329.3635561, "type": "V2.0_4_NODES_PERMANENT_FINAL", "payload": {"type": "V2.0_4_NODES_PERMANENT_FINAL"}, "gate": "v5.6-telegram-alert", "nodes": ["lysenko_gate", "tubeteika", "utopia", "a18_dashboard"], "version": "v1.8-forward"}
+{"event": "track_registered", "file": "order_8c29f462.mp3", "title": "Turn On The Light", "artist": "7231404", "duration": "4:16", "created": "2026-08-02"}
+{"event": "track_registered", "file": "order_b230977b.mp3", "title": "3 сентября (432Hz)", "artist": "Михаил Шуфутинский", "type": "order"}
+{"event": "track_registered", "file": "order_9d5dc3b6.mp3", "title": "Summer Song (432Hz)", "artist": "AntiVavilon Radio", "type": "order"}
+{"event": "track_registered", "file": "order_3c80ddd8.mp3", "title": "Road Mat (432Hz)", "artist": "AntiVavilon Radio", "type": "order"}
+{"event": "engine_log", "time": "2026-09-27 11:08:35", "message": "Блок формируется: 4 входящих заявок включено в ротацию."}
+{"event": "engine_log", "time": "2026-09-27 11:08:45", "message": "Блок формируется: 4 входящих заявок включено в ротацию."}
+{"event": "track_registered", "file": "order_b6b560a3.mp3", "title": "Night Dialogue", "artist": "A18", "type": "order"}
+{"event": "engine_log", "time": "2026-09-27 11:10:16", "message": "Блок формируется: 5 входящих заявок включено в ротацию."}
+{"event": "engine_log", "time": "2026-09-27 11:10:27", "message": "Блок формируется: 5 входящих заявок включено в ротацию."}
+{"event": "track_registered", "file": "promo_7ef05a7a.mp3", "title": "Витрина Узла ТЧ-20", "artist": "AntiVavilon Promo", "type": "promo"}
+{"event": "engine_log", "time": "2026-09-27 11:30:25", "message": "Блок формируется: 5 входящих заявок включено в ротацию."}
+{"event": "engine_log", "time": "2026-09-27 14:21:34", "message": "ARCHIVE: order_9d5dc3b6.mp3 -> processed/"}
+{"event": "engine_log", "time": "2026-09-27 14:21:34", "message": "ARCHIVE: order_8c29f462.mp3 -> processed/"}
+{"event": "engine_log", "time": "2026-09-27 14:21:34", "message": "ARCHIVE: order_b230977b.mp3 -> processed/"}
+{"event": "engine_log", "time": "2026-09-27 14:21:34", "message": "ARCHIVE: order_3c80ddd8.mp3 -> processed/"}
+{"event": "engine_log", "time": "2026-09-27 14:21:34", "message": "ARCHIVE: order_b6b560a3.mp3 -> processed/"}
+{"event": "engine_log", "time": "2026-09-27 14:21:34", "message": "ARCHIVE: promo_7ef05a7a.mp3 -> processed/"}
+{"event": "engine_log", "time": "2026-09-27 14:21:36", "message": "Блок формируется: 0 входящих заявок включено в ротацию."}
+{"event": "engine_log", "time": "2026-09-27 16:50:49", "message": "Блок формируется: 0 входящих заявок включено в ротацию."}
+{"event": "track_registered", "file": "promo_06ede5f4.mp3", "title": "Радио-102 Дневной Промо", "artist": "AntiVavilon Studio", "type": "promo"}
+{"event": "engine_log", "time": "2026-09-27 17:45:13", "message": "Блок формируется: 1 входящих заявок включено в ротацию."}
+{"event": "engine_log", "time": "2026-09-27 18:22:19", "message": "Блок формируется: 1 входящих заявок включено в ротацию."}
+{"event": "engine_log", "time": "2026-09-27 18:29:17", "message": "Блок формируется: 1 входящих заявок включено в ротацию."}
+{"event": "engine_log", "time": "2026-09-27 18:38:04", "message": "Блок формируется: 1 входящих заявок включено в ротацию."}

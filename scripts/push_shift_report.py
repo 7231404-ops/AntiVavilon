@@ -1,4 +1,5 @@
 import os, sys, glob, json, urllib.request, urllib.parse
+from pathlib import Path
 
 # 1. Читаем токен шерифа или бота управления
 token = None
@@ -45,8 +46,10 @@ summary = [f"🛡️ <b>СУТОЧНЫЙ ОТЧЕТ A18 // {shift_tag}</b>\n"]
 for block in text.split('========================================================'):
     if 'ФАКТ:' in block:
         lines = [l.strip() for l in block.strip().splitlines()]
-        for l in lines:
-            if l.startswith('ФАКТ:'):
+        for i, l in enumerate(lines):
+            if l == 'ФАКТ:' and i + 1 < len(lines) and lines[i+1]:
+                summary.append("• " + lines[i+1])
+            elif l.startswith('ФАКТ:') and len(l) > 5:
                 summary.append("• " + l.replace('ФАКТ:', '').strip())
 
 # Сверка целостности расчетов TCH20

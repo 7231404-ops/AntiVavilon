@@ -1,68 +1,98 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Радио Тюбетейка │ Сатира и Научный Стендап</title>
-<style>
-  * { box-sizing: border-box; }
-  body { background: #0c0814; color: #ffaa44; font-family: 'Courier New', monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; text-align: center; }
-  .card { background: #171026; border: 1px solid #362252; padding: 28px; border-radius: 12px; max-width: 460px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
-  h1 { font-size: 1.5rem; letter-spacing: 2px; margin: 0 0 6px 0; color: #ffaa44; }
-  .sub { color: #9c8bb5; font-size: 0.8rem; margin-bottom: 20px; }
-  .track-title { color: #ffffff; font-size: 0.95rem; margin: 18px 0 8px; min-height: 48px; display: flex; align-items: center; justify-content: center; word-break: break-word; }
-  audio { width: 100%; margin-top: 10px; filter: invert(0.9) hue-rotate(270deg); }
-  .status-tag { display: inline-block; border: 1px solid #ffaa44; color: #ffaa44; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; margin-top: 15px; letter-spacing: 1px; }
-  .playlist-box { margin-top: 20px; text-align: left; max-height: 160px; overflow-y: auto; font-size: 0.75rem; color: #7f6e99; border-top: 1px solid #28193d; padding-top: 10px; }
-  .playlist-item { padding: 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
-  .playlist-item.active { color: #ffaa44; font-weight: bold; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two Bit Bit Teika FM | Суверенный узел ТЧ-20</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .logo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      border: 3px solid #38bdf8;
+      display: block;
+      background: #000;
+      object-fit: cover;
+    }
+    h1 { font-size: 20px; margin: 0 0 8px; color: #f1f5f9; }
+    p { font-size: 13px; color: #94a3b8; margin: 0 0 20px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    audio {
+      width: 100%;
+      margin-top: 10px;
+      outline: none;
+    }
+    .direct-link {
+      display: block;
+      margin-top: 15px;
+      color: #38bdf8;
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .footer {
+      margin-top: 20px;
+      font-size: 11px;
+      color: #64748b;
+    }
+  </style>
 </head>
 <body>
-<div class="card">
-  <h1>РАДИО ТЮБЕТЕЙКА</h1>
-  <div class="sub">САТИРА │ НАУЧНЫЙ СТЕНДАП │ ТРИКСТЕРЫ</div>
-  <div class="status-tag">АНТИВАВИЛОН ЭФИР 2</div>
-  
-  <div class="track-title" id="currentTrack">Загрузка репертуара...</div>
-  <audio id="player" controls autoplay></audio>
+  <div class="card">
+    <img src="assets/logo_original.avif" alt="Two Bit Bit Teika FM" class="logo" onerror="this.src='assets/cover_original.png'">
+    <div class="badge">432 Hz • ЭФИР ТЧ-20 КОСТАНАЙ</div>
+    <h1>Two Bit Bit Teika FM</h1>
+    <p>Суверенное вещание узла ТЧ-20. Без цензуры и посредников.</p>
+    
+    <audio id="audioPlayer" controls preload="none">
+      <source id="audioSource" src="https://tubeteika.a18.systems/stream" type="audio/mpeg">
+      Ваш браузер не поддерживает аудио.
+    </audio>
 
-  <div class="playlist-box" id="playlistView"></div>
-</div>
+    <a id="streamLink" href="https://tubeteika.a18.systems/stream" target="_blank" class="direct-link">▶ Прямая ссылка на поток (HTTPS)</a>
 
-<script>
-async function initTubeteika() {
-  const res = await fetch('playlist.json');
-  const playlist = await res.json();
-  let currentIndex = 0;
+    <div class="footer">Контур Антивавилон • a18.systems</div>
+  </div>
 
-  const player = document.getElementById('player');
-  const trackLabel = document.getElementById('currentTrack');
-  const playlistView = document.getElementById('playlistView');
-
-  function renderList() {
-    playlistView.innerHTML = playlist.map((t, idx) => 
-      `<div class="playlist-item ${idx === currentIndex ? 'active' : ''}">${idx + 1}.${t.title}</div>`
-    ).join('');
-  }
-
-  function playTrack(index) {
-    currentIndex = index;
-    const track = playlist[currentIndex];
-    trackLabel.textContent = `▶ ${track.title}`;
-    player.src = track.url;
-    player.play().catch(() => {});
-    renderList();
-  }
-
-  player.onended = () => {
-    currentIndex = (currentIndex + 1) % playlist.length;
-    playTrack(currentIndex);
-  };
-
-  playTrack(0);
-}
-initTubeteika();
-</script>
+  <script>
+    const isLocal = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+    if (isLocal) {
+      const localStream = 'http://' + window.location.hostname + ':8088/stream';
+      document.getElementById('audioSource').src = localStream;
+      document.getElementById('streamLink').href = localStream;
+      document.getElementById('streamLink').innerText = '▶ Прямая ссылка на локальный поток (:8088)';
+      document.getElementById('audioPlayer').load();
+    }
+  </script>
 </body>
 </html>
