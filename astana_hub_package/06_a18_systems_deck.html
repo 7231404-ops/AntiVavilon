@@ -2,71 +2,84 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A18 Human Reliability — Экспресс-презентация для Astana Hub</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A18.SYSTEMS — Deck / Astana Hub + AI & Digital Bridge 2026</title>
 <style>
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.6;color:#111;max-width:800px;margin:40px auto;padding:0 20px}
-h1,h2{color:#002b49}
-h2{margin-top:32px;border-top:1px solid #e1e4e8;padding-top:16px}
-.metric-card{border:1px solid #e1e4e8;border-radius:8px;padding:16px;margin:12px 0;background:#f6f8fa}
-.tag{display:inline-block;background:#0366d6;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold}
-table{width:100%;border-collapse:collapse;margin:16px 0}
-th,td{border:1px solid #d1d5da;padding:8px 12px;text-align:left}
-th{background:#eaecef}
-.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
-.kpi-row div{border:1px solid #d1d5da;padding:12px;text-align:center;border-radius:6px}
-.kpi-row b{font-size:22px;display:block;color:#0366d6}
+body{font-family:Inter,system-ui,sans-serif;background:#0a0a0a;color:#e5e5e5;max-width:900px;margin:0 auto;padding:24px;line-height:1.5}
+h1{font-size:28px;letter-spacing:-0.02em;margin-bottom:4px}
+h2{font-size:18px;margin-top:32px;border-top:1px solid #222;padding-top:16px;color:#7dd3fc}
+.badge{display:inline-block;border:1px solid #333;padding:2px 8px;font-size:11px;margin-right:6px;color:#888}
+.card{border:1px solid #222;padding:16px;margin:12px 0;background:#111}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.kpi div{border:1px solid #222;padding:12px;text-align:center}
+.kpi b{font-size:22px;display:block;color:#4ade80}
+small{color:#888}
+ul{margin:8px 0}
 </style>
 </head>
 <body>
+<h1>A18 Human Reliability / A18.SYSTEMS</h1>
+<p><span class="badge">DeepTech / Industrial AI</span><span class="badge">TRL 6 / MVP Piloted</span><span class="badge">On-Premise / 100% Offline</span></p>
 
-<h1>A18.SYSTEMS: Human Reliability Core</h1>
-<p><span class="tag">DEEPTECH / INDUSTRIAL SAFETY</span> <strong>Автономный комплекс предиктивного контроля человеческого фактора на транспорте</strong></p>
+<h2>Проблема</h2>
+<p>Каждая 5-я авария — человеческий фактор. Зарубежные решения требуют облака, вывозят медданные из РК (нарушение Закона РК «О персональных данных»), не работают без интернета. $5-15k/год — недоступно для МСБ. На ТЧ-20 контроль был ручным.</p>
 
-<h2>1. Проблема и решение</h2>
-<p>Человеческий фактор (утомление, потеря бдительности) — главная причина инцидентов на ж/д транспорте. Существующие решения требуют зарубежных облаков, нарушая Закон РК «О персональных данных».</p>
-<p><strong>A18 Core</strong> — 100% On-Premise решение без внешних зависимостей. Расчёт индекса <code>Risk_fatigue</code> за 60 секунд на локальном узле предприятия.</p>
-
-<h2>2. Подтверждённый пилот: ТЧ-20 (Костанай)</h2>
-<div class="metric-card">
-<strong>Кейс инцидента #204:</strong>
+<h2>Решение</h2>
+<div class="card">
+<b>A18.OS — автономный узел предсменного контроля</b>
 <ul>
-<li>Выявлено сверхурочных часов: <strong>46 часов</strong></li>
-<li>Предотвращённая прямая потеря ФОТ / риска срыва: <strong>312 000 ₸</strong></li>
-<li>Предоплата за интеграционный этап: <strong>50 000 ₸</strong> (зафиксировано в Evidence Gate)</li>
+<li>Экспресс-тест 1 мин: Bluetooth ЧСС + когнитивные задачи</li>
+<li>Risk_fatigue 0-100: HRV + время реакции + ошибки внимания</li>
+<li>Допуск: ADMITTED / RESTRICTED / NOT_ADMITTED + PDF (ReportLab)</li>
+<li>Telegram-пульт: @A18SalesBot — статус смены realtime</li>
+<li>Стек: Python 3.11+, SQLite a18os.db, ARM64/x86, без облаков</li>
 </ul>
 </div>
 
-<h2>3. Архитектура доверия (One Payment State Machine)</h2>
-<table>
-<tr><th>Компонент</th><th>Статус</th><th>Верификация</th></tr>
-<tr><td>Локальное ядро A18</td><td>Production Ready</td><td>Сертификат v1.0, Termux/Linux</td></tr>
-<tr><td>Защита персональных данных</td><td>100% On-Premise</td><td>Изолированная SQLite, 0 облачных передач</td></tr>
-<tr><td>Аудит казны и счетов</td><td>Evidence Sealed</td><td>Commit 3682b5b (Bronze/Silver/Gold Gate)</td></tr>
-</table>
-
-<h2>4. Relevance to AI &amp; Digital Bridge 2026</h2>
-<p>Форум: <strong>1–3 октября 2026, Астана, МВЦ EXPO</strong>. Тема года — «Kazakhstan is the Eurasian AI Hub».</p>
-<p>Наше решение напрямую соответствует треку <strong>Industry 4.0</strong> и его направлениям:</p>
-<ul>
-<li><strong>Industrial AI Agents</strong> — предиктивный контроль человеческого фактора как агентная система</li>
-<li><strong>Connected Industrial Worker</strong> — цифровой двойник состояния оператора (Risk_fatigue)</li>
-<li><strong>Predictive Asset Performance</strong> — прогноз рисков до выхода смены</li>
-<li><strong>AI-инфраструктура без интернета</strong> — наш ключевой козырь для критической инфраструктуры</li>
-<li><strong>AI for Good</strong> — безопасность на транспорте через ответственный ИИ</li>
-</ul>
-<p><small>Приоритетные отрасли для партнёрства: industrial manufacturing, transportation &amp; logistics.</small></p>
-
-<h2>5. Ключевые метрики (KPI)</h2>
-<div class="kpi-row">
-<div><b>312 000 ₸</b><small>предотвращённых потерь</small></div>
-<div><b>50 000 ₸</b><small>подтверждённая оплата</small></div>
-<div><b>60 сек</b><small>расчёт Risk_fatigue</small></div>
+<h2>Traction — Evidence Gate PASSED</h2>
+<div class="kpi">
+<div><b>50 000 ₸</b><small>Оплачено ТЧ-20<br>Kaspi Gold +77785604142<br>closed_deals.csv 2026-09-23</small></div>
+<div><b>312 000 ₸</b><small>Предотвращено ФОТ<br>инцидент #204<br>46ч сверхурочных ТУ-1/152</small></div>
+<div><b>8 / 3 / 1</b><small>досье B2B / оффера / closed_won<br>@AidynKe, @MVolkSupply, @NurlanBekET</small></div>
+</div>
+<div class="card">
+<small>One Payment State Machine: казна опечатана Commit 3682b5b Bronze/Silver/Gold Gate<br>
+Сейф изолирован ~/.a18_vault/ chmod 700 | Canonical gate confirm_pay.py | Manifest SHA-256: 02_isolation_manifest.json</small>
 </div>
 
-<h2>6. Контакты и каналы управления</h2>
-<p>Разработчик: Сергей Петрович | Локация: г. Костанай<br>
-Операционный пульт управления: Telegram <code>@A18SalesBot</code></p>
+<h2>Архитектура доверия</h2>
+<p>100% on-premise. Данные не покидают контур предприятия. Соответствует Закону РК «О персональных данных». Совместимость с АСУ ДКР / АСУ ТОРО через защищенный файловый обмен. PDF-заключение с ЭЦП.</p>
+
+<h2>Relevance to AI & Digital Bridge 2026</h2>
+<p><small>Форум: 1–3 октября 2026, Астана, МВЦ EXPO. Тема: «Kazakhstan is the Eurasian AI Hub». 20k+ участников, 100+ компаний. Спикеры: Balaji Srinivasan, Kai-Fu Lee, Rev Lebaredian (【entity-NVIDIA¦canonical_name=NVIDIA】), Greg Wyler, William Ford, Yerzat Dulat. Трек Industry 4.0: Industrial AI Agents, Predictive Asset Performance, Digital Twin, Connected Industrial Worker. Призовой фонд трека 5 млн ₸. Astana Hub Battle $1.1M.</small></p>
+
+<div class="card">
+<b>1. AI-инфраструктура без интернета — наш базовый кейс</b><br>
+Релевантно треку <i>Trusted AI Infrastructure</i>. A18.OS работает 100% offline на микрокомпьютере в депо. Критично для удаленных станций, рудников, энергообъектов где внешний канал нестабилен. Закрывает риск зарубежной зависимости.
+</div>
+
+<div class="card">
+<b>2. Industrial AI Agents — агент контроля человеческого фактора</b><br>
+Релевантно треку <i>Industrial AI Agents (5 млн ₸)</i>. A18 — агентная система: сенсор → Risk_fatigue → решение о допуске → действие в Telegram-пульте. Автономное принятие решения за 1 минуту без человека.
+</div>
+
+<div class="card">
+<b>3. Connected Industrial Worker / Digital Twin</b><br>
+Релевантно трекам <i>Digital Twin + Connected Worker</i>. Создаем цифровой двойник состояния оператора: HRV, когнитивная готовность, динамика утомления по сменам. Не двойник станка, а двойник человека — пробел на рынке.
+</div>
+
+<div class="card">
+<b>4. Predictive Asset Performance — прогноз до выхода смены</b><br>
+Релевантно треку <i>Predictive Asset Performance</i>. Прогнозируем не поломку техники, а риск отказа человека до инцидента. Инцидент #204: 46ч сверхурочных → 312k ₸ потерь предотвращено предикцией.
+</div>
+
+<div class="card">
+<b>5. AI for Good / Human Reliability — transportation & logistics</b><br>
+Релевантно приоритетам <i>industrial manufacturing, transportation & logistics</i>. Фокус: безопасность на транспорте через ИИ. Соответствует Закону РК о персональных данных, on-premise — этичный ИИ без вывоза биометрии.
+</div>
+
+<h2>Демо и контакты</h2>
+<p>Автономный веб-узел A18 + Telegram-пульт @A18SalesBot. Доступ по запросу в изолированном контуре.<br>Разработчик: Давыдов С.П., Костанай.<br>Astana Hub пакет: 01-06 файлы, manifest SHA-256.</p>
 
 </body>
 </html>
