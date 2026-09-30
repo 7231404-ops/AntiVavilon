@@ -478,6 +478,14 @@ class RadioHandler(BaseHTTPRequestHandler):
     def log_message(self, format, *args): return
 
     def do_HEAD(self):
+        parsed = self.path.split("?")[0]
+        if parsed == "/stream":
+            self.send_response(200)
+            self.send_header("Content-Type", "audio/mpeg")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            return
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.end_headers()
