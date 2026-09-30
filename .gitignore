@@ -201,3 +201,40 @@ knowledge/
 *.pickle
 *.rep
 *.bin
+
+# Shell artifacts from failed redirects
+CONNECTING
+FETCHING
+PARSING
+RUNIT
+VERIFICATION
+5.0
+cat
+main
+
+# Large evidence packs (untracked, keep locally)
+night_special/
+
+# Root duplicate decks (real ones in astana_hub_package/)
+/06_a18_systems_deck_v2*.html
+/PITCH_KOSTANAY_HUB_2026.md
+
+# Auto-generated and interface duplicates
+a18-interface/
+interface/
+a18_omnipost*.py
+a18_rules_config.json
+a18_sovereign_agent.py
+a18.sh
+ADR-*.md
+CLAUDE.md
+CURRENT_PUBLIC_URL.txt
+FETCHING
+PARSING
+RELEASE_GATE_MANIFEST.txt
+VERSION
+add_agro_contract.py
+antivavilon-cron-router
+tubeteika_web_radio.py
+data/
+playlist.txt
