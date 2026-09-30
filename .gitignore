@@ -191,3 +191,13 @@ release_verify_*/
 modules/radio102/media/
 media/
 closed_deals.csv
+
+# Large ML models and third-party code — NEVER commit via `git add -A`
+models/
+GPT-SoVITS/
+core_v6/
+knowledge/
+*.gguf
+*.pickle
+*.rep
+*.bin
