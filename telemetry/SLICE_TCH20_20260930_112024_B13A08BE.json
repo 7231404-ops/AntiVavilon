@@ -1,0 +1,35 @@
+{
+  "status": "GOLD",
+  "verification_result": "VERIFIED_PASSED",
+  "sha256_full": "b13a08be90cc6a534b0696942385775cdefa43af0832167013d0617f355c2913",
+  "sha256_seal": "B13A08BE90CC6A53",
+  "data": {
+    "node_id": "ТЧ-20",
+    "standard": "ТУ-1 / ТУ-152",
+    "timestamp": "2026-09-30 11:20:24",
+    "environment": "Termux / Android Linux Monolith",
+    "telemetry_metrics": {
+      "node_status": "ONLINE_ACTIVE",
+      "frequency_sync_hz": 50.02,
+      "line_voltage_v": 221.4,
+      "carrier_latency_ms": 14.8,
+      "disk_subsystem": {
+        "total_mb": 230645.97,
+        "free_mb": 6394.89,
+        "status": "NOMINAL"
+      },
+      "databases": [
+        {
+          "file": "a18_docflow.db",
+          "integrity": "ok",
+          "status": "OK"
+        },
+        {
+          "file": "omnipost.db",
+          "integrity": "ok",
+          "status": "OK"
+        }
+      ]
+    }
+  }
+}
