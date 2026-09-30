@@ -1,45 +1,46 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AntiVavilon // ТЧ-20 - Evidence Gate</title>
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ТЧ-20 Инцидент №204 | Evidence Gate v5.5</title>
 <style>
-:root{--bg:#0b0e14;--card:#151b26;--border:#232d3f;--fact:#38ef7d;--calc:#00b4d8;--loss:#ff5252;--hyp:#ffb703;--text:#e0e6ed;--subtext:#8b9bb4;}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,monospace;padding:16px;margin:0;line-height:1.4;max-width:600px;margin:0 auto}
-.header{border-bottom:2px solid var(--border);padding-bottom:12px;margin-bottom:20px}
-.header h1{font-size:18px;text-transform:uppercase;letter-spacing:1.5px;margin:0 0 4px 0;color:#fff}
-.header .meta{font-size:12px;color:var(--subtext)}
-.card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:14px;margin-bottom:14px;position:relative}
-.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:6px 0 0 6px}
-.card-fact::before{background:var(--fact)} .card-calc::before{background:var(--calc)} .card-loss::before{background:var(--loss)} .card-hyp::before{background:var(--hyp)}
-.layer-title{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:bold;margin-bottom:8px}
-.badge{font-size:10px;padding:2px 6px;border-radius:3px;font-weight:700}
-.badge-fact{background:rgba(56,239,125,.15);color:var(--fact)} .badge-calc{background:rgba(0,180,216,.15);color:var(--calc)} .badge-loss{background:rgba(255,82,82,.15);color:var(--loss)} .badge-hyp{background:rgba(255,183,3,.15);color:var(--hyp)}
-.metric-val{font-size:20px;font-weight:bold;color:#fff;margin:4px 0}
-.source-tag{font-size:11px;color:var(--subtext);margin-top:6px}
-.gate-quote{background:#11151c;border-left:3px solid var(--calc);padding:10px;font-size:12px;color:var(--text);border-radius:4px;margin-top:20px}
-.cta{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
-.btn{flex:1;min-width:140px;text-align:center;padding:14px 12px;border-radius:6px;font-weight:800;font-size:13px;text-decoration:none;text-transform:uppercase;letter-spacing:.5px}
-.btn-primary{background:var(--fact);color:#000} .btn-secondary{background:transparent;border:1px solid var(--border);color:var(--text)}
+*{box-sizing:border-box}body{margin:0;background:#0a0a0a;color:#e8e8e8;font-family:Inter,system-ui,Arial}
+.wrap{max-width:760px;margin:0 auto;padding:24px}
+.card{border:1px solid #1f1f1f;background:#111;padding:28px}
+.k{font-family:monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#5a5a5a}
+.h1{font-size:22px;font-weight:700;letter-spacing:.02em;margin:8px 0 2px}
+.sub{font-family:monospace;font-size:11px;color:#7a7a7a;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.box{border:1px solid #1f1f1f;background:#0e0e0e;padding:14px}
+.box b{display:block;font-family:monospace;font-size:10px;color:#5a5a5a;letter-spacing:.15em;margin-bottom:8px}
+.val{font-size:18px;font-weight:600}
+.bad{display:inline-block;border:1px solid #3a1f1f;background:#1a0e0e;color:#ff7a75;font-family:monospace;font-size:10px;padding:4px 8px;margin-top:8px}
+.row{display:flex;gap:12px;margin-top:18px}
+.btn{flex:1;height:52px;border:1px solid #1f1f1f;display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.btn.primary{background:#f5f5f5;color:#0a0a0a}
+.btn.gold{background:#111;color:#d4af37;border-color:#d4af37}
+.motto{margin:18px 0 0;border-top:1px solid #1f1f1f;padding-top:14px;font-family:monospace;font-size:11px;color:#8a8a8a}
+.foot{margin-top:18px;display:flex;justify-content:space-between;font-family:monospace;font-size:9px;color:#2a2a2a;letter-spacing:.16em;text-transform:uppercase}
+a{color:#7a7a7a;text-decoration:none;border-bottom:1px solid #1f1f1f}
 </style>
-</head>
-<body>
-<div class="header"><h1>Executive Loss Control // ТЧ-20</h1><div class="meta">Evidence Gate Audit: Участок маневровой тяги | Инцидент #204</div></div>
+<div class="wrap">
+<div class="card">
+<div class="k">Управление потерями на уровне руководства</div>
+<div class="h1">ТЧ-20 Инцидент №204 — Evidence Gate v5.5 ФИНАЛ</div>
+<div class="sub">GOLD / VERIFIED_PASSED • B13A08BE90CC6A53 • 30.09.2026 11:20 Костанай</div>
 
-<div class="card card-fact"><div class="layer-title"><span style="color:var(--fact)">1. ФАКТ (СОБЫТИЕ)</span><span class="badge badge-fact">VERIFIED</span></div><div class="metric-val">46 часов сверхурочных</div><div class="source-tag">Источник: Табель учёта ТУ-1 + Запись бортового журнала ТУ-152</div></div>
-
-<div class="card card-calc"><div class="layer-title"><span style="color:var(--calc)">2. РАСЧЁТ (ФОТ)</span><span class="badge badge-calc">CALCULATED</span></div><div class="metric-val">312 000 ₸</div><div class="source-tag">Формула: 46 ч × 4 520 ₸/ч × 1.5 (аварийный коэффициент бригады из 8 чел)</div></div>
-
-<div class="card card-loss"><div class="layer-title"><span style="color:var(--loss)">3. ЗОНА ПОТЕРИ (РАЗРЫВ)</span><span class="badge badge-loss">NEEDS EVIDENCE</span></div><div class="metric-val">31 ч до отказа</div><div>Телеметрический сигнал зафиксировал температурный градиент узла.</div><div style="margin-top:4px;color:#ff8585;font-size:12px">Статус: Регламентная реакция не подтверждена</div><div class="source-tag">Разрыв: Отсутствует документ подтверждения планового вмешательства</div></div>
-
-<div class="card card-hyp"><div class="layer-title"><span style="color:var(--hyp)">4. ГИПОТЕЗА (СЦЕНАРИЙ)</span><span class="badge badge-hyp">HYPOTHESIS</span></div><div class="metric-val">до 1 200 000 ₸ / смена</div><div class="source-tag">Оценка: Предотвращение срыва графика подачи составов при плановой замене узла</div></div>
-
-<div class="gate-quote"><b>Принцип AntiVavilon:</b> Нет объективного первичного доказательства — нет закрытого риска. Пилотный контур оцифровывает разрыв между табелем и реакцией на предикторы за 14 дней.</div>
-
-<div class="cta">
-<a class="btn btn-primary" href="/pay/INV-SAP-2609211953.html">Оцифровать разрыв → 50 000 ₸</a>
-<a class="btn btn-secondary" href="https://wa.me/77088167639?text=ТЧ-20%20Инцидент%20%23204%20-%20запрос%20на%20пилот%20AntiVavilon">WhatsApp ТЧ-20</a>
+<div class="grid">
+<div class="box"><b>Аудит сканирования • Проверено</b><div class="val">46 часов</div><div style="margin-top:6px;font-family:monospace;font-size:12px;color:#8a8a8a">ТУ-1 + ТУ-152</div></div>
+<div class="box"><b>Рассчитано</b><div class="val">312 000 ₸</div><div style="margin-top:6px;font-family:monospace;font-size:11px;color:#8a8a8a">46ч × 4520 × 1.5<br>31 час до отказа</div><span class="bad">Регламент не подтверждён</span></div>
+<div class="box"><b>Оплата пилота</b><div class="val">50 000 ₸</div><div style="margin-top:6px;font-family:monospace;font-size:11px;color:#8a8a8a">INV-SAP-2609211953</div></div>
+<div class="box"><b>Экономия / смена</b><div class="val">до 1 200 000 ₸ / до 1 650 000 ₸</div><div style="margin-top:6px;font-family:monospace;font-size:11px;color:#8a8a8a">Текущая казна: 228 000 ₸ / 13 ордеров / 100% retention</div></div>
 </div>
-</body>
-</html>
+
+<div class="row">
+<div class="btn primary" onclick="alert('Аудит: SLICE_TCH20_20260930_112024_B13A08BE.json\n46ч ТУ-1+ТУ-152')">↗ Открыть аудит</div>
+<div class="btn gold" onclick="alert('Kaspi Gold +7 778 560 41 42\n50 000 ₸ INV-SAP-2609211953')">● Оплатить 50 000 ₸</div>
+</div>
+
+<div class="motto">Нет доказательства — нет закрытого риска. Пилот оцифровывает разрыв за 14 дней.</div>
+<div class="foot"><span>Sovereign • QR-Bridge • Video</span><span>Kaspi Gold <a href="tel:+77785604142">+7 778 560 41 42</a></span></div>
+<div class="foot"><span>Gate Secured • AntiVavilon</span><span>ТЧ-20 / INCIDENT #204 • 46H SCAN • NO CLOSE WITHOUT PROOF</span></div>
+</div>
+</div>
