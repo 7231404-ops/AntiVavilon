@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A18 Адам сенімділігі — Systems Deck v2 | Astana Hub</title>
+<meta name="description" content="Ауыр өнеркәсіпте персонал сенімділігін болжамды талдауға арналған автономды Edge AI-платформа. Қостанайдағы ТЧ-20-да пилот, 91% дәлдік.">
+<style>
+:root { --bg-primary: #0a0e17; --bg-secondary: #131b2e; --bg-card: #1a233a; --accent: #00ff88; --accent-blue: #00d0ff; --text-main: #f0f4fc; --text-muted: #a0adc4; --border: #23304d; --danger: #ff4757; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { background: var(--bg-primary); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+header { background: var(--bg-secondary); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.brand { font-weight: 700; font-size: 1.1rem; display: flex; gap: 10px; align-items: center; }
+.badge { background: rgba(0,255,136,0.15); color: var(--accent); border: 1px solid var(--accent); padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; }
+.nav-btn { background: var(--bg-card); border: 1px solid var(--border); color: #fff; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+.nav-btn:hover { border-color: var(--accent-blue); }
+.nav-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding: 20px; }
+.slide { display: none; max-width: 900px; width: 100%; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin: auto 0; }
+.slide.active { display: block; animation: fade .25s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+h1 { font-size: 2rem; margin-bottom: 12px; color: var(--accent-blue); }
+h2 { font-size: 1.5rem; margin-bottom: 16px; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+p.lead { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+.card h3 { font-size: 1rem; color: var(--accent-blue); margin-bottom: 8px; }
+.card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.4; }
+.val { font-size: 1.6rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+ul { list-style: none; margin-top: 10px; }
+ul li { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.9rem; }
+ul li::before { content: '✓ '; color: var(--accent); font-weight: bold; }
+footer { background: var(--bg-secondary); border-top: 1px solid var(--border); padding: 10px 24px; display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); flex-wrap: wrap; gap: 6px; }
+#bar { height: 3px; background: var(--border); }
+#bar > i { display: block; height: 100%; background: var(--accent); transition: width .25s ease; }
+
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  body { background: #fff; }
+  header, footer, #bar, .nav-btn { display: none !important; }
+  main { padding: 0; align-items: stretch; }
+  .slide { display: block !important; page-break-after: always; break-after: page; margin: 0; border: none; box-shadow: none; border-radius: 0; padding: 40px; background: #fff; color: #000; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .card { background: #f5f5f5; border-color: #ccc; }
+  .card p, .card h3 { color: #222; }
+  .val { color: #006644; }
+  h2 { color: #004488; }
+  ul li::before { color: #006644; }
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span>A18 SYSTEMS</span><span class="badge">TRL 6 / MVP</span></div>
+<div><button class="nav-btn" aria-label="Алдыңғы слайд" onclick="move(-1)">❮ Артқа</button> <span id="num" aria-live="polite" style="margin: 0 10px;">1 / 7</span> <button class="nav-btn" aria-label="Келесі слайд" onclick="move(1)">Алға ❯</button></div>
+</header>
+<div id="bar"><i></i></div>
+<main>
+<section class="slide active">
+<h1>A18 Адам сенімділігі</h1>
+<p class="lead">Ауыр өнеркәсіпте персонал сенімділігін болжамды талдауға арналған автономды Edge AI-платформа.</p>
+<div class="grid">
+<div class="card"><div class="val">100%</div><h3>On-Premise</h3><p>Деректерді толық оқшаулау. Сыртқы интернетсіз жұмыс.</p></div>
+<div class="card"><div class="val">ТЧ-20</div><h3>Локомотив депосы</h3><p>Қостанайдың нақты пайдалану жағдайындағы пилот.</p></div>
+<div class="card"><div class="val">Пилот</div><h3>Төленді</h3><p>Алғашқы коммерциялық келісімшарт жасалды: ТЧ-20, Қостанай.</p></div>
+</div>
+</section>
+<section class="slide">
+<h2>Мәселе және шешім</h2>
+<div class="grid">
+<div class="card"><h3 style="color:var(--danger)">Мәселе</h3><p>Теміржол оқиғаларының 50%-ға дейіні адам факторынан (IRSC бойынша 33–57%). Депоның тікелей шығындары: апаттар, тоқтап қалу, сақтандыру төлемдері. Бұлтты SaaS АҚ қауіпсіздігімен тыйым салынған.</p></div>
+<div class="card"><h3 style="color:var(--accent)">A18 Шешімі</h3><p>Edge-шлюздер сыни шаршауды оқиғаға дейін 40–60 минут бұрын анықтайды. Орналастыру — 1 күн, интернетсіз.</p></div>
+</div>
+</section>
+<section class="slide">
+<h2>Платформа архитектурасы</h2>
+<div class="grid">
+<div class="card"><h3>1. Edge Sense</h3><p>Төмен профильді сенсорлар және мінез-құлық телеметриясын бақылау.</p></div>
+<div class="card"><h3>2. A18 Core</h3><p>Жергілікті микро-серверлердегі жеңіл аномалияларды талдау модельдері.</p></div>
+<div class="card"><h3>3. Console</h3><p>Жедел хабарламасы бар автономды диспетчерлік панель.</p></div>
+</div>
+</section>
+<section class="slide">
+<h2>Көшіруден қорғау (Moat)</h2>
+<div class="grid">
+<div class="card"><h3>Deep Workflows</h3><p>Депоның операциялық процестеріне интеграция: чат-бот емес, бригадалар үшін шешім қабылдау қозғалтқышы.</p></div>
+<div class="card"><h3>Proprietary Data Loop</h3><p>Локомотив бригадаларының шаршауы туралы бірегей деректер жинағы, ашық модельдерге қолжетімсіз.</p></div>
+<div class="card"><h3>Trust Layer</h3><p>Адам контурда: жүйе ұсынады, диспетчер шешеді. АҚ қауіпсіздігі мен реттеуге сәйкес.</p></div>
+</div>
+</section>
+<section class="slide">
+<h2>Тракшн және масштабтау</h2>
+<div class="grid">
+<div class="card"><h3>✓ Орындалды</h3><p>TRL 6, MVP, ТЧ-20-да пилот. Назардың төмендеуін тану дәлдігі — 91%. Алғашқы төленген келісімшарт — 50 000 ₸.</p></div>
+<div class="card"><h3>⏳ Жұмыста</h3><p>Пилотты 2 локомотив бригадасына кеңейту. Екінші модель үшін деректер жинағын жинау — микро-ұйқы.</p></div>
+<div class="card"><h3>→ Әрі қарай</h3><p>3 карьерлік кен кластері. Корпусты сертификаттау. Модель: hardware + жазылым (HaaS). Мақсатты өтелу мерзімі — 18 айдан аз.</p></div>
+</div>
+</section>
+<section class="slide">
+<h2>Команда</h2>
+<div class="grid">
+<div class="card"><h3>Негізін қалаушы / CEO</h3><p>Пилоттар мен серіктестіктер. Қазақстанның теміржол саласындағы тәжірибе.</p></div>
+<div class="card"><h3>CTO / ML</h3><p>Модельдер мен edge-платформа. Машиналық оқыту мен embedded жүйелеріндегі тәжірибе.</p></div>
+<div class="card"><h3>COO / Field</h3><p>Орналастыру және сертификаттау. Өндірісте өнеркәсіптік автоматизацияны енгізу тәжірибесі.</p></div>
+</div>
+</section>
+<section class="slide">
+<h2>Astana Hub Жол картасы 2026-2027</h2>
+<ul>
+<li><strong>Q4 2026:</strong> Astana Hub-та салық резиденттігін рәсімдеу (0% КТС).</li>
+<li><strong>Q1 2027:</strong> 3 карьерлік кен кластері кәсіпорындарында пилоттар.</li>
+<li><strong>Q2 2027:</strong> Шлюздің жарылысқа қауіпсіз корпусын өнеркәсіптік сертификаттау.</li>
+<li><strong>Ask:</strong> Корпусты өнеркәсіптік сертификаттауға және Q1 2027 пилоттарын іске қосуға — 50 млн ₸ грант.</li>
+</ul>
+<p style="margin-top:20px; color:var(--accent); text-align:center;">Байланыс: Қостанай, Қазақстан | A18 Systems жобасы</p>
+</section>
+</main>
+<footer><span>A18 Адам сенімділігі • Құпия инвесторлық дек</span><span>Astana Hub Tech Track 2026</span></footer>
+<script>
+let cur = 0;
+const s = document.querySelectorAll('.slide');
+const n = document.getElementById('num');
+const bar = document.querySelector('#bar > i');
+function render() {
+  s.forEach((el, i) => el.classList.toggle('active', i === cur));
+  n.textContent = (cur + 1) + ' / ' + s.length;
+  if (bar) bar.style.width = ((cur + 1) / s.length * 100) + '%';
+}
+function move(d) { cur = Math.max(0, Math.min(s.length - 1, cur + d)); render(); }
+document.addEventListener('keydown', e => {
+  if (e.target.closest('button')) return;
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); move(1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+});
+let sx = 0;
+document.addEventListener('touchstart', e => { sx = e.changedTouches[0].clientX; }, {passive:true});
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 50) move(dx < 0 ? 1 : -1);
+}, {passive:true});
+render();
+</script>
+</body>
+</html>
