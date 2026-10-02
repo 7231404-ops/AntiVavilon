@@ -334,17 +334,35 @@ class EvidenceGateEngine:
     def live_check(self):
         ps = subprocess.run(["ps", "aux"], capture_output=True, text=True).stdout
         running_svcs = []
-        # Актуальный стек сервисов runit и фоновых демонов A18 MESH
-        target_svcs = ["a18-gateway", "a18-dispatcher", "a18-schema-guard", "gateway_hub.py", "postgres"]
+        target_svcs = [
+            "radio_engine.py",
+            "tubeteika_web_radio.py",
+            "telegram_remote.py",
+            "mesh_watchdog_v4.py",
+            "utopia_mesh_server.py",
+            "a18_dashboard_mesh_server.py",
+        ]
         for svc in target_svcs:
             if svc in ps:
                 running_svcs.append(svc)
-        
-        token = os.getenv("SALES_BOT_TOKEN") or os.getenv("BOT_TOKEN", "")
-        raw_evidence = f"RUNNING_SERVICES: {running_svcs}\nENV_TOKEN_SET: {bool(token)}"
-        
-        status = "PASS" if len(running_svcs) >= 2 else "DEGRADED"
-        fact = f"Активные службы локального узла: {', '.join(running_svcs) if running_svcs else 'нет активных демонов'}."
+
+        env_path = os.path.expanduser("~/AntiVavilon/config/.telegram.env")
+        token = (
+            os.getenv("SALES_BOT_TOKEN")
+            or os.getenv("BOT_TOKEN")
+            or os.getenv("TELEGRAM_BOT_TOKEN", "")
+        )
+        if not token and os.path.exists(env_path):
+            with open(env_path, "r", encoding="utf-8") as ef:
+                for line in ef:
+                    if line.startswith("TELEGRAM_BOT_TOKEN="):
+                        token = line.split("=", 1)[1].strip()
+                        token = token.replace(chr(34), "").replace(chr(39), "")
+                        break
+
+        raw_evidence = "RUNNING_SERVICES: " + str(running_svcs) + chr(10) + "ENV_TOKEN_SET: " + str(bool(token))
+        status = "PASS" if len(running_svcs) >= 3 else "DEGRADED"
+        fact = "Активные службы локального узла: " + (", ".join(running_svcs) if running_svcs else "нет активных демонов") + "."
         cause = "Штатный мониторинг" if running_svcs else "Службы остановлены"
         risk = "Контур функционирует" if running_svcs else "Остановка автоматизации"
         next_step = "Поддерживать работу" if running_svcs else "av start / av restart"
