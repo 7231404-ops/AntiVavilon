@@ -1,0 +1,18 @@
+{
+  "node_id": "AntiVavilon-A18-Kostanay",
+  "commit": "c4a383b8c6975dab30e54a1c5be35a0b4b350be7",
+  "short_commit": "c4a383b",
+  "status": "SEALED",
+  "tuning_standard": "432 Hz",
+  "radio_endpoint": "http://127.0.0.1:8088/live",
+  "chords_endpoint": "http://127.0.0.1:8080/static/chords.html",
+  "artifacts_sha256": {
+    "chords_db": "8849d8c09b93af5ca5935ba43f3e9434eb694253ac4321c9e072ec684a94309c",
+    "chords_view": "72999a3c8e3455e3255e055832575849d6df8b482e2e86e49d101abb630853cb",
+    "make_432": "0abaf105876747c0f87303ebcd1af7dfe4d9a859996acbd378970e5ffd8333a9",
+    "radio_playlist": "830e284475dd67d55dc0a0aabb82782fd1d82ad77060193ba85f9d8a47e54828"
+  },
+  "timestamp_iso": "2026-10-02T14:31:23Z",
+  "evidence_tier": "GOLD_SYSTEM_INTEGRITY",
+  "manifest_sha256": "c83168e1ddadc330c5b5cf7fc731e1885935ff8d7ab773da0944db00eb50afbb"
+}
