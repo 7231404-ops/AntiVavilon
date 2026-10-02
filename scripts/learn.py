@@ -67,7 +67,8 @@ def fetch_day(date_str: str):
     """События evidence_reports за один день (по UTC)."""
     with sqlite3.connect(DB) as conn:
         rows = conn.execute("""
-            SELECT timestamp, node_type, status, proof_level, fact, cause
+            SELECT timestamp, node_type, status, proof_level, fact, cause,
+                   COALESCE(severity, 'INFO')
             FROM evidence_reports
             WHERE timestamp LIKE ?
             ORDER BY id
@@ -79,7 +80,8 @@ def fetch_period(days: int):
     since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days)).strftime("%Y-%m-%d")
     with sqlite3.connect(DB) as conn:
         rows = conn.execute("""
-            SELECT timestamp, node_type, status, proof_level, fact, cause
+            SELECT timestamp, node_type, status, proof_level, fact, cause,
+                   COALESCE(severity, 'INFO')
             FROM evidence_reports
             WHERE timestamp >= ?
             ORDER BY id
@@ -99,11 +101,17 @@ def aggregate(rows):
 
     guards = Counter(r[1] for r in rows)
 
+    severity = Counter()
+    for r in rows:
+        if len(r) > 6:
+            severity[r[6]] += 1
+
     return {
         "total": len(rows),
         "passes": len(passes),
         "fails": len(fails),
         "degraded": len(degraded),
+        "severity": dict(severity),
         "top_causes": [c for c, _ in causes.most_common(5)],
         "most_noisy_guard": guards.most_common(1)[0][0] if guards else None,
     }
@@ -146,6 +154,17 @@ def build_weekly_report(rows):
     lines.append(f"  ⚠️  DEGRADED  : {len(degraded)}")
     lines.append(f"  ❌ FAIL      : {len(fails)}")
     lines.append("")
+
+    sev_hist = Counter()
+    for r in rows:
+        if len(r) > 6:
+            sev_hist[r[6]] += 1
+    if sev_hist:
+        lines.append("─── По severity ───")
+        for level in ("CRITICAL", "WARNING", "INFO"):
+            cnt = sev_hist.get(level, 0)
+            lines.append(f"  {level:<9}: {cnt}")
+        lines.append("")
 
     if by_day:
         lines.append("─── Инциденты по дням ───")

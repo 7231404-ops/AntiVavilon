@@ -46,7 +46,8 @@ class EvidenceGateEngine:
                     raw_evidence TEXT,
                     contract_violations TEXT,
                     enforced_mode TEXT,
-                    proof_level TEXT DEFAULT 'FACT'
+                    proof_level TEXT DEFAULT 'FACT',
+                    severity TEXT NOT NULL DEFAULT 'INFO'
                 );
             """)
             conn.commit()
@@ -70,6 +71,25 @@ class EvidenceGateEngine:
         
         with open(ALERT_LOG, "a", encoding="utf-8") as f:
             f.write(alert_entry)
+
+    @staticmethod
+    def classify_severity(status: str, cause: str) -> str:
+        s = (status or "").upper()
+        c = (cause or "").lower()
+        if s == "PASS":
+            return "INFO"
+        if s == "DEGRADED":
+            return "WARNING"
+        if s == "FAIL":
+            critical_markers = (
+                "схем", "schema", "table", "таблиц",
+                "column", "колонк", "integrity",
+                "database", "база", "диск", "disk",
+            )
+            if any(k in c for k in critical_markers):
+                return "CRITICAL"
+            return "WARNING"
+        return "INFO"
 
     def evaluate(self, node_type: str, status: str, fact: str, cause: str = "", 
                  risk: str = "", next_step: str = "", expected_result: str = "", 
@@ -95,6 +115,7 @@ class EvidenceGateEngine:
 
         sha256_hash = hashlib.sha256(raw_evidence.encode("utf-8")).hexdigest() if raw_evidence else "N/A"
         ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+        sev = self.classify_severity(stat, cause)
 
         if stat in ["FAIL", "DEGRADED"] or plevel == "UNKNOWN" or violations:
             self._record_alert(ts, node, stat, plevel, fact, violations)
@@ -104,9 +125,9 @@ class EvidenceGateEngine:
         with sqlite3.connect(EVIDENCE_DB, timeout=5) as conn:
             conn.execute("""
                 INSERT INTO evidence_reports 
-                (timestamp, node_type, status, fact, cause, risk, next_step, expected_result, checksum_sha256, raw_evidence, contract_violations, enforced_mode, proof_level)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
-            """, (ts, node, stat, fact, cause, risk, next_step, expected_result, sha256_hash, raw_evidence, json.dumps(violations), self.mode, plevel))
+                (timestamp, node_type, status, fact, cause, risk, next_step, expected_result, checksum_sha256, raw_evidence, contract_violations, enforced_mode, proof_level, severity)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+            """, (ts, node, stat, fact, cause, risk, next_step, expected_result, sha256_hash, raw_evidence, json.dumps(violations), self.mode, plevel, sev))
             conn.commit()
 
         report_text = (
@@ -114,6 +135,7 @@ class EvidenceGateEngine:
             f"          🛡️ A18 EVIDENCE GATE REPORT // {node}\n"
             f"========================================================\n"
             f"СТАТУС:            {stat}" + (f" (FORCED FROM {original_status})" if stat != original_status else "") + "\n"
+            f"SEVERITY:          {sev}\n"
             f"УРОВЕНЬ ДОКАЗАННОСТИ: [{plevel}]\n"
             f"РЕЖИМ КОНТРОЛЯ:    {self.mode.upper()}\n"
             f"ВРЕМЯ ФИКСАЦИИ:    {ts}\n"
@@ -128,7 +150,7 @@ class EvidenceGateEngine:
             report_text += f"\n⚠️ НАРУШЕНИЯ КОНТРАКТА ({len(violations)}):\n" + "\n".join(f" • {v}" for v in violations) + "\n"
         
         report_text += "========================================================"
-        return {"report_text": report_text, "violations": violations, "checksum": sha256_hash, "status": stat, "proof_level": plevel}
+        return {"report_text": report_text, "violations": violations, "checksum": sha256_hash, "status": stat, "proof_level": plevel, "severity": sev}
 
     def get_stats(self):
         with sqlite3.connect(EVIDENCE_DB, timeout=5) as conn:
