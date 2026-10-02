@@ -17,8 +17,8 @@ printf "9005 gateway:   "
 curl -s -o /dev/null -w "%{http_code}\n" --max-time 2 http://127.0.0.1:9005/status
 
 echo "=== RUNIT CORE STATUS ==="
-sv status "$PREFIX/var/service/postgres" \
-          "$PREFIX/var/service/a18-dispatcher" \
-          "$PREFIX/var/service/a18-ai-gateway" \
-          "$PREFIX/var/service/cloudflared" \
-          "$PREFIX/var/service/crond"
+sv status "$PREFIX/var/service/cloudflared" \
+          "$PREFIX/var/service/crond" \
+          "$PREFIX/var/service/mesh-watchdog-9999" \
+          "$PREFIX/var/service/sheriff-watchdog" \
+          "$PREFIX/var/service/radio_engine"
