@@ -1,0 +1,23 @@
+{
+  "_note": "Каталог решений — этап 2. Здесь будут связки 'тип проблемы' → 'действие'.",
+  "SCHEMA_MISSING": {
+    "action": "apply_migration",
+    "auto": false
+  },
+  "SERVICE_DOWN": {
+    "action": "sv_up",
+    "auto": false
+  },
+  "TOKEN_NOT_FOUND": {
+    "action": "search_env_locations",
+    "auto": false
+  },
+  "DB_INTEGRITY": {
+    "action": "notify_and_backup",
+    "auto": false
+  },
+  "DISK_FULL": {
+    "action": "rotate_logs",
+    "auto": false
+  }
+}
