@@ -1,0 +1,96 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# TCH-20 // OPERATIONAL SNAPSHOT
+set -u
+
+DB="$HOME/AntiVavilon/antivavilon.db"
+LOG="$HOME/AntiVavilon/treasury_cron.log"
+BOOT="$HOME/.termux/boot/10-runsvdir.sh"
+
+http() { curl -s -o /dev/null -w "%{http_code}" --max-time 2 "$1" 2>/dev/null || echo "ERR"; }
+is_up() { pgrep -x "$1" >/dev/null && echo "UP" || echo "DOWN"; }
+
+echo ""
+echo "╔══════════════════════════════════════════════════════╗"
+echo "║          TCH-20 // OPERATIONAL SNAPSHOT              ║"
+printf  "║          %s                            ║\n" "$(date '+%Y-%m-%d %H:%M:%S')"
+echo "╚══════════════════════════════════════════════════════╝"
+echo ""
+
+echo "── NODE ────────────────────────────────────────"
+echo "  HOST:      $(hostname)"
+echo "  RUNSVDIR:  $(is_up runsvdir)"
+echo "  CROND:     $(is_up crond)"
+
+echo ""
+echo "── SERVICES (runsv) ────────────────────────────"
+RUN=0; TOTAL=0
+for s in $PREFIX/var/service/*/; do
+    n=$(basename "$s")
+    [ "$n" = ".disabled" ] && continue
+    TOTAL=$((TOTAL+1))
+    st=$(sv status "$n" 2>&1 | head -1)
+    case "$st" in
+        run:*) RUN=$((RUN+1)); printf "  %-22s ✓\n" "$n" ;;
+        *)     printf "  %-22s ✗ %s\n" "$n" "$(echo $st | cut -c1-40)" ;;
+    esac
+done
+echo "  ─────"
+echo "  $RUN/$TOTAL RUN"
+
+echo ""
+echo "── HTTP ────────────────────────────────────────"
+printf "  %-8s %s\n" "8080" "$(http http://127.0.0.1:8080/)"
+printf "  %-8s %s\n" "8088" "$(http http://127.0.0.1:8088/)"
+printf "  %-8s %s\n" "8090" "$(http 'http://127.0.0.1:8090/verify?order=A18-1')"
+printf "  %-8s %s\n" "8091" "$(http http://127.0.0.1:8091/)"
+printf "  %-8s %s\n" "8002" "$(http http://127.0.0.1:8002/)"
+
+echo ""
+echo "── ORPHANS (PPID=1) ────────────────────────────"
+ORPH=0
+for pid in $(pgrep -f "dashboard\.py|verify_server\.py|tubeteika_web_radio" 2>/dev/null); do
+    ppid=$(awk '/^PPid/ {print $2}' /proc/$pid/status 2>/dev/null)
+    cmd=$(tr '\0' ' ' < /proc/$pid/cmdline 2>/dev/null)
+    if [ "$ppid" = "1" ] && ! echo "$cmd" | grep -q "runsv "; then
+        echo "  ⚠ PID=$pid: $cmd"
+        ORPH=$((ORPH+1))
+    fi
+done
+[ $ORPH -eq 0 ] && echo "  none"
+
+echo ""
+echo "── DATA ────────────────────────────────────────"
+echo "  SQLite:    $(sqlite3 "$DB" 'PRAGMA integrity_check;' 2>/dev/null | head -1)"
+python3 << PY
+import sqlite3
+db = "$DB"
+c = sqlite3.connect(db).cursor()
+c.execute("SELECT COALESCE(SUM(price),0) FROM commercial_artifacts WHERE status='PAID'")
+p = c.fetchone()[0]
+c.execute("SELECT COALESCE(SUM(amount_kzt),0) FROM orders WHERE status='ISSUED_CONFIRMED'")
+o = c.fetchone()[0]
+print(f"  UNION:     {p+o:,} KZT".replace(",", " "))
+print(f"  └ paid:    {p:,} KZT".replace(",", " "))
+print(f"  └ orders:  {o:,} KZT".replace(",", " "))
+PY
+
+echo ""
+echo "── LAST CRON RUN ───────────────────────────────"
+if [ -f "$LOG" ]; then
+    grep -E "Время:" "$LOG" 2>/dev/null | tail -1 | sed 's/^/  /' || echo "  (журнал пуст)"
+else
+    echo "  (нет файла)"
+fi
+
+echo ""
+echo "── GIT ─────────────────────────────────────────"
+cd "$HOME/AntiVavilon"
+echo "  HEAD:   $(git rev-parse --short HEAD 2>/dev/null)"
+echo "  BRANCH: $(git rev-parse --abbrev-ref HEAD 2>/dev/null)"
+
+echo ""
+echo "── BOOT ────────────────────────────────────────"
+[ -x "$BOOT" ] && echo "  ENABLED" || echo "  ✗ MISSING: $BOOT"
+
+echo ""
+echo "════════════════════════════════════════════════════════"
