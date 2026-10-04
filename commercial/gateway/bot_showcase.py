@@ -194,7 +194,9 @@ def handle_update(update):
         return
 
     chat_id = message["chat"]["id"]
-    text = message.get("text", "").strip().replace("​", "").replace("‎", "").replace("﻿", "")
+    raw_text = message.get("text", "")
+    # Срезаем все zero-width, BOM и непечатные символы
+    text = "".join(ch for ch in raw_text if ch.isprintable() or ch in "\n\r\t").strip()
 
     # === КОМАНДНЫЙ РОУТЕР TCH-20 ===
     if text.startswith("/verify"):
@@ -203,7 +205,7 @@ def handle_update(update):
     if text.startswith("/treasury"):
         _cmd_treasury(chat_id)
         return
-    if text.lower().startswith("/leads"):
+    if "/leads" in text.lower():
         _cmd_leads(chat_id)
         return
     if text.startswith("/help"):
