@@ -68,8 +68,26 @@ async def _edge_request(text: str, dest_path: Path, voice: str):
     communicate = edge_tts.Communicate(text, voice)
     await communicate.save(str(dest_path))
 
-def generate_voice(text: str, dest_path: Path):
-    for idx, voice in enumerate(VOICE_POOL):
+def probe_lead_voice() -> str:
+    test_file = MEDIA_DIR / "probe_voice.mp3"
+    for v in VOICE_POOL:
+        try:
+            asyncio.run(_edge_request("Тест связи", test_file, v))
+            if test_file.exists() and test_file.stat().st_size > 500:
+                test_file.unlink(missing_ok=True)
+                return v
+        except Exception:
+            pass
+    return "gtts"
+
+def generate_voice(text: str, dest_path: Path, lead_voice: str):
+    voices_to_try = [lead_voice] + [v for v in VOICE_POOL if v != lead_voice]
+    if lead_voice == "gtts":
+        run_cmd(["gtts-cli", text, "--lang", "ru", "--output", str(dest_path)])
+        print("      [+] Резервный голос gTTS сгенерирован")
+        return
+
+    for idx, voice in enumerate(voices_to_try):
         for attempt in range(1, 3):
             try:
                 asyncio.run(_edge_request(text, dest_path, voice))
@@ -79,21 +97,20 @@ def generate_voice(text: str, dest_path: Path):
                     return
             except Exception:
                 if attempt == 1:
-                    print(f"      [!] {voice} не ответил (таймаут/NoAudioReceived) — повтор запроса...")
+                    print(f"      [!] {voice} таймаут — повтор запроса...")
                     time.sleep(1.0)
                 else:
                     print(f"      [!] {voice} отклонил 2 попытки.")
 
-        # Если не последний голос в списке — переключаемся на следующий
-        if idx + 1 < len(VOICE_POOL):
-            next_voice = VOICE_POOL[idx + 1]
+        if idx + 1 < len(voices_to_try):
+            next_voice = voices_to_try[idx + 1]
             print(f"      [*] Переключаю голос на резервный → {next_voice}")
 
     print("      [!] Все нейроголоса исчерпаны. Переключение на локальный gTTS...")
     run_cmd(["gtts-cli", text, "--lang", "ru", "--output", str(dest_path)])
     print("      [+] Резервный голос gTTS сгенерирован")
 
-def render_scene(clip_id: str, scene_idx: int, scene_data: dict, mode: str = "concept") -> Path:
+def render_scene(clip_id: str, scene_idx: int, scene_data: dict, mode: str, lead_voice: str) -> Path:
     prompt = scene_data["prompt"]
     text = scene_data["text"]
     title = scene_data["title"]
@@ -103,7 +120,7 @@ def render_scene(clip_id: str, scene_idx: int, scene_data: dict, mode: str = "co
     scene_mp4 = MEDIA_DIR / f"{clip_id}_s{scene_idx}.mp4"
 
     fetch_frame(prompt, frame_path, scene_idx, mode)
-    generate_voice(text, voice_path)
+    generate_voice(text, voice_path, lead_voice)
 
     probe = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(voice_path)],
@@ -160,12 +177,14 @@ def produce_clip(clip_data: dict):
     cid = clip_data["id"]
     mode = clip_data.get("mode", "concept")
     scenes = clip_data["scenes"]
-    print(f"\n[>>>] Производство [{mode.upper()}]: {cid} ({len(scenes)} сцен)")
+    
+    lead_voice = probe_lead_voice()
+    print(f"\n[>>>] Производство [{mode.upper()}]: {cid} ({len(scenes)} сцен) | Диктор: {lead_voice}")
 
     scene_files = []
     for s_idx, sc in enumerate(scenes, 1):
         print(f"   -> Сцена {s_idx}/{len(scenes)}: {sc['title']}")
-        sf = render_scene(cid, s_idx, sc, mode)
+        sf = render_scene(cid, s_idx, sc, mode, lead_voice)
         scene_files.append(sf)
 
     concat_file = MEDIA_DIR / f"{cid}_concat.txt"
