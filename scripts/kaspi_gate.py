@@ -5,6 +5,10 @@ import sqlite3
 import subprocess
 import time
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path.home() / "AntiVavilon" / "scripts"))
+from render_certificate import make_qr_base64, detect_lan_ip
+
 
 BASE_DIR = Path.home() / "AntiVavilon"
 DB_PATH = BASE_DIR / "antivavilon.db"
@@ -57,7 +61,23 @@ def seal_and_certify(order_id, client, seal, price):
 
     # 2. Мгновенная чеканка SVG сертификата (Алгоритм 0+0=1)
     cert_path = CERT_DIR / f"sovereign_cert_{order_id}.svg"
-    svg_content = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+    # --- QR-верификация ---
+    try:
+        verify_url = f"http://{detect_lan_ip()}:8090/verify?order=A18-{order_id}"
+        qr_b64 = make_qr_base64(verify_url, f"A18-{order_id}")
+    except Exception as e:
+        print(f"[!] QR не сгенерирован: {e}", flush=True)
+        qr_b64 = ""
+    qr_block = ""
+    if qr_b64:
+        qr_block = (
+            f'<g transform="translate(595, 195)">'
+            f'<rect x="0" y="0" width="140" height="140" fill="#ffffff" stroke="#eab308" stroke-width="1"/>'
+            f'<image x="8" y="8" width="124" height="124" xlink:href="data:image/png;base64,{qr_b64}"/>'
+            f'<text x="70" y="160" text-anchor="middle" fill="#eab308" font-size="10" font-family="monospace">QR-ВЕРИФИКАЦИЯ</text>'
+            f'</g>'
+        )
+    svg_content = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 600" width="100%" height="100%">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0a0a0c"/>
@@ -83,6 +103,7 @@ def seal_and_certify(order_id, client, seal, price):
   
   <rect x="100" y="440" width="600" height="80" fill="#27272a" rx="8" stroke="#52525b"/>
   <text x="400" y="485" text-anchor="middle" fill="#facc15" font-size="13" font-family="monospace">АКТИВИРОВАНО В РЕЕСТРЕ // ПОДТВЕРЖДЕНО КЛИРИНГОМ ЗА 1 СЕК</text>
+{qr_block}
 </svg>"""
     cert_path.write_text(svg_content, encoding="utf-8")
     print(f"[✔] Сертификат сгенерирован: {cert_path.name}", flush=True)

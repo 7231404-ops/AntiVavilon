@@ -1,3 +1,6 @@
+import sys
+sys.path.insert(0, "/data/data/com.termux/files/home/AntiVavilon/scripts")
+from render_certificate import detect_lan_ip
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 import os
@@ -10,7 +13,7 @@ import requests
 from pathlib import Path
 
 BASE_DIR = Path.home() / "AntiVavilon"
-DB_PATH = BASE_DIR / "orders.db"
+DB_PATH = BASE_DIR / "antivavilon.db"
 TOKEN_FILE = BASE_DIR / "data" / "bot_token.txt"
 CHAT_FILE = BASE_DIR / "data" / "admin_chat_id.txt"
 VIDEO_PATH = BASE_DIR / "media" / "radio102_promo_vertical.mp4"
@@ -35,23 +38,26 @@ def get_main_keyboard():
             [
                 {"text": "🧠 Обучение", "callback_data": "cmd_learning"},
                 {"text": "📚 Нарратив", "callback_data": "cmd_narrative"}
+            ],
+            [
+                {"text": "🏛 Казна (P&L)", "callback_data": "cmd_treasury"}
             ]
         ]
     }
 
 def get_treasury_data():
-    count, total = 13, 228000.00
+    count, total = 0, 0
     if DB_PATH.exists():
         try:
             conn = sqlite3.connect(DB_PATH)
             cur = conn.cursor()
-            cur.execute("SELECT COUNT(*), COALESCE(SUM(amount), 0) FROM orders WHERE status='paid' OR status='settled' OR status='completed'")
+            cur.execute("SELECT COUNT(*), COALESCE(SUM(amount_kzt), 0) FROM orders WHERE status='ISSUED_CONFIRMED'")
             c, t = cur.fetchone()
-            if c > 0:
+            if c is not None:
                 count, total = c, t
             conn.close()
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"[!] Ошибка чтения казны: {e}")
     return count, total
 
 def get_stream_health():
@@ -68,6 +74,108 @@ def get_stream_health():
         except Exception:
             pass
     return "🔴 OFFLINE (:8088)"
+
+def send_document(chat_id, token, file_path, caption=""):
+    try:
+        url = f"https://api.telegram.org/bot{token}/sendDocument"
+        with open(file_path, "rb") as f:
+            files = {"document": f}
+            data = {"chat_id": chat_id, "caption": caption, "parse_mode": "HTML"}
+            requests.post(url, data=data, files=files, timeout=30)
+    except Exception as e:
+        print(f"[!] Ошибка отправки документа: {e}")
+
+
+def handle_passport(text, chat_id, token):
+    parts = text.replace("/passport", "").strip().split()
+    if not parts:
+        send_msg(chat_id, token, 
+            "📘 <b>ВЫПУСК МАТРИЧНОГО ПАСПОРТА (ст. 395 ГК РК)</b>\n\n"
+            "<b>Формат:</b> <code>/passport ИМЯ [ДАТА_ГГГГ-ММ-ДД]</code>\n"
+            "<b>Пример:</b> <code>/passport АЛЕКСАНДР 1990-07-20</code>")
+        return
+
+    name = parts[0].upper()
+    bdate = parts[1] if len(parts) > 1 else "НЕДОКУМЕНТИРОВАНО"
+
+    send_msg(chat_id, token, f"⚙️ Запуск расчёта матрицы для <b>{name}</b>...\nЧастотный базис: <b>432 Гц</b> | 0+0=1")
+
+    cmd = ["python3", str(BASE_DIR / "scripts" / "generate_certificate.py"), name, bdate]
+    try:
+        res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=30)
+        m = re.search(r'TCH20-\d+', res.stdout)
+        if m:
+            order_id = m.group(0)
+            pdf_path = BASE_DIR / "data" / "certificates" / f"{order_id}.pdf"
+            json_path = BASE_DIR / "data" / "certificates" / f"{order_id}.json"
+            
+            root_val = "?"
+            weight_val = "?"
+            if json_path.exists():
+                with open(json_path, "r", encoding="utf-8") as jf:
+                    jdata = json.load(jf)
+                    root_val = jdata.get("matrix_root", "?")
+                    weight_val = jdata.get("total_weight", "?")
+
+            caption = (
+                f"🏛 <b>МАТРИЧНЫЙ ПАСПОРТ ВЫПУЩЕН</b>\n"
+                f"Ордер: <code>{order_id}</code>\n"
+                f"Держатель: <b>{name}</b>\n"
+                f"Корень: <b>{root_val}</b> | Вес: <b>{weight_val}</b>\n"
+                f"Тариф: <b>5 000 KZT</b> (занесён в казну)\n"
+                f"🔍 <a href='http://{detect_lan_ip()}:8090/verify?order={order_id}'>Проверить подлинность</a>"
+            )
+            if pdf_path.exists():
+                send_document(chat_id, token, str(pdf_path), caption)
+            else:
+                send_msg(chat_id, token, f"✅ Паспорт оформлен: <code>{order_id}</code> (генерация PDF завершается).")
+        else:
+            err = res.stderr or res.stdout
+            send_msg(chat_id, token, f"❌ Ошибка генерации:\n<code>{err[-250:]}</code>")
+    except Exception as e:
+        send_msg(chat_id, token, f"❌ Ошибка контура: {e}")
+
+def handle_verify_cmd(text, chat_id, token):
+    parts = text.replace("/verify", "").strip().split()
+    if not parts:
+        send_msg(chat_id, token, "⚠️ <b>Укажите ордер:</b> <code>/verify TCH20-XXXXXXXXXXXXXX</code>")
+        return
+    order_id = parts[0]
+    db_file = BASE_DIR / "antivavilon.db"
+    try:
+        conn = sqlite3.connect(db_file)
+        cur = conn.cursor()
+        cur.execute("SELECT client_name, matrix_root, total_weight, sha_seal, issued_at, status FROM certificates WHERE order_id = ?", (order_id,))
+        row = cur.fetchone()
+        conn.close()
+        if row:
+            msg = (
+                f"✅ <b>АРТЕФАКТ ПОДЛИНЕН</b>\n"
+                f"Ордер: <code>{order_id}</code>\n"
+                f"Клиент: <b>{row[0]}</b>\n"
+                f"Сакральный корень: <b>{row[1]}</b> (Вес: {row[2]})\n"
+                f"Дата фиксации: <code>{row[4]}</code>\n"
+                f"Статус: <b>{row[5]}</b>\n"
+                f"Пломба: <code>{row[3][:20]}...</code>"
+            )
+        else:
+            msg = f"❌ Ордер <code>{order_id}</code> не найден в реестре узла TCH-20."
+        send_msg(chat_id, token, msg)
+    except Exception as e:
+        send_msg(chat_id, token, f"❌ Ошибка базы: {e}")
+
+def handle_treasury_cmd(chat_id, token):
+    count, total = get_treasury_data()
+    msg = (
+        f"🏛 <b>КАЗНАЧЕЙСТВО УЗЛА TCH-20 [КОСТАНАЙ]</b>\n"
+        f"Правовой базис: ст. 395 ГК РК\n"
+        f"────────────────────────\n"
+        f"Подтверждённых сделок: <b>{count} шт.</b>\n"
+        f"Валовая казна узла: <b>{total:,.0f} KZT</b>\n"
+        f"────────────────────────\n"
+        f"Реестр: <code>antivavilon.db</code> (Zero-Cloud)"
+    ).replace(",", " ")
+    send_msg(chat_id, token, msg)
 
 def send_msg(chat_id, token, text):
     payload = {
@@ -259,6 +367,8 @@ def main():
                         handle_learning(chat_id, token)
                     elif data == "cmd_narrative":
                         handle_narrative(chat_id, token)
+                    elif data == "cmd_treasury":
+                        handle_treasury_cmd(chat_id, token)
 
                 # Обработка входящего текста
                 elif "message" in upd:
@@ -288,6 +398,12 @@ def main():
                         handle_learning(chat_id, token)
                     elif "нарратив" in t_low:
                         handle_narrative(chat_id, token)
+                    elif text.startswith("/passport"):
+                        handle_passport(text, chat_id, token)
+                    elif text.startswith("/verify"):
+                        handle_verify_cmd(text, chat_id, token)
+                    elif text.startswith("/treasury") or "казна" in t_low:
+                        handle_treasury_cmd(chat_id, token)
                     elif text.startswith("/promo"):
                         handle_media(chat_id, token)
                     else:

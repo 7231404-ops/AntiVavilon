@@ -24,15 +24,15 @@ send_alert() {
 }
 
 # 2. Контроль демона расписания CROND
-if ! pgrep -x crond >/dev/null; then
+if ! pgrep -f crond >/dev/null; then
     echo "[${TIMESTAMP}] crond остановлен. Перезапуск..." >> "${LOG_DIR}/watchdog.log"
     crond
 fi
 
 # 3. Контроль Ingress Шлюза
-if ! pgrep -f "commercial.gateway.bot_showcase" >/dev/null; then
+if ! pgrep -f "commercial/gateway/bot_showcase" >/dev/null; then
     echo "[${TIMESTAMP}] Шлюз bot_mesh_gateway лежит. Авто-подъем..." >> "${LOG_DIR}/watchdog.log"
-    nohup python3 "${BASE_DIR}/scripts/bot_showcase" >> "${LOG_DIR}/bot_mesh.log" 2>&1 &
+    nohup python3 "${BASE_DIR}/commercial/gateway/bot_showcase.py" >> "${LOG_DIR}/bot_mesh.log" 2>&1 &
     send_alert "Рестарт сервиса: Ingress Gateway (bot_showcase)"
 fi
 
@@ -56,12 +56,8 @@ if ! pgrep -f "tubeteika_cron_scheduler.py" >/dev/null; then
     send_alert "Рестарт сервиса: Radio Beacon Scheduler (UTC+5)"
 fi
 
-# 7. Контроль Cloudflare Tunnel
-if ! pgrep -x cloudflared >/dev/null; then
-    echo "[${TIMESTAMP}] Туннель cloudflared остановлен. Авто-подъем..." >> "${LOG_DIR}/watchdog.log"
-    nohup cloudflared tunnel --config ~/.cloudflared/config.yml run >> "${BASE_DIR}/logs/cf_tunnel.log" 2>&1 &
-    send_alert "Рестарт сервиса: Cloudflare Ingress Tunnel"
-fi
+# # 7. Контроль Cloudflare Tunnel
+# [DISABLED: Cloudflare tunnel bypass via Telegram Showcase]
 
 # 8. Сторож казначейских слепков (Watchdog снапшотов)
 LATEST_BACKUP=$(ls -t "${BACKUP_DIR}"/tch20_treasury_snapshot_*.tar.gz 2>/dev/null | head -n 1)

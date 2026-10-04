@@ -15,7 +15,7 @@ fi
 
 # Дополнительная проверка через pgrep, если PID-файл устарел
 if [ "$RUNNING" -eq 0 ]; then
-    PID=$(pgrep -f "commercial.gateway.bot_showcase")
+    PID=$(pgrep -f "commercial/gateway/bot_showcase")
     if [ -n "$PID" ]; then
         echo "$PID" > "$PID_FILE"
         RUNNING=1
@@ -24,7 +24,7 @@ fi
 
 if [ "$RUNNING" -eq 0 ]; then
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] [WATCHDOG] bot_showcase not running. Restarting..." >> "$LOG_FILE"
-    nohup python3 -m commercial.gateway.bot_showcase >> "$LOG_FILE" 2>&1 &
+    nohup python3 -m commercial/gateway/bot_showcase >> "$LOG_FILE" 2>&1 &
     NEW_PID=$!
     echo "$NEW_PID" > "$PID_FILE"
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] [WATCHDOG] bot_showcase started with PID $NEW_PID" >> "$LOG_FILE"

@@ -238,3 +238,12 @@ antivavilon-cron-router
 tubeteika_web_radio.py
 data/
 playlist.txt
+telemetry/
+var/
+logs/
+video_clips/
+static/tracks/
+assets/
+web_backup_*/
+consultation_*.txt
+.env
