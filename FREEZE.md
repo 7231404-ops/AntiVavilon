@@ -69,6 +69,31 @@ faa1f21  (current)
 30e5023  freeze(tch20): pre-reboot verified — operational freeze
 1e129a3  feat(tch20): add web_hud HUD-player with 3 visualization modes
 
+
+## EVIDENCE GATES (verified $(date '+%Y-%m-%d %H:%M'))
+
+### Financial reconciliation
+ORDERS VERIFIED                 288 000 KZT   16 records
+COMMERCIAL_ARTIFACTS VERIFIED   170 166 KZT   19 records
+─────────────────────────────────────────────────────
+GROSS UNION                     458 166 KZT   35 records
+
+### Gate results
+CSV ↔ DB RECONCILIATION         PASS  (1:1, 16/16 records match)
+UNION DUPLICATION CHECK         PASS  (0 strict tri-match, 0 ID overlap)
+UNION DUPLICATION NOTE          Client name overlap: 1 ('сергей')
+                                — not a duplicate (dates/amounts differ)
+
+### Sources
+CSV (orders only)               logs/treasury_202610.csv
+CSV (full union)                logs/treasury_full_202610.csv
+DB                              antivavilon.db (integrity_check = ok)
+
+### Block history
+Earlier attempt at CSV ↔ DB failed with /tmp permission denied.
+That was VERIFICATION BLOCKED (tooling), not DATA MISMATCH.
+Re-run through Python file-free diff — PASS.
+
 ## PENDING
 Physical reboot/recovery test
   → обычная перезагрузка Android
