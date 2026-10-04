@@ -23,12 +23,7 @@ send_alert() {
     fi
 }
 
-# 2. Контроль демона расписания CROND
-if ! pgrep -f crond >/dev/null; then
-    echo "[${TIMESTAMP}] crond остановлен. Перезапуск..." >> "${LOG_DIR}/watchdog.log"
-    crond
-fi
-
+# [REMOVED 2026-10-04] crond — owned by runsv, watchdog no longer manages this
 # 3. Контроль Ingress Шлюза
 if ! pgrep -f "commercial/gateway/bot_showcase" >/dev/null; then
     echo "[${TIMESTAMP}] Шлюз bot_mesh_gateway лежит. Авто-подъем..." >> "${LOG_DIR}/watchdog.log"
@@ -42,13 +37,7 @@ if ! pgrep -f "telegram_remote.py" >/dev/null; then
     nohup python3 "${BASE_DIR}/tch20_v2/scripts/telegram_tch20_v2/poller.py" >> "${LOG_DIR}/poller.log" 2>&1 &
 fi
 
-# 5. Контроль Радиовещания ТЧ-20 (tubeteika_web_radio)
-if ! pgrep -f "tubeteika_web_radio.py" >/dev/null; then
-    echo "[${TIMESTAMP}] Радиосервер tubeteika лежит. Авто-подъем..." >> "${LOG_DIR}/watchdog.log"
-    nohup python3 "${BASE_DIR}/tubeteika_web_radio.py" >> "${BASE_DIR}/logs/web_radio.log" 2>&1 &
-    send_alert "Рестарт сервиса: Tubeteika Web Radio (:8088)"
-fi
-
+# [REMOVED 2026-10-04] tubeteika_web_radio — owned by runsv, watchdog no longer manages this
 # 6. Контроль Генератора Времени и Погоды (tubeteika_cron_scheduler)
 if ! pgrep -f "tubeteika_cron_scheduler.py" >/dev/null; then
     echo "[${TIMESTAMP}] Демон маяка tubeteika_cron_scheduler остановлен. Авто-подъем..." >> "${LOG_DIR}/watchdog.log"
@@ -56,13 +45,7 @@ if ! pgrep -f "tubeteika_cron_scheduler.py" >/dev/null; then
     send_alert "Рестарт сервиса: Radio Beacon Scheduler (UTC+5)"
 fi
 
-# 7. Контроль Cloudflare Tunnel
-if ! pgrep -x cloudflared >/dev/null; then
-    echo "[${TIMESTAMP}] Туннель cloudflared остановлен. Авто-подъем..." >> "${LOG_DIR}/watchdog.log"
-    nohup cloudflared tunnel --config ~/.cloudflared/config.yml run >> "${BASE_DIR}/logs/cf_tunnel.log" 2>&1 &
-    send_alert "Рестарт сервиса: Cloudflare Ingress Tunnel"
-fi
-
+# [REMOVED 2026-10-04] cloudflared — owned by runsv, watchdog no longer manages this
 # 8. Сторож казначейских слепков (Watchdog снапшотов)
 LATEST_BACKUP=$(ls -t "${BACKUP_DIR}"/tch20_treasury_snapshot_*.tar.gz 2>/dev/null | head -n 1)
 
