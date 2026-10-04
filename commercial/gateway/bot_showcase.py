@@ -1,3 +1,4 @@
+from leads_service import get_leads_report
 #!/usr/bin/env python3
 import time
 import json
@@ -297,26 +298,8 @@ def handle_update(update):
 
 
 def _cmd_leads(chat_id):
-    try:
-        import sqlite3 as sql
-        conn = sql.connect(DB_PATH)
-        cur = conn.cursor()
-        cur.execute("SELECT id, tg_id, username, full_name, created_at, status FROM mentorship_applications ORDER BY id DESC LIMIT 15;")
-        rows = cur.fetchall()
-        conn.close()
-
-        if not rows:
-            send_message(chat_id, "ℹ️ <b>Заявок на наставничество пока нет.</b>")
-            return
-
-        lines = ["🎓 <b>РЕЕСТР ЗАЯВОК НА НАСТАВНИЧЕСТВО (TCH-20):</b>\n────────────────────────"]
-        for r in rows:
-            uname = f"@{r[2]}" if r[2] else "нет username"
-            lines.append(f"#{r[0]} | <b>{r[3]}</b> ({uname})\nID: <code>{r[1]}</code> | {r[4]} | <b>{r[5]}</b>\n")
-        lines.append("────────────────────────\n📍 <i>Лимит потока: 10 мест | Старт: 06 дек 2026</i>")
-        send_message(chat_id, "\n".join(lines))
-    except Exception as e:
-        send_message(chat_id, f"⚠️ Ошибка чтения заявок: {e}")
+    report = get_leads_report()
+    send_message(chat_id, report)
 
 def _cmd_help(chat_id):
     txt = (
