@@ -93,7 +93,7 @@ async def prepare_and_verify_beacon():
     if bed_track:
         # Микшируем голос поверх музыки с плавным фейдаутом подложки
         cmd = [
-            "ffmpeg", "-y", "-i", RAW_VOICE, "-i", bed_track,
+            "ffmpeg", "-y", "-threads", "1", "-i", RAW_VOICE, "-t", "25", "-i", bed_track,
             "-filter_complex",
             "[1:a]volume=0.18[bg]; [0:a][bg]amix=inputs=2:duration=first:dropout_transition=2[out]",
             "-map", "[out]", "-ar", "44100", "-ac", "2", "-b:a", "128k", STAGING_FILE

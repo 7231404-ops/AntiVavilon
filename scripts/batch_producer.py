@@ -13,10 +13,11 @@ MEDIA_DIR = BASE_DIR / "media"
 MEDIA_DIR.mkdir(parents=True, exist_ok=True)
 SD_OUT = Path("/sdcard/Download")
 
+# Svetlana — наивысшая сетевая стабильность, проверенная на узле
 VOICE_POOL = [
-    "ru-RU-DmitryNeural",
     "ru-RU-SvetlanaNeural",
-    "ru-RU-DariyaNeural"
+    "ru-RU-DariyaNeural",
+    "ru-RU-DmitryNeural"
 ]
 
 def run_cmd(cmd: list):
@@ -81,34 +82,27 @@ def probe_lead_voice() -> str:
     return "gtts"
 
 def generate_voice(text: str, dest_path: Path, lead_voice: str):
-    voices_to_try = [lead_voice] + [v for v in VOICE_POOL if v != lead_voice]
     if lead_voice == "gtts":
         run_cmd(["gtts-cli", text, "--lang", "ru", "--output", str(dest_path)])
-        print("      [+] Резервный голос gTTS сгенерирован")
+        print("      [+] Резервный gTTS сгенерирован")
         return
 
-    for idx, voice in enumerate(voices_to_try):
-        for attempt in range(1, 3):
-            try:
-                asyncio.run(_edge_request(text, dest_path, voice))
-                if dest_path.exists() and dest_path.stat().st_size > 1200:
-                    print(f"      [+] Нейроголос {voice} успешно сгенерирован")
-                    time.sleep(0.4)
-                    return
-            except Exception:
-                if attempt == 1:
-                    print(f"      [!] {voice} таймаут — повтор запроса...")
-                    time.sleep(1.0)
-                else:
-                    print(f"      [!] {voice} отклонил 2 попытки.")
+    # 4 прогрессивные попытки — строго удерживаем единый голос ролика
+    for attempt in range(1, 5):
+        try:
+            asyncio.run(_edge_request(text, dest_path, lead_voice))
+            if dest_path.exists() and dest_path.stat().st_size > 1200:
+                print(f"      [+] {lead_voice} сгенерирован (попытка {attempt})")
+                time.sleep(0.4)
+                return
+        except Exception:
+            print(f"      [!] {lead_voice} таймаут (попытка {attempt}/4)")
+            time.sleep(1.2 * attempt)
 
-        if idx + 1 < len(voices_to_try):
-            next_voice = voices_to_try[idx + 1]
-            print(f"      [*] Переключаю голос на резервный → {next_voice}")
-
-    print("      [!] Все нейроголоса исчерпаны. Переключение на локальный gTTS...")
+    # Крайний рубеж: если сокет лёг намертво, переходим на gTTS, но не меняем диктора на другой пол
+    print(f"      [!] {lead_voice} исчерпал попытки, аварийный fallback → gTTS")
     run_cmd(["gtts-cli", text, "--lang", "ru", "--output", str(dest_path)])
-    print("      [+] Резервный голос gTTS сгенерирован")
+    print("      [+] gTTS успешно сгенерирован")
 
 def render_scene(clip_id: str, scene_idx: int, scene_data: dict, mode: str, lead_voice: str) -> Path:
     prompt = scene_data["prompt"]
@@ -177,7 +171,7 @@ def produce_clip(clip_data: dict):
     cid = clip_data["id"]
     mode = clip_data.get("mode", "concept")
     scenes = clip_data["scenes"]
-    
+
     lead_voice = probe_lead_voice()
     print(f"\n[>>>] Производство [{mode.upper()}]: {cid} ({len(scenes)} сцен) | Диктор: {lead_voice}")
 

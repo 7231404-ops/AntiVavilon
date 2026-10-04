@@ -275,7 +275,19 @@ fetch('/api/admin_restarts')
     document.getElementById('restartsLog').innerHTML = "<h3>🔄 Последние перезапуски:</h3><ul><li>• Система работает стабильно</li></ul>";
   });
 </script>
+
+    <!-- A18 INDUSTRIAL TRUST LAYER -->
+    <div style="margin-top: 30px; padding: 18px 24px; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 16px; max-width: 650px; width: 100%; text-align: left; font-size: 12px; color: #94a3b8; line-height: 1.6; z-index: 20;">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 10px;">
+            <span style="color: #10b981; font-weight: 700; font-size: 13px; letter-spacing: 0.5px;">A18 SYSTEMS • INDUSTRIAL EDGE</span>
+            <span style="background: rgba(16, 185, 129, 0.2); color: #10b981; padding: 2px 8px; border-radius: 6px; font-weight: 600;">TRL 6 PRE-REVENUE</span>
+        </div>
+        <p style="margin-bottom: 6px;"><strong style="color: #f8fafc;">Архитектура:</strong> Автономный суверенный узел (Air-Gapped / On-Premise). Локальный предиктивный мониторинг.</p>
+        <p style="margin-bottom: 6px;"><strong style="color: #f8fafc;">Защита данных:</strong> Соответствие требованиям Закона РК «О персональных данных и их защите». Трансграничная передача исключена.</p>
+        <p style="margin-bottom: 0;"><strong style="color: #f8fafc;">Базирование:</strong> Казахстан, г. Костанай • Пилотная верификация: ТЧ-20 • Релиз: <code>6cd5d779...</code></p>
+    </div>
 </body>
+
 </html>
 """
 
@@ -307,7 +319,7 @@ def build_smart_playlist():
     all_songs = list(set(all_songs))
     random.shuffle(all_songs)
 
-    jingles = [f for f in glob.glob(f"{JINGLE_DIR}/**/*.mp3", recursive=True) if os.path.isfile(f) and os.path.getsize(f) < 200000]
+    jingles = [f for f in glob.glob(f"{JINGLE_DIR}/**/*.mp3", recursive=True) if os.path.isfile(f) and os.path.getsize(f) < 500000]
     ads = [f for f in glob.glob(f"{ADS_DIR}/*.mp3") if os.path.isfile(f)]
     beacon_file = os.path.join(MEDIA_DIR, "00_LIVE_BEACON_CURRENT.mp3")
 
@@ -347,7 +359,7 @@ def build_smart_playlist():
         if is_valid_audio(song):
             playlist.append(song)
 
-        if idx % 3 == 0 and jingles:
+        if idx % 4 == 0 and jingles:
             playlist.append(random.choice(jingles))
 
     if not playlist:
@@ -601,6 +613,10 @@ class RadioHandler(BaseHTTPRequestHandler):
         # 6. Главная страница
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         self.end_headers()
         self.wfile.write(HTML_PAGE.encode("utf-8"))
 

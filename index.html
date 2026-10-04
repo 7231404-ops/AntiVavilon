@@ -3,45 +3,165 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AntiVavilon | A18.systems</title>
+    <title>A18.SYSTEMS | Контур управляемости предприятия</title>
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0e17; color: #e2e8f0; margin: 0; padding: 20px; display: flex; justify-content: center; }
-        .card { background: #131c2e; border: 1px solid #1e293b; border-radius: 12px; padding: 24px; max-width: 480px; width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
-        h2 { color: #38bdf8; margin-top: 0; font-size: 1.4rem; text-align: center; }
-        .field { margin-bottom: 16px; }
-        label { display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 6px; }
-        input { width: 100%; box-sizing: border-box; background: #0a0e17; border: 1px solid #334155; border-radius: 8px; padding: 10px; color: #fff; font-size: 1rem; }
-        .btn-cta { width: 100%; background: linear-gradient(135deg, #0284c7, #2563eb); border: none; color: #fff; padding: 14px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; margin-top: 12px; }
-        .result { margin-top: 20px; padding: 14px; background: #0b1329; border-radius: 8px; border-left: 4px solid #38bdf8; }
-        .res-val { font-size: 1.2rem; font-weight: bold; color: #4ade80; }
+        :root {
+            --bg: #090d12;
+            --card-bg: #111822;
+            --accent: #58a6ff;
+            --green: #3fb950;
+            --text: #e6edf3;
+            --text-dim: #8b949e;
+            --border: #30363d;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            padding: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+        }
+        .badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            background: #1f6feb22;
+            color: var(--accent);
+            border: 1px solid #1f6feb;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+        h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.02em; }
+        h2 { font-size: 1.4rem; font-weight: 600; margin: 36px 0 16px; border-left: 3px solid var(--accent); padding-left: 12px; }
+        p.lead { font-size: 1.15rem; color: var(--text-dim); margin-bottom: 24px; }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 18px;
+        }
+        .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+        .card p { font-size: 0.95rem; color: var(--text-dim); }
+        
+        .steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+        .steps li {
+            position: relative;
+            padding-left: 48px;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+        .steps li::before {
+            content: counter(step-counter, decimal-leading-zero);
+            counter-increment: step-counter;
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+        
+        .status-box {
+            background: #0d1117;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            margin-top: 32px;
+        }
+        .status-online { color: var(--green); font-weight: 700; }
+        
+        footer {
+            border-top: 1px solid var(--border);
+            margin-top: 48px;
+            padding-top: 24px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            justify-content: space-between;
+        }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h2>AntiVavilon | A18.systems</h2>
-        <div class="field">
-            <label>Текущие ежемесячные потери/издержки ($):</label>
-            <input type="number" id="loss" value="1200" oninput="calc()">
+
+    <header>
+        <span class="badge">A18.SYSTEMS / КАЗАХСТАН / TRL 6</span>
+        <h1>Мы делаем предприятие управляемым.</h1>
+        <p class="lead">
+            A18.SYSTEMS — методология и цифровой контур повышения управляемости. Мы помогаем понять процессы, выявить потери, собрать пилот и соединить задачи, документы, решения и риски в одну проверяемую систему.
+        </p>
+    </header>
+
+    <section>
+        <h2>Контур управляемости: Не цифровизация ради цифровизации</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>01 / Сначала ясность. Затем система.</h3>
+                <p>Мы не начинаем с покупки новой платформы. Сначала фиксируем реальную задачу, участников, ограничения и критерий результата.</p>
+            </div>
+            <div class="card">
+                <h3>02 / Решение остаётся за человеком</h3>
+                <p>Технология появляется только там, где делает процесс понятнее и управляемее, не подменяя персональную ответственность.</p>
+            </div>
         </div>
-        <div class="field">
-            <label>Инвестиции в контур защиты/вещания ($):</label>
-            <input type="number" id="invest" value="300" oninput="calc()">
+    </section>
+
+    <section>
+        <h2>Метод A18.SYSTEMS</h2>
+        <ul class="steps">
+            <li><strong>Понимание:</strong> Определение узких мест и объективного среза ситуации на месте.</li>
+            <li><strong>Диагностика:</strong> Сбор фактов, точек потерь и технологических ограничений без прикрас.</li>
+            <li><strong>Совместное проектирование:</strong> Определение границ решения с линейными инженерами.</li>
+            <li><strong>Ограниченный пилот:</strong> Проверка на изолированном участке (депо ТЧ-20 ст. Костанай).</li>
+            <li><strong>Анализ:</strong> Верификация реальной эффективности до масштабирования.</li>
+            <li><strong>Масштабирование и развитие:</strong> Поэтапный ввод в эксплуатацию.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Границы и инженерная честность</h2>
+        <div class="card" style="border-left: 3px solid #f85149;">
+            <p>• Технология не подменяет решение человека.<br>
+               • Не обещаем результат без диагностики и проверки.<br>
+               • Не выдаём расчётный потенциал за подтверждённую выручку.<br>
+               • Не масштабируем то, что не прошло ограниченный пилот.</p>
         </div>
-        <div class="result">
-            <div>Ожидаемый ROI: <span class="res-val" id="roiVal">300%</span></div>
-            <div style="margin-top: 4px;">Срок окупаемости: <span class="res-val" id="paybackVal">0.3 мес.</span></div>
-        </div>
-        <button class="btn-cta" onclick="alert('✅ Данные сохранены. Заявка на экспресс-аудит сформирована')">Сохранить и зафиксировать аудит</button>
+    </section>
+
+    <div class="status-box">
+        <div>[УЗЕЛ ТЕЛЕМЕТРИИ ТЧ-20 КОСТАНАЙ]</div>
+        <div>АВТОНОМНЫЙ РЕЖИМ (AIR-GAP): <span class="status-online">АКТИВЕН (:8088 • 200 OK)</span></div>
+        <div>БАЗА ДОКУМЕНТОВ: 10 796 ЗАПИСЕЙ (FTS5 ЛОКАЛЬНЫЙ ПОИСК)</div>
+        <div>ГАРМОНИКА ЭФИРА: 432 Hz</div>
     </div>
-    <script>
-        function calc() {
-            const loss = parseFloat(document.getElementById('loss').value) || 0;
-            const invest = parseFloat(document.getElementById('invest').value) || 1;
-            const roi = Math.round(((loss - invest) / invest) * 100);
-            const payback = (invest / (loss || 1)).toFixed(1);
-            document.getElementById('roiVal').innerText = roi + '%';
-            document.getElementById('paybackVal').innerText = payback + ' мес.';
-        }
-    </script>
+
+    <footer>
+        <div>A18.SYSTEMS — Костанай, Казахстан</div>
+        <div>2026 • Суверенный контур</div>
+    </footer>
+
 </body>
 </html>
