@@ -202,8 +202,7 @@ def handle_update(update):
     if text.startswith("/treasury"):
         _cmd_treasury(chat_id)
         return
-        text_clean = text.replace('\u200b', '').strip().lower()
-    if text_clean.startswith('/leads'):
+    if text.lower().startswith("/leads"):
         _cmd_leads(chat_id)
         return
     if text.startswith("/help"):
