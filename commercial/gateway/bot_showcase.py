@@ -1,3 +1,31 @@
+# --- TCH-20 IPv4 NETWORK HARDENING ---
+import socket
+import urllib3.util.connection as urllib3_cn
+urllib3_cn.HAS_IPV6 = False
+_orig_create_connection = urllib3_cn.create_connection
+def _ipv4_create_connection(address, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, *args, **kwargs):
+    host, port = address
+    err = None
+    for res in socket.getaddrinfo(host, port, socket.AF_INET, socket.SOCK_STREAM):
+        af, socktype, proto, canonname, sa = res
+        sock = None
+        try:
+            sock = socket.socket(af, socktype, proto)
+            if timeout is not socket._GLOBAL_DEFAULT_TIMEOUT:
+                sock.settimeout(timeout)
+            sock.connect(sa)
+            return sock
+        except socket.error as e:
+            err = e
+            if sock is not None:
+                sock.close()
+    if err is not None:
+        raise err
+    raise socket.error("getaddrinfo returns an empty list")
+urllib3_cn.create_connection = _ipv4_create_connection
+# -------------------------------------
+import gc
+import requests
 from leads_service import get_leads_report
 #!/usr/bin/env python3
 import time
@@ -36,29 +64,33 @@ renderer = CertificateRenderer()
 # Хранилище сессий инкогнито в RAM (без записи на диск)
 INCOGNITO_SESSIONS = set()
 
-def tg_call(method, payload):
-    data = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(
-        f"{API_URL}/{method}",
-        data=data,
-        headers={"Content-Type": "application/json"}
-    )
+def tg_call(method, payload=None):
+    payload = payload or {}
+    url = f"{API_URL}/{method}"
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            return json.loads(resp.read().decode())
+        if method == "getUpdates":
+            resp = requests.get(url, params=payload, timeout=25)
+        else:
+            resp = requests.post(url, json=payload, timeout=15)
+        if resp.status_code == 200:
+            return resp.json()
+        else:
+            logger.error(f"TG_CALL_ERROR ({method}): HTTP {resp.status_code} - {resp.text}")
+            return None
     except Exception as e:
-        logger.error(f"TG_CALL_ERROR ({method}): {e}")
+        logger.error(f"TG_CALL_EXCEPTION ({method}): {e}")
         return None
 
 def send_message(chat_id, text, reply_markup=None):
-    payload = {
-        "chat_id": chat_id,
-        "text": text,
-        "parse_mode": "Markdown"
-    }
+    # Безопасная отправка: сначала HTML, если разметка битая — чистый текст
+    payload = {"chat_id": chat_id, "text": text, "parse_mode": "HTML"}
     if reply_markup:
         payload["reply_markup"] = reply_markup
-    return tg_call("sendMessage", payload)
+    res = tg_call("sendMessage", payload)
+    if not res or not res.get("ok"):
+        payload["parse_mode"] = None
+        res = tg_call("sendMessage", payload)
+    return res
 
 def send_document(chat_id, doc_path, caption=""):
     send_message(chat_id, f"{caption}\n\n📄 Файл: `{doc_path}`")
@@ -387,12 +419,16 @@ def main():
     offset = 0
     print("[A18 SHOWCASE] Active with Incognito Chamber. Listening for updates...")
     while True:
-        res = tg_call("getUpdates", {"offset": offset, "timeout": 20})
+        res = tg_call("getUpdates", {"offset": offset, "timeout": 10})
         if res and res.get("ok"):
             for update in res.get("result", []):
                 offset = update["update_id"] + 1
                 try:
+                    msg = update.get("message", {})
+                    if msg.get("text"):
+                        print(f"[*] Команда от {msg.get('from', {}).get('id')}: {msg.get('text')}")
                     handle_update(update)
+                    gc.collect()
                 except Exception as e:
                     logger.error(f"UPDATE_PROC_ERR: {e}")
         time.sleep(1)
