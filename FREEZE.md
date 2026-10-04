@@ -94,6 +94,39 @@ Earlier attempt at CSV ↔ DB failed with /tmp permission denied.
 That was VERIFICATION BLOCKED (tooling), not DATA MISMATCH.
 Re-run through Python file-free diff — PASS.
 
+
+## BACKUP GATE (verified 2026-10-04 21:01)
+
+File:            backups/snapshot_20261004_210013.tar.gz
+Compressed:      147 099 bytes (144 KB)
+Uncompressed:    1 945 467 bytes (1.9 MB)
+SHA256:          c08f330daa9773aeda6594cca22d3ec34c9f912974ac48aee28f2afd1c327682
+Verification:    sha256sum -c PASS
+
+Contents:
+  · antivavilon.db (1.8 MB, atomic .backup)
+  · orders.db (24 KB)
+  · runsv-services/ (12 services, run + log/run)
+  · termux-boot/ (3 boot scripts)
+  · crontab.txt (28 lines)
+  · .control_channel.env
+  · scripts/ (8 key scripts)
+  · MANIFEST.sha256 (38 files) + .asc
+
+Restore:
+  mkdir -p /tmp/restore && cd /tmp/restore
+  tar xzf <snapshot>
+  # antivavilon.db → ~/AntiVavilon/antivavilon.db
+  # runsv-services/* → $PREFIX/var/service/
+  # termux-boot/* → ~/.termux/boot/
+  # crontab.txt → crontab < crontab.txt
+
+NOT included (by design):
+  · supervise/ directories (runtime)
+  · svlogd logs (runtime)
+  · ~100 untracked work files
+  · unrelated *.db files in project root
+
 ## PENDING
 Physical reboot/recovery test
   → обычная перезагрузка Android
