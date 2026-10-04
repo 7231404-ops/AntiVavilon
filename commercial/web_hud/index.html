@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>РАДИО-102 // 432 Hz HUD</title>
+  <style>
+    :root {
+      --bg: #07090e;
+      --panel: #0d121d;
+      --cyan: #00f0ff;
+      --gold: #ffd700;
+      --green: #00ff66;
+      --red: #ff3366;
+      --text: #c2d1e0;
+      --font-mono: 'Courier New', Courier, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 100vh;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+    .hud-header {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+      padding-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+    .node-badge { color: var(--gold); font-weight: bold; }
+    .status-badge { color: var(--green); display: flex; align-items: center; gap: 6px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    
+    .screen-container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--panel);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.08);
+      position: relative;
+    }
+    .screen-container::before {
+      content: "0+0=1 // MATRIX 432 Hz";
+      position: absolute;
+      top: -9px;
+      left: 20px;
+      background: var(--bg);
+      padding: 0 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--cyan);
+    }
+    canvas {
+      width: 100%;
+      height: 160px;
+      border-radius: 8px;
+      background: #04060a;
+      display: block;
+    }
+    .hud-telemetry {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .telemetry-item {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 8px;
+      border-radius: 6px;
+      border-left: 2px solid var(--cyan);
+    }
+    .telemetry-item span { color: #6e849e; display: block; font-size: 9px; margin-bottom: 2px; }
+    
+    .controls {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .play-btn {
+      width: 100%;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--cyan);
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(0, 240, 255, 0.02));
+      color: var(--cyan);
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+    .play-btn:active {
+      transform: scale(0.98);
+      background: rgba(0, 240, 255, 0.25);
+    }
+    .mode-switch {
+      display: flex;
+      gap: 8px;
+    }
+    .mode-btn {
+      flex: 1;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #1a2638;
+      color: #8da4be;
+      border-radius: 8px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.1);
+    }
+    .footer {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #4a5c70;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hud-header">
+    <div class="node-badge">TCH-20 [КОСТАНАЙ]</div>
+    <div class="status-badge"><div class="status-dot"></div> ЭФИР: 432 Hz</div>
+  </div>
+
+  <div class="screen-container">
+    <canvas id="visualizer"></canvas>
+    
+    <div class="hud-telemetry">
+      <div class="telemetry-item">
+        <span>ЧАСТОТНЫЙ БАЗИС</span>
+        <b style="color:var(--gold)">432.00 Hz (A4)</b>
+      </div>
+      <div class="telemetry-item">
+        <span>АКСИОМА СЧЁТА</span>
+        <b style="color:var(--cyan)">0 + 0 = 1</b>
+      </div>
+      <div class="telemetry-item">
+        <span>ПОТОК ВЕЩАНИЯ</span>
+        <b id="stream-status" style="color:var(--text)">ОЖИДАНИЕ</b>
+      </div>
+      <div class="telemetry-item">
+        <span>ГАРМОНИКА СРЕЗА</span>
+        <b id="harmonic-peak">0.00 dB</b>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="mode-switch">
+      <button class="mode-btn active" onclick="setMode('bars', this)">СПЕКТР БАРОВ</button>
+      <button class="mode-btn" onclick="setMode('wave', this)">ОСЦИЛЛОГРАФ</button>
+      <button class="mode-btn" onclick="setMode('matrix', this)">МАТРИЦА СВЯЗИ</button>
+    </div>
+
+    <button id="togglePlay" class="play-btn" onclick="toggleAudio()">
+      <span id="btnIcon">▶</span> СЛУШАТЬ ЭФИР 432 Hz
+    </button>
+  </div>
+
+  <div class="footer">
+    СУВЕРЕННЫЙ ЦИФРОВОЙ УЗЕЛ // АВТОНОМНЫЙ ПЛЕЕР V1.0
+  </div>
+
+  <audio id="audioSource"  preload="none">
+    <source id="streamSrc" src="" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const audio = document.getElementById('audioSource');
+    const streamSrc = document.getElementById("streamSrc"); if (streamSrc) streamSrc.src = `http://${location.hostname || "127.0.0.1"}:8088/stream`; audio.load();
+    const playBtn = document.getElementById('togglePlay');
+    const btnIcon = document.getElementById('btnIcon');
+    const statusText = document.getElementById('stream-status');
+    const harmonicText = document.getElementById('harmonic-peak');
+    const canvas = document.getElementById('visualizer');
+    const ctx = canvas.getContext('2d');
+
+    let audioCtx, analyser, source, dataArray, bufferLength;
+    let isPlaying = false;
+    let visualMode = 'bars';
+
+    function resizeCanvas() {
+      canvas.width = canvas.clientWidth * window.devicePixelRatio;
+      canvas.height = canvas.clientHeight * window.devicePixelRatio;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function setMode(mode, el) {
+      visualMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function initAudioContext() {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 128;
+      bufferLength = analyser.frequencyBinCount;
+      dataArray = new Uint8Array(bufferLength);
+
+      try {
+        source = audioCtx.createMediaElementSource(audio);
+        source.connect(analyser);
+        analyser.connect(audioCtx.destination);
+      } catch (e) {
+        console.warn("MediaElementSource reuse error:", e);
+      }
+    }
+
+    async function toggleAudio() {
+      if (!audioCtx) initAudioContext();
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
+
+      if (!isPlaying) {
+        audio.play().then(() => {
+          isPlaying = true;
+          playBtn.style.borderColor = '#00ff66';
+          playBtn.style.color = '#00ff66';
+          playBtn.innerHTML = '<span>⏸</span> ОСТАНОВИТЬ ЭФИР';
+          statusText.innerText = 'ONLINE (LIVESTREAM)';
+          statusText.style.color = '#00ff66';
+          renderLoop();
+        }).catch(err => {
+          // Если стрим 8088 недоступен, включаем тест-генератор гармоники 432 Hz
+          simulateHarmonicTest();
+        });
+      } else {
+        audio.pause();
+        isPlaying = false;
+        playBtn.style.borderColor = 'var(--cyan)';
+        playBtn.style.color = 'var(--cyan)';
+        playBtn.innerHTML = '<span>▶</span> СЛУШАТЬ ЭФИР 432 Hz';
+        statusText.innerText = 'ПАУЗА';
+        statusText.style.color = 'var(--text)';
+      }
+    }
+
+    // Резервная генерация визуализации, если поток оффлайн
+    function simulateHarmonicTest() {
+      isPlaying = true;
+      playBtn.style.borderColor = 'var(--gold)';
+      playBtn.style.color = 'var(--gold)';
+      playBtn.innerHTML = '<span>⏸</span> ТЕСТ 432 Hz РЕЖИМ';
+      statusText.innerText = 'СИНТЕЗ (432 Hz)';
+      statusText.style.color = 'var(--gold)';
+      renderLoopSimulated();
+    }
+
+    function renderLoop() {
+      if (!isPlaying) return;
+      requestAnimationFrame(renderLoop);
+      analyser.getByteFrequencyData(dataArray);
+      draw(dataArray);
+    }
+
+    let simAngle = 0;
+    function renderLoopSimulated() {
+      if (!isPlaying) return;
+      requestAnimationFrame(renderLoopSimulated);
+      simAngle += 0.05;
+      const simData = new Uint8Array(32);
+      for(let i=0; i<32; i++) {
+        simData[i] = Math.floor(Math.abs(Math.sin(simAngle + i * 0.2)) * 180 + 30);
+      }
+      draw(simData);
+    }
+
+    function draw(data) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // Вычисление пика
+      let maxVal = Math.max(...data);
+      harmonicText.innerText = (maxVal > 0 ? (maxVal / 2.55).toFixed(1) : "0.0") + " %";
+
+      if (visualMode === 'bars') {
+        const barWidth = (w / data.length) * 1.5;
+        let x = 0;
+        for (let i = 0; i < data.length; i++) {
+          const barHeight = (data[i] / 255) * h * 0.85;
+          const gradient = ctx.createLinearGradient(0, h, 0, 0);
+          gradient.addColorStop(0, '#00f0ff');
+          gradient.addColorStop(0.7, '#ffd700');
+          gradient.addColorStop(1, '#ff3366');
+
+          ctx.fillStyle = gradient;
+          ctx.fillRect(x, h - barHeight, barWidth - 2, barHeight);
+          x += barWidth;
+        }
+      } else if (visualMode === 'wave') {
+        ctx.beginPath();
+        ctx.strokeStyle = '#00f0ff';
+        ctx.lineWidth = 3;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = '#00f0ff';
+
+        const sliceWidth = w / data.length;
+        let x = 0;
+        for (let i = 0; i < data.length; i++) {
+          const v = data[i] / 255.0;
+          const y = (v * h * 0.7) + (h * 0.15);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+          x += sliceWidth;
+        }
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      } else if (visualMode === 'matrix') {
+        // Режим матрицы 0+0=1
+        ctx.fillStyle = '#00ff66';
+        ctx.font = '14px Courier New';
+        const cols = 12;
+        const colWidth = w / cols;
+        for (let c = 0; c < cols; c++) {
+          const val = data[c % data.length];
+          const rows = Math.floor((val / 255) * 8);
+          for (let r = 0; r < rows; r++) {
+            const char = (r + c) % 2 === 0 ? "1" : "0";
+            ctx.fillText(char, c * colWidth + 10, h - (r * 18) - 10);
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>
