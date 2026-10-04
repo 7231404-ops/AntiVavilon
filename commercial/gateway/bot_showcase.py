@@ -250,6 +250,7 @@ def handle_update(update):
         )
         markup = {
             "inline_keyboard": [
+                [{"text": "🎓 Наставничество TCH-20 // Лимит 10 (06 дек)", "callback_data": "offer_mentorship"}],
                 [{"text": "📻 Реклама в эфире Радио-102 (15 000 ₸)", "callback_data": "offer_radio"}],
                 [{"text": "⚡ Узел TCH-20 под ключ (50 000 ₸)", "callback_data": "offer_node"}],
                 [{"text": "📜 Рассчитать матрицу имени (5 000 ₸)", "callback_data": "offer_matrix"}],
@@ -387,3 +388,24 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+def _cmd_leads(chat_id):
+    try:
+        conn = _sqlite3.connect(DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT id, tg_id, username, full_name, created_at, status FROM mentorship_applications ORDER BY id DESC LIMIT 15;")
+        rows = cur.fetchall()
+        conn.close()
+
+        if not rows:
+            send_message(chat_id, "ℹ️ <b>Заявок на наставничество пока нет.</b>")
+            return
+
+        lines = ["🎓 <b>РЕЕСТР ЗАЯВОК НА НАСТАВНИЧЕСТВО (TCH-20):</b>\n────────────────────────"]
+        for r in rows:
+            uname = f"@{r[2]}" if r[2] else "нет username"
+            lines.append(f"#{r[0]} | <b>{r[3]}</b> ({uname})\nID: <code>{r[1]}</code> | {r[4]} | <b>{r[5]}</b>\n")
+        lines.append("────────────────────────\n📍 <i>Лимит потока: 10 мест | Старт: 06 дек 2026</i>")
+        send_message(chat_id, "\n".join(lines))
+    except Exception as e:
+        send_message(chat_id, f"⚠️ Ошибка чтения заявок: {e}")
