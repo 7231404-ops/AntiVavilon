@@ -41,9 +41,9 @@ def analyze_system_state():
                 metrics["events_total"] = cur.fetchone()[0]
                 cur.execute("SELECT COUNT(*) FROM audit_chain")
                 metrics["audit_total"] = cur.fetchone()[0]
-                cur.execute("SELECT COUNT(*) FROM tasks WHERE status='DONE'")
+                cur.execute("SELECT COUNT(*) FROM tasks WHERE status='completed'")
                 metrics["tasks_done"] = cur.fetchone()[0]
-                cur.execute("SELECT COUNT(*) FROM tasks WHERE status!='DONE'")
+                cur.execute("SELECT COUNT(*) FROM tasks WHERE status!='completed'")
                 metrics["tasks_pending"] = cur.fetchone()[0]
                 cur.execute("SELECT COUNT(*) FROM published_events")
                 metrics["published_total"] = cur.fetchone()[0]
