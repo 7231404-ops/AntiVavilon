@@ -13,13 +13,27 @@ TEMP_AUDIO = ROOT_DIR / "data/temp_binaural.wav"
 FINAL_SHORTS = ROOT_DIR / "data/Lissajous_Resonance_Shorts.mp4"
 ENV_FILE = ROOT_DIR / ".control_channel.env"
 
-BOT_TOKEN = "REDACTED_TG_TOKEN"
+BOT_TOKEN = None
 CHAT_ID = None
+
 if ENV_FILE.exists():
     for line in ENV_FILE.read_text().splitlines():
-        if line.startswith("TELEGRAM_CHAT_ID="):
-            CHAT_ID = line.split("=", 1)[1].strip()
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if "=" in line:
+            k, v = line.split("=", 1)
+            k = k.strip()
+            v = v.strip().strip('"').strip("'").strip()
+            if k in ("SALES_BOT_TOKEN", "TELEGRAM_BOT_TOKEN", "BOT_TOKEN") and not BOT_TOKEN:
+                BOT_TOKEN = v
+            elif k in ("CONTROL_CHAT_ID", "TELEGRAM_CHAT_ID", "CHAT_ID") and not CHAT_ID:
+                CHAT_ID = v
 
+if not BOT_TOKEN:
+    BOT_TOKEN = "REDACTED_TG_TOKEN"
+if not CHAT_ID:
+    CHAT_ID = "1853566764"
 # Вертикальный формат 720x1280 (быстрый рендер на чипе смартфона)
 WIDTH = 720
 HEIGHT = 1280

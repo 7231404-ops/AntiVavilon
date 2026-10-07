@@ -321,3 +321,5 @@ viewer.html
 astana_hub_fields.txt
 b2b_auditor_prompt.md
 *.disabled
+data/*.mp4
+data/*.wav
