@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Citadel A18 // Layer 6: Operational Advisor v1.1.1 (Time-Bounded Evidence)
-Оценка состояния узла на базе доказанных фактов и временных границ логов.
+Citadel A18 // Layer 6: Operational Advisor v1.1.2 (Escalation & Evidence)
+Интеллект узла ТЧ-20: интроспекция, динамический вердикт и аварийный пробой затвора.
 """
 import sys
+import os
 import shutil
 import sqlite3
 import hashlib
@@ -40,12 +41,7 @@ def is_digest_already_generated(digest_key: str) -> bool:
         return False
 
 def analyze_watchdog_evidence():
-    """
-    Доказательная проверка сторожа:
-    - Проверка физического наличия лога
-    - Проверка актуальности (freshness): сторож ходит раз в 10 минут
-    - Парсинг инцидентов строго за 24h окно
-    """
+    """Доказательная проверка сторожа по временным границам."""
     wd_log = LOGS_DIR / "control_watchdog.log"
     if not wd_log.exists():
         return {"status": "UNKNOWN", "incidents_24h": 0, "last_beat_min": None}
@@ -63,11 +59,9 @@ def analyze_watchdog_evidence():
 
     incidents = 0
     cutoff = now - datetime.timedelta(hours=24)
-    # Поиск инцидентов с верификацией временных меток
     try:
         for line in wd_log.read_text().splitlines():
             if any(k in line for k in ("[ERR]", "[!]", "ALERT", "FAIL", "CRITICAL")):
-                # Попытка извлечь дату [YYYY-MM-DD HH:MM:SS] или схожие
                 match = re.search(r"\[(\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2})\]", line)
                 if match:
                     try:
@@ -136,12 +130,15 @@ def evaluate_verdict(m: dict):
     recs = []
 
     if not m["db_ok"]:
-        return "🔴 BLOCKED / DATABASE_UNAVAILABLE", ["КРИТИЧНО: База данных state.db недоступна."]
+        return "🔴 BLOCKED / DATABASE_UNAVAILABLE", ["КРИТИЧНО: База данных state.db недоступна."], True
+
+    is_critical = False
 
     # Диск
     if m["free_gb"] < 2.0:
         v_disk = "CRITICAL"
-        recs.append(f"КРИТИЧНО: Свободное место {m['free_gb']} ГБ (< 2 ГБ). Требуется чистка.")
+        is_critical = True
+        recs.append(f"КРИТИЧНО: Свободное место {m['free_gb']} ГБ (< 2 ГБ). Требуется экстренная чистка.")
     elif m["free_gb"] < 5.0:
         v_disk = "WARNING"
         recs.append(f"ВНИМАНИЕ: Свободное место снижено ({m['free_gb']} ГБ).")
@@ -152,57 +149,76 @@ def evaluate_verdict(m: dict):
     # Задачи
     if m["tasks_failed"] > 0:
         v_tasks = "CRITICAL"
-        recs.append(f"Обнаружены сбойные задачи (FAILED: {m['tasks_failed']} шт).")
+        is_critical = True
+        recs.append(f"КРИТИЧНО: Обнаружены сбойные задачи (FAILED: {m['tasks_failed']} шт).")
     elif m["tasks_pending"] > 0 or m["tasks_running"] > 0:
         v_tasks = "ACTIVE"
         recs.append(f"Задачи в пайплайне: {m['tasks_running']} активных, {m['tasks_pending']} в очереди.")
     else:
         v_tasks = "OK"
-        recs.append("Очередь задач пуста. Регламенты завершены.")
+        recs.append("Очередь задач пуста. Все регламенты завершены.")
 
-    # Доказательный статус сторожа
+    # Сторож
     wd = m["watchdog"]
     if wd["status"] == "UNKNOWN":
         v_wd = "WARNING"
         recs.append("ВНИМАНИЕ: Журнал сторожа не найден. Доказательство здоровья отсутствует (UNKNOWN).")
     elif wd["status"] == "STALE":
         v_wd = "CRITICAL"
+        is_critical = True
         recs.append(f"КРИТИЧНО: Сторож не обновлялся {wd['last_beat_min']} мин. Возможна остановка crond.")
     elif wd["status"] == "INCIDENT":
         v_wd = "DEGRADED"
         recs.append(f"Зафиксировано инцидентов восстановления: {wd['incidents_24h']} за 24ч.")
     else:
         v_wd = "OK"
-        recs.append(f"Сторож активен (последний отклик: {wd['last_beat_min']} мин назад, 0 инцидентов).")
+        recs.append(f"Сторож активен (отклик: {wd['last_beat_min']} мин назад, 0 инцидентов).")
 
-    # Синтез
-    if v_disk == "CRITICAL" or v_tasks == "CRITICAL" or v_wd == "CRITICAL":
+    # Итоговый синтез
+    if is_critical or v_disk == "CRITICAL" or v_tasks == "CRITICAL" or v_wd == "CRITICAL":
         verdict = "🔴 РИСК / ТРЕБУЕТСЯ ВМЕШАТЕЛЬСТВО"
+        is_critical = True
     elif v_disk == "WARNING" or v_tasks == "ACTIVE" or v_wd in ("DEGRADED", "WARNING"):
         verdict = "🟡 ВНИМАНИЕ / ЧАСТИЧНАЯ ДЕГРАДАЦИЯ"
     else:
         verdict = "🟢 ШТАТНО / СИСТЕМА ДЕЕСПОСОБНА"
 
-    return verdict, recs
+    return verdict, recs, is_critical
 
 def run_advisor(force: bool = False):
+    now = datetime.datetime.now()
+    now_str = now.strftime("%Y-%m-%d %H:%M")
     today_str = datetime.date.today().isoformat()
-    digest_key = hashlib.sha256(f"advisor_digest_{today_str}".encode()).hexdigest()
+    daily_digest_key = hashlib.sha256(f"advisor_digest_{today_str}".encode()).hexdigest()
 
-    if not force and is_digest_already_generated(digest_key):
-        print(f"[-] [AdvisorGate] Суточный дайджест на {today_str} уже зафиксирован. Запуск пропущен (NO-OP).")
-        return
-
-    now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     m = analyze_system_state()
-    verdict, recs = evaluate_verdict(m)
+    verdict, recs, is_critical = evaluate_verdict(m)
+
+    # Логика пробоя затвора (Bypass Gate):
+    # Если авария (is_critical), ключ становится почасовым, чтобы сразу пробить суточный фильтр
+    if is_critical:
+        hour_tag = now.strftime("%Y-%m-%d_%H")
+        digest_key = hashlib.sha256(f"advisor_escalation_{hour_tag}".encode()).hexdigest()
+        prefix = "🚨 <b>[CRITICAL_ESCALATION]</b>\n"
+    else:
+        digest_key = daily_digest_key
+        prefix = ""
+
+    # Проверка затвора идемпотентности
+    if not force and is_digest_already_generated(digest_key):
+        if not is_critical:
+            print(f"[-] [AdvisorGate] Суточный дайджест на {today_str} уже зафиксирован. Запуск пропущен (NO-OP).")
+            return
+        else:
+            print(f"[-] [AdvisorGate] Эскалация на час {now.hour}:00 уже отправлена. Повторный спам подавлен.")
+            return
 
     rec_list = "\n".join(f"• {r}" for r in recs)
     wd = m["watchdog"]
     wd_str = f"{wd['status']} ({wd['last_beat_min']}m ago)" if wd['last_beat_min'] is not None else wd['status']
 
     passport = (
-        f"🧠 <b>СОВЕТНИК CITADEL A18 // ТЧ-20</b>\n"
+        f"{prefix}🧠 <b>СОВЕТНИК CITADEL A18 // ТЧ-20</b>\n"
         f"📅 Срез: <code>{now_str}</code>\n"
         f"────────────────────\n"
         f"📊 <b>ИНТРОСПЕКЦИЯ КОНТУРА:</b>\n"
@@ -220,15 +236,18 @@ def run_advisor(force: bool = False):
 
     print(passport.replace("<b>", "").replace("</b>", "").replace("<code>", "").replace("</code>", ""))
 
-    publish("advisory.digest", {"timestamp": now_str, "verdict": verdict, "metrics": m})
-    record_audit("ADVISOR_DIGEST_GENERATED", {
+    # Публикация и фиксация
+    topic = "incident.escalated" if is_critical else "advisory.digest"
+    publish(topic, {"timestamp": now_str, "verdict": verdict, "metrics": m})
+    record_audit("ADVISOR_ESCALATION_TRIGGERED" if is_critical else "ADVISOR_DIGEST_GENERATED", {
         "verdict": verdict,
         "free_gb": m["free_gb"],
         "watchdog_status": wd["status"],
-        "digest_key": digest_key
+        "digest_key": digest_key,
+        "is_critical": is_critical
     })
 
-    send_message_idempotent(passport, idempotency_key=digest_key, topic="advisory.digest")
+    send_message_idempotent(passport, idempotency_key=digest_key, topic=topic)
 
 if __name__ == "__main__":
     force_run = "--force" in sys.argv
