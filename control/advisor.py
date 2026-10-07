@@ -34,7 +34,7 @@ def is_digest_already_generated(digest_key: str) -> bool:
     try:
         with sqlite3.connect(DB_PATH, timeout=3) as conn:
             cur = conn.cursor()
-            cur.execute("SELECT 1 FROM published_events WHERE idempotency_key = ?", (digest_key,))
+            cur.execute("SELECT 1 FROM published_events WHERE event_hash = ?", (digest_key,))
             return cur.fetchone() is not None
     except Exception:
         return False
