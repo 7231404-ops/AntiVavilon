@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Citadel A18 // Layer 6: Operational Advisor v1.1.2 (Escalation & Evidence)
-Интеллект узла ТЧ-20: интроспекция, динамический вердикт и аварийный пробой затвора.
+Citadel A18 // Layer 6: Operational Advisor v1.1.3 (Recovery & Escalation Gate)
+Интеллект узла ТЧ-20: интроспекция, динамический вердикт, аварийный пробой и авто-квитирование.
 """
 import sys
 import os
@@ -21,6 +21,9 @@ from control.bot_gateway import send_message_idempotent
 
 DB_PATH = BASE_DIR / "core/state.db"
 LOGS_DIR = BASE_DIR / "logs"
+STATUS_DIR = BASE_DIR / "status"
+STATUS_DIR.mkdir(parents=True, exist_ok=True)
+ESCALATION_FLAG = STATUS_DIR / "ESCALATION.active"
 
 # Каноническая матрица статусов схемы state.db
 TASK_STATUS_CLOSED = {"completed"}
@@ -53,7 +56,6 @@ def analyze_watchdog_evidence():
     except Exception:
         return {"status": "UNKNOWN", "incidents_24h": 0, "last_beat_min": None}
 
-    # Если лог не обновлялся > 30 минут при шаге cron 10 минут — сторож остановлен
     if last_beat_min > 30:
         return {"status": "STALE", "incidents_24h": 0, "last_beat_min": last_beat_min}
 
@@ -134,11 +136,10 @@ def evaluate_verdict(m: dict):
 
     is_critical = False
 
-    # Диск
     if m["free_gb"] < 2.0:
         v_disk = "CRITICAL"
         is_critical = True
-        recs.append(f"КРИТИЧНО: Свободное место {m['free_gb']} ГБ (< 2 ГБ). Требуется экстренная чистка.")
+        recs.append(f"КРИТИЧНО: Свободное место {m['free_gb']} ГБ (< 2 ГБ).")
     elif m["free_gb"] < 5.0:
         v_disk = "WARNING"
         recs.append(f"ВНИМАНИЕ: Свободное место снижено ({m['free_gb']} ГБ).")
@@ -146,7 +147,6 @@ def evaluate_verdict(m: dict):
         v_disk = "OK"
         recs.append(f"Дисковый ресурс в норме: {m['free_gb']} ГБ доступно.")
 
-    # Задачи
     if m["tasks_failed"] > 0:
         v_tasks = "CRITICAL"
         is_critical = True
@@ -158,11 +158,10 @@ def evaluate_verdict(m: dict):
         v_tasks = "OK"
         recs.append("Очередь задач пуста. Все регламенты завершены.")
 
-    # Сторож
     wd = m["watchdog"]
     if wd["status"] == "UNKNOWN":
         v_wd = "WARNING"
-        recs.append("ВНИМАНИЕ: Журнал сторожа не найден. Доказательство здоровья отсутствует (UNKNOWN).")
+        recs.append("ВНИМАНИЕ: Журнал сторожа не найден (UNKNOWN).")
     elif wd["status"] == "STALE":
         v_wd = "CRITICAL"
         is_critical = True
@@ -174,7 +173,6 @@ def evaluate_verdict(m: dict):
         v_wd = "OK"
         recs.append(f"Сторож активен (отклик: {wd['last_beat_min']} мин назад, 0 инцидентов).")
 
-    # Итоговый синтез
     if is_critical or v_disk == "CRITICAL" or v_tasks == "CRITICAL" or v_wd == "CRITICAL":
         verdict = "🔴 РИСК / ТРЕБУЕТСЯ ВМЕШАТЕЛЬСТВО"
         is_critical = True
@@ -194,17 +192,37 @@ def run_advisor(force: bool = False):
     m = analyze_system_state()
     verdict, recs, is_critical = evaluate_verdict(m)
 
-    # Логика пробоя затвора (Bypass Gate):
-    # Если авария (is_critical), ключ становится почасовым, чтобы сразу пробить суточный фильтр
+    # Проверка предшествующей активной аварии
+    was_in_escalation = ESCALATION_FLAG.exists()
+
     if is_critical:
+        # Взводим флаг для репитера
+        try:
+            ESCALATION_FLAG.write_text(f"{now_str}\n{verdict}\n")
+        except Exception:
+            pass
         hour_tag = now.strftime("%Y-%m-%d_%H")
         digest_key = hashlib.sha256(f"advisor_escalation_{hour_tag}".encode()).hexdigest()
         prefix = "🚨 <b>[CRITICAL_ESCALATION]</b>\n"
+        topic = "incident.escalated"
+    elif was_in_escalation and not is_critical:
+        # СНЯТИЕ АВАРИИ (RECOVERY GATE)
+        try:
+            ESCALATION_FLAG.unlink(missing_ok=True)
+        except Exception:
+            pass
+        sec_tag = now.strftime("%Y-%m-%d_%H%M%S")
+        digest_key = hashlib.sha256(f"advisor_recovery_{sec_tag}".encode()).hexdigest()
+        prefix = "✅ <b>[INCIDENT_RESOLVED // КОНТУР ВОССТАНОВЛЕН]</b>\n"
+        topic = "incident.resolved"
+        # Восстановление пробивает суточный затвор принудительно
+        force = True
     else:
         digest_key = daily_digest_key
         prefix = ""
+        topic = "advisory.digest"
 
-    # Проверка затвора идемпотентности
+    # Затвор идемпотентности
     if not force and is_digest_already_generated(digest_key):
         if not is_critical:
             print(f"[-] [AdvisorGate] Суточный дайджест на {today_str} уже зафиксирован. Запуск пропущен (NO-OP).")
@@ -236,10 +254,9 @@ def run_advisor(force: bool = False):
 
     print(passport.replace("<b>", "").replace("</b>", "").replace("<code>", "").replace("</code>", ""))
 
-    # Публикация и фиксация
-    topic = "incident.escalated" if is_critical else "advisory.digest"
     publish(topic, {"timestamp": now_str, "verdict": verdict, "metrics": m})
-    record_audit("ADVISOR_ESCALATION_TRIGGERED" if is_critical else "ADVISOR_DIGEST_GENERATED", {
+    audit_action = "ADVISOR_ESCALATION_TRIGGERED" if is_critical else ("ADVISOR_INCIDENT_RESOLVED" if topic == "incident.resolved" else "ADVISOR_DIGEST_GENERATED")
+    record_audit(audit_action, {
         "verdict": verdict,
         "free_gb": m["free_gb"],
         "watchdog_status": wd["status"],
