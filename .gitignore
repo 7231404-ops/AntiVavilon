@@ -253,3 +253,47 @@ artifacts/*.html
 artifacts/*.csv
 artifacts/*.pdf
 artifacts/*.png
+
+# --- Citadel A18: Runtime & Storage ---
+artifacts/
+storage/
+core/storage/
+.backups/
+news_weather/
+processed/
+leads/
+contracts/
+api/
+sessions/
+shows_standup/
+tubeteika_public/
+web/media/
+web/music/
+web/news_weather/
+web/player/
+web/studio/
+static/artifacts/
+static/outputs/
+
+# --- State & Data files ---
+*.jsonl
+*.m3u
+*.m3u8
+*.log
+crontab.backup.*
+crontab.clean
+PULSE.txt
+status.json
+treasury_state.json
+last_tunnel_url.txt
+kostanay_report.txt
+dictionary.json
+tracks.json
+playlist*
+installed.json
+git_inventory.txt
+
+# --- Temporary files & Artifacts ---
+100
+ffmpeg_concat.txt
+overlay.txt
