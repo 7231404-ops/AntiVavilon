@@ -1,25 +1,26 @@
 #!/data/data/com.termux/files/usr/bin/bash
+BASE_DIR="$HOME/AntiVavilon"
+LOG_DIR="$BASE_DIR/logs"
+mkdir -p "$LOG_DIR"
+termux-wake-lock 2>/dev/null
 
-REPO_DIR="$HOME/AntiVavilon"
-LOG_FILE="$REPO_DIR/logs/watchdog.log"
-mkdir -p "$REPO_DIR/logs"
+while true; do
+    # Самолечение реестра и сокетов
+    python3 "$BASE_DIR/a18_auto_healer.py" >> "$LOG_DIR/healer.log" 2>&1
 
-check_and_restart() {
-    local PROCESS_PATTERN="$1"
-    local START_COMMAND="$2"
-    local SERVICE_NAME="$3"
+    # Самообучение профилей
+    python3 "$BASE_DIR/a18_learner.py" >> "$LOG_DIR/learner.log" 2>&1
 
-    if ! pgrep -f "$PROCESS_PATTERN" > /dev/null 2>&1; then
-        local TS=$(date '+%Y-%m-%d %H:%M:%S')
-        echo "[$TS] [ALERT] Служба '$SERVICE_NAME' остановлена. Выполняю перезапуск..." >> "$LOG_FILE"
-        cd "$REPO_DIR" && eval "$START_COMMAND" >> "$LOG_FILE" 2>&1 &
-        echo "[$TS] [OK] Служба '$SERVICE_NAME' перезапущена (PID: $!)." >> "$LOG_FILE"
+    # Защита процессов: дашборд и бот
+    if ! pgrep -f "a18_web_dashboard.py" > /dev/null; then
+        nohup python3 "$BASE_DIR/a18_web_dashboard.py" >> "$LOG_DIR/dashboard.log" 2>&1 &
     fi
-}
+    if ! pgrep -f "tg_remote_control.py" > /dev/null; then
+        nohup python3 "$BASE_DIR/tg_remote_control.py" >> "$LOG_DIR/tg_remote.log" 2>&1 &
+    fi
 
-# 1. Контроль Telegram-бота
-check_and_restart "python.*a18_bot.py" "python a18_bot.py" "Telegram Bot"
+    # Плановые отчеты (08:00, 14:00, 20:00)
+    python3 "$BASE_DIR/a18_scheduler.py" >> "$LOG_DIR/scheduler.log" 2>&1
 
-# 2. Контроль медиа-вещания «Радио-102» (если запуск отдельным скриптом)
-# check_and_restart "python.*radio_streamer.py" "python radio_streamer.py" "Radio 102"
-
+    sleep 30
+done

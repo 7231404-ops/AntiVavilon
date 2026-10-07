@@ -32,9 +32,9 @@ if ! pgrep -f "commercial/gateway/bot_showcase" >/dev/null; then
 fi
 
 # 4. Контроль Telegram Poller
-if ! pgrep -f "telegram_remote.py" >/dev/null; then
+if ! pgrep -f "tg_remote_control.py" >/dev/null; then
     echo "[${TIMESTAMP}] Telegram Poller остановлен. Авто-подъем..." >> "${LOG_DIR}/watchdog.log"
-    nohup python3 "${BASE_DIR}/tch20_v2/scripts/telegram_tch20_v2/poller.py" >> "${LOG_DIR}/poller.log" 2>&1 &
+    nohup python3 "${BASE_DIR}/tg_remote_control.py" >> "${LOG_DIR}/poller.log" 2>&1 &
 fi
 
 # [REMOVED 2026-10-04] tubeteika_web_radio — owned by runsv, watchdog no longer manages this

@@ -1,72 +1,40 @@
-# -*- coding: utf-8 -*-
+#!/usr/bin/env python3
 import os
-import time
-import requests
 import subprocess
 from datetime import datetime
 
-CHAT_ID = "1853566764"
-# Вытягиваем токен из окружения или ищем файл конфигурации ядра
-TOKEN_PATH = "/data/data/com.termux/files/home/AntiVavilon/data/token.txt"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+STATE_FILE = os.path.join(BASE_DIR, ".last_report_slot")
+SLOTS = [8, 14, 20]
 
-def get_bot_token():
-    if os.path.exists(TOKEN_PATH):
-        with open(TOKEN_PATH, 'r') as f:
-            return f.read().strip()
-    # Если токена нет в файле, попробуем вытащить из переменных окружения
-    return os.environ.get("TELEGRAM_BOT_TOKEN", "")
-
-def send_telegram_report(text):
-    token = get_bot_token()
-    if not token:
-        print("[🔴 ОШИБКА] Токен бота не найден. Задайте TELEGRAM_BOT_TOKEN.")
-        return False
-        
-    url = f"https://api.telegram.org/bot{token}/sendMessage"
-    payload = {
-        "chat_id": CHAT_ID,
-        "text": f"📋 *АВТОНОМНЫЙ РАПОРТ А18 (ХРОНОС)*\n\n{text}",
-        "parse_mode": "Markdown"
-    }
+def send_scheduled_report(slot_hour):
     try:
-        response = requests.post(url, json=payload, timeout=10)
-        return response.status_code == 200
+        import tg_remote_control as rc
+        summary = rc.generate_evidence_summary()
+        treasury = rc.get_treasury_summary()
+        header = f"⏰ *ПЛАНОВАЯ СВОДКА A18.SYSTEMS | СРЕЗ {slot_hour:02d}:00*\n" \
+                 f"📍 Станция Костанай (ТЧ-20) • Контур автономного надзора\n\n"
+        full_msg = header + summary + "\n\n" + treasury
+        rc.send_message(rc.ALLOWED_CHAT_ID, full_msg)
+        print(f"[{datetime.now()}] Сводка за {slot_hour}:00 отправлена!")
     except Exception as e:
-        print(f"[🔴 ОШИБКА] Сбой отправки отчета по сети: {e}")
-        return False
+        print(f"Ошибка отправки сводки: {e}")
 
-def run_scheduler_cycle():
-    print("[⚙️] Хронос-модуль запущен. Формирую первый слепок...")
-    
-    # Запускаем аналитический модуль и перехватываем его вывод
-    try:
-        result = subprocess.run(['python', 'a18_analytics.py'], capture_output=True, text=True, encoding='utf-8')
-        report_text = result.stdout
-    except Exception as e:
-        report_text = f"Ошибка генерации аналитики: {e}"
-
-    # Отправляем тестовый рапорт при запуске
-    send_telegram_report(report_text)
-    print("[🟢 УСПЕХ] Стартовый рапорт отправлен оператору.")
-
-    # Переходим на сетку контроля: 3 раза в сутки
-    # Интервалы проверки: 08:00, 15:00, 22:00 по времени Костаная
-    target_hours = [8, 15, 22]
-    
-    while True:
-        now = datetime.now()
-        # Если текущий час в нашей сетке и мы еще не отправляли отчет в этом часе
-        if now.hour in target_hours and now.minute == 0:
-            print(f"[⏱️] Наступило время отчета ({now.hour}:00). Сбор данных...")
-            try:
-                res = subprocess.run(['python', 'a18_analytics.py'], capture_output=True, text=True, encoding='utf-8')
-                text_to_send = res.stdout
-            except Exception as e:
-                text_to_send = f"Ошибка генерации: {e}"
-                
-            send_telegram_report(text_to_send)
-            time.sleep(60) # Спим минуту, чтобы избежать повторной отправки
-        time.sleep(30) # Проверка пульса каждые 30 секунд
+def check_and_run():
+    now = datetime.now()
+    cur_hour = now.hour
+    today_str = now.strftime("%Y-%m-%d")
+    for slot in SLOTS:
+        if cur_hour == slot and now.minute < 15:
+            slot_id = f"{today_str}_{slot}"
+            last_slot = ""
+            if os.path.exists(STATE_FILE):
+                with open(STATE_FILE, "r") as f:
+                    last_slot = f.read().strip()
+            if last_slot != slot_id:
+                send_scheduled_report(slot)
+                with open(STATE_FILE, "w") as f:
+                    f.write(slot_id)
 
 if __name__ == "__main__":
-    run_scheduler_cycle()
+    check_and_run()
