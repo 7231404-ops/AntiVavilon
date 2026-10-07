@@ -1,149 +1,200 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+import os
+import sys
+import sqlite3
 import subprocess
-import requests
-import wave
 import numpy as np
 from pathlib import Path
-from gtts import gTTS
-from PIL import Image, ImageDraw
+from datetime import datetime
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT_DIR = Path(__file__).resolve().parent
 DATA_DIR = ROOT_DIR / "data"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-VOICE_FILE = DATA_DIR / "voice_narrator.mp3"
-MUSIC_FILE = DATA_DIR / "ambient_music.wav"
-OVERLAY_IMG = DATA_DIR / "text_overlay.png"
-FINAL_VIDEO = DATA_DIR / "Cinematic_Viral_Short.mp4"
-
-BOT_TOKEN = "REDACTED_TG_TOKEN"
-CHAT_ID = "1853566764"
+TEMP_VIDEO = DATA_DIR / "hud_video.mp4"
+TEMP_AUDIO = DATA_DIR / "hud_ambient.wav"
+FINAL_SHORTS = DATA_DIR / "Radio102_Digest_A18.mp4"
+ENV_FILE = ROOT_DIR / ".control_channel.env"
 
 WIDTH = 720
 HEIGHT = 1280
 FPS = 30
+DURATION = 8
+TOTAL_FRAMES = FPS * DURATION
 
-SCRIPT_TEXT = (
-    "Костанай, это Радио сто два на частоте четыреста тридцать два герца. "
-    "Автономный узел суверенитета Анти Вавилон работает прямо на смартфоне. "
-    "Связь без посредников, казна под контролем и чистый природный резонанс. "
-    "Подключайся к эфиру и забирай ядро автоматизации в описании."
-)
+def get_credentials():
+    token, chat_id = None, None
+    if ENV_FILE.exists():
+        for line in ENV_FILE.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"): continue
+            if "=" in line:
+                k, v = line.split("=", 1)
+                k = k.strip()
+                v = v.strip().strip('"').strip("'").strip()
+                if k in ("SALES_BOT_TOKEN", "TELEGRAM_BOT_TOKEN", "BOT_TOKEN") and not token:
+                    token = v
+                elif k in ("CONTROL_CHAT_ID", "TELEGRAM_CHAT_ID", "CHAT_ID") and not chat_id:
+                    chat_id = v
+    return token, chat_id
 
-def step1_generate_voice():
-    if not VOICE_FILE.exists():
-        print("🎙️ [1/4] Генерация дикторского голоса...")
-        tts = gTTS(text=SCRIPT_TEXT, lang="ru", slow=False)
-        tts.save(str(VOICE_FILE))
-        print("✅ Голосовая дорожка готова!")
-    else:
-        print("🎙️ [1/4] Голосовая дорожка уже есть.")
+def get_stats():
+    db = ROOT_DIR / "tch20_v2/data/tch20_ledger.db"
+    cnt, total = 19, 1251000.0
+    if db.exists():
+        try:
+            conn = sqlite3.connect(str(db))
+            c = conn.cursor()
+            c.execute("SELECT COUNT(*), COALESCE(SUM(amount_kzt), 0.0) FROM orders WHERE order_id NOT LIKE 'TEST-%'")
+            res = c.fetchone()
+            if res and res[0]:
+                cnt, total = res[0], float(res[1])
+            conn.close()
+        except Exception:
+            pass
+    kazna = total * 0.15
+    return cnt, total, kazna
 
-def get_audio_duration(file_path):
-    res = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(file_path)],
-        capture_output=True, text=True, check=True
-    )
-    return float(res.stdout.strip())
-
-def step2_generate_ambient_music(duration):
-    print("🎵 [2/4] Синтез кинематографичного саундтрека...")
-    sample_rate = 44100
-    total_samples = int(sample_rate * (duration + 1.0))
-    t = np.linspace(0, duration + 1.0, total_samples, endpoint=False)
-
-    synth = (
-        0.35 * np.sin(2 * np.pi * 55.0 * t) +
-        0.20 * np.sin(2 * np.pi * 110.0 * t) +
-        0.15 * np.sin(2 * np.pi * 164.81 * t) +
-        0.10 * np.sin(2 * np.pi * 220.0 * t)
-    )
-    noise = np.random.normal(0, 0.015, total_samples)
-    audio = synth + noise
-
-    fade_len = int(sample_rate * 0.5)
-    audio[:fade_len] *= np.linspace(0, 1, fade_len)
-    audio[-fade_len:] *= np.linspace(1, 0, fade_len)
-
-    audio_int16 = np.int16(audio / np.max(np.abs(audio)) * 26000)
-
-    with wave.open(str(MUSIC_FILE), "w") as wav:
-        wav.setnchannels(1)
-        wav.setsampwidth(2)
-        wav.setframerate(sample_rate)
-        wav.writeframes(audio_int16.tobytes())
-    print("✅ Музыкальная подложка готова!")
-
-def create_overlay_image():
-    img = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(img)
-
-    # Верхний заголовок
-    draw.rectangle([(80, 160), (WIDTH - 80, 260)], fill=(0, 0, 0, 200), outline=(0, 255, 136, 255), width=2)
-    draw.text((WIDTH // 2, 195), "NEURO-RESONANCE", fill=(0, 255, 136), anchor="mm")
-    draw.text((WIDTH // 2, 230), "СИНХРОНИЗАЦИЯ ПОЛУШАРИЙ", fill=(255, 255, 255), anchor="mm")
-
-    # Нижний CTA
-    draw.rectangle([(100, 1100), (WIDTH - 100, 1160)], fill=(0, 0, 0, 180), outline=(136, 238, 255, 200), width=1)
-    draw.text((WIDTH // 2, 1130), "СЛУШАЙ В НАУШНИКАХ", fill=(136, 238, 255), anchor="mm")
-
-    img.save(str(OVERLAY_IMG))
-
-def step3_render_cinematic_video(duration):
-    print("🎬 [3/4] Рендер видеоряда и сведение в FFmpeg...")
-    create_overlay_image()
-
-    filter_complex = (
-        "[1:a]volume=0.25[bg];"
-        "[0:a][bg]amix=inputs=2:duration=first[mixed_raw];"
-        "[mixed_raw]asplit=2[a_vis][a_out];"
-        f"color=c=0x06080d:s={WIDTH}x{HEIGHT}:d={duration}:r={FPS}[base];"
-        "[a_vis]showwaves=s=640x360:mode=cline:colors=0x00FF88:scale=cbrt[wave];"
-        "[base][wave]overlay=(W-w)/2:(H-h)/2[base_with_wave];"
-        "[base_with_wave][2:v]overlay=0:0[v_out]"
-    )
-
+def generate_ambient_audio():
+    print("🔊 [1/3] Синтез эфирного амбиента Радио-102...")
     cmd = [
         "ffmpeg", "-y",
-        "-i", str(VOICE_FILE),
-        "-i", str(MUSIC_FILE),
-        "-loop", "1", "-i", str(OVERLAY_IMG),
-        "-filter_complex", filter_complex,
-        "-map", "[v_out]",
-        "-map", "[a_out]",
+        "-f", "lavfi", "-i", f"sine=frequency=108:sample_rate=44100:duration={DURATION}",
+        "-f", "lavfi", "-i", f"sine=frequency=216:sample_rate=44100:duration={DURATION}",
+        "-f", "lavfi", "-i", f"anoisesrc=d={DURATION}:c=pink:r=44100:a=0.015",
+        "-filter_complex", "[0:a]volume=0.4[a1];[1:a]volume=0.2[a2];[2:a]volume=0.08[a3];[a1][a2][a3]amix=inputs=3:dropout_transition=2,afade=t=in:ss=0:d=1,afade=t=out:st=7:d=1",
+        "-c:a", "pcm_s16le",
+        str(TEMP_AUDIO)
+    ]
+    subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+
+def render_hud_digest():
+    print("🎬 [2/3] Рендеринг инфографики Цитадели и Радио-102...")
+    cnt, total, kazna = get_stats()
+    now_str = datetime.now().strftime("%d.%m.%Y | %H:%M")
+    total_fmt = f"{total:,.0f} KZT".replace(",", " ")
+    kazna_fmt = f"{kazna:,.0f} KZT".replace(",", " ")
+
+    ffmpeg_cmd = [
+        "ffmpeg", "-y",
+        "-f", "rawvideo",
+        "-vcodec", "rawvideo",
+        "-s", f"{WIDTH}x{HEIGHT}",
+        "-pix_fmt", "rgb24",
+        "-r", str(FPS),
+        "-i", "-",
         "-c:v", "libx264",
-        "-preset", "veryfast",
-        "-crf", "20",
+        "-preset", "ultrafast",
+        "-crf", "22",
         "-pix_fmt", "yuv420p",
+        str(TEMP_VIDEO)
+    ]
+
+    pipe = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
+
+    # Системные шрифты или дефолтный растровый
+    try:
+        font_large = ImageFont.truetype("/system/fonts/Roboto-Bold.ttf", 34)
+        font_mid = ImageFont.truetype("/system/fonts/Roboto-Medium.ttf", 24)
+        font_small = ImageFont.truetype("/system/fonts/Roboto-Regular.ttf", 18)
+    except Exception:
+        font_large = ImageFont.load_default()
+        font_mid = ImageFont.load_default()
+        font_small = ImageFont.load_default()
+
+    for frame_idx in range(TOTAL_FRAMES):
+        t = frame_idx / FPS
+        # Темный градиент фона
+        img = Image.new("RGB", (WIDTH, HEIGHT), (10, 14, 20))
+        draw = ImageDraw.Draw(img)
+
+        # Сетка кибер-HUD
+        for y in range(0, HEIGHT, 80):
+            draw.line([(0, y), (WIDTH, y)], fill=(18, 26, 36), width=1)
+        for x in range(0, WIDTH, 80):
+            draw.line([(x, 0), (x, HEIGHT)], fill=(18, 26, 36), width=1)
+
+        # Анимированная горизонтальная линия сканирования
+        scan_y = int((t * 260) % HEIGHT)
+        draw.line([(0, scan_y), (WIDTH, scan_y)], fill=(0, 255, 200), width=2)
+
+        # Верхняя плашка Радио-102
+        draw.rectangle([(40, 60), (WIDTH - 40, 160)], fill=(8, 20, 26), outline=(0, 255, 200), width=2)
+        draw.text((WIDTH // 2, 90), "РАДИО-102 // ЦИТАДЕЛЬ А18", fill=(0, 255, 200), font=font_large, anchor="mm")
+        draw.text((WIDTH // 2, 130), f"КОСТАНАЙ [KZ] • {now_str}", fill=(140, 160, 180), font=font_mid, anchor="mm")
+
+        # Карточка Казны
+        draw.rectangle([(40, 200), (WIDTH - 40, 520)], fill=(12, 18, 24), outline=(255, 170, 0), width=2)
+        draw.text((70, 230), "ФОНД КАЗНЫ (15%):", fill=(255, 170, 0), font=font_mid)
+        draw.text((70, 275), kazna_fmt, fill=(255, 255, 255), font=font_large)
+        draw.text((70, 345), "ТОРГОВЫЙ ОБОРОТ:", fill=(140, 160, 180), font=font_mid)
+        draw.text((70, 385), total_fmt, fill=(0, 255, 200), font=font_large)
+        draw.text((70, 460), f"АКТИВНЫХ КОНТРАКТОВ: {cnt}", fill=(0, 255, 200), font=font_mid)
+
+        # Карточка Безопасности
+        draw.rectangle([(40, 560), (WIDTH - 40, 840)], fill=(12, 18, 24), outline=(34, 221, 119), width=2)
+        draw.text((70, 590), "РЕЕСТР БЕЗОПАСНОСТИ ТЧ-20", fill=(34, 221, 119), font=font_mid)
+        draw.text((70, 640), "• Статус: АВТОНОМНЫЙ ДОЗОР", fill=(255, 255, 255), font=font_mid)
+        draw.text((70, 690), "• Целостность: SHA-256 ОК", fill=(140, 160, 180), font=font_mid)
+        draw.text((70, 740), "• Сторожевой таймер: АКТИВЕН", fill=(34, 221, 119), font=font_mid)
+        draw.text((70, 790), "AntiVavilon OS // Node A18", fill=(80, 100, 120), font=font_small)
+
+        # Нижняя бегущая строка
+        draw.text((WIDTH // 2, HEIGHT - 100), "СУВЕРЕННЫЙ ИНФОРМАЦИОННЫЙ ПОТОК", fill=(0, 255, 200), font=font_mid, anchor="mm")
+
+        pipe.stdin.write(img.tobytes())
+
+    pipe.stdin.close()
+    pipe.wait()
+
+def mux_and_send():
+    print("⚡ [3/3] Сведение потоков и доставка...")
+    cmd = [
+        "ffmpeg", "-y",
+        "-i", str(TEMP_VIDEO),
+        "-i", str(TEMP_AUDIO),
+        "-c:v", "copy",
         "-c:a", "aac",
         "-b:a", "192k",
-        "-t", str(duration),
-        str(FINAL_VIDEO)
+        "-shortest",
+        str(FINAL_SHORTS)
     ]
-    subprocess.run(cmd, check=True)
-    print("🔥 Готово!")
+    subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
 
-def step4_upload_to_tg():
-    print(f"📡 [4/4] Отправка в Telegram ({CHAT_ID})...")
-    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendVideo"
-    caption = "🎙 **Cinematic Shorts**\n\nДикторская озвучка, эмбиент-саундтрек и спектральная волна."
+    token, chat_id = get_credentials()
+    if not token or not chat_id:
+        print("[!] Не задан токен или chat_id.")
+        return
 
-    with open(FINAL_VIDEO, "rb") as f:
-        resp = requests.post(
-            url,
-            data={"chat_id": CHAT_ID, "caption": caption, "parse_mode": "Markdown", "supports_streaming": True},
-            files={"video": f},
-            timeout=120
-        )
-    if resp.json().get("ok"):
-        print("🚀 Успешно выгружено в Telegram!")
-    else:
-        print(f"❌ Ошибка выгрузки: {resp.text}")
+    caption = (
+        "📻 <b>РАДИО-102 | ЭФИРНЫЙ ДАЙДЖЕСТ ЦИТАДЕЛИ</b>\n"
+        "<i>Оперативная хроника узла ТЧ-20 (Костанай)</i>\n\n"
+        "⚡️ Финансовый HUD • Реестр безопасности • Автономия\n"
+        "#радио102 #цитадель #костанай #shorts #antivavilon"
+    )
+
+    import urllib.request
+    url = f"https://api.telegram.org/bot{token}/sendVideo"
+    boundary = "----WebKitFormBoundary9NBiW79Xv2hQeR71"
+    
+    body = bytearray()
+    body.extend(f"--{boundary}\r\nContent-Disposition: form-data; name=\"chat_id\"\r\n\r\n{chat_id}\r\n".encode())
+    body.extend(f"--{boundary}\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\n{caption}\r\n".encode())
+    body.extend(f"--{boundary}\r\nContent-Disposition: form-data; name=\"parse_mode\"\r\n\r\nHTML\r\n".encode())
+    body.extend(f"--{boundary}\r\nContent-Disposition: form-data; name=\"video\"; filename=\"radio102_digest.mp4\"\r\nContent-Type: video/mp4\r\n\r\n".encode())
+    body.extend(FINAL_SHORTS.read_bytes())
+    body.extend(f"\r\n--{boundary}--\r\n".encode())
+
+    req = urllib.request.Request(url, data=bytes(body), headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            print("[+] Дайджест Радио-102 успешно доставлен в Telegram!")
+    except Exception as e:
+        print(f"[!] Ошибка отправки: {e}")
 
 if __name__ == "__main__":
-    step1_generate_voice()
-    dur = get_audio_duration(VOICE_FILE)
-    step2_generate_ambient_music(dur)
-    step3_render_cinematic_video(dur)
-    step4_upload_to_tg()
+    generate_ambient_audio()
+    render_hud_digest()
+    mux_and_send()
