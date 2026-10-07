@@ -1,0 +1,24 @@
+[
+  {
+    "id": "pulse_to_telegram",
+    "event": "telemetry.pulse",
+    "condition": {},
+    "action": "telegram.notify_pulse"
+  },
+  {
+    "id": "disk_alert",
+    "event": "telemetry.pulse",
+    "condition": {
+      "field": "disk_used_pct",
+      "operator": ">",
+      "value": 85.0
+    },
+    "action": "system.disk_cleaner"
+  },
+  {
+    "id": "media_broadcast",
+    "event": "media.ready",
+    "condition": {},
+    "action": "telegram.post_media"
+  }
+]

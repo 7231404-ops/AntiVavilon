@@ -1,0 +1,11 @@
+CORE v1.0 STABLE
+
+Дата: 2026-10-07
+Commit: c901549
+
+Проверено:
+[✓] Event Bus
+[✓] Audit Chain
+[✓] Event ACK
+[✓] Daily Memory
+[✓] Rule Engine
