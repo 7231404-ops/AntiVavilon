@@ -1,0 +1,39 @@
+{
+  "service": "A18-RADIO",
+  "release": "v1.2",
+  "release_id": "A18_RADIO_v1.2",
+  "status": "RELEASE_SEALED",
+  "sealed_at_utc": "2026-08-22T09:28:43.424081+00:00",
+  "production": {
+    "file": "a18_server_8888.py",
+    "sha256": "7727b752e8581099f4d10936d475bdcd6f813bdf3fd2764f72d5dba982b514b8"
+  },
+  "runtime": {
+    "port": 8888,
+    "tracks": 59,
+    "audio_files": 59,
+    "grid_missing": 0,
+    "filesystem_extra": 0,
+    "live_in_grid": false,
+    "process": "ALIVE"
+  },
+  "verification": {
+    "manifest": "PASS",
+    "evidence_checksums": "PASS",
+    "independent_verification": "PASS",
+    "frozen_source": "MATCH",
+    "ui": "PASS",
+    "health": "PASS",
+    "status": "PASS",
+    "audio_range": "3/3 PASS",
+    "live_delivery": "PASS",
+    "security_regression": "PASS",
+    "post_freeze_smoke": "PASS"
+  },
+  "seal": {
+    "production_sha_expected": "7727b752e8581099f4d10936d475bdcd6f813bdf3fd2764f72d5dba982b514b8",
+    "source_immutable": true,
+    "runtime_verified": true,
+    "evidence_verified": true
+  }
+}

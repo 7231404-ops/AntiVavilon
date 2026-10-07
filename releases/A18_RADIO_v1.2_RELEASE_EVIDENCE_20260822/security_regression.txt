@@ -1,0 +1,8 @@
+404  /%2e%2e/a18_server_8888.py
+404  /%252e%252e/a18_server_8888.py
+404  /%2e%2e%5ca18_server_8888.py
+404  /media/radio/%2e%2e/a18_server_8888.py
+404  /media/radio/%252e%252e/a18_server_8888.py
+404  //etc/passwd
+404  /content.db
+404  /a18_server_8888.py

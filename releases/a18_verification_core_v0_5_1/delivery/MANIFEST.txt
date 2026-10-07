@@ -1,0 +1,41 @@
+A18 VERIFICATION CORE v0.5.1
+RELEASE TYPE: FROZEN CLIENT RELEASE
+
+VERSION: 0.5.1
+
+STATUS:
+RELEASE GATE: PASS (7/7)
+UNIT TESTS: PASS (11/11)
+EVENT COLLISION DEFECT: FIXED
+
+VERIFICATION CONTRACT:
+Decision -> Task -> Evidence -> Verification -> Persistent Audit Trail
+
+SAFETY CONTRACT:
+No evidence -> no verification -> no automatic closure.
+
+AUDIT CONTRACT:
+Every verification attempt produces a persistent audit event.
+
+EVENT IDENTITY:
+Unique UUID event_id per audit event.
+
+EVENT HASH:
+SHA256(event_id + decision + task + evidence + status + closed + reason)
+
+TESTED:
+- repeated identical verification attempts
+- unique audit event identity
+- unique event hashes
+- history queries
+- decision queries
+- task queries
+- evidence queries
+- SQLite reopen persistence
+- event hash integrity
+- full audit integrity
+- runtime safety gates
+- multi-event integrity
+
+RELEASE GATE:
+7/7 PASS

@@ -1,0 +1,17 @@
+date:
+2026-08-22T14:13:59+05:00
+
+pwd:
+/data/data/com.termux/files/home/AntiVavilon
+
+python:
+Python 3.13.13
+
+uname:
+Linux localhost 5.10.236-android12-9-00020-gf997514b333d-ab13743839 #1 SMP PREEMPT Mon Jul 7 16:32:37 UTC 2025 aarch64 Android
+
+port:
+8888
+
+pid:
+18112

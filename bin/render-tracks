@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+DB="$HOME/AntiVavilon/antivavilon.db"
+OUT="$HOME/AntiVavilon/station_map.svg"
+
+cat << 'SVG_HEAD' > "$OUT"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 250" width="100%" height="100%" style="background:#121820; font-family:monospace;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4ade80"/>
+    </marker>
+  </defs>
+  <text x="20" y="30" fill="#94a3b8" font-size="14" font-weight="bold">КОНТУР ДЕПО / ЭЛЕВАТОР: КОСТАНАЙ</text>
+SVG_HEAD
+
+# 1. Отрисовка путей
+sqlite3 "$DB" "SELECT s.segment_id, s.track_number, CAST(n1.x AS INT), CAST(n1.y AS INT), CAST(n2.x AS INT), CAST(n2.y AS INT), s.status FROM track_segments s JOIN track_nodes n1 ON s.from_node = n1.node_id JOIN track_nodes n2 ON s.to_node = n2.node_id;" | while IFS='|' read -r sid tname x1 y1 x2 y2 status; do
+  stroke="#38bdf8"
+  [ "$status" = "OCCUPIED" ] && stroke="#f87171"
+  echo "  <line x1='$x1' y1='$y1' x2='$x2' y2='$y2' stroke='$stroke' stroke-width='4' stroke-linecap='round'/>" >> "$OUT"
+  echo "  <text x='$(( (x1 + x2) / 2 ))' y='$(( (y1 + y2) / 2 - 8 ))' fill='#cbd5e1' font-size='10' text-anchor='middle'>$tname</text>" >> "$OUT"
+done
+
+# 2. Отрисовка узлов
+sqlite3 "$DB" "SELECT node_code, node_type, CAST(x AS INT), CAST(y AS INT) FROM track_nodes;" | while IFS='|' read -r code ntype x y; do
+  fill="#fbbf24"
+  [ "$ntype" = "BUFFER_STOP" ] && fill="#ef4444"
+  echo "  <circle cx='$x' cy='$y' r='5' fill='$fill'/>" >> "$OUT"
+  echo "  <text x='$x' y='$((y + 16))' fill='#64748b' font-size='9' text-anchor='middle'>$code</text>" >> "$OUT"
+done
+
+# 3. Отрисовка вагонов
+sqlite3 "$DB" "SELECT w.wagon_number, w.weight_netto, s.from_node, s.to_node, w.position_index FROM wagons w JOIN track_segments s ON w.current_segment_id = s.segment_id;" | while IFS='|' read -r wnum weight fn tn pos; do
+  wx=$(( 100 + pos * 55 ))
+  wy=90
+  [ "$fn" = "1" ] && [ "$tn" = "2" ] && wy=$(( 100 - pos * 10 ))
+  echo "  <rect x='$wx' y='$((wy - 8))' width='45' height='16' rx='3' fill='#334155' stroke='#f87171' stroke-width='1.5'/>" >> "$OUT"
+  echo "  <text x='$((wx + 22))' y='$((wy + 3))' fill='#f1f5f9' font-size='7' text-anchor='middle'>${wnum: -4}</text>" >> "$OUT"
+done
+
+echo "</svg>" >> "$OUT"
+echo "SVG СХЕМА СФОРМИРОВАНА: $OUT"

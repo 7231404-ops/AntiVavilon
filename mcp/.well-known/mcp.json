@@ -1,0 +1,30 @@
+{
+  "schema_version": "2026-09-23",
+  "name": "antivavilon-rail-gateway",
+  "version": "1.0.0",
+  "description": "Автономный шлюз железнодорожной топологии, учета элеваторных тупиков и динамических SVG-мнемосхем станции.",
+  "tools": [
+    {
+      "name": "get_station_status",
+      "description": "Возвращает сводный отчет по путям, занятости и дислокации вагонов с расчетом брутто.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "filter_status": {
+            "type": "string",
+            "enum": ["ALL", "OCCUPIED", "CLEAR"],
+            "description": "Фильтр путей по статусу занятости."
+          }
+        }
+      }
+    },
+    {
+      "name": "render_tracks_svg",
+      "description": "Генерирует актуальную векторную мнемосхему путевого развития и возвращает валидный SVG-код.",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

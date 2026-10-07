@@ -1,0 +1,42 @@
+A18 RADIO v1.0
+STATUS: VERIFIED / FROZEN / E2E VERIFIED
+
+Release timestamp:
+20260822_071606
+
+Server:
+a18_server_8888.py
+
+HTTP:
+127.0.0.1:8888
+
+Grid:
+59 tracks
+
+New radio pack:
+14/14
+
+HTTP audio:
+14/14
+
+Cyrillic URL:
+PASS
+
+HTML playback pipeline:
+PASS
+
+Python syntax:
+PASS
+
+HTTP Range / Seek:
+PASS
+
+E2E Smoke Test:
+a18_radio_e2e_v2.sh
+RESULT: PASS
+
+SHA256 manifest:
+RELEASE_FILES.sha256
+
+FINAL RELEASE STATUS:
+FROZEN

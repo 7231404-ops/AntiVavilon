@@ -1,0 +1,10 @@
+HTTP/1.0 206 Partial Content
+Server: A18-RADIO 
+Date: Sat, 22 Aug 2026 09:25:35 GMT
+Content-Type: audio/mpeg
+X-Content-Type-Options: nosniff
+Cache-Control: no-store
+Content-Length: 4096
+Accept-Ranges: bytes
+Content-Range: bytes 0-4095/100512
+

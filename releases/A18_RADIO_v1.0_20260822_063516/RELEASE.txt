@@ -1,0 +1,35 @@
+A18 RADIO v1.0
+STATUS: VERIFIED / FROZEN
+
+Release timestamp:
+20260822_063516
+
+Server:
+a18_server_8888.py
+
+HTTP:
+127.0.0.1:8888
+
+Grid:
+59 tracks
+
+New radio pack:
+14/14
+
+HTTP audio:
+14/14
+
+Cyrillic URL:
+PASS
+
+HTML playback pipeline:
+PASS
+
+Python syntax:
+PASS
+
+SHA256 manifest:
+A18_RADIO_RELEASE_MANIFEST.sha256
+
+FINAL RELEASE GATE:
+PASS

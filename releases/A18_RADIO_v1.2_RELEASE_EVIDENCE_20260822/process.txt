@@ -1,0 +1,2 @@
+  PID  PPID S     ELAPSED CMD
+18112     1 S       02:48 python3 /data/data/com.termux/files/usr/bin/python3 a18_server_8888.py

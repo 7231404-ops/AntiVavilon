@@ -1,0 +1,20 @@
+{
+  "service": "A18-RADIO",
+  "release": "v1.2",
+  "status": "FROZEN",
+  "date": "2026-08-22",
+  "dev_directory": "A18_RADIO_v1.2_DEV_20260822",
+  "dev_sha256": "165a531af0891c11d3235dfdb0a9fd7d829585e3329a08fd24f39154a0950a34",
+  "production_v1_1_sha256": "baaf6c4684aaaf72bf73c9ec933a210129eac25cd0de6c8f1fc39f94d4771539",
+  "production_immutable": true,
+  "port": 8889,
+  "grid_tracks": 59,
+  "audio_files": 59,
+  "live_broadcast_file": "radio102_live_broadcast.mp3",
+  "live_broadcast_in_grid": false,
+  "grid_missing": 0,
+  "filesystem_extra": 0,
+  "security_regression": "PASS",
+  "audio_range_delivery": "PASS",
+  "runtime": "PASS"
+}

@@ -1,0 +1,42 @@
+{
+  "service": "A18-RADIO",
+  "release": "v1.2",
+  "status": "RELEASE_EVIDENCE_COMPLETE",
+  "date": "2026-08-22",
+  "production": {
+    "file": "a18_server_8888.py",
+    "sha256": "7727b752e8581099f4d10936d475bdcd6f813bdf3fd2764f72d5dba982b514b8",
+    "expected_sha256": "7727b752e8581099f4d10936d475bdcd6f813bdf3fd2764f72d5dba982b514b8"
+  },
+  "runtime": {
+    "port": 8888,
+    "tracks": 59,
+    "audio_files": 59,
+    "live_file": "radio102_live_broadcast.mp3",
+    "live_in_grid": false,
+    "grid_missing": 0,
+    "filesystem_extra": 0,
+    "health": "PASS",
+    "status": "PASS",
+    "audio_delivery": "PASS",
+    "live_delivery": "PASS",
+    "security_regression": "PASS",
+    "process": "ALIVE"
+  },
+  "evidence_files": [
+    "a18_server_8888.py",
+    "environment.txt",
+    "evidence_sha256.txt",
+    "grid.json",
+    "health.json",
+    "media_inventory.txt",
+    "process.txt",
+    "runtime.log",
+    "security_regression.txt",
+    "source_sha256.txt",
+    "source_snapshot_sha256.txt",
+    "status.json"
+  ],
+  "evidence_checksum_file": "evidence_sha256.txt",
+  "production_modified_during_gate": false
+}
