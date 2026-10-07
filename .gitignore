@@ -297,3 +297,27 @@ git_inventory.txt
 100
 ffmpeg_concat.txt
 overlay.txt
+
+# --- Radio, Media & Broadcast Streams ---
+radio/
+station_id/
+studio/
+icecast.xml
+player
+playlist*
+
+# --- Local Profiles, Evidence & Registries ---
+personal/
+prompts/
+passport
+gold_evidence.json
+registry.json
+loco_profiles.json
+evidence_real_v5.1.1.json
+evidence_report.json
+evidence_report.md
+executive_summary*.html
+viewer.html
+astana_hub_fields.txt
+b2b_auditor_prompt.md
+*.disabled
