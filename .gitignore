@@ -1,3 +1,254 @@
+# --- Системные секреты и ключи ---
+.env
+*.env
+*.pem
+*.key
+*token*
+!api_playlist.json
+
+# --- Временные файлы и базы рантайма ---
+*.db-journal
+*.db-wal
+*.db-shm
+__pycache__/
+*.py[cod]
+
+# --- Логи и телеметрия ---
+logs/
+*.log
+data/mesh_v4_watchdog.jsonl
+
+# --- Очереди и почтовые ящики клиринга ---
+tch20_v2/var/inbox/*
+!tch20_v2/var/inbox/.gitkeep
+tch20_v2/var/archive/*
+!tch20_v2/var/archive/.gitkeep
+
+# --- Бэкапы и дампы ---
+backups/
+*.tar.gz
+*.tar.gz.sha256
+
+# --- Разрешаем исполняемые скрипты ---
+!scripts/
+!scripts/*
+!tch20_v2/scripts/
+!tch20_v2/scripts/*
+
+# === Базы данных и данные ===
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+data/*.db
+**/data/*.db
+
+# === Бэкапы ===
+backup/
+backups/
+*.bak
+*.bak_*
+*.sha256
+*.tar.gz
+*.zip
+
+# === Медиа и аудио ===
+*.mp3
+*.m4a
+*.wav
+*.ogg
+*.aac
+*.mp4
+*.webm
+media/
+audio/
+audio_tracks/
+commercial/
+music/
+voices/
+broadcast_output/
+radio_out/
+stream/
+stream_public/
+
+# === Runtime / PID / locks ===
+*.pid
+.locks/
+pids/
+.run/
+runtime/
+cache/
+.tmp/
+.e2e_tmp/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+
+# === Логи ===
+*.log
+*.jsonl
+modules/billing/log-storage/
+**/log/
+**/logs/
+
+# === Evidence и отчёты (обычно не в git) ===
+evidence/
+acts/
+reports/
+A18_MESH_EVIDENCE_PACK*/
+
+# === Секреты ===
+.env
+.env.*
+*.pem
+*.key
+config.local.json
+telegram_chat_ids.txt
+
+# === Шрифты и тяжёлые ассеты ===
+*.ttf
+*.otf
+*.glb
+*.pdf
+
+# === Прочее ===
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Дополнительно
+*.bak*
+*.bak.*
+app/.gradle/
+config.json
+clients.json
+closed_deals.csv
+data/last_chat_id.txt
+data/mustang_leads_clean.csv
+data/*.csv
+current_playlist.txt
+api_playlist.json
+crontab.execution_gate_base.txt
+.current_track
+audit_*.txt
+tch20_v2/config/node.env
+data/bot_token.txt
+
+# Внешние репозитории (не часть проекта)
+llama.cpp/
+utopia/
+
+# Runtime state files
+MESH-v2.0.json
+PROD.txt
+MESH-v1.7.json
+LEDGER_SNAPSHOT.md
+data/*.jsonl
+
+# Sensitive runtime data (PII, sessions, payment)
+wa_gateway/
+incoming_payments.csv
+leads_tracker.csv
+outreach_log.csv
+data/admin_chat_id.txt
+data/tunnel_url.txt
+data/telemetry_state.json
+data/seen_notifications.json
+card.html
+kaspi_showcase.html
+web/kaspi_showcase.html
+modules/billing/log-*/
+modules/billing/services/
+*.session
+*.token
+
+# Media, archives, large binaries
+*.mp3
+*.mp4
+*.wav
+*.ogg
+*.m4a
+*.aac
+*.flac
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.rar
+*.db
+*.sqlite
+*.sqlite3
+*.pdf
+*.png
+*.jpg
+*.jpeg
+docs/delivery_packs/
+release_verify_*/
+modules/radio102/media/
+media/
+closed_deals.csv
+
+# Large ML models and third-party code — NEVER commit via `git add -A`
+models/
+GPT-SoVITS/
+core_v6/
+knowledge/
+*.gguf
+*.pickle
+*.rep
+*.bin
+
+# Shell artifacts from failed redirects
+CONNECTING
+FETCHING
+PARSING
+RUNIT
+VERIFICATION
+5.0
+cat
+main
+
+# Large evidence packs (untracked, keep locally)
+night_special/
+
+# Root duplicate decks (real ones in astana_hub_package/)
+/06_a18_systems_deck_v2*.html
+/PITCH_KOSTANAY_HUB_2026.md
+
+# Auto-generated and interface duplicates
+a18-interface/
+interface/
+a18_omnipost*.py
+a18_rules_config.json
+a18_sovereign_agent.py
+a18.sh
+ADR-*.md
+CLAUDE.md
+CURRENT_PUBLIC_URL.txt
+FETCHING
+PARSING
+RELEASE_GATE_MANIFEST.txt
+VERSION
+add_agro_contract.py
+antivavilon-cron-router
+tubeteika_web_radio.py
+data/
+playlist.txt
+telemetry/
+var/
+logs/
+video_clips/
+static/tracks/
+assets/
+web_backup_*/
+consultation_*.txt
+.env
+
+# Generated certificates
 artifacts/*.html
 artifacts/*.csv
 artifacts/*.pdf
