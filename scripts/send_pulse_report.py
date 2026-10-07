@@ -37,7 +37,7 @@ def get_env_credentials():
                     k = k.strip()
                     if k in ("A18_BOT_TOKEN", "SALES_BOT_TOKEN", "TELEGRAM_BOT_TOKEN"):
                         token = clean_val(v)
-                    elif k in ("A18_CONTROL_CHAT_ID", "CONTROL_CHAT_ID"):
+                    elif k in ("A18_CONTROL_CHAT_ID", "CONTROL_CHAT_ID", "TELEGRAM_CHAT_ID"):
                         chat_id = clean_val(v)
 
     if not token:
@@ -90,6 +90,20 @@ def check_process(name_part: str) -> bool:
     except Exception:
         return False
 
+def ensure_poller_alive() -> str:
+    proc_pattern = "telegram_tch20_v2/poller.py"
+    if check_process(proc_pattern):
+        return "🟢 В СТРОЮ"
+    
+    # Автоматический перезапуск упавшей службы
+    poller_script = BASE_DIR / "tch20_v2/telegram_tch20_v2/poller.py"
+    log_file = BASE_DIR / "storage/sales_poller.log"
+    if poller_script.exists():
+        with open(log_file, "a") as out:
+            subprocess.Popen([sys.executable, str(poller_script)], stdout=out, stderr=out, start_new_session=True)
+        return "🟡 ВОССТАНОВЛЕН (Auto-Heal)"
+    return "🔴 НЕ НАЙДЕН"
+
 def get_disk_info():
     total, used, free = shutil.disk_usage(str(Path.home()))
     free_gb = free // (2**30)
@@ -101,9 +115,7 @@ def build_report():
     cnt, total, kazna = get_ledger_stats()
     facts_cnt, root_hash = get_evidence_status()
     free_gb, total_gb = get_disk_info()
-
-    poller_ok = check_process("telegram_tch20_v2/poller.py")
-    poller_badge = "🟢 В СТРОЮ" if poller_ok else "🔴 ОСТАНОВЛЕН"
+    poller_status = ensure_poller_alive()
 
     hash_short = f"{root_hash[:16]}..." if len(root_hash) >= 16 else root_hash
 
@@ -111,7 +123,7 @@ def build_report():
         f"⚡️ <b>ПУЛЬС УЗЛА CITADEL A18 | ТЧ-20</b>\n"
         f"<i>Метка времени: {now_str} (Костанай)</i>\n\n"
         f"🛡 <b>Боевые службы:</b>\n"
-        f"• Sales Poller: {poller_badge}\n"
+        f"• Sales Poller: <b>{poller_status}</b>\n"
         f"• Цепь SHA-256: <code>{hash_short}</code>\n"
         f"• Реестр инцидентов: <b>{facts_cnt} EV</b>\n\n"
         f"💰 <b>Финансовый контур:</b>\n"
@@ -120,15 +132,14 @@ def build_report():
         f"• Фонд Казны (15%): <b>{fmt_money(kazna)} KZT</b>\n\n"
         f"💾 <b>Хранилище среды:</b>\n"
         f"• Свободно: <b>{free_gb} ГБ</b> из {total_gb} ГБ\n\n"
-        f"Статус: <i>Контур автономен. Дежурство в норме.</i>"
+        f"Статус: <i>Контур автономен. Сторожевой таймер активен.</i>"
     )
     return text
 
 def send_telegram(text: str):
     token, chat_id = get_env_credentials()
     if not token or not chat_id:
-        print("[!] Токен бота или Chat ID не заданы. Вывод рапорта в консоль:\n")
-        print(text)
+        print("[!] Токен или Chat ID не заданы. Вывод:\n", text)
         return False
 
     import urllib.request
