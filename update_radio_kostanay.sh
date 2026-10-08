@@ -9,7 +9,7 @@ PY_SCRIPT="$PREFIX/tmp/gen_news.py"
 
 cat << 'PYEOF' > "$PY_SCRIPT"
 import os
-import subprocess
+import subprocess, shutil
 from datetime import datetime
 
 today = datetime.now().strftime("%d октября %Y года")
@@ -31,7 +31,7 @@ mp3_path = "audio/03_news_kostanay_ru.mp3"
 generated = False
 
 # 1. Piper TTS
-if os.path.exists(os.path.expanduser("~/.local/bin/piper")) or subprocess.run(["which", "piper"], capture_output=True).returncode == 0:
+if os.path.exists(os.path.expanduser("~/.local/bin/piper")) or bool(shutil.which("piper")):
     cmd = f'echo "{news_text}" | piper --model ru_RU-dmitri-medium --output_file {wav_path} && ffmpeg -y -i {wav_path} -b:a 128k {mp3_path}'
     if subprocess.run(cmd, shell=True).returncode == 0:
         generated = True
@@ -58,6 +58,7 @@ PYEOF
 
 python3 "$PY_SCRIPT" >> "$DIR/logs/news_update.log" 2>&1
 rm -f "$PY_SCRIPT"
+    cp -f "$DIR/audio/03_news_kostanay_ru.mp3" "$DIR/media/00_LIVE_BEACON_CURRENT.mp3"
 
 # Перезапуск / подхват радио
 sv restart tubeteika-8088 2>/dev/null || true

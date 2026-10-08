@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 
 import os
+from pathlib import Path
 import sys
 import time
 import json
@@ -196,9 +197,21 @@ def main():
                     send_msg(chat_id, handle_status())
                 elif text == "/ping":
                     send_msg(chat_id, "🏓 *PONG* | Контур на связи.")
+                elif text == "/ack":
+                    flag = Path.home() / "AntiVavilon/status/ESCALATION.active"
+                    if flag.exists():
+                        flag.unlink()
+                        send_msg(chat_id, "✅ *Эскалация снята*\nФлаг аварийного режима очищен. Повторы остановлены.")
+                        try:
+                            from core.event_bus import record_audit
+                            record_audit("ESCALATION_ACKED", {"by_chat_id": str(chat_id)})
+                        except Exception:
+                            pass
+                    else:
+                        send_msg(chat_id, "ℹ️ Активной эскалации нет. Система в штатном режиме.")
                 else:
                     if text.startswith("/"):
-                        send_msg(chat_id, "Команда не распознана. Используйте /list, /acts или /status.")
+                        send_msg(chat_id, "Команда не распознана. Используйте /list, /acts, /status, /ping или /ack.")
 
         except KeyboardInterrupt:
             logger.info("Поллер остановлен оператором.")

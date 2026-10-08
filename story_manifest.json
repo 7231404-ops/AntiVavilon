@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0-a18",
+  "meta": {
+    "datasetId": "AI_BREAKTHROUGHS_SEP_2026",
+    "compiledAt": "2026-10-08T01:50:00Z",
+    "author": "A18_EVIDENCE_PIPELINE",
+    "protocol": "A18.OS.TRANSCRIPT_ONLY"
+  },
+  "slides": [
+    {
+      "id": 1,
+      "type": "cover",
+      "tag": "СЕНТЯБРЬ 2026",
+      "title": "Главные прорывы и утечки в индустрии ИИ",
+      "subtitle": "Разбор ключевых тем сентября 2026 года.",
+      "lead": "Тектонический сдвиг: от генерации текста — к фундаментальным вычислениям, машинным интерфейсам и масштабированию кремния.",
+      "claims": [
+        {
+          "text": "Разбор ключевых событий и инсайдов индустрии ИИ осени 2026 года",
+          "evidence": {
+            "claimId": "CLM-2026-09-001",
+            "status": "UNVERIFIED_ASSERTION",
+            "riskNote": "Первичный артефакт SPA/HTML без внешней криптографической подписи",
+            "sha256": "2c0a6dd059176f060247cb6e281424ddbcabd5660d75e9fbc05c9b858d33a960"
+          }
+        }
+      ],
+      "chips": [
+        "Astra",
+        "Grace Blackwell",
+        "Gemini 4",
+        "Jev"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "tech",
+      "tag": "OPENAI / ФУНДАМЕНТАЛЬНАЯ НАУКА",
+      "title": "Astra от OpenAI",
+      "lead": "Самообучение и фундаментальная наука. Модель решает сложнейшие задачи уровня уравнения Навье-Стокса.",
+      "claims": [
+        {
+          "text": "Astra от OpenAI решает уравнения Навье-Стокса через самообучение",
+          "evidence": {
+            "claimId": "CLM-2026-09-002",
+            "status": "UNVERIFIED_ASSERTION",
+            "riskNote": "Утверждение исходника. DOI или публичные веса модели не предоставлены",
+            "sha256": "438e188fcebe118c0a42cb6f9fa1367eaeab52ff87832edcf56bad13e181d6c1"
+          }
+        },
+        {
+          "text": "Дискуссия об этичности данных и рисках безопасности",
+          "evidence": {
+            "claimId": "CLM-2026-09-003",
+            "status": "UNVERIFIED_ASSERTION",
+            "riskNote": "Требует перекрестной проверки с судебными/этическими реестрами",
+            "sha256": "0f6144fd6339d464f24e0e25a83b11ce32e1f47e17c3a0ae4ff3e4078d1f6734"
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Фокус",
+          "value": "Navier-Stokes",
+          "verified": false
+        },
+        {
+          "label": "Статус",
+          "value": "Дискуссия по этике",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "infra",
+      "tag": "КРЕМНИЙ И ЭКОНОМИКА",
+      "title": "Экономика и \"железо\"",
+      "lead": "Борьба платформ обостряется. Главный драйвер — масштабирование инфраструктуры на системах Nvidia Grace Blackwell.",
+      "claims": [
+        {
+          "text": "Конкуренция OpenAI, Google и Anthropic строится на масштабировании кластеров Nvidia Grace Blackwell",
+          "evidence": {
+            "claimId": "CLM-2026-09-004",
+            "status": "UNVERIFIED_ASSERTION",
+            "riskNote": "Утверждение исходника",
+            "sha256": "1070293fb18898c6774bb865e85e0642e52af96c2bf0104bb4b77058833a0ecc"
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "label": "База",
+          "value": "Grace Blackwell",
+          "verified": false
+        },
+        {
+          "label": "Фронт",
+          "value": "OpenAI vs Google vs Anthropic",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "analysis",
+      "tag": "АВТОНОМНЫЕ АГЕНТЫ",
+      "title": "Миф и реальность рекурсии",
+      "lead": "Самоулучшающиеся агенты: исследователи фиксируют, что структурная рекурсия уже реализована.",
+      "claims": [
+        {
+          "text": "Структурная рекурсия агентов реализована, но эффективная упирается в барьеры",
+          "evidence": {
+            "claimId": "CLM-2026-09-005",
+            "status": "UNVERIFIED_ASSERTION",
+            "riskNote": "Теоретический консенсус зафиксирован в исходнике",
+            "sha256": "f68898bf4bc9c8eeefd30a4c30526fcb15750295b9aae828434919f0c1a87016"
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Структурная",
+          "value": "Работает",
+          "verified": false
+        },
+        {
+          "label": "Эффективная",
+          "value": "Барьер",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "benchmark",
+      "tag": "ИНСАЙДЫ И УТЕЧКИ",
+      "title": "Утечки Google и Gemini 4",
+      "lead": "Замаскированные тесты: инсайды указывают на скрытые модели от Google.",
+      "claims": [
+        {
+          "text": "Скрытые тесты Gemini 4 показывают рекордные бенчмарки в кодинге и 3D-графике",
+          "evidence": {
+            "claimId": "CLM-2026-09-006",
+            "status": "UNVERIFIED_ASSERTION",
+            "riskNote": "Инсайд из исходника; открытые логи бенчмарков не привязаны",
+            "sha256": "04b8121f92197d60016993fe392bbfe089693c9abb0bc81c69fb6172db5e4fe9"
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Кодинг",
+          "value": "Новый SOTA",
+          "verified": false
+        },
+        {
+          "label": "Графика",
+          "value": "3D Spatial Mesh",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "architecture",
+      "tag": "TYPESAFE / MACHINE-TO-MACHINE",
+      "title": "Jev: ИИ не для людей, а для машин",
+      "lead": "Архитектура от Typesafe без текстового вывода. Модель выдает исключительно структурированные вероятностные решения.",
+      "claims": [
+        {
+          "text": "Модель Jev от Typesafe исключает естественный язык ради M2M-скорости",
+          "evidence": {
+            "claimId": "CLM-2026-09-007",
+            "status": "UNVERIFIED_ASSERTION",
+            "riskNote": "Спецификация API Typesafe отсутствует в репозитории",
+            "sha256": "3ae5ad700c87584c2c69393651346c5235c13fa97c26f7dc63a12a3afa57637f"
+          }
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Интерфейс",
+          "value": "Non-text / M2M",
+          "verified": false
+        },
+        {
+          "label": "Скорость",
+          "value": "Кратный отрыв",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

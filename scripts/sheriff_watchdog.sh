@@ -4,7 +4,7 @@
 # ==============================================================================
 BASE_DIR="$HOME/AntiVavilon"
 LOG_DIR="${BASE_DIR}/var/logs"
-BACKUP_DIR="${BASE_DIR}/backups/treasury"
+BACKUP_DIR="${BASE_DIR}/backups/cold_vault"
 mkdir -p "${LOG_DIR}"
 
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
@@ -25,7 +25,7 @@ send_alert() {
 
 # [REMOVED 2026-10-04] crond — owned by runsv, watchdog no longer manages this
 # 3. Контроль Ingress Шлюза
-if ! pgrep -f "commercial/gateway/bot_showcase" >/dev/null; then
+if ! pgrep -f "bot_showcase.py" >/dev/null; then
     echo "[${TIMESTAMP}] Шлюз bot_mesh_gateway лежит. Авто-подъем..." >> "${LOG_DIR}/watchdog.log"
     nohup python3 "${BASE_DIR}/commercial/gateway/bot_showcase.py" >> "${LOG_DIR}/bot_mesh.log" 2>&1 &
     send_alert "Рестарт сервиса: Ingress Gateway (bot_showcase)"
@@ -49,7 +49,7 @@ fi
 # [DISABLED: Cloudflare tunnel bypass via Telegram Showcase]
 
 # 8. Сторож казначейских слепков (Watchdog снапшотов)
-LATEST_BACKUP=$(ls -t "${BACKUP_DIR}"/tch20_treasury_snapshot_*.tar.gz 2>/dev/null | head -n 1)
+LATEST_BACKUP=$(ls -t "${BACKUP_DIR}"/cold_vault_*.tar.gz 2>/dev/null | head -n 1)
 
 if [ -z "${LATEST_BACKUP}" ]; then
     send_alert "КРИТИЧЕСКИЙ СБОЙ: В ${BACKUP_DIR} отсутствуют снапшоты казначейства!"
