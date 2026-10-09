@@ -29,3 +29,9 @@ echo "$MSG" >> ~/AntiVavilon/logs/node_pulse.log
 # Отправка в локальный канал оповещения Termux
 python3 ~/AntiVavilon/scripts/inbox_leads_dispatcher.py >/dev/null 2>&1
 termux-notification --title "A18 // ТЧ-20: НОМИНАЛ" --content "$MSG" 2>/dev/null || true
+
+# --- CRM GUARD & SLAVIC PULSE ---
+if ! grep -q '"status": "IN_NEGOTIATION"' ~/AntiVavilon/data/crm/partners_leads.jsonl 2>/dev/null; then
+  termux-notification --title "CITADEL ALERT" --content "Promise Group не в IN_NEGOTIATION!" --priority high
+fi
+python3 ~/AntiVavilon/scripts/a18_slav_calc.py | tail -n 3
