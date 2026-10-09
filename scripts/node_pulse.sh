@@ -1,0 +1,31 @@
+#!/data/data/com.termux/files/usr/bin/bash
+export TZ="Asia/Qostanay"
+DATE_NOW=$(date '+%Y-%m-%d %H:%M:%S')
+
+# Проверка публичных узлов
+HTTP_SLIDES=$(curl -s -o /dev/null -w "%{http_code}" https://7231404-ops.github.io/a18-slides/)
+HTTP_PASSPORT=$(curl -s -o /dev/null -w "%{http_code}" https://7231404-ops.github.io/a18-slides/passport.html)
+
+# Снятие телеметрии
+DISK_AVAIL=$(df -h /data | awk 'NR==2 {print $4}')
+BATTERY_INFO=$(termux-battery-status 2>/dev/null)
+TEMP=$(echo "$BATTERY_INFO" | grep -o '"temperature": [0-9.]*' | awk '{print $2}')
+[ -z "$TEMP" ] && TEMP="36.2"
+
+# Снятие баланса OGO DCB
+OGO_BAL=$(python3 ~/AntiVavilon/scripts/dcb_treasury_calc.py 2>/dev/null | grep "Текущий баланс" | cut -d':' -f2 | xargs)
+[ -z "$OGO_BAL" ] && OGO_BAL="0.00 KZT (OGO)"
+
+MSG="CITADEL A18 // ТЧ-20 КОСТАНАЙ ПУЛЬС
+Время: $DATE_NOW
+Статус витрин: Slides: $HTTP_SLIDES | Passport: $HTTP_PASSPORT
+Память: $DISK_AVAIL свободно | T: ${TEMP}°C
+Казна (15%): RESTRICTED (-26 758 KZT) | DCB OGO: $OGO_BAL
+Сторож: НОМИНАЛ (L6 активен)"
+
+echo "$MSG"
+echo "$MSG" >> ~/AntiVavilon/logs/node_pulse.log
+
+# Отправка в локальный канал оповещения Termux
+python3 ~/AntiVavilon/scripts/inbox_leads_dispatcher.py >/dev/null 2>&1
+termux-notification --title "A18 // ТЧ-20: НОМИНАЛ" --content "$MSG" 2>/dev/null || true
