@@ -3,6 +3,7 @@ set -euo pipefail
 
 BASE_DIR="$HOME/AntiVavilon"
 BACKUP_DIR="$BASE_DIR/backups/cold_vault"
+cd "$BACKUP_DIR" 2>/dev/null || { echo "[-] [FAIL] Нет доступа к $BACKUP_DIR" >&2; exit 1; }
 TEST_DIR="$BACKUP_DIR/test_restore"
 
 LATEST_ARCHIVE=$(ls -1t "$BACKUP_DIR"/cold_vault_*.tar.gz 2>/dev/null | head -n 1 || true)
