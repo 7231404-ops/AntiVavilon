@@ -17,6 +17,26 @@ OGO_BAL=$(python3 ~/AntiVavilon/scripts/dcb_treasury_calc.py 2>/dev/null | grep 
 [ -z "$OGO_BAL" ] && OGO_BAL="0.00 KZT (OGO)"
 
 DOCS_COUNT=$(find "$HOME/AntiVavilon/docs" -maxdepth 1 -name "*.html" ! -name "index.html" -type f 2>/dev/null | wc -l | tr -d " ")
+
+# AUTO-VAULT-TRIGGER: если крайний cold_vault старше 24ч — сделать сейчас
+VAULT_DIR="$HOME/AntiVavilon/backups/cold_vault"
+LATEST_VAULT=$(ls -t "$VAULT_DIR"/cold_vault_*.tar.gz 2>/dev/null | head -1)
+NEED_VAULT=0
+if [ -z "$LATEST_VAULT" ]; then
+    NEED_VAULT=1
+else
+    VAULT_AGE_H=$(( ($(date +%s) - $(stat -c %Y "$LATEST_VAULT" 2>/dev/null || echo 0)) / 3600 ))
+    [ "$VAULT_AGE_H" -ge 24 ] && NEED_VAULT=1
+fi
+
+if [ "$NEED_VAULT" -eq 1 ]; then
+    "$HOME/AntiVavilon/control/backup_cold_vault.sh" >/dev/null 2>&1 || true
+    LATEST_VAULT=$(ls -t "$VAULT_DIR"/cold_vault_*.tar.gz 2>/dev/null | head -1)
+fi
+
+VAULT_AGE_H=$(( ($(date +%s) - $(stat -c %Y "$LATEST_VAULT" 2>/dev/null || echo 0)) / 3600 ))
+[ -z "$LATEST_VAULT" ] && VAULT_AGE_H="N/A"
+
 MSG="CITADEL A18 // ТЧ-20 КОСТАНАЙ ПУЛЬС
 Время: $DATE_NOW
 
