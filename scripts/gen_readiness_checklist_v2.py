@@ -79,7 +79,7 @@ content = """<!DOCTYPE html>
   </header>
 
   <div class="progress-bar">
-    <span>Разделов: <strong>6</strong></span>
+    <span>Разделов: <strong>__COUNT_SECTIONS__</strong></span>
     <span>·</span>
     <span>Контрольных пунктов: <strong>__COUNT_ITEMS__</strong></span>
     <span>·</span>
@@ -238,12 +238,14 @@ content = """<!DOCTYPE html>
 # Динамический подсчёт: пункты — по классу, риски — только те, что в item-title
 import re as _re
 count_items = len(_re.findall(r'class="check-item"', content))
+count_sections = len(_re.findall(r'<div class="section">', content))
 count_risk = len(_re.findall(
     r'<div class="item-title">[^<]*<span class="tag tag-risk">',
     content))
 
 content = content.replace("__COUNT_ITEMS__", str(count_items))
 content = content.replace("__COUNT_RISK__", str(count_risk))
+content = content.replace("__COUNT_SECTIONS__", str(count_sections))
 
 with open(target_path, "w", encoding="utf-8") as f:
     f.write(content)
