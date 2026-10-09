@@ -16,6 +16,7 @@ TEMP=$(echo "$BATTERY_INFO" | grep -o '"temperature": [0-9.]*' | awk '{print $2}
 OGO_BAL=$(python3 ~/AntiVavilon/scripts/dcb_treasury_calc.py 2>/dev/null | grep "Текущий баланс" | cut -d':' -f2 | xargs)
 [ -z "$OGO_BAL" ] && OGO_BAL="0.00 KZT (OGO)"
 
+DOCS_COUNT=$(find "$HOME/AntiVavilon/docs" -maxdepth 1 -name "*.html" -type f 2>/dev/null | wc -l | tr -d " ")
 MSG="CITADEL A18 // ТЧ-20 КОСТАНАЙ ПУЛЬС
 Время: $DATE_NOW
 
