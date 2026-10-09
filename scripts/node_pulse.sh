@@ -18,7 +18,8 @@ OGO_BAL=$(python3 ~/AntiVavilon/scripts/dcb_treasury_calc.py 2>/dev/null | grep 
 
 MSG="CITADEL A18 // ТЧ-20 КОСТАНАЙ ПУЛЬС
 Время: $DATE_NOW
-Статус витрин: Slides: $HTTP_SLIDES | Passport: $HTTP_PASSPORT
+DOCS_COUNT=$(ls -1 ~/AntiVavilon/docs/*.html 2>/dev/null | wc -l)
+Статус витрин: Slides: HTTP $HTTP_SLIDES | Passport: HTTP $HTTP_PASSPORT | Артефактов docs/: ${DOCS_COUNT} шт.
 Память: $DISK_AVAIL свободно | T: ${TEMP}°C
 Казна (15%): RESTRICTED (-26 758 KZT) | DCB OGO: $OGO_BAL
 Сторож: НОМИНАЛ (L6 активен)"
