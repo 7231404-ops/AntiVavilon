@@ -48,6 +48,9 @@ MSG="CITADEL A18 // ТЧ-20 КОСТАНАЙ ПУЛЬС
 echo "$MSG"
 echo "$MSG" >> ~/AntiVavilon/logs/node_pulse.log
 
+# LAZY-WATCHDOG: поднять упавшие сервисы при каждом заходе в Termux
+WATCHDOG_QUIET=1 "$HOME/AntiVavilon/scripts/sheriff_watchdog.sh" >/dev/null 2>&1 || true
+
 # Отправка в локальный канал оповещения Termux
 python3 ~/AntiVavilon/scripts/inbox_leads_dispatcher.py >/dev/null 2>&1
 termux-notification --title "A18 // ТЧ-20: НОМИНАЛ" --content "$MSG" 2>/dev/null || true

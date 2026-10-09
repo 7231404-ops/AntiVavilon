@@ -15,6 +15,9 @@ TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
 send_alert() {
     local text="$1"
     echo "[${TIMESTAMP}] ALERT: ${text}" >> "${LOG_DIR}/watchdog.log"
+    if [ "${WATCHDOG_QUIET:-0}" = "1" ]; then
+        return 0
+    fi
     if [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && [ -n "${SHERIFF_CHAT_ID:-}" ]; then
         curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -d "chat_id=${SHERIFF_CHAT_ID}" \
