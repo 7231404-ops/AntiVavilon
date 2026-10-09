@@ -31,6 +31,7 @@ DESC_RE = re.compile(
     r'<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']',
     re.IGNORECASE | re.DOTALL,
 )
+P_RE = re.compile(r"<p[^>]*>(.*?)</p>", re.IGNORECASE | re.DOTALL)
 
 
 def classify(name: str) -> str:
@@ -40,12 +41,50 @@ def classify(name: str) -> str:
     return "Артефакт"
 
 
+def _clean(text: str, limit: int = 220) -> str:
+    # убрать вложенные теги и раскрыть HTML-сущности
+    txt = re.sub(r"<[^>]+>", "", text)
+    txt = html.unescape(txt).strip()
+    txt = re.sub(r"\s+", " ", txt)
+    if len(txt) > limit:
+        txt = txt[: limit - 3].rsplit(" ", 1)[0] + "..."
+    return txt
+
+
 def extract(html_text: str) -> tuple[str, str]:
     t = TITLE_RE.search(html_text)
     d = DESC_RE.search(html_text)
-    title = t.group(1).strip() if t else "—"
-    desc = d.group(1).strip() if d else "—"
+    title = _clean(t.group(1), 160) if t else "—"
+
+    if d and d.group(1).strip():
+        desc = _clean(d.group(1), 240)
+    else:
+        # fallback: первый непустой <p> в body
+        desc = "—"
+        for m in P_RE.finditer(html_text):
+            candidate = _clean(m.group(1), 220)
+            if len(candidate) >= 30:
+                desc = candidate
+                break
     return title, desc
+
+
+def synth_desc(name: str, title: str) -> str:
+    """Последняя ступень: описание из имени файла, если в HTML нет ни meta, ни <p>."""
+    base = name.replace(".html", "")
+    kind = "Артефакт"
+    for kw, label in (
+        ("Safety",      "Отчёт по безопасности"),
+        ("SLIDES",      "Слайд-паспорт"),
+        ("CERTIFICATE", "Сертификат"),
+        ("A18_",        "Артефакт A18"),
+    ):
+        if kw.lower() in base.lower():
+            kind = label
+            break
+    if title and title != "—":
+        return f"{kind} пакета Citadel A18 — {title}"
+    return f"{kind} пакета Citadel A18"
 
 
 def human_size(n: int) -> str:
@@ -63,6 +102,8 @@ def collect():
             continue
         raw = p.read_text(encoding="utf-8", errors="replace")
         title, desc = extract(raw)
+        if not desc or desc == "—":
+            desc = synth_desc(p.name, title)
         st = p.stat()
         items.append({
             "name": p.name,
