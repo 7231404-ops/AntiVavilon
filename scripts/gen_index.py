@@ -17,6 +17,7 @@ DOCS = Path(os.path.expanduser("~/AntiVavilon/docs"))
 TARGET = DOCS / "index.html"
 
 CATEGORIES = {
+    "Citadel_A18_Evidence":  "Локальный аудит",
     "A18_":                  "Архитектура",
     "Copilot_Readiness":     "Комплаенс / ИБ",
     "Azure_Copilot_FinOps":  "Экономика",
