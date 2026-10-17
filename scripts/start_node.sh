@@ -36,7 +36,7 @@ fi
 
 echo "[+] Запуск супервизора Citadel A18 Node Kostanay..."
 while true; do
-  python3 tch20_v2/telegram_tch20_v2/poller.py >> logs/poller.log 2>&1 &
+  python3 tch20_v2/telegram_tch20_v2/poller.py >> logs/poller.log 2>&1 9>&- &
   POLLER_PID=$!
   echo "[+] Citadel A18 Poller запущен! PID: $POLLER_PID | Инвариант: 0 + 0 = 1"
   wait $POLLER_PID
