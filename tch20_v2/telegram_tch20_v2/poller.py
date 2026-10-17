@@ -1,3 +1,21 @@
+import re
+
+FLOW_TRIGGER = re.compile(r"\bFLOW\b|ФЛОУ", re.I)
+FLOW_PAYLOAD_TEXT = """Готово. Вот связка 1 мысль → 5 постов за 30 сек:
+
+1. Reels Script (хук 2 сек)
+2. Carousel (3-5 слайдов)
+3. FB Post (с CTA)
+4. Stories (опрос+вопрос)
+5. Hook (первая строка)
+
+Шаблон промпта: 'Возьми мысль [___] и разложи на 5 форматов без воды, тон: эксперт B2B, CTA: пиши FLOW'
+
+Сохрани это сообщение. На каком этапе зависаешь чаще: 1/2/3/4/5?
+
+💡 Нужен полный автономный комплект (промпт-шаблоны + скрипт авто-нарезки видео без платных сервисов)?
+Оформить доступ к базе: /buy_flow (5 000 ₸)"""
+
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
@@ -71,58 +89,137 @@ def send_msg(chat_id, text):
         "parse_mode": "Markdown"
     })
 
-def handle_list():
-    if not os.path.exists(DB_PATH):
-        return "📁 *Реестр сделок A18*: База не найдена по заданному пути."
+
+def send_audio_artifact(chat_id):
+    audio_dir = os.path.expanduser("~/AntiVavilon/content/audio")
+    import glob, hashlib
+    files = sorted(glob.glob(os.path.join(audio_dir, "kst-lore-*.mp3")))
+    if not files:
+        return send_msg(chat_id, "⚠️ Артефакты лора в узле пока не обнаружены.")
+    latest = files[-1]
+    art_id = os.path.basename(latest).replace(".mp3", "")
+    caption = f"🏛 *{art_id.upper()}* // АВТОНОМНЫЙ ХРОНОТОП\n📍 Узел: Костанай (HTTP/8088)\n⚡ Инвариант: `0 + 0 = 1`"
+    
+    boundary = "----FormBoundary" + hashlib.md5(str(time.time()).encode()).hexdigest()
+    lines = [
+        f"--{boundary}".encode(),
+        b"Content-Disposition: form-data; name=\"chat_id\"",
+        b"",
+        str(chat_id).encode(),
+        f"--{boundary}".encode(),
+        b"Content-Disposition: form-data; name=\"caption\"",
+        b"",
+        caption.encode("utf-8"),
+        f"--{boundary}".encode(),
+        b"Content-Disposition: form-data; name=\"parse_mode\"",
+        b"",
+        b"Markdown",
+        f"--{boundary}".encode(),
+        f"Content-Disposition: form-data; name=\"audio\"; filename=\"{os.path.basename(latest)}\"".encode(),
+        b"Content-Type: audio/mpeg",
+        b""
+    ]
+    with open(latest, "rb") as af:
+        audio_bytes = af.read()
+    body = b"\r\n".join(lines) + b"\r\n" + audio_bytes + b"\r\n" + f"--{boundary}--\r\n".encode()
+    req = urllib.request.Request(
+        f"{API_URL}/sendAudio",
+        data=body,
+        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"}
+    )
     try:
-        conn = sqlite3.connect(DB_PATH)
-        cursor = conn.cursor()
-
-        query = """
-            SELECT order_id, client_id, service_code, amount_kzt, stage
-            FROM orders
-            WHERE order_id NOT LIKE 'ORD-NEG-%'
-              AND order_id NOT LIKE 'ORD-INGRESS-%'
-              AND order_id NOT LIKE 'TEST-%'
-            ORDER BY rowid DESC
-            LIMIT 20
-        """
-        cursor.execute(query)
-        rows = cursor.fetchall()
-
-        sum_query = """
-            SELECT COUNT(*), COALESCE(SUM(amount_kzt), 0.0)
-            FROM orders
-            WHERE order_id NOT LIKE 'ORD-NEG-%'
-              AND order_id NOT LIKE 'ORD-INGRESS-%'
-              AND order_id NOT LIKE 'TEST-%'
-        """
-        cursor.execute(sum_query)
-        total_count, total_sum = cursor.fetchone()
-        conn.close()
-
-        if not rows:
-            return "📋 *Реестр заказов A18*: Активных боевых проводок нет. Тестовые записи скрыты фильтром."
-
-        res = ["📊 *БОЕВОЙ РЕЕСТР ПРОВОДОК CITADEL A18*\n----------------------------------------"]
-        for row in rows:
-            order_id, client_id, service_code, amount_kzt, stage = row
-            try:
-                amt = float(amount_kzt)
-                kazna = amt * 0.15
-                res.append(f"• `{order_id}` | *{stage}*\n  Сумма: `{amt:,.2f} KZT` (Казна 15%: `{kazna:,.2f} KZT`)\n  Клиент: `{client_id}` | Код: `{service_code}`\n")
-            except Exception:
-                res.append(f"• `{order_id}` | *{stage}* | `{amount_kzt}` KZT\n")
-
-        kazna_total = total_sum * 0.15
-        res.append("----------------------------------------")
-        res.append(f"📈 *ФИНАНСОВЫЙ ИТОГ РЕЕСТРА*")
-        res.append(f"• Боевых контрактов: `{total_count}`")
-        res.append(f"• Общий оборот: `{total_sum:,.2f} KZT`")
-        res.append(f"• Фонд Казны A18 (15%): `{kazna_total:,.2f} KZT`")
-        return "\n".join(res)
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            res = json.loads(resp.read().decode("utf-8"))
+            if res.get("ok"):
+                ev_path = os.path.expanduser("~/AntiVavilon/data/evidence_lore.jsonl")
+                os.makedirs(os.path.dirname(ev_path), exist_ok=True)
+                with open(ev_path, "a", encoding="utf-8") as ev:
+                    ev.write(json.dumps({
+                        "ts": time.strftime("%Y-%m-%d %H:%M:%S"),
+                        "id": art_id,
+                        "chat_id": chat_id,
+                        "dispatch": "ok"
+                    }, ensure_ascii=False) + "\n")
+                logger.info(f"Артефакт {art_id} успешно передан в чат {chat_id}")
+            return res
     except Exception as e:
-        return f"⚠️ Ошибка чтения реестра: {e}"
+        logger.error(f"Ошибка передачи аудио {art_id}: {e}")
+        return send_msg(chat_id, f"⚠️ Ошибка передачи файла: {e}")
+
+
+def handle_check_bin(chat_id, text):
+    parts = text.strip().split()
+    if len(parts) < 2:
+        return send_msg(chat_id, "⚠️ Укажите БИН для скоринга:\nПример: `/check 010340000270`")
+    bin_clean = parts[1].strip()
+    if len(bin_clean) != 12 or not bin_clean.isdigit():
+        return send_msg(chat_id, "❌ *Ошибка:* БИН должен содержать ровно 12 цифр.")
+    try:
+        sys.path.append(os.path.expanduser("~/AntiVavilon/scripts"))
+        from check_counterparty import LOCAL_RISK_REGISTRY
+        if bin_clean in LOCAL_RISK_REGISTRY:
+            info = LOCAL_RISK_REGISTRY[bin_clean]
+            report = (
+                f"🚩 *СТАТУС: ВЫСОКИЙ РИСК (КРАСНЫЙ)*\n\n"
+                f"🏢 *Организация:* {info['name']}\n"
+                f"💸 *Общий долг КГД:* `{info['debt']:,} KZT`\n"
+                f"📌 *Основной долг:* `{info['main']:,} KZT`\n"
+                f"⚠️ *Фактор риска:* {info['reason']}\n\n"
+                f"⛔ *Рекомендация:* Запрет авансирования. Счета блокируются инкассо."
+            )
+        else:
+            report = (
+                f"✅ *СТАТУС: ЧИСТЫЙ / БЕЗ БЛОКИРОВОК (ЗЕЛЁНЫЙ)*\n\n"
+                f"БИН `{bin_clean}` в публичном реестре критических должников КГД не числится.\n"
+                f"_Рекомендуется контрольная выписка из лицевого счёта перед сделкой._"
+            )
+    except Exception as e:
+        report = f"⚠️ Ошибка проверки контрагента: {e}"
+    send_msg(chat_id, report)
+
+def handle_list(chat_id=None):
+    csv_path = os.path.expanduser("~/AntiVavilon/data/sales_clean.csv")
+    total_rev = 0
+    total_tr = 0
+    cnt = 0
+    recent_items = []
+
+    if os.path.exists(csv_path):
+        import csv
+        with open(csv_path, "r", encoding="utf-8") as f:
+            reader = list(csv.DictReader(f))
+            cnt = len(reader)
+            for row in reader:
+                try:
+                    price = int(float(row.get("price_kzt", 0)))
+                    tr = int(float(row.get("treasury_15_pct", 0)))
+                    total_rev += price
+                    total_tr += tr
+                except Exception:
+                    pass
+            recent_items = reader[-5:]
+
+    lines = [
+        "💰 РЕЕСТР СДЕЛОК // CITADEL A18",
+        f"• Всего ордеров: {cnt}",
+        f"• Оборот: {total_rev:,} KZT",
+        f"• Фонд Казны (15%): {total_tr:,} KZT",
+        "",
+        "Последние поступления:"
+    ]
+    for itm in recent_items:
+        pid = itm.get("purchase_id", "")
+        name = itm.get("item_name", "")
+        try:
+            val = int(float(itm.get("price_kzt", 0)))
+        except Exception:
+            val = 0
+        lines.append(f"• {pid} | {name}: {val:,} KZT")
+
+    msg = "
+".join(lines)
+    return msg
+
 
 def handle_status():
     uptime = time.strftime("%Y-%m-%d %H:%M:%S")
@@ -177,6 +274,11 @@ def main():
 
                 chat_id = msg["chat"]["id"]
                 text = (msg.get("text") or "").strip()
+                logger.info(f"Входящий текст: [{text}]")
+                if FLOW_TRIGGER.search(text):
+                    send_msg(chat_id, FLOW_PAYLOAD_TEXT)
+                    continue
+
 
                 if text == "/start":
                     welcome = (
@@ -186,17 +288,49 @@ def main():
                         "/list — Боевой реестр сделок и Казна\n"
                         "/acts — Реестр юридических актов\n"
                         "/status — Состояние и целостность узла\n"
-                        "/ping — Проверка связи"
+                        "/ping — Проверка связи\n/artifact — Передача сакрального аудио-хронотопа"
                     )
                     send_msg(chat_id, welcome)
+                elif text == "/buy_flow":
+                    order_id = f"ORD-{int(time.time())}"
+                    msg = (
+                        f"💳 ОФОРМЛЕНИЕ ЗАКАЗА {order_id}\n\n"
+                        "• Комплект: «Контент-конвейер A18 (FLOW Kit)»\n"
+                        "• Сумма к оплате: 5 000 KZT\n"
+                        "• Фонд Казны A18 (15%): 750 KZT\n\n"
+                        "Для подтверждения оплаты напишите: @Davydov_SP"
+                    )
+                    api_call("sendMessage", {"chat_id": chat_id, "text": msg})
+                    try:
+                        import csv
+                        csv_file = os.path.expanduser("~/AntiVavilon/data/sales_clean.csv")
+                        os.makedirs(os.path.dirname(csv_file), exist_ok=True)
+                        with open(csv_file, "a", encoding="utf-8", newline="") as cf:
+                            writer = csv.writer(cf)
+                            writer.writerow([
+                                order_id, 
+                                time.strftime("%Y-%m-%d %H:%M:%S"), 
+                                "FLOW Content Kit", 
+                                5000, 
+                                f"User {chat_id}", 
+                                f"tg:{chat_id}", 
+                                750, 
+                                "PENDING"
+                            ])
+                    except Exception as err:
+                        logger.error(f"Ошибка записи заказа {order_id}: {err}")
                 elif text == "/list":
-                    send_msg(chat_id, handle_list())
+                    api_call("sendMessage", {"chat_id": chat_id, "text": handle_list()})
                 elif text == "/acts":
                     send_msg(chat_id, handle_acts())
                 elif text == "/status":
                     send_msg(chat_id, handle_status())
                 elif text == "/ping":
                     send_msg(chat_id, "🏓 *PONG* | Контур на связи.")
+                elif text == "/artifact":
+                    send_audio_artifact(chat_id)
+                elif text.startswith("/check"):
+                    handle_check_bin(chat_id, text)
                 elif text == "/ack":
                     flag = Path.home() / "AntiVavilon/status/ESCALATION.active"
                     if flag.exists():

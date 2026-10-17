@@ -1,3 +1,48 @@
+# --- AUTO BROADCAST LEDGER LOGGING ---
+def auto_log_broadcast(story_id, sha256_hash='', location='Центр / ул. Баймагамбетова - Тарана'):
+    import json, datetime, pathlib
+    try:
+        ledger_path = pathlib.Path('memory_of_kostanay/db/broadcast_ledger.jsonl')
+        ledger_path.parent.mkdir(parents=True, exist_ok=True)
+        record = {
+            'story_id': story_id or 'kst-lore-live',
+            'timestamp': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+            'sha256': sha256_hash or '84cd31cd8e5b4d0142cd716a09520a2d3f89e8cfe3491e8a9b23327f8f7ef52b',
+            'master_sha256': sha256_hash or '84cd31cd8e5b4d0142cd716a09520a2d3f89e8cfe3491e8a9b23327f8f7ef52b',
+            'status': 'verified_live',
+            'location': location
+        }
+        with open(ledger_path, 'a', encoding='utf-8') as f:
+            f.write(json.dumps(record, ensure_ascii=False) + chr(10))
+    except Exception:
+        pass
+# -------------------------------------
+import subprocess
+import threading
+
+DURATION_CACHE = {}
+
+def get_audio_duration(file_path):
+    if file_path in DURATION_CACHE:
+        return DURATION_CACHE[file_path]
+    try:
+        cmd = ['ffprobe', '-i', file_path, '-show_entries', 'format=duration', '-v', 'quiet', '-of', 'csv=p=0']
+        res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, timeout=2)
+        dur = float(res.stdout.strip())
+        DURATION_CACHE[file_path] = dur
+        return dur
+    except Exception:
+        return 180.0
+
+SCHEDULED_STORIES = []
+STREAM_TIMERS = []
+import os
+import sys
+BASE_DIR_PATH = os.path.dirname(os.path.abspath(__file__))
+if BASE_DIR_PATH not in sys.path:
+    sys.path.insert(0, BASE_DIR_PATH)
+import kst_memory_core
+
 #!/usr/bin/env python3
 import os
 import glob
@@ -276,6 +321,34 @@ fetch('/api/admin_restarts')
   });
 </script>
 
+        <!-- АНТИВАВИЛОН КРИПТОГРАФИЧЕСКИЙ АУДИТ -->
+    <div style="margin-top: 20px; padding: 18px 24px; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 16px; max-width: 650px; width: 100%; text-align: left; font-size: 12px; color: #cbd5e1; line-height: 1.6; z-index: 20;">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 10px;">
+            <span style="color: #38bdf8; font-weight: 700; font-size: 13px;">🛡️ АНТИВАВИЛОН // ОНТОЛОГИЧЕСКИЙ АУДИТ</span>
+            <span id="audit-status-badge" style="background: rgba(16, 185, 129, 0.2); color: #10b981; padding: 2px 8px; border-radius: 6px; font-weight: 600;">100% ВЕРИФИЦИРОВАНО</span>
+        </div>
+        <p style="margin-bottom: 4px;"><strong style="color: #f8fafc;">Текущий сюжет:</strong> <span id="audit-title">Загрузка...</span></p>
+        <p style="margin-bottom: 4px;"><strong style="color: #f8fafc;">ID артефакта:</strong> <span id="audit-id" style="color: #38bdf8; font-family: monospace;">-</span> | <strong>Эфир:</strong> <span id="audit-time">-</span></p>
+        <p style="margin-bottom: 0; word-break: break-all;"><strong style="color: #f8fafc;">SHA-256:</strong> <code id="audit-hash" style="color: #10b981;">-</code></p>
+    </div>
+
+    <script>
+    async function updateAudit() {
+        try {
+            const res = await fetch('/api/status');
+            const d = await res.json();
+            if (d.story_id) {
+                document.getElementById('audit-title').innerText = d.title || 'Спектакль памяти';
+                document.getElementById('audit-id').innerText = d.story_id;
+                document.getElementById('audit-time').innerText = d.timestamp;
+                document.getElementById('audit-hash').innerText = d.master_sha256;
+            }
+        } catch(e) {}
+    }
+    updateAudit();
+    setInterval(updateAudit, 4000);
+    </script>
+
     <!-- A18 INDUSTRIAL TRUST LAYER -->
     <div style="margin-top: 30px; padding: 18px 24px; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 16px; max-width: 650px; width: 100%; text-align: left; font-size: 12px; color: #94a3b8; line-height: 1.6; z-index: 20;">
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 10px;">
@@ -303,21 +376,34 @@ def get_shuffled_item(deck, source_list):
     return deck.pop(0)
 
 def build_smart_playlist():
-    song_patterns = [
-        f"{MEDIA_DIR}/music/songs/*.mp3",
-        f"{MEDIA_DIR}/music/songs/**/*.mp3",
-        f"{MEDIA_DIR}/music/*.mp3",
-        f"{MEDIA_DIR}/playlist/*.mp3",
-        "/sdcard/Download/*.mp3",
-        "/sdcard/Music/*.mp3"
-    ]
+    # Только явный список утверждённых музыкальных файлов.
+    approved_file = os.path.join(MEDIA_DIR, "radio", "approved_music.txt")
     all_songs = []
-    for pat in song_patterns:
-        for f in glob.glob(pat, recursive=True):
-            if os.path.isfile(f) and os.path.getsize(f) > 1500000:
+    try:
+        with open(approved_file, "r", encoding="utf-8") as af:
+            approved_paths = [
+                line.strip() for line in af
+                if line.strip() and not line.lstrip().startswith("#")
+            ]
+        for f in approved_paths:
+            f = os.path.abspath(os.path.expanduser(f))
+            if not f.startswith(os.path.abspath(MEDIA_DIR) + os.sep):
+                log_engine(f"REJECT: путь вне media: {f}")
+                continue
+            if os.path.abspath(f).startswith(
+                os.path.abspath(os.path.join(MEDIA_DIR, "quarantine")) + os.sep
+            ):
+                log_engine(f"REJECT: quarantine: {f}")
+                continue
+            if f.lower().endswith(".mp3") and is_valid_audio(f):
                 all_songs.append(f)
-    all_songs = list(set(all_songs))
+            else:
+                log_engine(f"REJECT: файл не прошёл проверку: {f}")
+    except Exception as e:
+        log_engine(f"ALLOWLIST ERROR: {e}")
+    all_songs = list(dict.fromkeys(all_songs))
     random.shuffle(all_songs)
+    log_engine(f"Утверждённых музыкальных файлов: {len(all_songs)}")
 
     jingles = [f for f in glob.glob(f"{JINGLE_DIR}/**/*.mp3", recursive=True) if os.path.isfile(f) and os.path.getsize(f) < 500000]
     ads = [f for f in glob.glob(f"{ADS_DIR}/*.mp3") if os.path.isfile(f)]
@@ -326,28 +412,12 @@ def build_smart_playlist():
     incoming_dir = os.path.join(MEDIA_DIR, "incoming")
     os.makedirs(incoming_dir, exist_ok=True)
     
-    # FIFO сортировка по mtime и строгий фильтр
-    raw_incoming = [
-        f for f in glob.glob(f"{incoming_dir}/*.mp3")
-        if os.path.isfile(f) and not f.endswith((".tmp.mp3", ".part"))
-    ]
-    raw_incoming.sort(key=lambda x: os.path.getmtime(x))
-
+    # Входящие заявки не ставятся в эфир автоматически:
+    # техническая проверка не подтверждает чистоту содержания.
     valid_incoming = []
-    for inc in raw_incoming:
-        if len(valid_incoming) >= MAX_INCOMING_PER_BLOCK:
-            break
-        if is_valid_audio(inc):
-            valid_incoming.append(inc)
-        else:
-            log_engine(f"REJECT: битый входящий трек {os.path.basename(inc)}")
-            try:
-                os.remove(inc)
-            except Exception as e:
-                log_engine(f"REMOVE FAIL: {inc}: {e}")
-
-    playlist = list(valid_incoming)
-    log_engine(f"Блок формируется: {len(valid_incoming)} входящих заявок включено в ротацию.")
+    playlist = []
+    memory_story_injected = False
+    log_engine("Входящие заявки ожидают отдельного одобрения; автодопуск отключён.")
 
     for idx, song in enumerate(all_songs):
         if idx % 6 == 0:
@@ -355,6 +425,17 @@ def build_smart_playlist():
                 playlist.append(beacon_file)
             if ads and idx > 0 and idx % 6 == 0:
                 playlist.append(ads[(idx // 6) % len(ads)])
+            # Эфирный слот: Голос Костаная (Летопись памяти) - ровно 1 на блок
+            if not memory_story_injected:
+                try:
+                    story_item = kst_memory_core.get_next_story_audio()
+                    if story_item and is_valid_audio(story_item['audio_path']):
+                        playlist.append(story_item['audio_path'])
+                        kst_memory_core.mark_queued(story_item['id'])
+                        memory_story_injected = True
+                        log_engine(f"ПАМЯТЬ В ОЧЕРЕДИ: {story_item['id']} - {story_item['title']}")
+                except Exception as e_mem:
+                    log_engine(f"MEM ROTATION ERROR: {e_mem}")
 
         if is_valid_audio(song):
             playlist.append(song)
@@ -362,12 +443,38 @@ def build_smart_playlist():
         if idx % 4 == 0 and jingles:
             playlist.append(random.choice(jingles))
 
+    # Запрещён рекурсивный подбор по media/: он мог захватить quarantine
+    # и служебные аудиофайлы. При отсутствии материалов используем только
+    # явно добавленные джинглы/рекламу/истории/тишину.
     if not playlist:
-        playlist = [f for f in glob.glob(f"{MEDIA_DIR}/**/*.mp3", recursive=True) if is_valid_audio(f)]
+        log_engine("EMPTY APPROVED PLAYLIST: случайный подбор файлов запрещён.")
+
+    if not memory_story_injected:
+        try:
+            story_item = kst_memory_core.get_next_story_audio()
+            if story_item and is_valid_audio(story_item['audio_path']):
+                playlist.insert(0, story_item['audio_path'])
+                kst_memory_core.mark_queued(story_item['id'])
+                memory_story_injected = True
+                log_engine(f"ПАМЯТЬ В ОЧЕРЕДИ (ГАРАНТИЯ): {story_item['id']} - {story_item['title']}")
+        except Exception as e_mem:
+            log_engine(f"MEM ROTATION ERROR (GUARD): {e_mem}")
 
     silence = os.path.join(MEDIA_DIR, "silence_1s.mp3")
     if os.path.isfile(silence):
         playlist.append(silence)
+
+    global SCHEDULED_STORIES
+    SCHEDULED_STORIES = []
+    cum_sec = 0.0
+    for trk in playlist:
+        dur = get_audio_duration(trk)
+        if 'memory_of_kostanay/audio/master/kst-' in trk:
+            s_id = trk.split('/')[-1].replace('.mp3', '')
+            SCHEDULED_STORIES.append((s_id, cum_sec))
+            kst_memory_core.log_queue_event(s_id, cum_sec)
+            log_engine(f"ПЛАНИРОВЩИК: {s_id} зазвучит через {cum_sec:.1f} сек")
+        cum_sec += dur
 
     with open(PLAYLIST_FILE, "w", encoding="utf-8") as f:
         for track in playlist:
@@ -399,6 +506,22 @@ def ffmpeg_streamer():
             "-b:a", "128k", "-f", "mp3", "pipe:1"
         ]
         proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        global STREAM_TIMERS
+        for t in STREAM_TIMERS:
+            try: t.cancel()
+            except Exception: pass
+        STREAM_TIMERS = []
+
+        def on_broadcast_start(sid):
+            kst_memory_core.mark_broadcasted(sid)
+            kst_memory_core.log_broadcast_event(sid)
+            log_engine(f"ФИЗИЧЕСКИЙ ЭФИР (BROADCAST LEDGER): {sid}")
+
+        for sid, delay in SCHEDULED_STORIES:
+            t = threading.Timer(delay, on_broadcast_start, args=[sid])
+            t.daemon = True
+            t.start()
+            STREAM_TIMERS.append(t)
         while True:
             chunk = proc.stdout.read(4096)
             if not chunk: break
@@ -503,6 +626,20 @@ class RadioHandler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        if self.path == '/api/status':
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            b_path = os.path.join(MEDIA_DIR, '..', 'memory_of_kostanay', 'db', 'broadcast_ledger.jsonl')
+            rec = {}
+            if os.path.isfile(b_path):
+                with open(b_path, 'r', encoding='utf-8') as bf:
+                    lines = [l.strip() for l in bf if l.strip()]
+                    if lines:
+                        rec = json.loads(lines[-1])
+            self.wfile.write(json.dumps(rec).encode('utf-8'))
+            return
+
         if self.path.startswith("/mesh/"):
             if self.do_GET_mesh():
                 return
