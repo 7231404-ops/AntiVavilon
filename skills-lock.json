@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "skills": {
+    "expose-localhost": {
+      "source": "ngrok/skills",
+      "sourceType": "github",
+      "skillPath": "skills/expose-localhost/SKILL.md",
+      "computedHash": "5ea1ef247a4f63244a861d279a1dd5add176ef383d03f6fc18c4328b2f380b27"
+    },
+    "ngrok-engine": {
+      "source": "ngrok/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ngrok-engine/SKILL.md",
+      "computedHash": "e65537ff245cf64adda70a1cf64d5549de3d3de96036225dc73a57a945f0d533"
+    },
+    "ngrok-setup": {
+      "source": "ngrok/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ngrok-setup/SKILL.md",
+      "computedHash": "063572b3998e8157e55a28e4012be777c31a736dd4e366fc1af1d7c160bb4ffd"
+    },
+    "ngrok-surfaces": {
+      "source": "ngrok/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ngrok-surfaces/SKILL.md",
+      "computedHash": "0fd70c3cc5dd4cdbb948a129648b11b87858b83186c12a729c851fcea60aa2d6"
+    },
+    "provision-sandbox-access": {
+      "source": "ngrok/skills",
+      "sourceType": "github",
+      "skillPath": "skills/provision-sandbox-access/SKILL.md",
+      "computedHash": "d6c80ace8586bcbeef54c9d9eefd85c3a70417d5e6bb368256de47925364e569"
+    },
+    "receive-webhooks": {
+      "source": "ngrok/skills",
+      "sourceType": "github",
+      "skillPath": "skills/receive-webhooks/SKILL.md",
+      "computedHash": "c3b869e2b025d2c6f4f477a562e93adcf979813a942aa3ac1bf506c414cdcc87"
+    },
+    "run-mcp-gateway": {
+      "source": "ngrok/skills",
+      "sourceType": "github",
+      "skillPath": "skills/run-mcp-gateway/SKILL.md",
+      "computedHash": "ceb4c161cc886b2f9360890bc57105d96f6da9f0025627ca981f901384c7c0dd"
+    },
+    "secure-endpoint": {
+      "source": "ngrok/skills",
+      "sourceType": "github",
+      "skillPath": "skills/secure-endpoint/SKILL.md",
+      "computedHash": "1b313cbc28fe7479a0c9d4717e2b3af02c1417e3c220a7dabc717d7e7c5f09db"
+    },
+    "troubleshoot-ngrok": {
+      "source": "ngrok/skills",
+      "sourceType": "github",
+      "skillPath": "skills/troubleshoot-ngrok/SKILL.md",
+      "computedHash": "f77a5408b3c4a37199f5da625e6406c0cdf959d6659596768b27e782141b479e"
+    }
+  }
+}
