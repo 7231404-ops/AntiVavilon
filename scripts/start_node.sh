@@ -28,7 +28,11 @@ if [ -f .env ]; then
 fi
 
 # Сброс веб-хука без потери накопившихся сообщений
-curl -s "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/deleteWebhook" > /dev/null
+if [ -n "${TELEGRAM_BOT_TOKEN:-}" ]; then
+  curl -s --max-time 10 --retry 1 "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/deleteWebhook" > /dev/null || echo "[!] deleteWebhook не удался (продолжаем)" >&2
+else
+  echo "[!] TELEGRAM_BOT_TOKEN не задан — пропускаем deleteWebhook" >&2
+fi
 
 echo "[+] Запуск супервизора Citadel A18 Node Kostanay..."
 while true; do
