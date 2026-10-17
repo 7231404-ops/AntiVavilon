@@ -1,4 +1,13 @@
 #!/data/data/com.termux/files/usr/bin/bash
+# Защита от сна Android
+termux-wake-lock 2>/dev/null || true
+
+# Атомарный single-instance lock
+exec 9>/tmp/a18_node.lock
+if ! flock -n 9; then
+  echo "[i] Супервизор Citadel A18 уже запущен (lock занят). Выход."
+  exit 0
+fi
 cd ~/AntiVavilon
 
 # Мягкая остановка старых процессов (SIGTERM)
