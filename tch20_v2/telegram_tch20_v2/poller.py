@@ -1,3 +1,6 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
 import re
 
 FLOW_TRIGGER = re.compile(r"\bFLOW\b|ФЛОУ", re.I)
@@ -15,9 +18,6 @@ FLOW_PAYLOAD_TEXT = """Готово. Вот связка 1 мысль → 5 по
 
 💡 Нужен полный автономный комплект (промпт-шаблоны + скрипт авто-нарезки видео без платных сервисов)?
 Оформить доступ к базе: /buy_flow (5 000 ₸)"""
-
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 
 import os
 from pathlib import Path

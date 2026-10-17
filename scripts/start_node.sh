@@ -1,15 +1,31 @@
 #!/data/data/com.termux/files/usr/bin/bash
 cd ~/AntiVavilon
-pkill -9 -f poller.py 2>/dev/null
-pkill -9 -f bot_showcase 2>/dev/null
-pkill -9 -f tg_remote_control 2>/dev/null
-pkill -9 -f telegram_dispatch 2>/dev/null
-sleep 1
+
+# Мягкая остановка старых процессов (SIGTERM)
+pkill -15 -f "telegram_tch20_v2/poller.py" 2>/dev/null
+pkill -15 -f "tg_remote_control.py" 2>/dev/null
+pkill -15 -f "telegram_dispatch" 2>/dev/null
+sleep 2
+
+# Принудительная зачистка зависших хвостов (SIGKILL fallback)
+pkill -9 -f "telegram_tch20_v2/poller.py" 2>/dev/null
+pkill -9 -f "tg_remote_control.py" 2>/dev/null
+pkill -9 -f "telegram_dispatch" 2>/dev/null
 
 if [ -f .env ]; then
   export $(grep -v '^#' .env | xargs)
 fi
 
-curl -s "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/deleteWebhook?drop_pending_updates=true" > /dev/null
-nohup python3 tch20_v2/telegram_tch20_v2/poller.py > logs/poller.log 2>&1 &
-echo "[+] Citadel A18 Node Kostanay запущен! PID: $! | Инвариант: 0 + 0 = 1"
+# Сброс веб-хука без потери накопившихся сообщений
+curl -s "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/deleteWebhook" > /dev/null
+
+echo "[+] Запуск супервизора Citadel A18 Node Kostanay..."
+while true; do
+  python3 tch20_v2/telegram_tch20_v2/poller.py >> logs/poller.log 2>&1 &
+  POLLER_PID=$!
+  echo "[+] Citadel A18 Poller запущен! PID: $POLLER_PID | Инвариант: 0 + 0 = 1"
+  wait $POLLER_PID
+  EXIT_CODE=$?
+  echo "[!] [$(date '+%Y-%m-%d %H:%M:%S')] Poller аварийно завершился (код: $EXIT_CODE). Рестарт через 3 сек..." >> logs/poller.log
+  sleep 3
+done
