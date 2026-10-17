@@ -216,8 +216,7 @@ def handle_list(chat_id=None):
             val = 0
         lines.append(f"• {pid} | {name}: {val:,} KZT")
 
-    msg = "
-".join(lines)
+    msg = "\n".join(lines)
     return msg
 
 
