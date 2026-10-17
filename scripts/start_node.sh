@@ -3,9 +3,11 @@
 termux-wake-lock 2>/dev/null || true
 
 # Атомарный single-instance lock
-exec 9>/tmp/a18_node.lock
+# Termux: /tmp недоступен, используем $TMPDIR (обычно /data/data/com.termux/files/usr/tmp)
+LOCK_FILE="${TMPDIR:-$HOME}/.a18_node.lock"
+exec 9>"$LOCK_FILE" || { echo "[-] Не удалось открыть lock: $LOCK_FILE"; exit 1; }
 if ! flock -n 9; then
-  echo "[i] Супервизор Citadel A18 уже запущен (lock занят). Выход."
+  echo "[i] Супервизор Citadel A18 уже запущен (lock: $LOCK_FILE). Выход."
   exit 0
 fi
 cd ~/AntiVavilon
