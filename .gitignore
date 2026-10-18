@@ -334,3 +334,4 @@ report_slides/
 current_playlist.*.txt
 patch_video_factory.sh
 INTERNAL_REALITY_*.md
+scripts/*.pre_switch_*
