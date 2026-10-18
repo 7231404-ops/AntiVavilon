@@ -36,13 +36,13 @@ case $act in
     5)
         bash ~/AntiVavilon/modules/ecommerce_engine/copy_listing.sh
         ;;
-    6)
+    6) python3 -m modules.ecommerce_engine.lead_logger; continue ;;
         python3 ~/AntiVavilon/modules/ecommerce_engine/lead_logger.py
         ;;
     7)
         cat ~/AntiVavilon/data/leads/kst_logistics_leads.csv
         ;;
-    8)
+    8) python3 -m modules.ecommerce_engine.report; continue ;;
         python3 ~/AntiVavilon/modules/ecommerce_engine/batch_calculator.py
         ;;
     9)
