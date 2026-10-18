@@ -30,7 +30,18 @@ import urllib.request
 import urllib.parse
 from datetime import datetime
 
-BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+import socket as _sock
+# Termux/Android: urlopen(timeout=) не срабатывает на long polling getUpdates.
+# Глобальный socket-таймаут гарантирует возврат за 15 сек.
+_sock.setdefaulttimeout(15)
+# Termux/Android: IPv6 до api.telegram.org висит 15-30s. Форсим IPv4.
+_orig_gai = _sock.getaddrinfo
+def _gai_ipv4(host, port, family=0, type=0, proto=0, flags=0):
+    return _orig_gai(host, port, _sock.AF_INET, type, proto, flags)
+_sock.getaddrinfo = _gai_ipv4
+
+
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 ENV_FILE = os.path.join(BASE_DIR, ".env")
 LOG_FILE = os.path.join(BASE_DIR, "var", "logs", "telegram_poller.log")
 DB_PATH = os.path.join(BASE_DIR, "data", "tch20_ledger.db")
@@ -68,18 +79,23 @@ if not BOT_TOKEN:
 API_URL = f"https://api.telegram.org/bot{BOT_TOKEN}"
 
 def api_call(method, payload=None, timeout=35):
-    url = f"{API_URL}/{method}"
-    data = None
-    headers = {}
-    if payload:
-        data = json.dumps(payload).encode("utf-8")
-        headers["Content-Type"] = "application/json"
-    req = urllib.request.Request(url, data=data, headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+        import requests
+    except ImportError:
+        logger.error("requests не установлен")
+        return None
+    url = f"{API_URL}/{method}"
+    import time as _t
+    _s = _t.time()
+    try:
+        r = requests.post(url, json=payload or {}, timeout=(30, min(timeout, 15)))
+        _el = _t.time() - _s
+        if _el > 10.0:
+            logger.warning(f"{method}: очень медленный {_el:.1f}s")
+        return r.json()
     except Exception as e:
-        logger.error(f"Ошибка API Telegram ({method}): {e}")
+        _el = _t.time() - _s
+        logger.error(f"Ошибка API Telegram ({method}) за {_el:.1f}s: {type(e).__name__}: {e}")
         return None
 
 def send_msg(chat_id, text):
@@ -258,13 +274,23 @@ def main():
 
     while True:
         try:
-            updates = api_call("getUpdates", {"offset": offset, "timeout": 20}, timeout=30)
-            if not updates or not updates.get("ok"):
+            updates = api_call("getUpdates", {"offset": offset, "timeout": 0}, timeout=10)
+            if not updates:
+                logger.warning(f"getUpdates вернул None, retry {backoff}s")
+                time.sleep(backoff)
+                backoff = min(backoff * 2, 30)
+                continue
+            if not updates.get("ok"):
+                desc = updates.get("description", "?")
+                logger.warning(f"getUpdates not ok: {desc}, retry {backoff}s")
                 time.sleep(backoff)
                 backoff = min(backoff * 2, 30)
                 continue
 
             backoff = 2
+            if not updates.get("result"):
+                time.sleep(1)
+                continue
             for item in updates.get("result", []):
                 offset = item["update_id"] + 1
                 msg = item.get("message")
