@@ -324,3 +324,13 @@ b2b_auditor_prompt.md
 data/*.mp4
 data/*.wav
 *.bak
+
+# --- A18 System temporary files ---
+tmp/
+output/
+report_slides/
+*.bak
+*.bak.*
+current_playlist.*.txt
+patch_video_factory.sh
+INTERNAL_REALITY_*.md
