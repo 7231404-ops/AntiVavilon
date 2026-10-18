@@ -335,3 +335,7 @@ current_playlist.*.txt
 patch_video_factory.sh
 INTERNAL_REALITY_*.md
 scripts/*.pre_switch_*
+
+# Runtime state (меняется часто, не версионировать)
+memory_of_kostanay/db/dispatched_history.json
+memory_of_kostanay/db/encounters_ledger.json
