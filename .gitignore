@@ -339,3 +339,4 @@ scripts/*.pre_switch_*
 # Runtime state (меняется часто, не версионировать)
 memory_of_kostanay/db/dispatched_history.json
 memory_of_kostanay/encounters_ledger.json
+/leads/
