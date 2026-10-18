@@ -27,6 +27,18 @@ if [ -f .env ]; then
   export $(grep -v '^#' .env | xargs)
 fi
 
+# Fail-fast: без токена poller упадёт, супервизор зациклит рестарты
+if [ ! -f .env ] || ! grep -q "^TELEGRAM_BOT_TOKEN=" .env; then
+  echo "[-] .env без TELEGRAM_BOT_TOKEN — выход." >&2
+  exit 1
+fi
+TOKLEN=$(grep "^TELEGRAM_BOT_TOKEN=" .env | head -1 | cut -d= -f2- | tr -d "\r\n" | wc -c)
+if [ "$TOKLEN" -lt 40 ]; then
+  echo "[-] TELEGRAM_BOT_TOKEN слишком короткий ($TOKLEN) — выход." >&2
+  exit 1
+fi
+echo "[+] TELEGRAM_BOT_TOKEN найден (len=$TOKLEN)"
+
 # Сброс веб-хука без потери накопившихся сообщений
 if [ -n "${TELEGRAM_BOT_TOKEN:-}" ]; then
   curl -s --max-time 10 --retry 1 "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/deleteWebhook" > /dev/null || echo "[!] deleteWebhook не удался (продолжаем)" >&2
