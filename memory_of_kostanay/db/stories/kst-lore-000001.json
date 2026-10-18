@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "kst-lore-000001",
+  "title": "Допрос Иероглифа: Дело о двух точках на Мауленова",
+  "type": "lore_miniature",
+  "district": "КСК / ул. Мауленова",
+  "characters": [
+    "lore-char-000001",
+    "lore-char-000002",
+    "lore-char-000003"
+  ],
+  "topic": "Лингвистическая онтология: идеография vs фонетика vs диакритика",
+  "temporal": {
+    "era": "Вне времени / Эпоха Тюбетейки"
+  },
+  "lifecycle": {
+    "status": "broadcasted",
+    "queued_at": "2026-10-11 06:40:55",
+    "broadcast_count": 2,
+    "last_broadcast": "2026-10-11 06:41:19"
+  },
+  "audio": {
+    "duration_sec": 76.6,
+    "master_file": "kst-lore-000001.mp3",
+    "master_sha256": "9376f5f824eab76bf400f3722f8319d527fada03b50231f2288b6967f7810284"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "char-discriminant",
+  "name": "Дискриминант",
+  "alias": "D = b² - 4ac",
+  "archetype": "Разделитель корней и фаз",
+  "voice_profile": {
+    "edge": "ru-RU-SvetlanaNeural",
+    "pitch": "+15Hz",
+    "rate": "+10%",
+    "espeak_p": "80",
+    "espeak_s": "160"
+  },
+  "physical_anchor": {
+    "object": "Светофорный контроллер перекрёстка",
+    "location": "ул. Баймагамбетова"
+  }
+}

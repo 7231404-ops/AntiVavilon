@@ -1,0 +1,23 @@
+{
+  "snippet": {
+    "title": "Коллизия на Трансформаторная подстанция в промзоне КСК: Дискриминант (D) против Абсолютный Ноль",
+    "description": "Коллизия на Трансформаторная подстанция в промзоне КСК: Дискриминант (D) против Абсолютный Ноль\n\nАвтономный аудиоспектакль узла «АнтиВавилон» (Костанай).\nЛокация: Костанай\nПерсонажи: Дискриминант (D), Абсолютный Ноль, Оцинкованный Таз\n\nMaster SHA-256: db0c2c2023c9af1b23c8100d3ea4ce35d6fd3900ea4b9fb750874fc5f87e7670\n#Костанай #АнтиВавилон #AudioLore #SyntheticMedia",
+    "tags": [
+      "Костанай",
+      "АнтиВавилон",
+      "AI",
+      "AudioLore"
+    ],
+    "categoryId": "24"
+  },
+  "status": {
+    "privacyStatus": "public",
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true
+  },
+  "provenance": {
+    "engine": "AntiVavilon-2026",
+    "sha256": "db0c2c2023c9af1b23c8100d3ea4ce35d6fd3900ea4b9fb750874fc5f87e7670",
+    "timestamp": "2026-10-13 00:28:30"
+  }
+}

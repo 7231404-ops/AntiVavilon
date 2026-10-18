@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "kst-lore-000002",
+  "title": "Дело о Пробитой Фазе на КСК: Закон Ома против Электрона",
+  "type": "lore_miniature",
+  "district": "КСК / ул. Мауленова",
+  "characters": [
+    "lore-char-000001",
+    "lore-char-000004",
+    "lore-char-000005"
+  ],
+  "topic": "Электродинамика: Закон Ома, сопротивление проводников, утечки тока",
+  "temporal": {
+    "era": "Вне времени / Эпоха Тюбетейки"
+  },
+  "lifecycle": {
+    "status": "broadcasted",
+    "queued_at": "2026-10-11 06:56:14",
+    "broadcast_count": 3,
+    "last_broadcast": "2026-10-11 06:56:37"
+  },
+  "audio": {
+    "duration_sec": 79.8,
+    "master_file": "kst-lore-000002.mp3",
+    "master_sha256": "e8087b441a9e6eb424ce20787fd580a3758410ddafd796e9be4cfb9ee35b2522"
+  }
+}

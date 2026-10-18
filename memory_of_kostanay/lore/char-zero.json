@@ -1,0 +1,17 @@
+{
+  "id": "char-zero",
+  "name": "Ноль",
+  "alias": "Начало отсчёта / Пустота",
+  "archetype": "Математическая сингулярность",
+  "voice_profile": {
+    "edge": "ru-RU-DmitryNeural",
+    "pitch": "-20Hz",
+    "rate": "-15%",
+    "espeak_p": "20",
+    "espeak_s": "110"
+  },
+  "physical_anchor": {
+    "object": "Центральный геодезический репер",
+    "location": "Перекрёсток Баймагамбетова / Тарана"
+  }
+}

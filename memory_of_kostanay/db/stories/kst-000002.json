@@ -1,0 +1,30 @@
+{
+  "id": "kst-000002",
+  "title": "Зима на КСК, 1987 год",
+  "author": "Валентина Ивановна",
+  "district": "КСК",
+  "year": 1987,
+  "tags": [
+    "КСК",
+    "двор",
+    "детство",
+    "зима"
+  ],
+  "audio": {
+    "master_file": "kst-000002.mp3",
+    "master_sha256": "99c6328702ae0a3f94c3e4f1e5b7cbe38d3308a181f4294eae7c9e7bbbd7c14f",
+    "raw_sha256": "68396c4625a20635dd8f0217514295d53e89f7cfeb1e8be0a1479a1d56a9c8d3"
+  },
+  "transcript": {
+    "text": "Помню, как в восемьдесят седьмом году снег завалил весь комбинат суконный...",
+    "status": "completed"
+  },
+  "language": "ru",
+  "lifecycle": {
+    "status": "broadcasted",
+    "created_at": "2026-10-10 18:38:49",
+    "broadcast_count": 1,
+    "last_broadcast": "2026-10-10 19:06:26",
+    "queued_at": "2026-10-10 19:02:11"
+  }
+}

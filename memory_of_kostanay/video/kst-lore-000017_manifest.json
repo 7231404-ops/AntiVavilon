@@ -1,0 +1,23 @@
+{
+  "snippet": {
+    "title": "Коллизия на Набережная 25-летия Независимости у Тобола: Закон Ома против Электрон (e⁻)",
+    "description": "Коллизия на Набережная 25-летия Независимости у Тобола: Закон Ома против Электрон (e⁻)\n\nАвтономный аудиоспектакль узла «АнтиВавилон» (Костанай).\nЛокация: Костанай\nПерсонажи: Закон Ома, Электрон (e⁻), Оцинкованный Таз\n\nMaster SHA-256: 56311c8c760c5730c1a2476d9d58ed47f7190453d80e7b03a2a4fd59a82933f7\n#Костанай #АнтиВавилон #AudioLore #SyntheticMedia",
+    "tags": [
+      "Костанай",
+      "АнтиВавилон",
+      "AI",
+      "AudioLore"
+    ],
+    "categoryId": "24"
+  },
+  "status": {
+    "privacyStatus": "public",
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true
+  },
+  "provenance": {
+    "engine": "AntiVavilon-2026",
+    "sha256": "56311c8c760c5730c1a2476d9d58ed47f7190453d80e7b03a2a4fd59a82933f7",
+    "timestamp": "2026-10-13 03:13:37"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "snippet": {
+    "title": "Коллизия на Перекресток Абая — Тарана: Оцинкованный Таз против Электрон (e⁻)",
+    "description": "Коллизия на Перекресток Абая — Тарана: Оцинкованный Таз против Электрон (e⁻)\n\nАвтономный аудиоспектакль узла «АнтиВавилон» (Костанай).\nЛокация: Костанай\nПерсонажи: Оцинкованный Таз, Электрон (e⁻), Абсолютный Ноль\n\nMaster SHA-256: 51fe4239709902f0a1b1f280e4f365357e226a98751fa46f0b29bde9a1c8e2c4\n#Костанай #АнтиВавилон #AudioLore #SyntheticMedia",
+    "tags": [
+      "Костанай",
+      "АнтиВавилон",
+      "AI",
+      "AudioLore"
+    ],
+    "categoryId": "24"
+  },
+  "status": {
+    "privacyStatus": "public",
+    "selfDeclaredMadeForKids": false,
+    "containsSyntheticMedia": true
+  },
+  "provenance": {
+    "engine": "AntiVavilon-2026",
+    "sha256": "51fe4239709902f0a1b1f280e4f365357e226a98751fa46f0b29bde9a1c8e2c4",
+    "timestamp": "2026-10-13 02:37:13"
+  }
+}
