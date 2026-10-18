@@ -21,7 +21,7 @@ read -p "Выберите действие [0-12]: " act
 
 case $act in
     1)
-        cat ~/storage/shared/Download/A18_B2B_Logistics_Kostanay.txt 2>/dev/null || cat ~/AntiVavilon/modules/voice_gateway/A18_B2B_Logistics_Kostanay.txt | termux-clipboard-set
+        cat ~/AntiVavilon/data/leads/A18_B2B_Logistics_Kostanay.txt 2>/dev/null || cat ~/AntiVavilon/modules/voice_gateway/A18_B2B_Logistics_Kostanay.txt | termux-clipboard-set
         echo "[✓] КП для логистики скопировано в буфер!"
         ;;
     2)
@@ -42,7 +42,7 @@ case $act in
         ;;
     8) python3 -m modules.ecommerce_engine.report ;;
     9)
-        ls -la ~/storage/shared/Download/A18_*
+        ls -la ~/AntiVavilon/output/ 2>/dev/null || echo "Папка output/ пока пуста"
         ;;
     10)
         bash ~/AntiVavilon/modules/voice_gateway/run_recon_prompt.sh
