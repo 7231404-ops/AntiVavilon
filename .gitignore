@@ -261,7 +261,7 @@ core/storage/
 .backups/
 news_weather/
 processed/
-leads/
+data/leads/
 contracts/
 api/
 sessions/

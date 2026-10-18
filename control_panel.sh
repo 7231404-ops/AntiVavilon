@@ -21,7 +21,7 @@ read -p "Выберите действие [0-12]: " act
 
 case $act in
     1)
-        cat ~/AntiVavilon/data/leads/A18_B2B_Logistics_Kostanay.txt 2>/dev/null || cat ~/AntiVavilon/modules/voice_gateway/A18_B2B_Logistics_Kostanay.txt | termux-clipboard-set
+        cat ~/AntiVavilon/content/leads/A18_B2B_Logistics_Kostanay.txt 2>/dev/null || cat ~/AntiVavilon/modules/voice_gateway/A18_B2B_Logistics_Kostanay.txt | termux-clipboard-set
         echo "[✓] КП для логистики скопировано в буфер!"
         ;;
     2)
