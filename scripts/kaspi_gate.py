@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path.home() / "AntiVavilon" / "scripts"))
+from lead_logger import log_lead
 from render_certificate import make_qr_base64, detect_lan_ip
 
 
@@ -163,8 +164,37 @@ def run_cycle():
 
                     if order:
                         seal_and_certify(order["id"], order["client"], order["seal"], order["price"])
+                        # Уведомление в TG через Outbox (не блокирует)
+                        try:
+                            log_lead(
+                                name=order["client"] or "Клиент Kaspi",
+                                contact=str(order["seal"] or "")[:50],
+                                tariff=f"Kaspi: заказ #{order['id']}",
+                                amount=order["price"],
+                                source="kaspi_gate"
+                            )
+                            # Быстрая попытка отправить сразу (в фоне, не ждём)
+                            import subprocess as _sp
+                            _sp.Popen(
+                                ["timeout", "3", "python3",
+                                 str(Path.home() / "AntiVavilon" / "scripts" / "tg_queue.py")],
+                                stdout=_sp.DEVNULL, stderr=_sp.DEVNULL
+                            )
+                        except Exception as _e:
+                            print(f"[!] TG notify failed (заказ сохранён): {_e}", flush=True)
                     else:
                         print(f"[!] Платёж {pay['amount']} KZT принят, но нет открытых ISSUED_UNPAID ордеров.", flush=True)
+                        # Логируем «бесхозный» платёж — важно, чтобы не потерять деньги
+                        try:
+                            log_lead(
+                                name="Платёж без ордера",
+                                contact="kaspi_auto",
+                                tariff="Неопознанный платёж Kaspi",
+                                amount=pay["amount"],
+                                source="kaspi_unclaimed"
+                            )
+                        except Exception as _e:
+                            print(f"[!] TG notify failed: {_e}", flush=True)
 
         seen_ids.add(notif_id)
 
