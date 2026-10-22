@@ -34,3 +34,12 @@ node_modules/
 wa_gateway/node_modules/
 public_html/
 web_backup_*
+
+# A18 SECURITY: local secrets and personal documents
+.env.bak*
+.env.vault
+bot_token.txt
+**/bot_token.txt
+data/cf_api_token.txt
+passport*.pdf
+**/passport*.pdf
