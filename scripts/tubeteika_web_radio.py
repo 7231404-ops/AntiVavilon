@@ -447,7 +447,24 @@ def build_smart_playlist():
     # и служебные аудиофайлы. При отсутствии материалов используем только
     # явно добавленные джинглы/рекламу/истории/тишину.
     if not playlist:
-        log_engine("EMPTY APPROVED PLAYLIST: случайный подбор файлов запрещён.")
+        log_engine("EMPTY APPROVED PLAYLIST: включён резервный эфир без автодопуска музыки.")
+
+        if os.path.isfile(beacon_file) and is_valid_audio(beacon_file):
+            playlist.append(beacon_file)
+            log_engine("FALLBACK: добавлен проверенный BEACON.")
+
+        valid_fallback_jingles = [f for f in jingles if is_valid_audio(f)]
+        if valid_fallback_jingles:
+            playlist.append(random.choice(valid_fallback_jingles))
+            log_engine("FALLBACK: добавлен проверенный джингл.")
+
+        valid_fallback_ads = [f for f in ads if is_valid_audio(f)]
+        if valid_fallback_ads:
+            playlist.append(random.choice(valid_fallback_ads))
+            log_engine("FALLBACK: добавлен проверенный рекламный ролик.")
+
+        if not playlist:
+            log_engine("FALLBACK ERROR: нет ни одного проверенного аудиофайла.")
 
     if not memory_story_injected:
         try:
@@ -626,6 +643,18 @@ class RadioHandler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        if self.path == '/info' or self.path.startswith('/info?') or self.path.startswith('/info '):
+            import json, os, time
+            self.send_response(200)
+            self.send_header('Content-Type','application/json')
+            self.end_headers()
+            try:
+                up = int(time.time() - globals().get('start_time', time.time()))
+            except:
+                up = 0
+            self.wfile.write(json.dumps({"status":"ok","pid": os.getpid(),"uptime": up}).encode())
+            return
+
         if self.path == '/api/status':
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
