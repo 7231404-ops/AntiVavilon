@@ -9,6 +9,7 @@ PID_FILE="$HOME/AntiVavilon/modules/radio102/icecast.pid"
 echo "[$(date)] Наблюдение за $SERVICE_NAME..."
 
 while true; do
+    ~/AntiVavilon/modules/radio102/health/radio102_watchdog_tick.sh || true
     # Проверяем, жив ли процесс по PID-файлу
     if [ -f "$PID_FILE" ]; then
         PID=$(cat "$PID_FILE")
