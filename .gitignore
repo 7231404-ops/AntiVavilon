@@ -43,3 +43,15 @@ bot_token.txt
 data/cf_api_token.txt
 passport*.pdf
 **/passport*.pdf
+
+# A18 artifacts
+*.tar.gz
+*.tar.gz.sha256
+.backups/
+.locks/
+0
+.current_track
+.bot_showcase.pid
+A18_MESH_EVIDENCE_PACK_*/
+a18-interface/
+

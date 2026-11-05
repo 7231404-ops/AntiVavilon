@@ -1,0 +1,8 @@
+*.db
+*.db-journal
+*.enc
+*.tar.gz
+backups/
+media/
+*.log
+.env
