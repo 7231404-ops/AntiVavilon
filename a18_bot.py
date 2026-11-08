@@ -53,6 +53,7 @@ import time
 import random
 import hashlib
 import sqlite3
+from verify_then_regenerate import log_fact_to_evidence, verify_then_regenerate
 import subprocess
 import requests
 from datetime import datetime
@@ -82,6 +83,9 @@ BASE_URL = f"https://api.telegram.org/bot{BOT_TOKEN}"
 USER_STATE = {}
 
 def send_msg(chat_id, text, reply_markup=None):
+    if text:
+        # >>> ДОБАВЛЕНО VTR: вырезаем фантомные ID <<<
+        text = verify_then_regenerate(str(text))["text"]
     payload = {"chat_id": chat_id, "text": text, "parse_mode": "HTML"}
     if reply_markup:
         payload["reply_markup"] = reply_markup
@@ -175,6 +179,9 @@ def create_invoice_record(counterparty, amount, purpose):
     """, (inv_code, counterparty, amount, purpose, created_at))
     conn.commit()
     conn.close()
+    # >>> ДОБАВЛЕНО VTR: запись в крипто-реестр <<<
+    log_fact_to_evidence(inv_code, source="a18_bot.create_invoice")
+
     return inv_code
 
 def verify_payment(inv_code):

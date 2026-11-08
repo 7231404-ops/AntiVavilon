@@ -1,10 +1,15 @@
+#!/usr/bin/env python3
 import re
 import os
+import asyncio
 import logging
 import datetime
 import json
+import telegram
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
+
+from verify_then_regenerate import verify_then_regenerate
 
 try:
     from context_mirror import ContextStore, ContextMirrorAgent, RetrospectiveSession
@@ -33,12 +38,14 @@ store = ContextStore("my_context_mirror.json")
 agent = ContextMirrorAgent(store)
 session = RetrospectiveSession(store, agent)
 
+
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
         "Привет! Я твой личный рефлексивный ассистент.\n"
         "Просто отправь текст, и я задам вопросы, которые помогут осознать скрытые паттерны.\n\n"
         "Команда /feedback — для отправки отзыва о контенте."
     )
+
 
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_text = update.message.text
@@ -56,7 +63,10 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         for i, q in enumerate(result["questions"], 1):
             reply += f"{i}. {q}\n"
         reply += "\n=== ОТЧЁТ ===\n"
-        reply += result["report"]
+        _report = result.get("report") or ""
+        if _report:
+            _report = verify_then_regenerate(str(_report))["text"]
+        reply += _report
         if len(reply) > 4096:
             for x in range(0, len(reply), 4096):
                 await update.message.reply_text(reply[x:x+4096])
@@ -65,22 +75,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     except Exception as e:
         logger.error(f"Ошибка: {e}")
         await update.message.reply_text(f"Произошла ошибка: {e}")
-    try:
-        result = session.run(user_text)
-        reply = "=== ВОПРОСЫ ДЛЯ РЕФЛЕКСИИ ===\n"
-        for i, q in enumerate(result["questions"], 1):
-            reply += f"{i}. {q}\n"
-        reply += "\n=== ОТЧЁТ ===\n"
-        reply += result["report"]
-        
-        if len(reply) > 4096:
-            for x in range(0, len(reply), 4096):
-                await update.message.reply_text(reply[x:x+4096])
-        else:
-            await update.message.reply_text(reply)
-    except Exception as e:
-        logger.error(f"Ошибка: {e}")
-        await update.message.reply_text(f"Произошла ошибка: {e}")
+
 
 async def feedback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     text = update.message.text.replace('/feedback', '').strip()
@@ -97,17 +92,6 @@ async def feedback(update: Update, context: ContextTypes.DEFAULT_TYPE):
         logger.error(f"Ошибка в feedback: {e}")
         await update.message.reply_text(f"Не удалось обработать отзыв: {e}")
 
-def main():
-    app = Application.builder().token(TOKEN).build()
-    app.add_handler(CommandHandler("start", start))
-    app.add_handler(CommandHandler("feedback", feedback))
-    app.add_handler(CommandHandler("similar", similar_command))
-    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
-    logger.info("Бот запущен...")
-    app.run_polling(allowed_updates=Update.ALL_TYPES)
-
-if __name__ == "__main__":
-    main()
 
 async def similar_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.message.text.replace('/similar', '').strip()
@@ -129,3 +113,17 @@ async def similar_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text(reply)
     except Exception as e:
         await update.message.reply_text(f"⚠️ Ошибка поиска: {e}")
+
+
+def main():
+    app = Application.builder().token(TOKEN).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("feedback", feedback))
+    app.add_handler(CommandHandler("similar", similar_command))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
+    logger.info("Бот запущен...")
+    app.run_polling(allowed_updates=Update.ALL_TYPES)
+
+
+if __name__ == "__main__":
+    main()

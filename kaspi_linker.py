@@ -3,7 +3,7 @@ import sqlite3
 
 conn = sqlite3.connect("a18_docflow.db")
 print("=== РЕЕСТР ПЛАТЕЖНЫХ ТРИГГЕРОВ A18 (KASPI LINKER) ===")
-rows = conn.execute("SELECT doc_number, counterparty, amount_kzt, status FROM invoices WHERE status='PENDING'").fetchall()
+rows = conn.execute("SELECT invoice_num, counterparty, amount_kzt, status FROM invoices WHERE status='PENDING'").fetchall()
 if not rows:
     print("[*] Активных счетов в статусе PENDING нет.")
 else:

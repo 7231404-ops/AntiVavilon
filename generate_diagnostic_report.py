@@ -12,7 +12,7 @@ from datetime import datetime
 DOCFLOW_DB = "a18_docflow.db"
 
 def create_audit(company_name, industry, team_size, bottleneck, current_soft):
-    doc_number = f"INV-{datetime.now().strftime('%Y%m%d-%H%M')}"
+    invoice_num = f"INV-{datetime.now().strftime('%Y%m%d-%H%M')}"
     amount = 85000.0
     
     # 1. Формирование управленческого аудита
@@ -45,7 +45,7 @@ def create_audit(company_name, industry, team_size, bottleneck, current_soft):
 
 4. СТАТУС ВНЕДРЕНИЯ И СТОИМОСТЬ
 • Первичная экспресс-диагностика: ВЫПОЛНЕНА
-• Номер документа в реестре: {doc_number}
+• Номер документа в реестре: {invoice_num}
 • Номинал аудита: {amount:,.0f} KZT
 • Следующий этап: Архитектурное проектирование контура (Пилотный периметр).
 ================================================================================
@@ -59,14 +59,14 @@ def create_audit(company_name, industry, team_size, bottleneck, current_soft):
     # 2. Выставляем счет в локальную базу Вавилона
     with sqlite3.connect(DOCFLOW_DB) as conn:
         conn.execute("""
-            INSERT INTO invoices (doc_number, counterparty, amount_kzt, status, created_at)
+            INSERT INTO invoices (invoice_num, counterparty, amount_kzt, status, created_at)
             VALUES (?, ?, ?, 'PENDING', ?)
-        """, (doc_number, company_name, amount, datetime.now().strftime('%Y-%m-%d %H:%M:%S')))
+        """, (invoice_num, company_name, amount, datetime.now().strftime('%Y-%m-%d %H:%M:%S')))
         conn.commit()
 
     print(f"[+] Готов аудит: {filename}")
-    print(f"[+] Выставлен инвойс: {doc_number} на {amount:,.0f} KZT [PENDING]")
-    print(f"[*] Для фиксации оплаты: ./confirm_pay.sh {doc_number}")
+    print(f"[+] Выставлен инвойс: {invoice_num} на {amount:,.0f} KZT [PENDING]")
+    print(f"[*] Для фиксации оплаты: ./confirm_pay.sh {invoice_num}")
 
 if __name__ == "__main__":
     # Тестовый прогон: строительная база / оптовик

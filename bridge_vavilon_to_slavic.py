@@ -19,7 +19,7 @@ def init_docflow_mock_if_needed():
         conn.execute("""
             CREATE TABLE IF NOT EXISTS invoices (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                doc_number TEXT UNIQUE NOT NULL,
+                invoice_num TEXT UNIQUE NOT NULL,
                 counterparty TEXT NOT NULL,
                 amount_kzt REAL NOT NULL,
                 status TEXT NOT NULL,
@@ -31,11 +31,11 @@ def init_docflow_mock_if_needed():
         cursor.execute("SELECT COUNT(*) FROM invoices")
         if cursor.fetchone()[0] == 0:
             conn.execute("""
-                INSERT INTO invoices (doc_number, counterparty, amount_kzt, status, created_at)
+                INSERT INTO invoices (invoice_num, counterparty, amount_kzt, status, created_at)
                 VALUES ('INV-2026-001', 'ТОО Контакт-Север', 85000.0, 'PAID', '2026-09-25 05:00:00')
             """)
             conn.execute("""
-                INSERT INTO invoices (doc_number, counterparty, amount_kzt, status, created_at)
+                INSERT INTO invoices (invoice_num, counterparty, amount_kzt, status, created_at)
                 VALUES ('INV-2026-002', 'ИП Вектор-Юг', 120000.0, 'PENDING', '2026-09-25 05:30:00')
             """)
             conn.commit()
@@ -48,7 +48,7 @@ def run_bridge():
     
     with sqlite3.connect(DOCFLOW_DB) as conn:
         cursor = conn.cursor()
-        cursor.execute("SELECT doc_number, counterparty, amount_kzt, status FROM invoices")
+        cursor.execute("SELECT invoice_num, counterparty, amount_kzt, status FROM invoices")
         rows = cursor.fetchall()
 
     total_sovereign_kzt = 0.0

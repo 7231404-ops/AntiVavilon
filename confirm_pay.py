@@ -7,16 +7,16 @@ from datetime import datetime
 
 DB_FILE = "a18_docflow.db"
 
-def confirm_payment(doc_number, amount_received, tx_id="INTERNAL_MANUAL", source="CSV_GATE"):
+def confirm_payment(invoice_num, amount_received, tx_id="INTERNAL_MANUAL", source="CSV_GATE"):
     conn = sqlite3.connect(DB_FILE)
     cur = conn.cursor()
 
     # 1. Проверяем наличие инвойса и его параметры
-    cur.execute("SELECT id, counterparty, amount_kzt, status FROM invoices WHERE doc_number = ?", (doc_number,))
+    cur.execute("SELECT id, counterparty, amount_kzt, status FROM invoices WHERE invoice_num = ?", (invoice_num,))
     row = cur.fetchone()
 
     if not row:
-        print(f"[-] ОШИБКА: Инвойс {doc_number} не найден в реестре.")
+        print(f"[-] ОШИБКА: Инвойс {invoice_num} не найден в реестре.")
         conn.close()
         sys.exit(1)
 
@@ -24,7 +24,7 @@ def confirm_payment(doc_number, amount_received, tx_id="INTERNAL_MANUAL", source
 
     # 2. Проверка статуса (только PENDING)
     if current_status != "PENDING":
-        print(f"[-] ОТКЛОНЕНО: Инвойс {doc_number} имеет статус '{current_status}' (ожидался 'PENDING'). Защита от Replay-атаки.")
+        print(f"[-] ОТКЛОНЕНО: Инвойс {invoice_num} имеет статус '{current_status}' (ожидался 'PENDING'). Защита от Replay-атаки.")
         conn.close()
         sys.exit(2)
 
@@ -35,7 +35,7 @@ def confirm_payment(doc_number, amount_received, tx_id="INTERNAL_MANUAL", source
             INSERT INTO payment_audit_log 
             (doc_number, amount_expected, amount_received, tx_id, source, verification_status, created_at)
             VALUES (?, ?, ?, ?, ?, 'REJECTED_AMOUNT_MISMATCH', ?)
-        """, (doc_number, amount_expected, amount_received, tx_id, source, datetime.now().isoformat()))
+        """, (invoice_num, amount_expected, amount_received, tx_id, source, datetime.now().isoformat()))
         conn.commit()
         conn.close()
         sys.exit(3)
@@ -44,8 +44,8 @@ def confirm_payment(doc_number, amount_received, tx_id="INTERNAL_MANUAL", source
     cur.execute("""
         UPDATE invoices 
         SET status = 'PAID' 
-        WHERE doc_number = ? AND status = 'PENDING' AND abs(amount_kzt - ?) <= 0.01
-    """, (doc_number, amount_expected))
+        WHERE invoice_num = ? AND status = 'PENDING' AND abs(amount_kzt - ?) <= 0.01
+    """, (invoice_num, amount_expected))
 
     if cur.rowcount != 1:
         conn.rollback()
@@ -58,12 +58,12 @@ def confirm_payment(doc_number, amount_received, tx_id="INTERNAL_MANUAL", source
         INSERT INTO payment_audit_log 
         (doc_number, amount_expected, amount_received, tx_id, source, verification_status, created_at)
         VALUES (?, ?, ?, ?, ?, 'VERIFIED', ?)
-    """, (doc_number, amount_expected, amount_received, tx_id, source, datetime.now().isoformat()))
+    """, (invoice_num, amount_expected, amount_received, tx_id, source, datetime.now().isoformat()))
 
     conn.commit()
     conn.close()
 
-    print(f"[+] ПЛАТЕЖ ВЕРИФИЦИРОВАН: {doc_number} ({counterparty}) на сумму {amount_expected:,.2f} KZT [PAID]")
+    print(f"[+] ПЛАТЕЖ ВЕРИФИЦИРОВАН: {invoice_num} ({counterparty}) на сумму {amount_expected:,.2f} KZT [PAID]")
     print(f"[+] Фиксация в аудит-логе (TXID: {tx_id})")
 
     # 6. Запуск суверенного моста только после успешного коммита

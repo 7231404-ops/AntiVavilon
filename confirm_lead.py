@@ -24,21 +24,21 @@ def confirm_lead_to_invoice(lead_id: int, amount: float = 85000.0):
             print(f"[!] Внимание: Лид #{lead_id} ({company}) уже подтвержден ранее.")
             return
 
-        doc_number = f"INV-{datetime.now().strftime('%Y%m%d')}-L{lead_id:03d}"
+        invoice_num = f"INV-{datetime.now().strftime('%Y%m%d')}-L{lead_id:03d}"
         now_str = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
 
         # 1. Выставляем официальный инвойс в реестр
         cursor.execute("""
-            INSERT INTO invoices (doc_number, counterparty, amount_kzt, status, created_at)
+            INSERT INTO invoices (invoice_num, counterparty, amount_kzt, status, created_at)
             VALUES (?, ?, ?, 'PENDING', ?)
-        """, (doc_number, company, amount, now_str))
+        """, (invoice_num, company, amount, now_str))
 
         # 2. Обновляем статус лида
         cursor.execute("UPDATE web_leads SET status = 'CONFIRMED' WHERE id = ?", (lead_id,))
         conn.commit()
 
         print(f"[+] ЛИД #{lead_id} ({company}) УСПЕШНО ПОДТВЕРЖДЕН.")
-        print(f"[+] Выставлен официальный инвойс: {doc_number} на {amount:,.0f} KZT [PENDING]")
+        print(f"[+] Выставлен официальный инвойс: {invoice_num} на {amount:,.0f} KZT [PENDING]")
         print(f"[+] Основание: Договор/Оферта акцептована.")
 
 if __name__ == "__main__":
