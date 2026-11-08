@@ -31,28 +31,32 @@ def save_seen_ids(seen_ids):
     SEEN_FILE.write_text(json.dumps(list(seen_ids)[-100:]))
 
 def parse_kaspi_push(text):
-    # Извлечение суммы (включая копейки/точный KZT) и отправителя/комментария
     from decimal import Decimal, InvalidOperation
     lines = text.splitlines()
     target = None
     for ln in lines:
         low = ln.lower()
-        if any(k in low for k in ["перевод", "пополн", "зачисл", "поступл", "оплат"]):
+        if any(k in low for k in ["перевод", "пополн", "зачисл", "поступл", "оплат", "возврат"]):
             target = ln
             break
     if target is None:
         target = lines[0] if lines else text
+
     is_refund = any(k in target.lower() for k in ["возврат", "списание", "отмена", "refund"])
-    amount_match = re.search('(-?)\\s*([0-9]+(?:[' + chr(32) + chr(0x00A0) + chr(0x202F) + '][0-9]{3})*(?:[.,]\\d{1,2})?)\\s*(\₸|KZT|тенге|тг)?\\b', target, re.IGNORECASE)
+
+    # Ищем число: может начинаться с минуса, содержать пробелы, NBSP (\u00A0), NNBSP (\u202F)
+    # Валюта может присутствовать (₸, KZT, тенге, тг) или отсутствовать в строке операции
+    amount_match = re.search(r'(-?)\s*([0-9]+(?:[\s  ][0-9]{3})*(?:[.,]\d{1,2})?)\s*(?:₸|KZT|тенге|тг)?', target, re.IGNORECASE)
     if not amount_match:
         return None
-    
+
     sign, num_str = amount_match.group(1), amount_match.group(2)
-    clean = num_str.replace(' ', '').replace('\u00A0','').replace('\u202F','').replace(',', '.')
+    clean = re.sub('[' + chr(32) + chr(0x00A0) + chr(0x202F) + ']', '', num_str).replace(',', '.')
     try:
         amount = int(Decimal(clean).quantize(Decimal('1')))
-    except InvalidOperation:
+    except (InvalidOperation, ValueError):
         return None
+
     if is_refund or sign == '-':
         amount = -abs(amount)
 
