@@ -32,21 +32,35 @@ def save_seen_ids(seen_ids):
 
 def parse_kaspi_push(text):
     # Извлечение суммы (включая копейки/точный KZT) и отправителя/комментария
-    amount_match = re.search(r'([0-9\s]+(?:[.,]\d{1,2})?)\s*(\₸|KZT|тенге)', text, re.IGNORECASE)
+    from decimal import Decimal, InvalidOperation
+    lines = text.splitlines()
+    target = None
+    for ln in lines:
+        low = ln.lower()
+        if any(k in low for k in ["перевод", "пополн", "зачисл", "поступл", "оплат"]):
+            target = ln
+            break
+    if target is None:
+        target = lines[0] if lines else text
+    is_refund = any(k in target.lower() for k in ["возврат", "списание", "отмена", "refund"])
+    amount_match = re.search('(-?)\\s*([0-9]+(?:[' + chr(32) + chr(0x00A0) + chr(0x202F) + '][0-9]{3})*(?:[.,]\\d{1,2})?)\\s*(\₸|KZT|тенге|тг)?\\b', target, re.IGNORECASE)
     if not amount_match:
         return None
     
-    clean_amt = amount_match.group(1).replace(' ', '').replace(',', '.')
+    sign, num_str = amount_match.group(1), amount_match.group(2)
+    clean = num_str.replace(' ', '').replace('\u00A0','').replace('\u202F','').replace(',', '.')
     try:
-        amount = int(float(clean_amt))
-    except ValueError:
+        amount = int(Decimal(clean).quantize(Decimal('1')))
+    except InvalidOperation:
         return None
+    if is_refund or sign == '-':
+        amount = -abs(amount)
 
     # Поиск печати A18 в тексте/комментарии: A18-XXXX
     seal_match = re.search(r'A18-([A-Za-z0-9]{4,16})', text)
     seal_hint = seal_match.group(1) if seal_match else None
 
-    return {"amount": amount, "seal_hint": seal_hint, "raw": text}
+    return {"amount": amount, "seal_hint": seal_hint, "raw": text, "is_refund": is_refund}
 
 def seal_and_certify(order_id, client, seal, price):
     print(f"[*] АВТОПИЛОТ: Запечатывание ордера #{order_id} ({client}) на сумму {price} KZT...", flush=True)
@@ -136,7 +150,9 @@ def run_cycle():
 
         if "kaspi" in pkg or "перевод" in full_text.lower() or "пополнение" in full_text.lower():
             pay = parse_kaspi_push(full_text)
-            if pay and pay["amount"] >= 5000:
+            if pay and pay.get("is_refund"):
+                print(f"[!] Возврат {pay['amount']} - не закрываем", flush=True)
+            elif pay and pay["amount"] >= 5000:
                 print(f"[*] Перехвачен платёж Kaspi: {pay['amount']} KZT", flush=True)
                 with sqlite3.connect(DB_PATH) as conn:
                     conn.row_factory = sqlite3.Row
@@ -156,11 +172,15 @@ def run_cycle():
                             (pay["amount"],)
                         ).fetchone()
 
-                    # Резервный фолбэк: старейший неоплаченный ордер
+                    # FIX: убран фолбэк старейший ордер - чужой не закрываем
                     if not order:
-                        order = cur.execute(
-                            "SELECT * FROM commercial_artifacts WHERE status = 'ISSUED_UNPAID' ORDER BY id ASC LIMIT 1"
-                        ).fetchone()
+                        try:
+                            cur.execute("INSERT INTO kaspi_unclaimed (amount, raw, created_at) VALUES (?, ?, datetime('now'))", (pay["amount"], pay.get("raw","")[:500]))
+                            conn.commit()
+                        except Exception:
+                            pass
+                        print(f"[!] Kaspi unclaimed: {pay['amount']} - нет точного ордера", flush=True)
+                        continue
 
                     if order:
                         seal_and_certify(order["id"], order["client"], order["seal"], order["price"])
