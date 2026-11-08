@@ -64,3 +64,12 @@ data/*.db-shm
 wa_gateway/auth_info_baileys/
 wa_gateway/
 wa_gateway/**
+data/cf_account_id.txt
+data/admin_chat_id.txt
+data/chat_id.txt
+data/bot_session.session
+data/last_chat_id.txt
+config.json
+config/telegram.json
+data/*.db
+*.session
