@@ -73,51 +73,57 @@ def load_text_memory():
 
 # ---------- evidence writer (crypto-ledger) ----------
 
-def log_fact_to_evidence(act_id: str, node_id: str = "A18_TERMUX", source: str = "system"):
+def log_fact_to_evidence(act_id: str, node_id: str = "A18_TERMUX", source: str = "system", max_retries: int = 5):
     """
     Записывает реальный факт в криптографический evidence_log.
-    Формула хешей совместима с scripts/insert_evidence.py:
+    TOCTOU-safe: BEGIN IMMEDIATE + MAX(seq)+1 внутри транзакции.
+    Совместимо с scripts/insert_evidence.py:
       payload_json = canonical_json(payload_dict)
       payload_hash = sha256(payload_json)
       entry_hash   = sha256(f"{prev_hash}{payload_hash}{node_id}{seq}")
     """
-    try:
-        con = sqlite3.connect(DB)
-        cur = con.cursor()
-
-        cur.execute("SELECT seq FROM evidence_log WHERE act_id = ?", (act_id,))
-        if cur.fetchone():
-            log.info("Факт %s уже есть в evidence_log", act_id)
-            con.close()
+    for attempt in range(max_retries):
+        try:
+            con = sqlite3.connect(DB, timeout=10)
+            con.isolation_level = None
+            cur = con.cursor()
+            cur.execute("BEGIN IMMEDIATE")
+            try:
+                cur.execute("SELECT seq FROM evidence_log WHERE act_id = ?", (act_id,))
+                if cur.fetchone():
+                    cur.execute("ROLLBACK"); con.close()
+                    log.info("Факт %s уже есть в evidence_log", act_id)
+                    return
+                cur.execute("SELECT entry_hash FROM evidence_log ORDER BY seq DESC LIMIT 1")
+                row = cur.fetchone()
+                prev_hash = row[0] if row else "0" * 64
+                cur.execute("SELECT COALESCE(MAX(seq), 0) + 1 FROM evidence_log")
+                seq = cur.fetchone()[0]
+                payload_dict = {"act_id": act_id, "source": source, "timestamp": int(time.time())}
+                payload_json = json.dumps(payload_dict, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+                payload_hash = hashlib.sha256(payload_json.encode("utf-8")).hexdigest()
+                entry_hash = hashlib.sha256(
+                    f"{prev_hash}{payload_hash}{node_id}{seq}".encode("utf-8")
+                ).hexdigest()
+                cur.execute(
+                    """INSERT INTO evidence_log
+                       (seq, act_id, node_id, payload, prev_hash, payload_hash, entry_hash)
+                       VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                    (seq, act_id, node_id, payload_json, prev_hash, payload_hash, entry_hash),
+                )
+                cur.execute("COMMIT")
+                con.close()
+                log.info("В evidence_log добавлен факт: seq=%s, act_id=%s, hash=%s...", seq, act_id, entry_hash[:8])
+                return
+            except Exception:
+                cur.execute("ROLLBACK"); con.close(); raise
+        except sqlite3.OperationalError as e:
+            if "locked" in str(e) and attempt < max_retries - 1:
+                time.sleep(0.05 * (2 ** attempt)); continue
+            raise
+        except Exception as e:
+            log.error("Ошибка записи в evidence_log: %s", e)
             return
-
-        cur.execute("SELECT entry_hash FROM evidence_log ORDER BY seq DESC LIMIT 1")
-        row = cur.fetchone()
-        prev_hash = row[0] if row else "0" * 64
-
-        payload_dict = {"act_id": act_id, "source": source, "timestamp": int(time.time())}
-        payload_json = json.dumps(payload_dict, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-
-        seq = cur.execute(
-            "SELECT COALESCE((SELECT seq FROM sqlite_sequence WHERE name='evidence_log'), 0) + 1"
-        ).fetchone()[0]
-
-        payload_hash = hashlib.sha256(payload_json.encode("utf-8")).hexdigest()
-        entry_hash = hashlib.sha256(
-            f"{prev_hash}{payload_hash}{node_id}{seq}".encode("utf-8")
-        ).hexdigest()
-
-        cur.execute(
-            """INSERT INTO evidence_log
-               (act_id, node_id, payload, prev_hash, payload_hash, entry_hash)
-               VALUES (?, ?, ?, ?, ?, ?)""",
-            (act_id, node_id, payload_json, prev_hash, payload_hash, entry_hash),
-        )
-        con.commit()
-        con.close()
-        log.info("В evidence_log добавлен факт: seq=%s, act_id=%s, hash=%s...", seq, act_id, entry_hash[:8])
-    except Exception as e:
-        log.error("Ошибка записи в evidence_log: %s", e)
 
 
 # ---------- claims ----------
