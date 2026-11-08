@@ -55,3 +55,12 @@ passport*.pdf
 A18_MESH_EVIDENCE_PACK_*/
 a18-interface/
 
+
+# Evidence Core (A18 pilot TCH-20) - added 2026-11-07
+keys/
+tmp/
+data/*.db-wal
+data/*.db-shm
+wa_gateway/auth_info_baileys/
+wa_gateway/
+wa_gateway/**

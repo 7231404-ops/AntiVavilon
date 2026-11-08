@@ -46,7 +46,6 @@ import kst_memory_core
 #!/usr/bin/env python3
 import os
 import glob
-import time
 import json
 import random
 import shutil
@@ -56,6 +55,8 @@ import threading
 from pathlib import Path
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from socketserver import ThreadingMixIn
+import time, os as _os, json, pathlib
+import queue
 
 MEDIA_DIR = "/data/data/com.termux/files/home/AntiVavilon/media"
 JINGLE_DIR = "/data/data/com.termux/files/home/AntiVavilon/media/jingles"
@@ -99,7 +100,21 @@ HTML_PAGE = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Радио ТЮБИТЕЙКА 24/7 | Костанай</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js">
+function copyData(val, name) {
+    if (val.includes('YOUR_') || val.includes('0000 0000')) {
+        alert('Реквизит еще настраивается оператором');
+        return;
+    }
+    navigator.clipboard.writeText(val).then(() => {
+        const t = document.getElementById('toast');
+        t.innerText = name + ' скопирован!';
+        t.style.display = 'block';
+        setTimeout(() => { t.style.display = 'none'; }, 2000);
+    });
+}
+
+</script>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 body { background: #070a13; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 20px; overflow-x: hidden; position: relative; }
@@ -144,7 +159,65 @@ h1 { font-size: 26px; font-weight: 800; margin-bottom: 4px; color: #f8fafc; }
 .restarts-list li { color: #38bdf8; font-family: monospace; font-size: 11px; padding: 3px 0; border-bottom: 1px dashed rgba(255,255,255,0.05); }
 .restarts-list li:last-child { border-bottom: none; }
 
+
+/* DONATE BLOCK */
+.donate-box {
+    margin-top: 14px;
+    padding: 12px;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 10px;
+    text-align: left;
+}
+.donate-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #10b981;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.donate-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 11px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.2s;
+}
+.donate-row:hover {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.1);
+}
+.donate-row:last-child { margin-bottom: 0; }
+.donate-label { font-weight: 600; color: #f8fafc; }
+.donate-val { color: #94a3b8; font-family: monospace; font-size: 10px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.donate-copy-hint { font-size: 9px; color: #38bdf8; margin-left: 6px; }
+#toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #10b981;
+    color: #0f172a;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 11px;
+    display: none;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
 audio { display: none; }
+
 </style>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#10b981">
@@ -185,7 +258,32 @@ audio { display: none; }
         <div class="controls">
             <button id="btn" class="btn-play" onclick="togglePlay()">▶</button>
         </div>
+        
         <div class="status-live"><div class="dot"></div> НЕПРЕРЫВНЫЙ ЭФИР 24/7</div>
+        
+        <div class="donate-box">
+            <div class="donate-title">
+                <span>⚡ Поддержка узла 432 Hz</span>
+                <span style="font-size: 9px; color: #94a3b8;">клик для копирования</span>
+            </div>
+            <div class="donate-row" onclick="copyData('4400 0000 0000 0000', 'Kaspi')">
+                <span class="donate-label">🇰🇿 Kaspi</span>
+                <span class="donate-val">4400••••0000</span>
+                <span class="donate-copy-hint">копировать</span>
+            </div>
+            <div class="donate-row" onclick="copyData('T_YOUR_TRC20_WALLET_ADDRESS', 'USDT TRC20')">
+                <span class="donate-label">🟢 USDT (TRC20)</span>
+                <span class="donate-val">TRC20••••addr</span>
+                <span class="donate-copy-hint">копировать</span>
+            </div>
+            <div class="donate-row" onclick="copyData('EQ_YOUR_TON_WALLET_ADDRESS', 'TON')">
+                <span class="donate-label">💎 TON</span>
+                <span class="donate-val">TON••••wallet</span>
+                <span class="donate-copy-hint">копировать</span>
+            </div>
+        </div>
+        <div id="toast">Скопировано!</div>
+
         <audio id="live-stream" preload="none"></audio>
     </div>
 
@@ -319,6 +417,20 @@ fetch('/api/admin_restarts')
   }).catch(() => {
     document.getElementById('restartsLog').innerHTML = "<h3>🔄 Последние перезапуски:</h3><ul><li>• Система работает стабильно</li></ul>";
   });
+
+function copyData(val, name) {
+    if (val.includes('YOUR_') || val.includes('0000 0000')) {
+        alert('Реквизит еще настраивается оператором');
+        return;
+    }
+    navigator.clipboard.writeText(val).then(() => {
+        const t = document.getElementById('toast');
+        t.innerText = name + ' скопирован!';
+        t.style.display = 'block';
+        setTimeout(() => { t.style.display = 'none'; }, 2000);
+    });
+}
+
 </script>
 
         <!-- АНТИВАВИЛОН КРИПТОГРАФИЧЕСКИЙ АУДИТ -->
@@ -347,7 +459,21 @@ fetch('/api/admin_restarts')
     }
     updateAudit();
     setInterval(updateAudit, 4000);
-    </script>
+    
+function copyData(val, name) {
+    if (val.includes('YOUR_') || val.includes('0000 0000')) {
+        alert('Реквизит еще настраивается оператором');
+        return;
+    }
+    navigator.clipboard.writeText(val).then(() => {
+        const t = document.getElementById('toast');
+        t.innerText = name + ' скопирован!';
+        t.style.display = 'block';
+        setTimeout(() => { t.style.display = 'none'; }, 2000);
+    });
+}
+
+</script>
 
     <!-- A18 INDUSTRIAL TRUST LAYER -->
     <div style="margin-top: 30px; padding: 18px 24px; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 16px; max-width: 650px; width: 100%; text-align: left; font-size: 12px; color: #94a3b8; line-height: 1.6; z-index: 20;">
@@ -582,7 +708,7 @@ class RadioHandler(BaseHTTPRequestHandler):
         self.send_error(404)
 
     def do_GET_mesh(self):
-        import time, os as _os, json, pathlib
+        # LIFTED: import time, os as _os, json, pathlib
         if self.path.startswith("/mesh/health"):
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
@@ -644,7 +770,6 @@ class RadioHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == '/info' or self.path.startswith('/info?') or self.path.startswith('/info '):
-            import json, os, time
             self.send_response(200)
             self.send_header('Content-Type','application/json')
             self.end_headers()
@@ -760,8 +885,8 @@ class RadioHandler(BaseHTTPRequestHandler):
 
         # 5. Главный Аудио Стрим
         if parsed == "/stream":
-            import queue
-            q = queue.Queue(maxsize=250)
+            # LIFTED: import queue
+            q = queue.Queue(maxsize=16)
             with lock: subscribers.append(q)
             self.send_response(200)
             self.send_header("Content-Type", "audio/mpeg")
