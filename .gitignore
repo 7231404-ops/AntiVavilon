@@ -73,3 +73,33 @@ config.json
 config/telegram.json
 data/*.db
 *.session
+
+# --- мусор AntiVavilon 08.11.2026, не коммитить ---
+*.bak
+*.bak2
+*.bak3
+*.bak4
+*.bak_*
+*.disabled
+.perch/
+.daemon_lock
+modules/billing/log-storage/
+modules/billing/log-*/
+modules/billing/services/*/log/
+modules/billing/services/*/supervise/
+app/.gradle/
+*.db.bak
+*.db.gate1.*
+*.db.polluted_by_test.*
+data/*.pid
+data/*.lock
+data/stream_server.lock
+
+# --- 08.11.2026 v2: .bak в середине имени ---
+*.bak.*
+*.gate1.*
+*.polluted_by_test.*
+*.bak_*
+*~ 
+*.tmp
+*.swp
