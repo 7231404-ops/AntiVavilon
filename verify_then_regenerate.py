@@ -73,14 +73,16 @@ def load_text_memory():
 
 # ---------- evidence writer (crypto-ledger) ----------
 
-def log_fact_to_evidence(act_id: str, node_id: str = "A18_TERMUX", source: str = "system", max_retries: int = 5):
+def log_fact_to_evidence(act_id: str, node_id: str = "A18_TERMUX", source: str = "system",
+                          payload_dict: dict = None, max_retries: int = 5) -> bool:
     """
-    Записывает реальный факт в криптографический evidence_log.
-    TOCTOU-safe: BEGIN IMMEDIATE + MAX(seq)+1 внутри транзакции.
-    Совместимо с scripts/insert_evidence.py:
-      payload_json = canonical_json(payload_dict)
-      payload_hash = sha256(payload_json)
-      entry_hash   = sha256(f"{prev_hash}{payload_hash}{node_id}{seq}")
+    Записывает факт в криптографический evidence_log (TOCTOU-safe).
+    
+    payload_dict: если передан, пишется как canonical JSON.
+                  Если None — дефолтный {"act_id", "source", "timestamp"}.
+    Возвращает:
+        True  — запись добавлена
+        False — дубль (act_id уже есть) или ошибка (logged)
     """
     for attempt in range(max_retries):
         try:
@@ -93,13 +95,14 @@ def log_fact_to_evidence(act_id: str, node_id: str = "A18_TERMUX", source: str =
                 if cur.fetchone():
                     cur.execute("ROLLBACK"); con.close()
                     log.info("Факт %s уже есть в evidence_log", act_id)
-                    return
+                    return False
                 cur.execute("SELECT entry_hash FROM evidence_log ORDER BY seq DESC LIMIT 1")
                 row = cur.fetchone()
                 prev_hash = row[0] if row else "0" * 64
                 cur.execute("SELECT COALESCE(MAX(seq), 0) + 1 FROM evidence_log")
                 seq = cur.fetchone()[0]
-                payload_dict = {"act_id": act_id, "source": source, "timestamp": int(time.time())}
+                if payload_dict is None:
+                    payload_dict = {"act_id": act_id, "source": source, "timestamp": int(time.time())}
                 payload_json = json.dumps(payload_dict, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
                 payload_hash = hashlib.sha256(payload_json.encode("utf-8")).hexdigest()
                 entry_hash = hashlib.sha256(
@@ -114,7 +117,7 @@ def log_fact_to_evidence(act_id: str, node_id: str = "A18_TERMUX", source: str =
                 cur.execute("COMMIT")
                 con.close()
                 log.info("В evidence_log добавлен факт: seq=%s, act_id=%s, hash=%s...", seq, act_id, entry_hash[:8])
-                return
+                return True
             except Exception:
                 cur.execute("ROLLBACK"); con.close(); raise
         except sqlite3.OperationalError as e:
@@ -123,7 +126,7 @@ def log_fact_to_evidence(act_id: str, node_id: str = "A18_TERMUX", source: str =
             raise
         except Exception as e:
             log.error("Ошибка записи в evidence_log: %s", e)
-            return
+            return False
 
 
 # ---------- claims ----------

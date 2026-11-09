@@ -7,6 +7,8 @@ import time
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path.home() / "AntiVavilon" / "scripts"))
+sys.path.insert(0, str(Path.home() / "AntiVavilon"))
+from verify_then_regenerate import log_fact_to_evidence
 from lead_logger import log_lead
 from render_certificate import make_qr_base64, detect_lan_ip
 
@@ -77,6 +79,36 @@ def seal_and_certify(order_id, client, seal, price):
             (order_id,)
         )
         conn.commit()
+
+    # >>> VTR Gate 3: фиксация факта оплаты в evidence_log <<<
+    if seal:
+        evidence_payload = {
+            "event": "PAYMENT_CONFIRMED",
+            "artifact_id": order_id,
+            "client": client,
+            "amount": price,
+            "currency": "KZT",
+            "seal": seal,
+            "source": "kaspi_gate.seal_and_certify",
+            "timestamp": int(time.time()),
+        }
+        try:
+            _ok = log_fact_to_evidence(
+                act_id=f"PAY-ART-{seal}",
+                node_id="TCH-20-KASPI",
+                source="kaspi_gate",
+                payload_dict=evidence_payload,
+            )
+            if _ok:
+                print(f"[VTR] PAY-ART-{seal} записан в evidence_log", flush=True)
+            else:
+                print(f"[VTR] PAY-ART-{seal} уже в evidence_log (duplicate)", flush=True)
+        except Exception as _e:
+            # evidence — аудит; не блокируем оплату если упало
+            print(f"[VTR][!] evidence_log failed for PAY-ART-{seal}: {_e}", flush=True)
+    else:
+        print(f"[VTR][!] seal пустой, evidence_log пропущен для order_id={order_id}", flush=True)
+    # >>> /VTR Gate 3 <<<
 
     # 2. Мгновенная чеканка SVG сертификата (Алгоритм 0+0=1)
     cert_path = CERT_DIR / f"sovereign_cert_{order_id}.svg"
