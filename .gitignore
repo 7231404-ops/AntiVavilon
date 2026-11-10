@@ -103,3 +103,27 @@ data/stream_server.lock
 *~ 
 *.tmp
 *.swp
+# Logs & Ephemeral state
+*.log
+*.tmp
+logs/
+var/
+memory/ephemeral/events.log
+
+# Media cache & rendered artifacts
+*.mp3
+*.ogg
+*.png
+*.jpg
+media/footages/
+media/generated_videos/
+media/shorts/
+
+# Local env & credentials
+.env
+.telegram.env
+.control_channel.env
+
+# Tunnels & Runtime dumps
+CURRENT_PUBLIC_URL.txt
+last_tunnel_url.txt
