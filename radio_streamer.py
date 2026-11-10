@@ -40,9 +40,7 @@ def streamer_engine():
             
             cmd = [
                 'ffmpeg', '-re', '-i', fpath if fpath != "live_stream" else PLAYLIST,
-                '-vn', '-c:a', 'libmp3lame', '-b:a', '128k', '-ar', '44100', '-ac', '2',
-                '-write_xing', '0', '-id3v2_version', '0',
-                '-f', 'mp3', 'pipe:1'
+                '-vn', '-c:a', 'copy', '-f', 'mp3', 'pipe:1'
             ]
             
             proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
