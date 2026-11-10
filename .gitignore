@@ -138,3 +138,8 @@ docs/reports/
 consultation_*.txt
 invoice_*.txt
 *.xlsx
+PROD.txt
+PULSE.txt
+*.tmp
+inspect_temp/
+temp/
