@@ -1,0 +1,12 @@
+TITLE: Резонанс 432 Гц | Осциллограф и геометрия звука узла А18 #shorts #432hz #sound
+
+DESCRIPTION:
+Прямой вывод гармонических колебаний на векторный экран осциллографа. 
+Частота 432 Гц транслируется в эфир узла AntiVavilon без пережатия кодеками.
+
+📻 Слушать прямой эфир узла (порт 8000/8088):
+http://127.0.0.1:8085/certificate.html
+Связь с Инженером: @Davydov_SP
+Репозиторий проекта: https://github.com/7231404-ops/AntiVavilon
+
+TAGS: #Shorts #Cymatics #Oscilloscope #432Hz #AudioEngine #SoundDesign #Kostanay #AntiVavilon
