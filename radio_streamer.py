@@ -7,7 +7,7 @@ import threading
 import time
 import json
 
-PORT = 8767
+PORT = 8000
 MUSIC_DIR = os.path.expanduser('~/AntiVavilon/music')
 PLAYLIST = os.path.expanduser('~/AntiVavilon/playlist.txt')
 
