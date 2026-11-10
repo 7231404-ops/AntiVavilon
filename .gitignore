@@ -146,3 +146,21 @@ voices/
 wa_gateway/
 news_weather/
 night_special/
+
+# Локальные рантайм-файлы, плейлисты и бинарники
+main
+player
+playlist
+playlist.*
+radio_playlist.txt
+passport
+video_prompt.txt
+PROD.txt
+PULSE.txt
+media_pipeline/voice_models/
+knowledge/
+report_slides/
+release_verify_*/
+radio/
+web_radio/stream/
+*.ts

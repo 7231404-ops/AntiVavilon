@@ -1,0 +1,5 @@
+# Copy to config/gumroad.env and fill real values
+TELEGRAM_TOKEN=
+CHAT_ID=
+# Absolute path to DB. Leave empty for default ~/AntiVavilon/gumroad_orders.db
+GUMROAD_DB=

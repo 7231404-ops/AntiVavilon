@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMINA Pro // Контур TCH-20</title>
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-tertiary: #1a1a1a;
+            --accent-green: #00ff00;
+            --accent-green-dark: #00aa00;
+            --accent-magenta: #ff00ff;
+            --text-primary: #00ff00;
+            --text-secondary: #00aa00;
+            --text-muted: #666666;
+            --danger: #ff4444;
+            --warning: #ffaa00;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            border-bottom: 2px solid var(--accent-green);
+            background: var(--bg-secondary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-size: 1.4rem; font-weight: bold; display: flex; align-items: center; gap: 0.5rem; }
+        .badge { background: var(--accent-magenta); color: #000; padding: 0.2rem 0.5rem; font-size: 0.75rem; border-radius: 4px; font-weight: bold; }
+        .nav-links { display: flex; gap: 1rem; }
+        .nav-btn {
+            background: transparent; border: 1px solid var(--accent-green);
+            color: var(--accent-green); padding: 0.5rem 1rem; cursor: pointer;
+            font-family: inherit; transition: all 0.3s;
+        }
+        .nav-btn:hover, .nav-btn.active { background: var(--accent-green); color: #000; }
+        .view { display: none; padding: 1.5rem; max-width: 1200px; margin: 0 auto; }
+        .view.active { display: block; }
+        h2 { margin-bottom: 1.5rem; border-bottom: 1px solid var(--bg-tertiary); padding-bottom: 0.5rem; }
+        
+        .audit-panel {
+            background: var(--bg-secondary);
+            border: 2px solid var(--accent-green);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.1);
+        }
+        .audit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--bg-tertiary);
+            padding-bottom: 0.5rem;
+        }
+        .audit-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem;
+            background: var(--bg-primary);
+            margin-bottom: 0.4rem;
+            border-left: 3px solid var(--accent-green);
+            font-size: 0.9rem;
+        }
+        .status-ok { color: var(--accent-green); font-weight: bold; }
+        
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .report-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--bg-tertiary);
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.2s;
+        }
+        .report-card:hover {
+            border-color: var(--accent-green);
+            box-shadow: 0 4px 12px rgba(0, 255, 0, 0.15);
+        }
+        .report-card h3 { color: var(--accent-green); font-size: 1.1rem; margin-bottom: 0.4rem; }
+        .report-meta { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.8rem; }
+        .metric-pill {
+            display: inline-block; background: var(--bg-tertiary);
+            padding: 0.2rem 0.5rem; font-size: 0.75rem; border-radius: 4px; margin-right: 0.3rem; margin-bottom: 0.3rem;
+        }
+        .btn-render {
+            background: transparent; border: 1px solid var(--accent-green);
+            color: var(--accent-green); padding: 0.6rem; cursor: pointer;
+            font-family: inherit; font-weight: bold; margin-top: 1rem; width: 100%;
+            transition: all 0.2s;
+        }
+        .btn-render:hover { background: var(--accent-green); color: #000; }
+        .video-box {
+            background: #000; border: 2px solid var(--accent-green);
+            padding: 1rem; margin-top: 1.5rem; text-align: center;
+        }
+        video { max-width: 100%; height: 380px; border: 1px solid #222; }
+        .canvas-container { text-align: center; margin: 1.5rem 0; background: #000; border: 1px solid var(--accent-green); padding: 1rem; }
+        canvas { background: #050505; width: 100%; max-width: 600px; height: auto; }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="logo">
+            <span>TCH-20 // LUMINA</span>
+            <span class="badge">432 Hz CORE</span>
+        </div>
+        <div class="nav-links">
+            <button class="nav-btn active" onclick="switchTab('dashboard')">База ҚТЖ</button>
+            <button class="nav-btn" onclick="switchTab('oscilloscope')">Осциллограф</button>
+        </div>
+    </nav>
+
+    <div id="view-dashboard" class="view active">
+        <!-- СТАТУС ВЕРИФИКАЦИИ ЦЕПИ -->
+        <div class="audit-panel">
+            <div class="audit-header">
+                <span style="font-weight: bold; color: var(--accent-green);">КРИПТОГРАФИЧЕСКИЙ АУДИТ РЕЕСТРА (A18 / TCH-20)</span>
+                <span id="ledger-badge" class="badge">ПРОВЕРКА...</span>
+            </div>
+            <div class="audit-row">
+                <span>Целостность доказательной базы (Hash-Chain):</span>
+                <span id="ledger-status" class="status-ok">Опрос ноды...</span>
+            </div>
+            <div class="audit-row">
+                <span>Опорная синхронизация:</span>
+                <span class="status-ok">432.000 Hz / Резонанс Верди</span>
+            </div>
+        </div>
+
+        <h2>Журнал Инцидентов (SQLite / FTS5)</h2>
+        <div id="incidents-container" class="reports-grid">
+            <div style="color: var(--text-muted);">Загрузка оперативных данных...</div>
+        </div>
+
+        <div id="player-container" class="video-box" style="display: none;">
+            <h3 style="color: var(--accent-green); margin-bottom: 0.8rem;">🎬 Сгенерированный CRT-отчёт</h3>
+            <video id="video-player" controls autoplay playsinline></video>
+        </div>
+    </div>
+
+    <div id="view-oscilloscope" class="view">
+        <h2>Гармонический Осциллограф (432 Hz)</h2>
+        <div class="canvas-container">
+            <canvas id="scopeCanvas" width="600" height="400"></canvas>
+            <div style="margin-top: 10px; color: var(--text-secondary);">f(θ) = sin(3θ + φ) × cos(θ/2) • Несущая 432 Hz</div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            if (tab === 'dashboard') {
+                document.getElementById('view-dashboard').classList.add('active');
+                event.target.classList.add('active');
+            } else {
+                document.getElementById('view-oscilloscope').classList.add('active');
+                event.target.classList.add('active');
+                startOscilloscope();
+            }
+        }
+
+        async function verifyLedger() {
+            try {
+                const res = await fetch('/api/verify_ledger');
+                const data = await res.json();
+                const badge = document.getElementById('ledger-badge');
+                const status = document.getElementById('ledger-status');
+                if (data.status === 'VALID') {
+                    badge.innerText = 'VALIDATED';
+                    badge.style.background = '#00ff00';
+                    status.innerText = data.details;
+                } else {
+                    badge.innerText = 'ALERT';
+                    badge.style.background = '#ff4444';
+                    status.innerText = data.details;
+                    status.style.color = '#ff4444';
+                }
+            } catch(e) {
+                console.error(e);
+            }
+        }
+
+        async function loadIncidents() {
+            try {
+                const res = await fetch('/api/incidents');
+                const data = await res.json();
+                const container = document.getElementById('incidents-container');
+                container.innerHTML = '';
+
+                if (data.length === 0) {
+                    container.innerHTML = '<div style="color: var(--danger);">База данных пуста или не найдена.</div>';
+                    return;
+                }
+
+                data.forEach(inc => {
+                    const card = document.createElement('div');
+                    card.className = 'report-card';
+                    card.innerHTML = `
+                        <div>
+                            <h3>#${inc.id} ${inc.category}</h3>
+                            <div class="report-meta">${inc.date} • ${inc.stock}</div>
+                            <div style="margin-bottom: 0.8rem; font-size: 0.85rem; color: #ccc;">
+                                <b>Причина:</b> ${inc.cause}
+                            </div>
+                            <div>
+                                <span class="metric-pill">FTS5 Indexed</span>
+                                <span class="metric-pill">ҚТЖ Audit</span>
+                            </div>
+                        </div>
+                        <button class="btn-render" onclick="renderVideo(${inc.id}, this)">Собрать CRT-видео</button>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch(e) {
+                console.error(e);
+            }
+        }
+
+        async function renderVideo(id, btn) {
+            btn.innerText = '⚙️ Рендеринг на CPU...';
+            btn.disabled = true;
+            try {
+                const res = await fetch(`/api/render?id=${id}`);
+                const data = await res.json();
+                if (data.status === 'OK') {
+                    const playerContainer = document.getElementById('player-container');
+                    const player = document.getElementById('video-player');
+                    player.src = data.video_url + '?t=' + new Date().getTime();
+                    playerContainer.style.display = 'block';
+                    playerContainer.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    alert('Ошибка рендера: ' + data.video_url);
+                }
+            } catch(e) {
+                alert('Сбой запроса к узлу');
+            } finally {
+                btn.innerText = 'Собрать CRT-видео';
+                btn.disabled = false;
+            }
+        }
+
+        let animId = null;
+        function startOscilloscope() {
+            if (animId) return;
+            const canvas = document.getElementById('scopeCanvas');
+            const ctx = canvas.getContext('2d');
+            let phi = 0;
+
+            function draw() {
+                ctx.fillStyle = 'rgba(5, 10, 5, 0.2)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.strokeStyle = '#00ff66';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                const cx = canvas.width / 2;
+                const cy = canvas.height / 2;
+                const rMax = 120;
+                for (let theta = 0; theta < Math.PI * 4; theta += 0.05) {
+                    const r = rMax * (Math.sin(3 * theta + phi) * Math.cos(theta / 2));
+                    const x = cx + r * Math.cos(theta);
+                    const y = cy + r * Math.sin(theta);
+                    if (theta === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+                phi += 0.03;
+                animId = requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        verifyLedger();
+        loadIncidents();
+    </script>
+</body>
+</html>

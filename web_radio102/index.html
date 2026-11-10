@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>РАДИО-102 • Костанай (432 Гц) & A18 Systems</title>
+  <style>
+    :root {
+      --bg: #0a0f18;
+      --card: #121a29;
+      --cyan: #00E5FF;
+      --mint: #1DE9B6;
+      --gold: #FFD54F;
+      --text: #e2e8f0;
+      --muted: #8892b0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px 14px; display: flex; justify-content: center; }
+    .container { max-width: 650px; width: 100%; display: flex; flex-direction: column; gap: 20px; }
+    
+    header { text-align: center; border-bottom: 1px solid rgba(0, 229, 255, 0.2); padding-bottom: 16px; }
+    .logo { font-size: 30px; font-weight: 800; letter-spacing: 2px; color: var(--cyan); text-shadow: 0 0 15px rgba(0, 229, 255, 0.4); }
+    .subtitle { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .badge { display: inline-block; background: rgba(29, 233, 182, 0.15); color: var(--mint); padding: 4px 10px; border-radius: 20px; font-size: 11px; margin-top: 8px; border: 1px solid var(--mint); }
+
+    .card { background: var(--card); border: 1px solid rgba(0, 229, 255, 0.15); border-radius: 12px; padding: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    .card h3 { color: var(--cyan); font-size: 17px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+
+    /* Player */
+    .player-ctrl { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .btn-play { background: var(--cyan); color: #000; font-weight: 700; border: none; padding: 11px 20px; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 14px; }
+    .btn-play:hover { background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+    .status-text { font-size: 12px; color: var(--muted); }
+    .live-dot { width: 8px; height: 8px; background: #ff5252; border-radius: 50%; display: inline-block; margin-right: 6px; box-shadow: 0 0 6px #ff5252; }
+    canvas { width: 100%; height: 50px; background: #070b12; border-radius: 6px; border: 1px solid rgba(0,229,255,0.1); }
+
+    /* Forms */
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    label { font-size: 12px; color: var(--muted); }
+    select, input { background: #080d16; border: 1px solid rgba(0, 229, 255, 0.25); color: #fff; padding: 10px; border-radius: 6px; font-size: 13px; outline: none; }
+    .calc-res { background: rgba(0, 229, 255, 0.05); border: 1px dashed var(--cyan); padding: 12px; border-radius: 8px; text-align: center; margin-bottom: 12px; }
+    .price { font-size: 24px; font-weight: 800; color: var(--mint); }
+    .btn-action { width: 100%; background: transparent; border: 1px solid var(--cyan); color: var(--cyan); font-weight: 700; padding: 11px; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+    .btn-action:hover { background: var(--cyan); color: #000; }
+    .invoice-result { display: none; margin-top: 12px; padding: 10px; background: #05141b; border: 1px solid var(--mint); border-radius: 6px; font-size: 12px; line-height: 1.5; }
+
+    /* AI Card */
+    .ai-card { border-color: rgba(255, 213, 79, 0.3); background: linear-gradient(180deg, #121a29 0%, #0c1420 100%); }
+    .ai-tag { font-size: 11px; color: var(--gold); border: 1px solid var(--gold); padding: 2px 8px; border-radius: 12px; }
+    .perks { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; font-size: 13px; }
+    .perk-item { display: flex; gap: 8px; align-items: flex-start; }
+    .perk-item span { color: var(--gold); }
+    .tariff-box { background: rgba(255, 213, 79, 0.08); border: 1px solid var(--gold); padding: 14px; border-radius: 8px; text-align: center; margin-bottom: 14px; }
+    .tariff-price { font-size: 26px; font-weight: 800; color: #fff; }
+    .pay-methods { display: flex; flex-direction: column; gap: 10px; background: #080d16; padding: 12px; border-radius: 8px; font-size: 12px; border: 1px solid rgba(255,255,255,0.08); }
+    .pay-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 6px; }
+    .copy-val { font-family: monospace; color: var(--mint); }
+    .btn-tg { display: block; text-align: center; text-decoration: none; background: #229ED9; color: #fff; font-weight: 700; padding: 12px; border-radius: 6px; margin-top: 12px; transition: 0.2s; }
+    .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="logo">РАДИО - 102</div>
+    <div class="subtitle">КОСТАНАЙ • АВТОНОМНЫЙ ЭФИРНЫЙ КОНТУР</div>
+    <div class="badge">Icecast Stream • Калибровка: 432 Гц</div>
+  </header>
+
+  <!-- Блок А: Плеер Icecast -->
+  <div class="card">
+    <h3>
+      <span>ПРЯМОЙ ЭФИР (ICECAST)</span>
+      <span style="font-size: 11px; color: var(--mint);"><span class="live-dot"></span>LIVE</span>
+    </h3>
+    <div class="player-ctrl">
+      <button class="btn-play" id="playBtn">СЛУШАТЬ ПОТОК</button>
+      <div class="status-text" id="streamMeta">Статус: Готов к вещанию</div>
+    </div>
+    
+    <!-- Скрытый аудиоплеер для внешнего стрима -->
+    <audio id="icecastAudio" crossorigin="anonymous" preload="none">
+      <!-- Пример рабочего тестового потока (замените на боевой URL Радио-102) -->
+      <source src="https://stream.zeno.fm/f3wvbbqmdg8uv" type="audio/mpeg">
+    </audio>
+
+    <canvas id="visualizer"></canvas>
+  </div>
+
+  <!-- Блок Б: ИИ-Сотрудник -->
+  <div class="card ai-card">
+    <h3>
+      <span style="color:var(--gold);">● ГОТОВО К ПОДКЛЮЧЕНИЮ</span>
+      <span class="ai-tag">A18 AGENT</span>
+    </h3>
+    <div style="font-weight:700; font-size:15px; margin-top:4px;">ИИ-Сотрудник для Вашего Бизнеса 24/7</div>
+    <div style="font-size:12px; color:var(--muted); margin-top:2px;">Принимает заявки, отвечает за 3 секунды, фиксирует заказы без выходных.</div>
+
+    <div class="perks">
+      <div class="perk-item"><span>⚡</span> <div><b>Моментальный ответ:</b> удерживает клиента, пока конкуренты спят.</div></div>
+      <div class="perk-item"><span>💬</span> <div><b>Работает в Telegram:</b> интеграция с каналом или личкой за 5 минут.</div></div>
+      <div class="perk-item"><span>🔒</span> <div><b>Полная автономность:</b> персональный выделенный узел, данные защищены.</div></div>
+    </div>
+
+    <div class="tariff-box">
+      <div style="font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:1px;">Тариф «Безлимитный бизнес-ассистент»</div>
+      <div class="tariff-price">5 000 KZT <span style="font-size:15px; font-weight:400; color:var(--muted);">/ мес (или 10 USDT)</span></div>
+    </div>
+
+    <div class="pay-methods">
+      <div class="pay-row">
+        <div><b>Kaspi:</b> <span class="copy-val">+7 778 560 41 42</span><br><span style="font-size:10px; color:var(--muted);">В комменте укажите ваш @username</span></div>
+      </div>
+      <div class="pay-row" style="border:none; padding-bottom:0;">
+        <div><b>USDT (TRC-20):</b><br><span class="copy-val" style="word-break:break-all; font-size:11px;">TT7xc1UKAKViPbVhCmQLHBCtFAhr3N6THD</span></div>
+      </div>
+    </div>
+
+    <a href="https://t.me/Davydov_SP" target="_blank" class="btn-tg">✅ Я оплатил — отправить чек (@Davydov_SP)</a>
+    <div class="footer-note">
+      • Активация узла: в течение 15 минут после отправки чека.<br>
+      • Закрывающие документы и саппорт: <b>@Davydov_SP</b>
+    </div>
+  </div>
+
+  <!-- Блок В: B2B-Реклама -->
+  <div class="card">
+    <h3><span>РАЗМЕЩЕНИЕ РЕКЛАМЫ НА РАДИО-102</span> <span style="font-size: 11px; color: var(--muted);">B2B AIR</span></h3>
+    <div class="form-group">
+      <label>Пакет ротации:</label>
+      <select id="adPackage" onchange="calcBudget()">
+        <option value="500000">Спонсор прайм-выпуска (1 неделя) — 500 000 ₸</option>
+        <option value="1200000">Линейная ротация степи (14 дней) — 1 200 000 ₸</option>
+        <option value="2500000" selected>Генеральный B2B-партнёр (30 дней) — 2 500 000 ₸</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Организация / БИН / Контакт:</label>
+      <input type="text" id="clientDetails" placeholder="ТОО 'Бизнес Костанай' / 012345678901">
+    </div>
+    <div class="calc-res">
+      <div style="font-size: 11px; color: var(--muted);">ИТОГО К ОПЛАТЕ:</div>
+      <div class="price" id="priceDisplay">2,500,000.00 ₸</div>
+    </div>
+    <button class="btn-action" onclick="issueInvoice()">СФОРМИРОВАТЬ СЧЁТ A18</button>
+    <div class="invoice-result" id="invoiceBox"></div>
+  </div>
+
+  <div class="footer-note">
+    A18 Commercial Systems • Kostanay TCH-20 • Автономный контур
+  </div>
+</div>
+
+<script>
+  let audioCtx, source, analyser, isInitialized = false;
+  const audioEl = document.getElementById('icecastAudio');
+  const playBtn = document.getElementById('playBtn');
+  const metaText = document.getElementById('streamMeta');
+  const canvas = document.getElementById('visualizer');
+  const ctx = canvas.getContext('2d');
+
+  function initAudioContext() {
+    if (!isInitialized) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      source = audioCtx.createMediaElementSource(audioEl);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 64;
+
+      source.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      isInitialized = true;
+    }
+  }
+
+  playBtn.addEventListener('click', () => {
+    initAudioContext();
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+
+    if (audioEl.paused) {
+      audioEl.play().then(() => {
+        playBtn.innerText = 'ОСТАНОВИТЬ';
+        playBtn.style.background = '#ff5252';
+        metaText.innerText = 'В эфире: Радио-102 (Live Stream)';
+        renderVisualizer();
+      }).catch(err => {
+        console.error("Ошибка стрима:", err);
+        metaText.innerText = 'Ошибка подключения к потоку';
+      });
+    } else {
+      audioEl.pause();
+      playBtn.innerText = 'СЛУШАТЬ ПОТОК';
+      playBtn.style.background = 'var(--cyan)';
+      metaText.innerText = 'Статус: Пауза';
+    }
+  });
+
+  function renderVisualizer() {
+    if (audioEl.paused) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+    requestAnimationFrame(renderVisualizer);
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteFrequencyData(data);
+
+    ctx.fillStyle = '#070b12';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const barWidth = canvas.width / 32;
+    let x = 0;
+    for (let i = 0; i < 32; i++) {
+      const barHeight = (data[i] / 255) * canvas.height;
+      ctx.fillStyle = '#00E5FF';
+      ctx.fillRect(x, canvas.height - barHeight, barWidth - 2, barHeight);
+      x += barWidth;
+    }
+  }
+
+  function calcBudget() {
+    const pkg = document.getElementById('adPackage').value;
+    document.getElementById('priceDisplay').innerText = Number(pkg).toLocaleString('ru-RU') + '.00 ₸';
+  }
+
+  function issueInvoice() {
+    const details = document.getElementById('clientDetails').value.trim();
+    if (!details) { alert('Введите наименование контрагента'); return; }
+    const amount = Number(document.getElementById('adPackage').value);
+    const margin = amount * 0.05;
+    const invId = 'A18-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.floor(10 + Math.random()*90);
+    const box = document.getElementById('invoiceBox');
+    box.style.display = 'block';
+    box.innerHTML = `
+      <b style="color:var(--mint);">[ИНВОЙС СФОРМИРОВАН]</b><br>
+      • <b>Счёт:</b> ${invId}<br>
+      • <b>Контрагент:</b> ${details}<br>
+      • <b>Сумма:</b> ${amount.toLocaleString('ru-RU')} ₸ (Маржа 5%: ${margin.toLocaleString('ru-RU')} ₸)<br>
+      • <b>Назначение:</b> Размещение рекламы в эфирной сетке «Радио-102» (432 Гц)<br>
+      <span style="color:var(--muted); font-size:11px;">Передано в реестр A18 FinCore. Для оплаты свяжитесь: @Davydov_SP</span>
+    `;
+  }
+</script>
+</body>
+</html>
