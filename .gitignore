@@ -78,3 +78,35 @@ kaspi_debug.html
 debug_*.html
 consultation_*.txt
 invoice_*.txt
+
+# Служебные каталоги супервизора runit (FIFO / pipes)
+supervise/
+**/supervise/
+
+# Хэш-суммы архивов и дампов
+*.sha256
+*.bin
+
+# Локальные базы данных, выгрузки и логи
+data/
+evidence/
+logs/
+media/
+content/
+artifacts/
+assets/
+contracts/
+acts/
+leads/
+*.csv
+*.json
+*.jsonl
+*.pdf
+*.jpg
+*.png
+*.svg
+*.glb
+crontab.backup*
+crontab.clean
+crontab.execution_gate_base.txt
+current_playlist*
