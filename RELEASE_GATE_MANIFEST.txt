@@ -1,0 +1,10 @@
+[RELEASE GATE VERIFICATION PASSED]
+Artifact: astana_hub_submission_pack.zip
+Target: Astana Hub Residency Application
+Git Commit Full: 8f586c2b5eb1c87ac38603d4438ba20a5cf76c2e
+Git Commit Short: 8f586c2
+SHA-256 Archive: 6cd5d7797b1156a9fa294e9d1acfd1ccd8c5ca9cf75bd4fc378e264774527f98
+Verified Files: 9
+Integrity Check: 100% MATCH WITH GIT TREE
+Status: FROZEN / READY FOR SIGNING
+Timestamp: 2026-09-30T10:04:16Z

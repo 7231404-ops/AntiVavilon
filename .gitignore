@@ -1,145 +1,43 @@
-# Секреты
-data/bot_token.txt
-data/suno_api_key.txt
-.env
-*.env
-
-# Базы данных
-*.db
-*.db-journal
-*.sqlite
-
-# Логи
-logs/
-*.log
-
-# Аудио и медиа (слишком тяжелые для Git)
-content/music/
-content/audio/
-content/radio/
-media_pipeline/temp/
-media_pipeline/output/
-*.mp3
-*.wav
-*.mp4
-
-# Бэкапы
-backups/
-
-# Системный мусор
-__pycache__/
-*.pyc
-.DS_Store
-node_modules/
-wa_gateway/node_modules/
-public_html/
-web_backup_*
-
-# A18 SECURITY: local secrets and personal documents
-.env.bak*
-.env.vault
-bot_token.txt
-**/bot_token.txt
-data/cf_api_token.txt
-passport*.pdf
-**/passport*.pdf
-
-# A18 artifacts
-*.tar.gz
-*.tar.gz.sha256
-.backups/
-.locks/
-0
-.current_track
-.bot_showcase.pid
-A18_MESH_EVIDENCE_PACK_*/
-a18-interface/
-
-
-# Evidence Core (A18 pilot TCH-20) - added 2026-11-07
-keys/
-tmp/
-data/*.db-wal
-data/*.db-shm
-wa_gateway/auth_info_baileys/
-wa_gateway/
-wa_gateway/**
-data/cf_account_id.txt
-data/admin_chat_id.txt
-data/chat_id.txt
-data/bot_session.session
-data/last_chat_id.txt
-config.json
-config/telegram.json
-data/*.db
-*.session
-
-# --- мусор AntiVavilon 08.11.2026, не коммитить ---
-*.bak
-*.bak2
-*.bak3
-*.bak4
-*.bak_*
-*.disabled
-.perch/
-.daemon_lock
-modules/billing/log-storage/
-modules/billing/log-*/
-modules/billing/services/*/log/
-modules/billing/services/*/supervise/
-app/.gradle/
-*.db.bak
-*.db.gate1.*
-*.db.polluted_by_test.*
-data/*.pid
-data/*.lock
-data/stream_server.lock
-
-# --- 08.11.2026 v2: .bak в середине имени ---
-*.bak.*
-*.gate1.*
-*.polluted_by_test.*
-*.bak_*
-*~ 
-*.tmp
-*.swp
-# Logs & Ephemeral state
-*.log
-*.tmp
-logs/
-var/
-memory/ephemeral/events.log
-
-# Media cache & rendered artifacts
-*.mp3
-*.ogg
-*.png
-*.jpg
-media/footages/
-media/generated_videos/
-media/shorts/
-
-# Local env & credentials
-.env
-.telegram.env
-.control_channel.env
-
-# Tunnels & Runtime dumps
-CURRENT_PUBLIC_URL.txt
-last_tunnel_url.txt
-
-# Archive & Release dumps
-*.zip
-*.bin
-releases/
-reports/
-evidence/
-docs/reports/
-consultation_*.txt
-invoice_*.txt
-*.xlsx
+# Служебные метрики и динамические файлы пульса
 PROD.txt
 PULSE.txt
 *.tmp
+*.log
+*.sha256
+*.pid
+daily_report.txt
+report_status.txt
+kostanay_report.txt
+digest_text.txt
+jina_debug.txt
+kaspi_debug.html
+debug_*.html
+
+# Временные каталоги, сборки и кэш
 inspect_temp/
 temp/
+dist/
+run/
+runtime/
+models/
+llama.cpp/
+quant_clob/
+output/
+processed/
+media_pipeline/inspect_temp/
+media_pipeline/temp/
+media_pipeline/output/
+antivavilon-cron-router/
+
+# Динамические логи и буферы данных
+data/telemetry_state.json
+data/seen_notifications.json
+data/test_log.txt
+data/test_out.txt
+data/tg_outbox.jsonl
+data/remote_logs/
+memory/state/
+memory_of_kostanay/db/
+
+# Системные и бинарные шрифты
+*.ttf
