@@ -127,3 +127,14 @@ media/shorts/
 # Tunnels & Runtime dumps
 CURRENT_PUBLIC_URL.txt
 last_tunnel_url.txt
+
+# Archive & Release dumps
+*.zip
+*.bin
+releases/
+reports/
+evidence/
+docs/reports/
+consultation_*.txt
+invoice_*.txt
+*.xlsx
