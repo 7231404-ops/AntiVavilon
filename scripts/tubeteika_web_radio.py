@@ -645,8 +645,7 @@ def ffmpeg_streamer():
         build_smart_playlist()
         cmd = [
             "ffmpeg", "-nostdin", "-re", "-f", "concat", "-safe", "0",
-            "-i", PLAYLIST_FILE, "-vn", "-ar", "44100", "-ac", "2",
-            "-b:a", "128k", "-f", "mp3", "pipe:1"
+            "-i", PLAYLIST_FILE, "-vn", "-c:a", "copy", "-f", "mp3", "pipe:1"
         ]
         proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         global STREAM_TIMERS
