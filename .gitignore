@@ -58,3 +58,24 @@ memory_of_kostanay/db/
 02_standup_kostanay.mp3
 output.m4a
 *.bak*
+
+# Базы данных SQLite и служебные бэкапы БД
+*.db
+*.db.*
+*.sqlite
+*.sqlite3
+
+# Тяжелые архивные сборки и дампы доказательств
+*.tar.gz
+*.zip
+*.tar
+A18_MESH_EVIDENCE_PACK_*/
+
+# Скомпилированный байткод Python
+__pycache__/
+*.pyc
+
+# Временные и тестовые медиафайлы в корне
+*.mp3
+*.mp4
+CURRENT_PUBLIC_URL.txt

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09111f">
+  <title>A18.Interface</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07101c;--panel:#0e1b2c;--line:#27415f;
+      --text:#eef5ff;--muted:#9bb0c8;--gold:#d8aa45;--green:#55d69e;
+      --red:#ff6b78;--blue:#5ba8ff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,
+      #152b45 0,#07101c 46%);font:16px/1.45 system-ui,sans-serif;color:var(--text)}
+    main{max-width:760px;margin:auto;padding:20px}.hero{padding:18px 0}
+    h1{font-size:clamp(30px,8vw,50px);margin:0}.mark{color:var(--gold)}
+    .sub,.small{color:var(--muted)}.grid{display:grid;gap:14px}
+    .card{background:rgba(14,27,44,.96);border:1px solid var(--line);
+      border-radius:18px;padding:16px;box-shadow:0 12px 34px #0005}
+    textarea,input,select,button{width:100%;font:inherit;border-radius:12px;
+      border:1px solid var(--line);padding:13px;background:#091522;color:var(--text)}
+    textarea{min-height:140px;resize:vertical}button{cursor:pointer;font-weight:700}
+    button.primary{background:var(--gold);border-color:var(--gold);color:#111}
+    button.safe{background:#14382d;border-color:#2c7b5f}.row{display:grid;
+      grid-template-columns:repeat(2,1fr);gap:10px}.status{display:flex;
+      align-items:center;gap:8px}.dot{width:10px;height:10px;border-radius:50%;
+      background:var(--green)}.danger{color:var(--red)}.action{border-top:1px solid
+      var(--line);padding:12px 0}.action:first-child{border-top:0}
+    .pill{display:inline-block;padding:3px 8px;border-radius:999px;background:#182b42;
+      color:var(--muted);font-size:12px}.result{white-space:pre-wrap;max-height:180px;
+      overflow:auto;color:#cfe4ff;font-family:ui-monospace,monospace;font-size:13px}
+    @media(max-width:520px){.row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <h1><span class="mark">A18</span>.Interface</h1>
+    <p class="sub">Безопасный мост между намерением Сергея и цифровым действием.</p>
+    <div class="status"><span class="dot"></span><span id="health">Проверка ядра…</span></div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>ИИ-клавиатура</h2>
+      <textarea id="text" placeholder="Продиктуйте или напишите текст…"></textarea>
+      <div class="row">
+        <button id="voice">🎙 Голосовой ввод</button>
+        <button class="primary" data-kind="clipboard">В буфер обмена</button>
+      </div>
+      <div style="height:10px"></div>
+      <button data-kind="speak">🔊 Произнести</button>
+      <p class="small">Текст не покидает устройство. Копирование и озвучивание требуют подтверждения.</p>
+    </section>
+
+    <section class="card">
+      <h2>ИИ-мышь действий</h2>
+      <input id="url" inputmode="url" placeholder="https://…">
+      <button class="primary" data-kind="open_url">Предложить открыть адрес</button>
+      <h3>Безопасные команды A18</h3>
+      <div class="row">
+        <button class="safe" data-kind="core_status">Статус A18</button>
+        <button class="safe" data-kind="core_health">Здоровье A18</button>
+      </div>
+      <div style="height:10px"></div>
+      <button class="safe" data-kind="sam_audit">Аудит A18.SAM</button>
+    </section>
+
+    <section class="card">
+      <h2>Управление</h2>
+      <label>Режим</label>
+      <select id="mode">
+        <option value="manual">Ручной — подтверждать всё</option>
+        <option value="assist">Помощник — готовить действия</option>
+        <option value="auto_safe">Автобезопасный — только проверки</option>
+      </select>
+      <div style="height:10px"></div>
+      <button id="kill" class="danger">⛔ Аварийная остановка</button>
+      <p class="small">Отправка сообщений, публикация, удаление, платежи и системные нажатия не разрешены.</p>
+    </section>
+
+    <section class="card">
+      <h2>Очередь и журнал</h2>
+      <div id="actions">Загрузка…</div>
+    </section>
+  </div>
+</main>
+<script>
+const headers={"Content-Type":"application/json"};
+const text=document.querySelector("#text"), url=document.querySelector("#url");
+let health={};
+
+async function api(path, options={}) {
+  const response=await fetch(path, options);
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error||"Ошибка");
+  return data;
+}
+async function refresh(){
+  health=await api("/api/health");
+  document.querySelector("#health").textContent=
+    `${health.mode} · ${health.kill_switch?"ОСТАНОВЛЕНО":"готово"}`;
+  document.querySelector("#mode").value=health.mode;
+  document.querySelector("#kill").textContent=health.kill_switch?
+    "▶ Снять аварийную остановку":"⛔ Аварийная остановка";
+  const data=await api("/api/actions");
+  const root=document.querySelector("#actions");
+  root.innerHTML=data.actions.length?"":"Действий пока нет.";
+  for(const a of data.actions){
+    const box=document.createElement("div");box.className="action";
+    const title=document.createElement("div");
+    title.innerHTML=`<b>#${a.id} ${a.kind}</b> <span class="pill">${a.status}</span>
+      <span class="pill">${a.risk}</span> <span class="pill">${a.verification||"PENDING"}</span>`;
+    box.append(title);
+    if(a.payload){const p=document.createElement("p");p.textContent=a.payload;box.append(p)}
+    if(a.result){const p=document.createElement("div");p.className="result";p.textContent=a.result;box.append(p)}
+    if(a.evidence_id){const p=document.createElement("p");p.className="small";p.textContent=`Evidence #${a.evidence_id} · request ${a.request_id||"—"}`;box.append(p)}
+    if(a.status==="pending"){
+      const row=document.createElement("div");row.className="row";
+      const yes=document.createElement("button");yes.className="primary";yes.textContent="Подтвердить";
+      yes.onclick=()=>decide("/api/approve",a.id);
+      const no=document.createElement("button");no.textContent="Отменить";
+      no.onclick=()=>decide("/api/cancel",a.id);
+      row.append(yes,no);box.append(row);
+    }
+    root.append(box);
+  }
+}
+async function propose(kind){
+  let payload="";
+  if(["clipboard","speak"].includes(kind)) payload=text.value;
+  if(kind==="open_url") payload=url.value;
+  if(!payload && ["clipboard","speak","open_url"].includes(kind))
+    return alert("Сначала заполните поле.");
+  await api("/api/actions",{method:"POST",headers,body:JSON.stringify({kind,payload})});
+  await refresh();
+}
+async function decide(path,id){
+  await api(path,{method:"POST",headers,body:JSON.stringify({id})});
+  await refresh();
+}
+document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>propose(b.dataset.kind));
+document.querySelector("#mode").onchange=async e=>{
+  await api("/api/mode",{method:"POST",headers,body:JSON.stringify({mode:e.target.value})});
+  await refresh();
+};
+document.querySelector("#kill").onclick=async()=>{
+  await api("/api/kill",{method:"POST",headers,
+    body:JSON.stringify({active:!health.kill_switch})});
+  await refresh();
+};
+document.querySelector("#voice").onclick=()=>{
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!R) return alert("Голосовой ввод не поддерживается этим браузером.");
+  const r=new R();r.lang="ru-RU";r.interimResults=false;
+  r.onresult=e=>text.value+=(text.value?" ":"")+e.results[0][0].transcript;
+  r.onerror=e=>alert("Голосовой ввод: "+e.error);r.start();
+};
+refresh().catch(e=>document.querySelector("#health").textContent=e.message);
+setInterval(()=>refresh().catch(()=>{}),5000);
+</script>
+</body>
+</html>
