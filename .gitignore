@@ -41,3 +41,20 @@ memory_of_kostanay/db/
 
 # Системные и бинарные шрифты
 *.ttf
+
+# Защита секретов и токенов (Strict Isolation)
+.env*
+*.env
+*.vault
+.daemon_lock
+.locks/
+.backups/
+.current_track
+.e2e_tmp/
+.perch/
+
+# Локальные аудио-дампы и мусорные файлы терминала
+0
+02_standup_kostanay.mp3
+output.m4a
+*.bak*
