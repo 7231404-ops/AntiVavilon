@@ -1,0 +1,12 @@
+TITLE: Локальный ИИ 432 Гц против Облака | Автономный Контур А18 #shorts #ai #tech
+
+DESCRIPTION:
+Централизованные облачные API могут быть отключены по щелчку тумблера. 
+Суверенный автономный контур работает локально: собственная генерация, 9/9 служб в строю, звук 432 Гц без перекодирования.
+
+🛡️ Архитектура узла и подтверждение суверенности:
+https://github.com/7231404-ops/AntiVavilon
+Шлюз узла: http://127.0.0.1:8085/certificate.html
+Связь с Главным Инженером: @Davydov_SP
+
+TAGS: #Shorts #ArtificialIntelligence #Termux #Linux #SovereignTech #Kostanay #AntiVavilon #LocalAI
