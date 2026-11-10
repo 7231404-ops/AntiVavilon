@@ -110,3 +110,39 @@ crontab.backup*
 crontab.clean
 crontab.execution_gate_base.txt
 current_playlist*
+
+# Динамические отчеты регламентных срезов и телеметрии
+reports/
+audit_report_*.md
+audit_*.txt
+evidence_report.md
+evidence_gate_checksums_restored.txt
+git_inventory.txt
+video_b64.txt
+last_chat.id
+
+# Каталоги служб, сокетов, кэша и веб-бэкапов
+var/
+tmp/
+sessions/
+storage/
+service_disabled/
+web_backup_*/
+static/tracks/
+static/*.m3u
+static/*.m3u8
+*.aac
+
+# Персональные/тестовые каталоги
+personal/
+shows_standup/
+station_id/
+stream_public/
+studio/
+tubeteika_public/
+utopia/
+video_clips/
+voices/
+wa_gateway/
+news_weather/
+night_special/

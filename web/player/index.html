@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two Bit Bit Teika FM | Суверенный узел ТЧ-20</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .logo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      border: 3px solid #38bdf8;
+      display: block;
+      background: #000;
+      object-fit: cover;
+    }
+    h1 { font-size: 20px; margin: 0 0 8px; color: #f1f5f9; }
+    p { font-size: 13px; color: #94a3b8; margin: 0 0 20px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    audio {
+      width: 100%;
+      margin-top: 10px;
+      outline: none;
+    }
+    .direct-link {
+      display: block;
+      margin-top: 15px;
+      color: #38bdf8;
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .footer {
+      margin-top: 20px;
+      font-size: 11px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="assets/logo_original.avif" alt="Two Bit Bit Teika FM" class="logo" onerror="this.src='assets/cover_original.png'">
+    <div class="badge">432 Hz • ЭФИР ТЧ-20 КОСТАНАЙ</div>
+    <h1>Two Bit Bit Teika FM</h1>
+    <p>Суверенное вещание узла ТЧ-20. Без цензуры и посредников.</p>
+    
+    <audio id="audioPlayer" controls preload="none">
+      <source id="audioSource" src="https://tubeteika.a18.systems/stream" type="audio/mpeg">
+      Ваш браузер не поддерживает аудио.
+    </audio>
+
+    <a id="streamLink" href="https://tubeteika.a18.systems/stream" target="_blank" class="direct-link">▶ Прямая ссылка на поток (HTTPS)</a>
+
+    <div class="footer">Контур Антивавилон • a18.systems</div>
+  </div>
+
+  <script>
+    const isLocal = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+    if (isLocal) {
+      const localStream = 'http://' + window.location.hostname + ':8088/stream';
+      document.getElementById('audioSource').src = localStream;
+      document.getElementById('streamLink').href = localStream;
+      document.getElementById('streamLink').innerText = '▶ Прямая ссылка на локальный поток (:8088)';
+      document.getElementById('audioPlayer').load();
+    }
+  </script>
+</body>
+</html>

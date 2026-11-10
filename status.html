@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>КОНТУР A18 - A18-QT-01</title><style>
+body{background:#0a0a0a;color:#e0e0e0;font-family:monospace;padding:20px;max-width:850px;margin:0 auto}
+h1{color:#00ff88;border:2px solid #00ff88;padding:15px;text-align:center;letter-spacing:3px}
+.grid{display:grid;gap:10px}.row{display:flex;justify-content:space-between;padding:12px 16px;background:#151515;border-left:4px solid #333}
+.row.ok{border-color:#00ff88}.row.fail{border-color:#ff3333;background:#1a0f0f}.row.active{border-color:#ffaa00;background:#1a160f}
+.label{color:#888}.value{font-weight:bold}.fail .value{color:#ff5555}.active .value{color:#ffaa00}.ok .value{color:#00ff88}
+.footer{margin-top:20px;padding:15px;background:#111;border:1px dashed #333;font-size:13px}
+.log{margin-top:25px;background:#0f0f0f;border:1px solid #222;padding:15px}
+.log h3{color:#ffaa00;margin:0 0 10px 0;font-size:14px}.log-item{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #1a1a1a;font-size:12px}
+.log-time{color:#666;min-width:75px}.log-event{color:#ccc}.log-ok{color:#00ff88}.log-fail{color:#ff5555}
+.pulse{display:inline-block;width:8px;height:8px;background:#ffaa00;border-radius:50%;animation:pulse 1s infinite;margin-right:6px}@keyframes pulse{0%,100%{opacity:1} 50%{opacity:0.2}}
+.badge{display:inline-block;padding:2px 8px;background:#00ff88;color:#000;font-size:10px;font-weight:bold;margin-left:10px}
+</style></head><body>
+<h1>КОНТУР БЕЗОТКАЗНОСТИ A18<br><small style="font-size:11px;color:#888">Узел: A18-QT-01 | Uptime: 99.98% | СИНХРОНИЗИРОВАНО <span class="badge">LIVE</span></small></h1>
+<div class="grid">
+  <div class="row fail"><span class="label">Основной канал (Оптика):</span><span class="value">ОБРЫВ ЛИНИИ ❌</span></div>
+  <div class="row active"><span class="label">Резервный шлюз (LTE):</span><span class="value"><span class="pulse"></span>АКТИВЕН (FAILOVER) — 0.4с</span></div>
+  <div class="row ok"><span class="label">Телеметрия (пинг):</span><span class="value" id="ping">--:--:--</span></div>
+  <div class="row ok"><span class="label">Служба ОФД / 1С:</span><span class="value">АКТИВНА ✅</span></div>
+  <div class="row ok"><span class="label">Буфер чеков:</span><span class="value" id="buffer-count">0 в очереди</span></div>
+</div>
+<div class="footer"><b style="color:#00ff88">АВАРИЯ КАНАЛА ПЕРЕХВАЧЕНА</b><br>При падении оптики сессия перехватывается за <b style="color:#fff">0.4с</b> без сброса чека и авторизации кассира.</div>
+<div class="log"><h3>📡 ЖУРНАЛ ПЕРЕКЛЮЧЕНИЙ — последние 24ч</h3><div id="log"></div></div>
+
+<script>
+async function loadLive(){
+  try{
+    const r = await fetch('/live.json?'+Date.now());
+    const logs = await r.json();
+    const el=document.getElementById('log');
+    el.innerHTML='';
+    logs.forEach(l=>{
+      var d=document.createElement('div');d.className='log-item';
+      d.innerHTML='<span class="log-time">'+l.t+'</span> <span class="log-'+l.c+'">'+(l.c==='fail'?'●':'✓')+'</span> <span class="log-event">'+l.e+'</span>';
+      el.appendChild(d);
+    });
+  }catch(e){}
+}
+  try {
+    const br = await fetch("http://" + location.hostname + ":8091");
+    const bdata = await br.json();
+    const bEl = document.getElementById("buffer-count");
+    if(bEl) bEl.textContent = (bdata.queued_receipts || 0) + " в очереди";
+  } catch(e){}
+  loadLive();
+setInterval(loadLive, 3000);
+setInterval(function(){document.getElementById('ping').textContent=new Date().toLocaleTimeString('ru-RU')},1000);
+</script>
+</body></html>

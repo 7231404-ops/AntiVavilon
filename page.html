@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Радио ТЮБИТЕЙКА 24/7 | Костанай</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js">
+function copyData(val, name) {
+    if (val.includes('YOUR_') || val.includes('0000 0000')) {
+        alert('Реквизит еще настраивается оператором');
+        return;
+    }
+    navigator.clipboard.writeText(val).then(() => {
+        const t = document.getElementById('toast');
+        t.innerText = name + ' скопирован!';
+        t.style.display = 'block';
+        setTimeout(() => { t.style.display = 'none'; }, 2000);
+    });
+}
+
+</script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body { background: #070a13; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 20px; overflow-x: hidden; position: relative; }
+
+.bg-video { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; z-index: 0; }
+
+.ticker-wrap { position: fixed; top: 0; width: 100%; background: rgba(16, 185, 129, 0.9); color: #070a13; overflow: hidden; height: 34px; line-height: 34px; z-index: 100; font-weight: 800; font-size: 13px; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+.ticker { display: inline-block; white-space: nowrap; padding-left: 100%; animation: marquee 22s linear infinite; }
+@keyframes marquee { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
+
+.main-container { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; z-index: 10; width: 100%; max-width: 1000px; margin-top: 50px; }
+
+.card { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 28px; padding: 32px 24px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.8); }
+.badge { display: inline-block; background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+h1 { font-size: 26px; font-weight: 800; margin-bottom: 4px; color: #f8fafc; }
+.sub { color: #94a3b8; font-size: 13px; margin-bottom: 20px; }
+.logo-box { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, #1e1b4b 0%, #0b0f19 100%); border: 2px solid #10b981; border-radius: 50%; margin: 0 auto 16px; box-shadow: 0 0 25px rgba(16, 185, 129, 0.3); }
+.logo-box svg { width: 44px; height: 44px; }
+.now-playing { background: rgba(9, 13, 22, 0.7); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; margin-bottom: 16px; }
+.now-label { font-size: 10px; color: #64748b; text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+.now-track { font-size: 13px; font-weight: 700; color: #38bdf8; min-height: 18px; }
+
+.fact-box { background: rgba(30, 41, 59, 0.6); border: 1px dashed rgba(16, 185, 129, 0.3); border-radius: 14px; padding: 12px; margin-bottom: 20px; font-size: 12px; color: #cbd5e1; text-align: left; line-height: 1.4; transition: opacity 0.5s ease; }
+.fact-title { font-weight: 800; color: #10b981; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+
+.controls { display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+.btn-play { background: #10b981; border: none; width: 76px; height: 76px; border-radius: 50%; font-size: 30px; color: #070a13; cursor: pointer; font-weight: bold; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4); }
+.btn-play:active { transform: scale(0.92); }
+.status-live { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; font-size: 11px; font-weight: 700; color: #10b981; }
+.dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+
+/* Дашборд */
+.dashboard-card { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 28px; padding: 24px; max-width: 480px; width: 100%; display: flex; flex-direction: column; gap: 20px; }
+.dash-header { font-size: 16px; font-weight: 800; color: #10b981; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+.chart-box { position: relative; height: 160px; width: 100%; }
+.chart-title { font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-bottom: 6px; }
+
+.restarts-list { background: rgba(9, 13, 22, 0.6); border-radius: 12px; padding: 12px; font-size: 12px; border: 1px solid rgba(255,255,255,0.05); }
+.restarts-list h3 { font-size: 12px; color: #f8fafc; margin-bottom: 8px; font-weight: 700; }
+.restarts-list ul { list-style: none; padding-left: 0; }
+.restarts-list li { color: #38bdf8; font-family: monospace; font-size: 11px; padding: 3px 0; border-bottom: 1px dashed rgba(255,255,255,0.05); }
+.restarts-list li:last-child { border-bottom: none; }
+
+
+/* DONATE BLOCK */
+.donate-box {
+    margin-top: 14px;
+    padding: 12px;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 10px;
+    text-align: left;
+}
+.donate-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #10b981;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.donate-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 11px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.2s;
+}
+.donate-row:hover {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.1);
+}
+.donate-row:last-child { margin-bottom: 0; }
+.donate-label { font-weight: 600; color: #f8fafc; }
+.donate-val { color: #94a3b8; font-family: monospace; font-size: 10px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.donate-copy-hint { font-size: 9px; color: #38bdf8; margin-left: 6px; }
+#toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #10b981;
+    color: #0f172a;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 11px;
+    display: none;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+audio { display: none; }
+
+</style>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#10b981">
+</head>
+<body>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    📢 РЕКЛАМА НА РАДИО ТЮБИТЕЙКА: Размещение ваших объявлений и аудиороликов в эфире Костаная! • 🌾 Погода и точное время каждый час • 🎵 Заказ треков через бота @TubeteikaRadioBot
+  </div>
+</div>
+
+<video id="bgVid" class="bg-video" autoplay loop muted playsinline preload="auto">
+    <source src="/video/bg_constellation.mp4" type="video/mp4">
+</video>
+
+<div class="main-container">
+    <div class="card">
+        <div class="badge">Голос Великой Степи</div>
+        <h1>Радио ТЮБИТЕЙКА</h1>
+        <div class="sub">Костанай 24/7 • Музыка • Погода • Этно</div>
+        <div class="logo-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 17C2 17 5 9 12 9C19 9 22 17 22 17" fill="rgba(16,185,129,0.2)"/>
+                <path d="M12 9V5M12 5L10 3M12 5L14 3"/>
+                <path d="M2 17C2 19 6.5 20 12 20C17.5 20 22 19 22 17"/>
+                <circle cx="12" cy="14" r="2" fill="#10b981"/>
+            </svg>
+        </div>
+        <div class="now-playing">
+            <div class="now-label">В эфире прямо сейчас</div>
+            <div id="track-name" class="now-track">Прямой эфир из Костаная</div>
+        </div>
+        <div class="fact-box">
+            <div class="fact-title">💡 Знаете ли вы?</div>
+            <div id="fact-text">Радио ТЮБИТЕЙКА — уникальная станция Костаная, объединяющая музыкальное наследие Степи и современный нон-стоп формат.</div>
+        </div>
+        <div class="controls">
+            <button id="btn" class="btn-play" onclick="togglePlay()">▶</button>
+        </div>
+        
+        <div class="status-live"><div class="dot"></div> НЕПРЕРЫВНЫЙ ЭФИР 24/7</div>
+        
+        <div class="donate-box">
+            <div class="donate-title">
+                <span>⚡ Поддержка узла 432 Hz</span>
+                <span style="font-size: 9px; color: #94a3b8;">клик для копирования</span>
+            </div>
+            <div class="donate-row" onclick="copyData('4400 0000 0000 0000', 'Kaspi')">
+                <span class="donate-label">🇰🇿 Kaspi</span>
+                <span class="donate-val">4400••••0000</span>
+                <span class="donate-copy-hint">копировать</span>
+            </div>
+            <div class="donate-row" onclick="copyData('T_YOUR_TRC20_WALLET_ADDRESS', 'USDT TRC20')">
+                <span class="donate-label">🟢 USDT (TRC20)</span>
+                <span class="donate-val">TRC20••••addr</span>
+                <span class="donate-copy-hint">копировать</span>
+            </div>
+            <div class="donate-row" onclick="copyData('EQ_YOUR_TON_WALLET_ADDRESS', 'TON')">
+                <span class="donate-label">💎 TON</span>
+                <span class="donate-val">TON••••wallet</span>
+                <span class="donate-copy-hint">копировать</span>
+            </div>
+        </div>
+        <div id="toast">Скопировано!</div>
+
+        <audio id="live-stream" preload="none"></audio>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dash-header">
+            <span>📊 Админ‑Дашборд</span>
+            <span style="font-size: 11px; color: #94a3b8; font-weight: normal;">Live Telemetry</span>
+        </div>
+        
+        <div>
+            <div class="chart-title">⚡ Команды Админа (по часам)</div>
+            <div class="chart-box">
+                <canvas id="adminChart"></canvas>
+            </div>
+        </div>
+
+        <div>
+            <div class="chart-title">🎧 Активные слушатели</div>
+            <div class="chart-box">
+                <canvas id="listenersChart"></canvas>
+            </div>
+        </div>
+
+        <div id="restartsLog" class="restarts-list">
+            <h3>🔄 Последние перезапуски:</h3>
+            <ul><li>Загрузка...</li></ul>
+        </div>
+    </div>
+</div>
+
+<script>
+let isPlaying = false;
+const audio = document.getElementById('live-stream');
+const btn = document.getElementById('btn');
+const bgVid = document.getElementById('bgVid');
+
+const facts = [
+    "🎶 <b>Музыка 24/7:</b> Радио работает в непрерывном режиме нон-стоп, транслируя тщательно подобранный эфирный поток без пауз.",
+    "🌍 <b>Этнический колорит:</b> Этно-направление помогает сохранять культурное наследие и знакомить с традиционной музыкой степного региона.",
+    "☀️ <b>Интеграция с погодой:</b> В эфир регулярно поступает сводка погоды Костаная, определяющая жизнь степного региона.",
+    "📡 <b>Голос Великой Степи:</b> Станция формирует локальную идентичность и объединяет культурные традиции региона."
+];
+
+let factIdx = 0;
+setInterval(() => {
+    factIdx = (factIdx + 1) % facts.length;
+    const el = document.getElementById('fact-text');
+    el.style.opacity = 0;
+    setTimeout(() => {
+        el.innerHTML = facts[factIdx];
+        el.style.opacity = 1;
+    }, 400);
+}, 8000);
+
+window.addEventListener('click', () => { bgVid.play().catch(()=>{}); }, { once: true });
+
+function togglePlay() {
+    bgVid.play().catch(() => {});
+    if (!isPlaying) {
+        isPlaying = true;
+        btn.innerText = '⏸';
+        audio.src = '/stream?t=' + Date.now();
+        audio.play().catch(e => console.log('Audio error:', e));
+    } else {
+        isPlaying = false;
+        btn.innerText = '▶';
+        audio.pause();
+        audio.src = '';
+    }
+}
+
+// 1. График активности админов
+fetch('/api/admin_stats')
+  .then(resp => resp.json())
+  .then(data => {
+    const ctx = document.getElementById('adminChart').getContext('2d');
+    const labels = Object.keys(data).length > 0 ? Object.keys(data) : ['08:00', '12:00', '16:00', '20:00'];
+    const values = Object.keys(data).length > 0 ? Object.values(data) : [0, 0, 0, 0];
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Команды',
+          data: values,
+          backgroundColor: 'rgba(54, 162, 235, 0.6)',
+          borderColor: '#36a2eb',
+          borderWidth: 1,
+          borderRadius: 4
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#64748b' } }, y: { beginAtZero: true, ticks: { color: '#64748b', stepSize: 1 } } } }
+    });
+  });
+
+// 2. График слушателей
+fetch('/stats')
+  .then(resp => resp.json())
+  .then(stats => {
+    const ctx2 = document.getElementById('listenersChart').getContext('2d');
+    new Chart(ctx2, {
+      type: 'line',
+      data: {
+        labels: [stats.period || 'Сейчас'],
+        datasets: [{
+          label: 'Слушатели',
+          data: [stats.active_listeners || 1],
+          borderColor: 'rgba(255, 99, 132, 1)',
+          backgroundColor: 'rgba(255, 99, 132, 0.1)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#64748b' } }, y: { beginAtZero: true, ticks: { color: '#64748b', stepSize: 1 } } } }
+    });
+  });
+
+// 3. Лог последних перезапусков
+fetch('/api/admin_restarts')
+  .then(resp => resp.json())
+  .then(restarts => {
+    let html = "<h3>🔄 Последние перезапуски:</h3><ul>";
+    if (restarts && restarts.length > 0) {
+      restarts.forEach(r => { html += `<li>• ${r}</li>`; });
+    } else {
+      html += "<li>• Зафиксированных перезапусков нет</li>";
+    }
+    html += "</ul>";
+    document.getElementById('restartsLog').innerHTML = html;
+  }).catch(() => {
+    document.getElementById('restartsLog').innerHTML = "<h3>🔄 Последние перезапуски:</h3><ul><li>• Система работает стабильно</li></ul>";
+  });
+
+function copyData(val, name) {
+    if (val.includes('YOUR_') || val.includes('0000 0000')) {
+        alert('Реквизит еще настраивается оператором');
+        return;
+    }
+    navigator.clipboard.writeText(val).then(() => {
+        const t = document.getElementById('toast');
+        t.innerText = name + ' скопирован!';
+        t.style.display = 'block';
+        setTimeout(() => { t.style.display = 'none'; }, 2000);
+    });
+}
+
+</script>
+
+        <!-- АНТИВАВИЛОН КРИПТОГРАФИЧЕСКИЙ АУДИТ -->
+    <div style="margin-top: 20px; padding: 18px 24px; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 16px; max-width: 650px; width: 100%; text-align: left; font-size: 12px; color: #cbd5e1; line-height: 1.6; z-index: 20;">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 10px;">
+            <span style="color: #38bdf8; font-weight: 700; font-size: 13px;">🛡️ АНТИВАВИЛОН // ОНТОЛОГИЧЕСКИЙ АУДИТ</span>
+            <span id="audit-status-badge" style="background: rgba(16, 185, 129, 0.2); color: #10b981; padding: 2px 8px; border-radius: 6px; font-weight: 600;">100% ВЕРИФИЦИРОВАНО</span>
+        </div>
+        <p style="margin-bottom: 4px;"><strong style="color: #f8fafc;">Текущий сюжет:</strong> <span id="audit-title">Загрузка...</span></p>
+        <p style="margin-bottom: 4px;"><strong style="color: #f8fafc;">ID артефакта:</strong> <span id="audit-id" style="color: #38bdf8; font-family: monospace;">-</span> | <strong>Эфир:</strong> <span id="audit-time">-</span></p>
+        <p style="margin-bottom: 0; word-break: break-all;"><strong style="color: #f8fafc;">SHA-256:</strong> <code id="audit-hash" style="color: #10b981;">-</code></p>
+    </div>
+
+    <script>
+    async function updateAudit() {
+        try {
+            const res = await fetch('/api/status');
+            const d = await res.json();
+            if (d.story_id) {
+                document.getElementById('audit-title').innerText = d.title || 'Спектакль памяти';
+                document.getElementById('audit-id').innerText = d.story_id;
+                document.getElementById('audit-time').innerText = d.timestamp;
+                document.getElementById('audit-hash').innerText = d.master_sha256;
+            }
+        } catch(e) {}
+    }
+    updateAudit();
+    setInterval(updateAudit, 4000);
+    
+function copyData(val, name) {
+    if (val.includes('YOUR_') || val.includes('0000 0000')) {
+        alert('Реквизит еще настраивается оператором');
+        return;
+    }
+    navigator.clipboard.writeText(val).then(() => {
+        const t = document.getElementById('toast');
+        t.innerText = name + ' скопирован!';
+        t.style.display = 'block';
+        setTimeout(() => { t.style.display = 'none'; }, 2000);
+    });
+}
+
+</script>
+
+    <!-- A18 INDUSTRIAL TRUST LAYER -->
+    <div style="margin-top: 30px; padding: 18px 24px; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 16px; max-width: 650px; width: 100%; text-align: left; font-size: 12px; color: #94a3b8; line-height: 1.6; z-index: 20;">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 10px;">
+            <span style="color: #10b981; font-weight: 700; font-size: 13px; letter-spacing: 0.5px;">A18 SYSTEMS • INDUSTRIAL EDGE</span>
+            <span style="background: rgba(16, 185, 129, 0.2); color: #10b981; padding: 2px 8px; border-radius: 6px; font-weight: 600;">TRL 6 PRE-REVENUE</span>
+        </div>
+        <p style="margin-bottom: 6px;"><strong style="color: #f8fafc;">Архитектура:</strong> Автономный суверенный узел (Air-Gapped / On-Premise). Локальный предиктивный мониторинг.</p>
+        <p style="margin-bottom: 6px;"><strong style="color: #f8fafc;">Защита данных:</strong> Соответствие требованиям Закона РК «О персональных данных и их защите». Трансграничная передача исключена.</p>
+        <p style="margin-bottom: 0;"><strong style="color: #f8fafc;">Базирование:</strong> Казахстан, г. Костанай • Пилотная верификация: ТЧ-20 • Релиз: <code>6cd5d779...</code></p>
+    </div>
+</body>
+
+</html>

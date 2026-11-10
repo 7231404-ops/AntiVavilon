@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Хозяйский контур V2 • Автономный узел управления</title>
+<style>
+@page {
+    size: A4 portrait;
+    margin: 8mm 10mm 8mm 10mm;
+  }
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    -webkit-print-color-adjust: exact; 
+    print-color-adjust: exact; 
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    font-size: 12px;
+    line-height: 1.42;
+  }
+  .container {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  header {
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  h1 { font-size: 22px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; }
+  .subtitle { font-size: 11.5px; color: #475569; font-weight: 500; }
+  .badge {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .problem-bar {
+    background: #fef2f2;
+    border-left: 4px solid #ef4444;
+    padding: 7px 12px;
+    margin-bottom: 10px;
+    font-size: 11.5px;
+    color: #991b1b;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+
+  .card {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 9px 12px;
+    background: #f8fafc;
+  }
+  .card-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 3px;
+  }
+  ul { list-style: none; }
+  li { position: relative; padding-left: 13px; margin-bottom: 3px; }
+  li::before { content: "•"; position: absolute; left: 0; color: #0284c7; font-weight: bold; }
+
+  .pipeline {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 4px;
+    padding: 7px 10px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    color: #166534;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .pricing-card {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 9px 10px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .pricing-card.featured { border: 2px solid #0284c7; background: #f0f9ff; }
+  .price { font-size: 16px; font-weight: 800; color: #0f172a; margin: 4px 0; }
+  .price span { font-size: 10px; font-weight: normal; color: #64748b; }
+  .term { font-size: 10.5px; font-weight: 600; color: #0369a1; }
+
+  .evidence-box {
+    border: 1px dashed #64748b;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+  }
+  .evidence-title { font-weight: 700; font-size: 11.5px; margin-bottom: 3px; color: #334155; }
+
+  footer {
+    border-top: 1.5px solid #e2e8f0;
+    padding-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    color: #475569;
+  }
+  .cta { font-weight: 700; color: #0f172a; font-size: 11.5px; }
+
+  @media print {
+    body { font-size: 12px; }
+    header, .pipeline, .grid-2, .grid-3, .card, .pricing-card, .evidence-box { 
+      break-inside: avoid; 
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>ХОЗЯЙСКИЙ КОНТУР V2</h1>
+      <div class="subtitle">Автономный локальный узел учёта заявок и контроля платежей для малого бизнеса</div>
+    </div>
+    <div class="badge">Данные у вас • Без облака</div>
+  </header>
+
+  <div class="problem-bar">
+    <strong>Корневая боль:</strong> Клиенты пишут ночью и в выходные — заявки теряются. Статусы заказов, долги и оплаты держатся в голове или блокнотах. Бизнес переплачивает за чужие облачные CRM и зависит от сторонних серверов.
+  </div>
+
+  <div class="pipeline">
+    Сквозной тракт: Клиент ➔ Фиксация заявки ➔ Расчёт сметы ➔ Kaspi / QR / Банк ➔ Акт закрытия ➔ Сводка хозяину в Telegram
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Что получает владелец</div>
+      <ul>
+        <li><strong>Приём обращений 24/7:</strong> автофиксация через бот без потери клиентов.</li>
+        <li><strong>Контроль оплат:</strong> сверка факта поступления денег перед выполнением.</li>
+        <li><strong>3 сводки в день:</strong> 06:00, 14:00, 21:00 — касса, долги, заказы в работе.</li>
+        <li><strong>Суверенность:</strong> база данных хранится локально, без абонентской платы за CRM.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Контрольная приёмка (4 теста)</div>
+      <ul>
+        <li><strong>Тест 1 (Заявка):</strong> оформление тестового клиента — заказ в базе за 3 сек.</li>
+        <li><strong>Тест 2 (Оплата):</strong> привязка чека/выписки к счёту и перевод статуса в «Оплачено».</li>
+        <li><strong>Тест 3 (Сводка):</strong> получение регламентного отчёта в личный Telegram-пульт.</li>
+        <li><strong>Тест 4 (Надёжность):</strong> проверка создания резервной копии и самовосстановления.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="pricing-card">
+      <div>
+        <div class="card-title">«БАЗОВЫЙ»</div>
+        <div style="font-size:10px; color:#64748b;">Не терять клиентов</div>
+        <div class="price">150 000 ₸</div>
+        <div class="term">Внедрение: 24–48 часов</div>
+        <ul style="margin-top:6px;">
+          <li>Приём обращений 24/7</li>
+          <li>База клиентов и заявок</li>
+          <li>Telegram-пульт хозяина</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pricing-card featured">
+      <div>
+        <div class="card-title" style="color:#0369a1;">«ХОЗЯИН-КОНТРОЛЬ»</div>
+        <div style="font-size:10px; color:#0284c7;">Клиенты + Касса + Долги</div>
+        <div class="price">250 000 ₸</div>
+        <div class="term">Внедрение: 3–4 дня</div>
+        <ul style="margin-top:6px;">
+          <li>Всё из Базового пакета</li>
+          <li>Контроль платежей и актов</li>
+          <li>3 автоматических отчёта в день</li>
+          <li>Автономный физический узел</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pricing-card">
+      <div>
+        <div class="card-title">«ТЕХНАДЗОР»</div>
+        <div style="font-size:10px; color:#64748b;">Сопровождение узла</div>
+        <div class="price">30 000 ₸ <span>/ месяц</span></div>
+        <div class="term">Непрерывный контур</div>
+        <ul style="margin-top:6px;">
+          <li>Мониторинг сбоев 24/7</li>
+          <li>Ежедневные бэкапы базы</li>
+          <li>Адаптация под новые задачи</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="evidence-box">
+    <div class="evidence-title">Формат продажи: 10-минутное живое демо</div>
+    <div>Демонстрируем прямо на телефоне: создаём заявку за 10 секунд ➔ формируем счёт ➔ получаем вечернюю сводку. Без долгих презентаций — проверяем рабочий тракт в реальном времени.</div>
+  </div>
+
+  <footer>
+    <div class="cta">Готовность к запуску демо: 10 минут. Прямой контакт разработчика.</div>
+    <div>Разработано для малого бизнеса Казахстана • Проверено практикой</div>
+  </footer>
+</div>
+</body>
+</html>
