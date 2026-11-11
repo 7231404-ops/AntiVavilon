@@ -1,26 +1,31 @@
 #!/bin/bash
 set -e
 
-OUT_DIR="$HOME/AntiVavilon/data/audio"
+# Целевой каталог, откуда скрипт видео берет звук
+OUT_DIR="$HOME/AntiVavilon/audio"
 mkdir -p "$OUT_DIR"
 OUT_FILE="$OUT_DIR/03_news_kostanay_ru.mp3"
+
 WORK_DIR="${TMPDIR:-$PREFIX/tmp}/news_tts_$$"
 mkdir -p "$WORK_DIR"
+export WORK_DIR
 
 python3 - << 'PYEOF'
-import urllib.request, urllib.parse, os, subprocess, re
+import urllib.request, urllib.parse, os, re
 
+# Сводка на среду, 11 ноября 2026 года
 text = (
     "Доброе утро, Костанай. "
-    "В эфире сводка новостей и погоды A18 Systems на девятнадцатое октября. "
-    "В городе переменная облачность, температура воздуха от одного до трех градусов тепла утром, днем прогрев до восьми градусов. "
-    "Ветер юго-западный, умеренный, четыре-семь метров в секунду. "
-    "Дорожная обстановка стабильная, на выездах на Рудный и по проспекту Абая движение в рабочем ритме. "
-    "Коммунальные службы поддерживают штатный гидравлический режим теплосетей, элеваторы области завершают приемку зерна осеннего сбора. "
-    "Всем продуктивного дня и безаварийных маршрутов."
+    "В эфире сводка новостей и погоды A18 Systems на одиннадцатое ноября. "
+    "В городе облачно, температура воздуха около нуля градусов, ночью заморозки до минус трех. "
+    "Ветер юго-западный, умеренный, четыре метра в секунду. "
+    "На загородных трассах и выездах из города сохраняются очаги гололедицы. "
+    "Движение по проспекту Абая и улице Баймагамбетова штатное. "
+    "Топливные узлы станции Костанай и ТЧЭ-20 работают в штатном режиме снабжения. "
+    "Всем продуктивного рабочего дня и безаварийных маршрутов."
 )
 
-work_dir = os.environ.get("WORK_DIR", "/data/data/com.termux/files/usr/tmp")
+work_dir = os.environ.get("WORK_DIR")
 sentences = re.split(r'(?<=[.!?]) +', text)
 file_list_path = os.path.join(work_dir, "concat_list.txt")
 
@@ -45,9 +50,12 @@ PYEOF
 echo "[1/2] Сшивание аудиофрагментов через ffmpeg..."
 ffmpeg -y -f concat -safe 0 -i "$WORK_DIR/concat_list.txt" -ar 44100 -ac 2 -b:a 192k "$OUT_FILE" -loglevel error
 
-echo "[2/2] Очистка и дублирование в общую память..."
+# Синхронизируем и в ~/AntiVavilon/data/audio/
+mkdir -p "$HOME/AntiVavilon/data/audio"
+cp "$OUT_FILE" "$HOME/AntiVavilon/data/audio/03_news_kostanay_ru.mp3"
+
 rm -rf "$WORK_DIR"
 cp "$OUT_FILE" /sdcard/Download/03_news_kostanay_ru.mp3 2>/dev/null || true
 
 ls -lh "$OUT_FILE"
-echo "Файл 03_news_kostanay_ru.mp3 успешно обновлен!"
+echo "[+] Файл 03_news_kostanay_ru.mp3 успешно обновлен актуальной сводкой от 11 ноября!"
