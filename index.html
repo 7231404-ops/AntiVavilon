@@ -1,30 +1,163 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A18.SYSTEMS | Консоль Узла ТЧ-20</title>
-    <style>
-        body { font-family: monospace; background: #0d1117; color: #c9d1d9; margin: 20px; }
-        .card { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 16px; margin-bottom: 16px; }
-        h2 { color: #58a6ff; margin-top: 0; font-size: 1.1rem; }
-        .val { font-size: 1.4rem; color: #3fb950; font-weight: bold; }
-        .loss { color: #f85149; font-weight: bold; }
-        .badge { background: #21262d; padding: 3px 8px; border-radius: 4px; border: 1px solid #30363d; font-size: 0.85rem; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Автономный диспетчер заявок — Костанай</title>
+<meta name="description" content="Локальная система приёма заявок из WhatsApp и Telegram. Без абонплаты за CRM. Запуск за 1 рабочий день. Костанай.">
+<link rel="canonical" href="https://example.kz/">
+<meta name="theme-color" content="#020617">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2322c55e'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='20' font-weight='700' text-anchor='middle' fill='%23020617'%3EA%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_KZ">
+<meta property="og:site_name" content="AntiVavilon">
+<meta property="og:url" content="https://example.kz/">
+<meta property="og:title" content="Диспетчер заявок в WhatsApp — без абонплаты за CRM · Костанай">
+<meta property="og:description" content="Локальная система приёма заявок из WhatsApp и Telegram. Запуск за 1 рабочий день. База на вашем оборудовании. От 390 000 ₸ разово.">
+<meta property="og:image" content="https://example.kz/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Диспетчер заявок в WhatsApp — без абонплаты за CRM · Костанай">
+<meta name="twitter:description" content="Локальная система приёма заявок. Запуск за 1 рабочий день. От 390 000 ₸ разово.">
+<meta name="twitter:image" content="https://example.kz/og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "AntiVavilon — диспетчер заявок",
+  "description": "Локальная система приёма заявок из WhatsApp и Telegram. Без абонплаты за CRM.",
+  "url": "https://example.kz/",
+  "telephone": "+77785604142",
+  "image": "https://example.kz/og.jpg",
+  "priceRange": "от 390 000 ₸",
+  "areaServed": {"@type": "City", "name": "Костанай"},
+  "address": {"@type": "PostalAddress", "addressLocality": "Костанай", "addressCountry": "KZ"},
+  "founder": {"@type": "Person", "name": "Сергей Давыдов"}
+}
+</script>
+<style>
+  :root{--bg:#020617;--card:#0f172a;--line:#334155;--text:#f8fafc;--muted:#cbd5e1;--green:#22c55e;--amber:#f59e0b;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;padding:0 16px}
+  .wrap{max-width:860px;margin:0 auto;padding:40px 0 80px}
+  h1{font-size:32px;line-height:1.2;margin-bottom:14px}
+  h2{font-size:22px;margin:36px 0 12px}
+  p{color:var(--muted);margin-bottom:12px}
+  a{color:var(--green)}
+  a:focus-visible,.cta:focus-visible,summary:focus-visible{outline:3px solid #93c5fd;outline-offset:3px;border-radius:8px}
+  .badge{display:inline-block;background:#052e16;color:var(--green);border:1px solid #166534;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:16px}
+  .lead{font-size:17px;color:var(--text);margin-bottom:22px}
+  .cta{display:inline-block;background:var(--green);color:#000;font-weight:800;text-decoration:none;padding:14px 22px;border-radius:8px;font-size:16px}
+  .cta.ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:8px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .card h3{font-size:15px;margin-bottom:6px}
+  .card p{font-size:14px;margin:0}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+  th{background:#111c33;font-size:13px}
+  td:first-child{color:var(--text);font-weight:600;width:auto;white-space:nowrap}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px}
+  .table-wrap table{min-width:620px}
+  .price{background:linear-gradient(180deg,#0f172a,#0b1220);border:1px solid #166534;border-radius:12px;padding:22px;margin-top:14px;scroll-margin-top:24px}
+  .price .num{font-size:34px;font-weight:900;color:var(--green)}
+  .price .sub{color:var(--muted);font-size:14px}
+  .price .note{color:#94a3b8;font-size:13px;margin:10px 0 0}
+  ul{list-style:none;margin-top:8px}
+  li{color:var(--muted);font-size:14px;padding:4px 0 4px 22px;position:relative}
+  li::before{content:"\2713";position:absolute;left:0;color:var(--green);font-weight:900}
+  .warn{border-left:3px solid var(--amber);background:#1c1206;padding:12px 14px;border-radius:6px;font-size:13px;color:#fde68a;margin-top:16px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:10px}
+  summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--text);list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+ ";color:var(--green);font-weight:900}
+  details[open] summary::before{content:"– "}
+  details p{margin:8px 0 0;font-size:14px}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-size:13px;color:#94a3b8;line-height:1.7}
+  .sticky-cta{display:none}
+  @media(max-width:640px){
+    .grid{grid-template-columns:1fr}
+    h1{font-size:26px}
+    .cta{display:block;text-align:center;margin-bottom:10px}
+    .cta.ghost{margin-left:0}
+    body{padding-bottom:84px}
+    .sticky-cta{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:var(--green);color:#000;text-align:center;padding:15px;border-radius:10px;font-weight:800;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+  }
+</style>
 </head>
 <body>
-    <div class="card">
-        <h2>🪙 КАЗНА УЗЛА (МОНЕТИЗАЦИЯ 0+0=1)</h2>
-        <div>Предотвращенный ущерб: <span class="loss">13 680.00 KZT</span></div>
-        <div style="margin-top: 8px;">Вознаграждение A18 (15% Success Fee): <span class="val">2 052.00 KZT</span></div>
-        <div style="margin-top: 8px;" class="badge">Крипто-хэш факта: cf9e15d0fd3a2b4b...</div>
-    </div>
-    <div class="card">
-        <h2>📍 АВТОНОМНЫЙ КОНТУР ТЧ-20</h2>
-        <div>• Статус ядра Ingestion (:8088): <span style="color:#3fb950">АКТИВЕН</span></div>
-        <div>• Evidence Core (:1517): <span style="color:#3fb950">АКТИВЕН</span></div>
-        <div>• Режим: Air-Gap Sovereign Node (Костанай)</div>
-    </div>
+<div class="wrap">
+<main>
+  <span class="badge">Костанай · запуск за 1 рабочий день</span>
+  <h1>Диспетчер заявок в WhatsApp — без абонплаты за CRM</h1>
+  <p class="lead">Локальная система принимает обращения из WhatsApp и Telegram, распределяет выезды, напоминает о сроках и каждый день присылает руководителю сводку по кассе. База — на вашем оборудовании.</p>
+  <a class="cta" href="https://wa.me/77785604142?text=Здравствуйте!%20Хочу%20демо%20диспетчера%20заявок" target="_blank" rel="noopener noreferrer">Показать демо за 10 минут</a>
+  <a class="cta ghost" href="#price">Стоимость</a>
+  <h2>Где теряются деньги</h2>
+  <p>Заявки из WhatsApp и звонков остаются в личных переписках мастеров и приёмщиков. Облачные CRM требуют платежей за каждого сотрудника, обучения и хранят базу на чужих серверах.</p>
+  <h2>Что получаете за 1 рабочий день</h2>
+  <div class="grid">
+    <div class="card"><h3>Фиксация заявок</h3><p>Каждое обращение сразу попадает в единый реестр: контакт, суть, статус.</p></div>
+    <div class="card"><h3>Диспетчеризация</h3><p>Назначение ответственного, напоминания по незакрытым задачам и записям.</p></div>
+    <div class="card"><h3>Сводка руководителю</h3><p>Принято, закрыто, сумма в кассе за смену — каждый день в телефон.</p></div>
+    <div class="card"><h3>Данные у вас</h3><p>База и история заказов на вашем оборудовании, без внешних тарифов.</p></div>
+  </div>
+  <div class="warn">1 рабочий день — при готовых доступах к WhatsApp Business и списке сотрудников. Перенос старых заказов из Excel или блокнота — плюс 1–2 дня.</div>
+  <h2>Облачная CRM vs локальный диспетчер</h2>
+  <div class="table-wrap">
+    <table>
+      <tr><th scope="col">Критерий</th><th scope="col">Облачные CRM (например, Bitrix24 / amoCRM)</th><th scope="col">AntiVavilon (локальный контур)</th></tr>
+      <tr><td>Оплата</td><td>180 000 – 450 000 ₸/мес за лицензии и доработки</td><td>Разово, без абонплаты</td></tr>
+      <tr><td>База</td><td>Внешние серверы, риск блокировки при неоплате</td><td>Локально у заказчика, доступ 24/7</td></tr>
+      <tr><td>Запуск</td><td>2–6 недель настройки и обучения</td><td>1 рабочий день, работа в привычном мессенджере</td></tr>
+      <tr><td>Поддержка</td><td>Удалённая тикет-система</td><td>Выезд и настройка в Костанае</td></tr>
+    </table>
+  </div>
+  <div class="price" id="price">
+    <div class="num">от 390 000 ₸</div>
+    <div class="sub">разово, без ежемесячных платежей</div>
+    <p class="note">Итоговая сумма зависит от числа сотрудников, количества каналов (WhatsApp / Telegram / звонки) и нужных отчётов. Смету фиксируем до старта работ.</p>
+    <ul>
+      <li>Развёртывание локальной базы</li>
+      <li>Сценарии приёма заявок и диспетчеризации</li>
+      <li>Ежедневные отчёты руководителю</li>
+      <li>Обучение сотрудников</li>
+      <li>14 дней тестовой эксплуатации с возвратом 100% при нерезультате</li>
+    </ul>
+  </div>
+  <h2>Гарантия</h2>
+  <p>14 дней тестовой эксплуатации. Если за две недели система не упростит учёт обращений и не начнёт экономить время приёмщиков — возвращаем 100% стоимости внедрения. Условия возврата фиксируются в договоре.</p>
+  <h2>Частые вопросы</h2>
+  <details>
+    <summary>Что будет, если пропадёт интернет?</summary>
+    <p>База и интерфейс работают локально, на вашем оборудовании. Без интернета недоступен только сам мессенджер — заявки, уже попавшие в систему, и отчёты продолжают работать.</p>
+  </details>
+  <details>
+    <summary>Придётся ли переучивать сотрудников?</summary>
+    <p>Нет. Приём заявок идёт в привычном WhatsApp, а диспетчер и отчёты открываются в браузере. Обучение — один короткий разбор на старте, входит в стоимость.</p>
+  </details>
+  <details>
+    <summary>Можно ли перенести старые заказы из Excel или блокнота?</summary>
+    <p>Да. Перенос истории — отдельный этап, обычно 1–2 дня. Формат (Excel, CSV, фото страниц) согласуем до начала работ.</p>
+  </details>
+  <details>
+    <summary>Кто обслуживает систему после запуска?</summary>
+    <p>Настройка и выезд — в Костанае. После запуска система автономна; доработки и поддержка — по отдельному соглашению, без обязательной абонплаты.</p>
+  </details>
+  <h2>Демонстрация</h2>
+  <p>Покажем работу системы на живом примере за 10 минут — у вас на объекте в Костанае или онлайн.</p>
+  <a class="cta" href="https://wa.me/77785604142?text=Здравствуйте!%20Хочу%20демо%20диспетчера%20заявок" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+  <a class="cta ghost" href="tel:+77785604142">Позвонить</a>
+</main>
+  <footer>
+    Разработка и внедрение в Костанае: Сергей Давыдов, частный разработчик.<br>
+    Форма расчёта: договор ГПХ или безналичный расчёт с закрывающими документами (АВР/ЭСФ) через партнёрское ИП.<br>
+    WhatsApp / тел.: <a href="tel:+77785604142">+7 778 560 41 42</a> · Костанай<br>
+    Не является официальным партнёром Meta/WhatsApp.
+  </footer>
+</div>
+<a class="sticky-cta" href="https://wa.me/77785604142?text=Здравствуйте!%20Хочу%20демо%20диспетчера%20заявок" target="_blank" rel="noopener noreferrer">Демо в WhatsApp</a>
 </body>
 </html>
