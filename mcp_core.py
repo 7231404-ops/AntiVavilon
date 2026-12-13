@@ -2,6 +2,8 @@ import sqlite3
 import hashlib
 import json
 import re
+import csv
+import os
 from datetime import datetime, timezone
 
 DB_PATH = "/data/data/com.termux/files/home/AntiVavilon/a18_core.db"
@@ -154,3 +156,88 @@ def evaluate_fuel_shift(api_key: str, params: dict) -> dict:
 if __name__ == "__main__":
     init_db()
     print("[OK] База a18_core.db инициализирована.")
+
+
+def audit_waybills_batch(api_key: str, params: dict) -> dict:
+    """Audit waybill rows using the same per-shift ledger and fuel norms."""
+    if "rows" in params:
+        rows = params["rows"]
+        if not isinstance(rows, list):
+            return {"status": "error", "message": "rows должен быть массивом записей."}
+    elif params.get("csv_path"):
+        try:
+            csv_path = os.path.realpath(os.fspath(params["csv_path"]))
+            allowed_dir = os.path.realpath(os.path.dirname(__file__))
+            if os.path.commonpath((allowed_dir, csv_path)) != allowed_dir or not csv_path.lower().endswith(".csv"):
+                raise ValueError("csv_path должен указывать на CSV-файл внутри каталога приложения.")
+            with open(csv_path, newline="", encoding="utf-8-sig") as handle:
+                rows = list(csv.DictReader(handle))
+        except (OSError, TypeError, ValueError, csv.Error) as exc:
+            return {"status": "error", "message": f"Не удалось прочитать csv_path: {exc}"}
+    else:
+        return {"status": "error", "message": "Передайте rows или csv_path."}
+
+    report = {
+        "status": "ok",
+        "total_rows": len(rows),
+        "total_expected_liters": 0.0,
+        "total_fact_liters": 0.0,
+        "total_overrun_liters": 0.0,
+        "total_loss_kzt": 0.0,
+        "high_risk_anomalies": [],
+        "unknown_vehicles": [],
+        "row_results": [],
+    }
+    for index, row in enumerate(rows):
+        if not isinstance(row, dict):
+            report["status"] = "partial"
+            report["row_results"].append({"row": index, "status": "error", "message": "Запись должна быть объектом."})
+            continue
+        required = ("date", "vehicle_code", "work_value", "fact_liters", "temp_c")
+        missing = [field for field in required if field not in row or row[field] in (None, "")]
+        if missing:
+            report["status"] = "partial"
+            report["row_results"].append({"row": index, "status": "error", "message": "Отсутствуют поля: " + ", ".join(missing)})
+            continue
+        vehicle_code = normalize_vehicle_code(row["vehicle_code"])
+        shift = {key: row[key] for key in required}
+        shift["vehicle_code"] = vehicle_code
+        try:
+            price = float(row.get("price_per_liter") or 0)
+            shift["work_value"] = float(row["work_value"])
+            shift["fact_liters"] = float(row["fact_liters"])
+            shift["temp_c"] = float(row["temp_c"])
+            if price < 0:
+                raise ValueError("price_per_liter не может быть отрицательной")
+        except (TypeError, ValueError) as exc:
+            report["status"] = "partial"
+            report["row_results"].append({"row": index, "status": "error", "message": str(exc)})
+            continue
+        idem_material = {"batch_row": index, "shift": shift}
+        idem_key = hashlib.sha256(json.dumps(idem_material, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+        verdict = evaluate_fuel_shift(api_key, {**shift, "idempotency_key": idem_key})
+        entry = {"row": index, "date": str(row["date"]), "vehicle_code": vehicle_code, "price_per_liter": price, **verdict}
+        entry["sha256_checkpoint"] = verdict.get("sha256_proof", idem_key)
+        report["row_results"].append(entry)
+        if verdict.get("status") == "not_in_catalog":
+            unknown = {"row": index, "date": str(row["date"]), "vehicle_code": vehicle_code, "sha256_checkpoint": idem_key}
+            report["unknown_vehicles"].append(unknown)
+            continue
+        if verdict.get("status") != "ok":
+            report["status"] = "partial"
+            continue
+        expected = float(verdict["expected_liters"])
+        fact = float(verdict["fact_liters"])
+        overrun = max(0.0, float(verdict["overrun_liters"]))
+        report["total_expected_liters"] += expected
+        report["total_fact_liters"] += fact
+        report["total_overrun_liters"] += overrun
+        report["total_loss_kzt"] += overrun * price
+        if str(verdict.get("risk_level", "")).startswith("ВЫСОКИЙ"):
+            report["high_risk_anomalies"].append(entry)
+
+    for key in ("total_expected_liters", "total_fact_liters", "total_overrun_liters", "total_loss_kzt"):
+        report[key] = round(report[key], 2)
+    canonical_report = json.dumps(report, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    report["batch_sha256"] = hashlib.sha256(canonical_report.encode("utf-8")).hexdigest()
+    return report

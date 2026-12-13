@@ -364,12 +364,33 @@ def a18_mcp_gateway():
                         },
                         "required": ["vehicle_code", "work_value", "fact_liters"]
                     }
+                }, {
+                    "name": "audit_waybills_batch",
+                    "description": "Пакетный аудит путевых листов с нормализацией техники, индивидуальными SHA-256 чекпоинтами и коммерческой сводкой в KZT.",
+                    "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                            "rows": {"type": "array", "items": {"type": "object", "properties": {
+                                "date": {"type": "string"}, "vehicle_code": {"type": "string"},
+                                "work_value": {"type": "number"}, "fact_liters": {"type": "number"},
+                                "temp_c": {"type": "number"}, "price_per_liter": {"type": "number"}
+                            }, "required": ["date", "vehicle_code", "work_value", "fact_liters", "temp_c"]}},
+                            "csv_path": {"type": "string"}
+                        },
+                        "oneOf": [{"required": ["rows"]}, {"required": ["csv_path"]}]
+                    }
                 }]
             }
         })
     elif method == "tools/call":
+        tool_name = params.get("name", "check_fuel_anomaly")
         tool_args = params.get("arguments", params)
-        verdict = mcp_core.evaluate_fuel_shift(api_key, tool_args)
+        if tool_name == "check_fuel_anomaly":
+            verdict = mcp_core.evaluate_fuel_shift(api_key, tool_args)
+        elif tool_name == "audit_waybills_batch":
+            verdict = mcp_core.audit_waybills_batch(api_key, tool_args)
+        else:
+            return _mcp_jsonify({"jsonrpc": "2.0", "id": rpc_id, "error": {"code": -32602, "message": "Unknown tool"}})
         return _mcp_jsonify({
             "jsonrpc": "2.0",
             "id": rpc_id,
