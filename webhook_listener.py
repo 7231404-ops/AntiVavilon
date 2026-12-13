@@ -375,7 +375,8 @@ def a18_mcp_gateway():
                                 "work_value": {"type": "number"}, "fact_liters": {"type": "number"},
                                 "temp_c": {"type": "number"}, "price_per_liter": {"type": "number"}
                             }, "required": ["date", "vehicle_code", "work_value", "fact_liters", "temp_c"]}},
-                            "csv_path": {"type": "string"}
+                            "csv_path": {"type": "string"},
+                            "idempotency_key": {"type": "string"}
                         },
                         "oneOf": [{"required": ["rows"]}, {"required": ["csv_path"]}]
                     }
@@ -385,12 +386,57 @@ def a18_mcp_gateway():
     elif method == "tools/call":
         tool_name = params.get("name", "check_fuel_anomaly")
         tool_args = params.get("arguments", params)
-        if tool_name == "check_fuel_anomaly":
-            verdict = mcp_core.evaluate_fuel_shift(api_key, tool_args)
-        elif tool_name == "audit_waybills_batch":
-            verdict = mcp_core.audit_waybills_batch(api_key, tool_args)
-        else:
+        if tool_name not in ("check_fuel_anomaly", "audit_waybills_batch"):
             return _mcp_jsonify({"jsonrpc": "2.0", "id": rpc_id, "error": {"code": -32602, "message": "Unknown tool"}})
+        if not isinstance(tool_args, dict):
+            return _mcp_jsonify({"jsonrpc": "2.0", "id": rpc_id, "error": {"code": -32602, "message": "Tool arguments must be an object"}})
+        try:
+            preflight_units = 1 if tool_name == "check_fuel_anomaly" else mcp_core.batch_units(tool_args)
+        except (OSError, TypeError, ValueError) as exc:
+            return _mcp_jsonify({"jsonrpc": "2.0", "id": rpc_id, "error": {"code": -32602, "message": "Некорректный batch input", "data": {"billing_code": "INVALID_INPUT", "detail": str(exc)}}})
+        idem_key = str(tool_args.get("idempotency_key") or __import__("uuid").uuid4())
+        tool_args = {**tool_args, "idempotency_key": idem_key}
+        request_json = __import__("json").dumps(
+            {"tool_name": tool_name, "arguments": tool_args},
+            ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+        )
+        request_sha256 = hashlib.sha256(request_json.encode("utf-8")).hexdigest()
+        billing = mcp_core.reserve_quota(api_key, tool_name, preflight_units, idem_key, request_sha256)
+        if not billing["ok"]:
+            rpc_code = -32012 if billing["billing_code"] in ("QUOTA_EXHAUSTED", "KEY_INACTIVE") else -32010
+            if billing["billing_code"] in ("IDEMPOTENCY_CONFLICT", "BILLING_IN_PROGRESS"):
+                rpc_code = -32013
+            return _mcp_jsonify({"jsonrpc": "2.0", "id": rpc_id, "error": {
+                "code": rpc_code,
+                "message": "Запрос отклонён биллингом.",
+                "data": {
+                    "billing_code": billing["billing_code"],
+                    "balance_remaining": billing["balance_remaining"],
+                    "required_units": billing["required_units"],
+                },
+            }})
+        if billing.get("duplicate"):
+            verdict = billing["result"]
+        else:
+            try:
+                if tool_name == "check_fuel_anomaly":
+                    verdict = mcp_core.evaluate_fuel_shift(api_key, tool_args, track_usage=False)
+                    actual_units = 1
+                else:
+                    verdict = mcp_core.audit_waybills_batch(api_key, tool_args, track_usage=False)
+                    row_results = verdict.get("row_results", [])
+                    checked_rows = sum(1 for row in row_results if row.get("status") == "ok")
+                    actual_units = max(1, checked_rows) if row_results else 0
+                verdict = mcp_core.finalize_quota(
+                    api_key, tool_name, actual_units, idem_key, request_sha256, verdict,
+                )
+            except Exception as exc:
+                mcp_core.release_quota(api_key, idem_key)
+                return _mcp_jsonify({"jsonrpc": "2.0", "id": rpc_id, "error": {
+                    "code": -32603,
+                    "message": "Не удалось завершить обработку и биллинг.",
+                    "data": {"billing_code": "BILLING_ABORTED", "detail": str(exc)},
+                }})
         return _mcp_jsonify({
             "jsonrpc": "2.0",
             "id": rpc_id,
