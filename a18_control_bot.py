@@ -36,6 +36,8 @@ if not BOT_TOKEN or not ALLOWED_CHAT_ID:
     sys.exit(1)
 
 bot = telebot.TeleBot(BOT_TOKEN)
+from scripts.mesh_control_bot import register_handlers, _status_text as mesh_status_text
+register_handlers(bot, ALLOWED_CHAT_ID)
 
 def get_sys_status():
     uptime = subprocess.run("uptime", shell=True, capture_output=True, text=True).stdout.strip()
@@ -55,7 +57,10 @@ def make_keyboard():
 def handle_start(message):
     if message.chat.id != ALLOWED_CHAT_ID:
         return
-    bot.send_message(message.chat.id, get_sys_status(), parse_mode="HTML", reply_markup=make_keyboard())
+    status = get_sys_status()
+    if (message.text or "").split(maxsplit=1)[0].split("@", 1)[0] == "/status":
+        status += "\n\n" + mesh_status_text()
+    bot.send_message(message.chat.id, status, parse_mode="HTML", reply_markup=make_keyboard())
 
 @bot.message_handler(commands=['code'])
 def handle_code(message):
