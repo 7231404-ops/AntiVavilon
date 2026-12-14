@@ -15,7 +15,8 @@ IDLE_CONSUMPTION_KG_H = 42.75
 FUEL_PRICE_KZT = 320.0
 HOUR_IDLE_COST_KZT = 8500.0
 
-TOKEN = "REDACTED_TG_TOKEN"
+import os as _os; from pathlib import Path as _P
+TOKEN = _os.getenv("TELEGRAM_BOT_TOKEN") or (_P(__file__).resolve().parents[1] / "data/bot_token.txt").read_text().strip() if (_P(__file__).resolve().parents[1] / "data/bot_token.txt").exists() else (_P("data/bot_token.txt").read_text().strip() if _P("data/bot_token.txt").exists() else "")
 CHAT_ID = 1853566764
 
 def trigger_alarm(msg_text):

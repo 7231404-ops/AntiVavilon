@@ -6,7 +6,8 @@ import subprocess
 import os
 
 BASE_DIR = os.path.expanduser("~/AntiVavilon")
-TOKEN = "REDACTED_TG_TOKEN"
+import os as _os; from pathlib import Path as _P
+TOKEN = _os.getenv("TELEGRAM_BOT_TOKEN") or (_P(__file__).resolve().parents[1] / "data/bot_token.txt").read_text().strip() if (_P(__file__).resolve().parents[1] / "data/bot_token.txt").exists() else (_P("data/bot_token.txt").read_text().strip() if _P("data/bot_token.txt").exists() else "")
 CHAT_ID = "1853566764"
 
 audio_path = os.path.join(BASE_DIR, "oscillo_432hz.wav")
