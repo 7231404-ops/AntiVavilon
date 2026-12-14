@@ -1,136 +1,42 @@
-# A18.SYSTEMS — «Антивавилон» (Узел ТЧ-20)
+# AntiVavilon (Citadel A18)
 
-> Суверенная автономная экосистема предиктивного контроля человеческого фактора
-> и медиа-вещания на частоте 432 Гц.
+**Deterministic Edge-Automation, Cryptographic Audit & AI Guardrails Framework**
 
-**Дата фиксации:** 29 сентября 2026 года, 02:36 (UTC+5, Костанай)
-**Владелец узла:** Сергей Петрович
-**Архитектурный статус:** Автономный мобильный сервер высокой готовности (Termux / Android)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](#quick-start)
+[![Runtime: Linux / Termux + runit](https://img.shields.io/badge/Runtime-ARM64%20%2F%20Linux%20%2F%20Termux-orange.svg)](#architecture)
 
-## 1. Концепция и философия системы
+AntiVavilon (Citadel A18) is an open-source, offline-first automation and deterministic guardrail runtime engineered to operate autonomously on resource-constrained ARM64/Linux and Android/Termux edge nodes under `runit` process supervision.
 
-Проект «Антивавилон» (узел ТЧ-20) — это суверенная, децентрализованная
-программно-аппаратная экосистема, развёрнутая на физическом устройстве владельца.
+## Core Capabilities
 
-**Ключевые принципы:**
+1. **Deterministic Guardrails & Execution Gates (`gatekeeper.py`, `scripts/a18_guard.py`, `a18_auth_qr_gate.py`)**: Separates LLM intent generation from state-mutating operations via gate checks and policy enforcement before modifying local state.
+2. **Cryptographic Evidence & Attestation (`a18_audit.py`, `scripts/attest_node.py`, `scripts/merkle.py`, `scripts/verify_chain.py`)**: Records operational events and state transitions into local SQLite databases paired with SHA-256 hashes and Merkle-chain verification utilities.
+3. **Self-Healing Supervision (`a18_watchdog.sh`, `a18_auto_healer.py`, `a18_battery_guard.py`, `mesh_watchdog_v4.py`)**: Continuous daemon supervision via `runit`, automatic service recovery, battery protection, and health reporting (`scripts/node_health_check.sh`).
+4. **Offline-First Commercial & Bot Bridges (`a18_payment_gate.py`, `kaspi_webhook.py`, `a18_control_bot.py`, `scripts/openai_gateway.py`)**: Local transactional queuing for payment webhooks, fiscal receipt outbox processing (`ofd_queue`), PDF act generation, and environment-configured Telegram gateways.
 
-- **Суверенитет данных:** никаких закрытых облаков, сторонней кабаlы и внешних
-  блокировок. Вся база, логика, ключи и криптографические доказательства
-  хранятся локально.
-- **Алгоритмический фундамент:** концепция `0 + 0 = 1`, звуковая гармоника
-  Верди (базовая частота **432 Гц** вместо навязанного стандарта 440 Гц),
-  целостная арифметика и структурный резонанс.
-- **Бескомпромиссная честность контента:** полный отказ от «консервов»,
-  повторов и слепого пережёвывания старых записей. Генерация информации
-  происходит процедурно в реальном времени с привязкой к текущей метке
-  времени, состоянию узла и фактам.
-- **Непрерывный аудит (Evidence Layer):** каждое ключевое событие (лид,
-  транзакция, снапшот базы) фиксируется неизменяемым криптографическим
-  слепком (SHA-256) в SQLite и дублируется в JSON.
+## Repository Layout
 
-## 2. Что было сделано (хроника ликвидации аварий)
+- `a18.py`, `a18.sh` — Main CLI entrypoints and runtime orchestration.
+- `gatekeeper.py`, `scripts/a18_guard.py` — Execution policy gates and request validation.
+- `a18_audit.py`, `scripts/merkle.py`, `scripts/verify_chain.py` — SHA-256 evidence hashing and ledger verification.
+- `a18_watchdog.sh`, `a18_auto_healer.py`, `a18_battery_guard.py` — Node resilience, battery monitoring, and daemon recovery.
+- `a18_control_bot.py`, `scripts/dispatch_shorts_tg.py`, `scripts/openai_gateway.py` — Bot control plane and LLM API gateway.
+- `service/` — `runit` supervision definitions for background web and gatekeeper daemons.
 
-### А. Восстановление шлюзов связи и авторизации (Telegram API)
-- **Проблема:** ошибки `401 Unauthorized` при взаимодействии с Telegram API.
-- **Решение:** аудит токенов, верифицирован актуальный токен бота
-  `@a18_transcribe_bot`. Токен синхронизирован по путям
-  `~/AntiVavilon/data/bot_token.txt` и `~/AntiVavilon/bot_token.txt`,
-  перезапущен процесс `telegram-remote`.
+## Quick Start
 
-### Б. Проверка контура фиксации лидов (Evidence Pipeline)
-- Контрольный прогон `save_lead()` модуля `kontur_quiz_tg.py`.
-- Лид «СТО Сарыарка»: 14 баллов → «ХАОС И РУЧНОЙ РЕЖИМ» → утечка «до 40%» →
-  SHA-256 хеш `bdeabf855b13213b`. Данные атомарно в `kontur_leads.db` и JSON.
+```bash
+git clone [https://github.com/7231404-ops/AntiVavilon.git](https://github.com/7231404-ops/AntiVavilon.git)
+cd AntiVavilon
+export TELEGRAM_BOT_TOKEN="your_telegram_bot_token"
+export OPENAI_API_KEY="your_openai_api_key"
+bash scripts/node_health_check.sh
+python3 scripts/a18_core_release_verify.py
+```
 
-### В. Ликвидация аварийного цикла сервиса `tubeteika-8088`
-- **Причина:** исполняемый файл в корне, служба искала в `scripts/`.
-- **Решение:** `ln -sf ~/AntiVavilon/tubeteika_web_radio.py ~/AntiVavilon/scripts/tubeteika_web_radio.py`,
-  служба поднята. PID стабилен.
+## Security & License
 
-### Г. Ликвидация просрочки регламента Казны (36h Treasury Snapshot)
-- Создан `tch20_treasury_snapshot_20260929_021828.tar.gz`.
-- SHA-256: `65e19fb907a97db2b41b9459f5898c22d1a194658cd24e3d8ffa64d0d126c46c`.
-- `backup_db_to_tg.py` передал горячую копию в Telegram-хранилище.
-
-### Д. Эволюция медиа-контура Shorts
-- **Итерация 1:** фигура Лиссажу под тон 432 Гц. Красиво, но статично.
-- **Итерация 2:** попытка подмешать фонотеку → **пресечено владельцем
-  как имитация автономности.**
-- **Итерация 3:** gTTS, но шаблонные фразы.
-- **Итерация 4 (финал, `live_now_shorts.py`):**
-  - Полный отказ от захардкоженных шаблонов.
-  - Динамический текст из системных часов Android.
-  - `gTTS(lang='ru')`, `ffprobe`, `sine=432Hz`, `showwaves` 1080×1920.
-  - Безопасное чтение `A18_CHAT_ID` из vault.
-  - Валидация ответа Telegram (`"ok":true`).
-  - **Ролик доставлен (message_id: 458).**
-
-## 3. Текущее состояние инфраструктуры
-
-### Службы под runit (`$PREFIX/var/service/`)
-| Сервис | Назначение | Статус |
-|---|---|---|
-| `a18-web-8080` | веб-интерфейс узла | ✅ |
-| `dashboard-3000` | пульт управления | ✅ |
-| `lysenko-8002` | аналитический сервис | ✅ |
-| `mesh-watchdog-9999` | сетевой сторож целостности | ✅ |
-| `radio_engine` | звуковой движок 432 Гц | ✅ |
-| `telegram-remote` | шлюз Telegram (`@a18_transcribe_bot`) | ✅ |
-| `tubeteika-8088` | веб-радио Тюбетейка | ✅ |
-| `utopia-1517` | закрытый суверенный транспорт | ✅ |
-| `crond` | планировщик задач | ✅ |
-
-### Медиа-ядро
-`~/AntiVavilon/scripts/live_now_shorts.py` — отказоустойчивый конвейер:
-синтез голоса → сведение с фоном 432 Гц → рендер 9:16 → Telegram.
-
-### Хранилище и бэкапы
-- Свежий снапшот: `~/AntiVavilon/backups/tch20_treasury_snapshot_20260929_021828.tar.gz`
-- Копия в Telegram-канале.
-
-## 4. Что необходимо сделать дальше
-
-**Приоритет №1: Стратегическая легализация и монетизация (Astana Hub)**
-- Пакет заявки объёмом 9224 байта сформирован и лежит на SD-карте.
-- Открыть форму подачи → заполнить → отправить.
-- Цель: 0% КПН/НДС/ИПН, статус IT-проекта, доступ к грантам.
-
-**Приоритет №2: Cloudflare Access / Zero Trust**
-- Закрыть веб-порты узла (8080, 3000, 8088) от публичного сканирования.
-
-**Приоритет №3: Автоматизация медиа-тракта в CRON**
-- 08:00, 14:00, 20:00 — ежедневные выпуски.
-- Динамическая телеметрия в тексте начитки.
-
-**Приоритет №4: Повышение виральности видеоряда**
-- 3D-вращение фигуры Лиссажу.
-- Dynamic Word-by-Word Subtitles.
-
-## 5. Памятка следующему ИИ-агенту
-
-Если вы — модель или агент, продолжающий работу с Сергеем Петровичем:
-
-1. **Не врать и не фантазировать.** Только проверяемые факты (Hard Truth).
-   Если процесс упал — показывать `stderr`. Если файла нет — признавать
-   отсутствие, а не рапортовать об «успешном успехе».
-
-2. **Никаких симуляций и консервов.** Не подсовывать случайные аудиофайлы
-   или захардкоженные фразы под видом живой генерации. Контент — либо
-   процедурный, либо через реальные API.
-
-3. **Безопасность данных (PII/Vault).** Не хардкодить `CHAT_ID`, токены,
-   пароли в теле скриптов. Всё — в `~/.a18_vault/.env.secrets` или в
-   системных файлах.
-
-4. **Уважать архитектурные константы:**
-   - Частота звука: **432 Гц** (строй Верди).
-   - Алгоритмика: гармония, золотое сечение, мера.
-   - Формат видео: **9:16 (1080×1920)** вертикальный Shorts.
-   - Система управления: **runit** (`sv status`, `sv restart`).
-
-5. **Главная цель:** довести пакет Astana Hub до отправки и держать
-   автономный контур в полной боевой готовности.
-
----
-
-*© 2026, A18.SYSTEMS. Узел ТЧ-20, Костанай.*
+- Secrets are loaded at runtime from environment variables or local gitignored files (`data/bot_token.txt`, `config/.telegram.env`).
+- Runtime databases (`.db`, `.sqlite`), logs (`.log`), and session artifacts (`.session`) are excluded via `.gitignore`.
+- Released under the [MIT License](LICENSE).
