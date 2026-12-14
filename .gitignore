@@ -1,2 +1,9 @@
 index.html.prev
 index.html.bak*
+*.db
+*.db.bak*
+tmp_audits/
+
+*.bak*
+*.log
+*.sqlite*
