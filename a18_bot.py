@@ -1,9 +1,10 @@
 
 def make_card_payload(target_id):
     import sqlite3, subprocess, os
-    db_path = "/data/data/com.termux/files/home/billing.db"
+    import mcp_core as _mcp_core
+    db_path = _mcp_core.DB_PATH
     
-    tunnel_url = "http://127.0.0.1:9005"
+    tunnel_url = "http://127.0.0.1:9007"
     for p in [
         "/data/data/com.termux/files/home/AntiVavilon/modules/billing/log-api-tunnel/current",
         "/data/data/com.termux/files/home/AntiVavilon/modules/billing/log-tunnel/current"
