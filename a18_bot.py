@@ -1,9 +1,12 @@
 
 def make_card_payload(target_id):
     import sqlite3, subprocess, os
+    from datetime import datetime, timezone
     import mcp_core as _mcp_core
+
+    _mcp_core.init_db()
     db_path = _mcp_core.DB_PATH
-    
+
     tunnel_url = "http://127.0.0.1:9007"
     for p in [
         "/data/data/com.termux/files/home/AntiVavilon/modules/billing/log-api-tunnel/current",
@@ -16,34 +19,40 @@ def make_card_payload(target_id):
                 if u:
                     tunnel_url = u
                     break
-            except: pass
+            except Exception:
+                pass
 
+    q = str(target_id or "").strip()
     with sqlite3.connect(db_path) as conn:
         conn.row_factory = sqlite3.Row
         cur = conn.cursor()
-        cur.execute("SELECT user_id, api_key, balance, currency FROM accounts WHERE user_id = ? OR api_key = ? LIMIT 1;", (target_id, target_id))
+        cur.execute(
+            """SELECT key_id, api_key, client_name, tier, monthly_limit, used_count, reset_month, is_active, expires_at
+               FROM api_keys
+               WHERE key_id = ? OR api_key = ? OR client_name = ? OR tg_chat_id = ?
+               LIMIT 1;""",
+            (q, q, q, q),
+        )
         row = cur.fetchone()
 
     if not row:
-        return f"❌ Клиент <code>{target_id}</code> не найден в базе биллинга."
+        return f"❌ Ключ или клиент <code>{q}</code> не найден в базе биллинга."
+
+    cur_month = datetime.now(timezone.utc).strftime("%Y-%m")
+    limit_val = int(row["monthly_limit"] or 0)
+    used_val = int(row["used_count"] or 0) if row["reset_month"] == cur_month else 0
+    remaining = max(0, limit_val - used_val)
+    status_str = "🟢 ACTIVE" if int(row["is_active"] or 0) else "🔴 INACTIVE"
+    exp_line = f"\n⏳ <b>Действует до (UTC):</b> <code>{row['expires_at'][:19]}</code>" if row["expires_at"] else ""
 
     return (
-        f"📋 <b>ДОСТУП К НЕЙРОСЕТЕВОМУ ШЛЮЗУ (B2B)</b>\n"
+        f"📋 <b>КАРТОЧКА КЛЮЧА MCP / ТЕЛЕМЕТРИИ (A18)</b>\n"
         f"━━━━━━━━━━━━━━━━━━━━━\n"
-        f"👤 <b>Клиент:</b> <code>{row['user_id']}</code>\n"
-        f"💰 <b>Депозит:</b> ${float(row['balance']):.2f} {row['currency']}\n"
+        f"👤 <b>Клиент:</b> {row['client_name']} (<code>{row['key_id']}</code>)\n"
+        f"🏷 <b>Тариф:</b> <code>{row['tier']}</code> | {status_str}\n"
+        f"📊 <b>Остаток квоты:</b> <b>{remaining}/{limit_val}</b> проверок{exp_line}\n"
         f"🔑 <b>API Key:</b> <code>{row['api_key']}</code>\n"
-        f"🌐 <b>Base URL:</b> <code>{tunnel_url}/v1</code>\n"
-        f"🤖 <b>Модель:</b> <code>qwen3-32b-a18</code>\n\n"
-        f"💻 <b>Пример интеграции (Python):</b>\n"
-        f"<pre>from openai import OpenAI\n\n"
-        f"client = OpenAI(\n"
-        f"    base_url='{tunnel_url}/v1',\n"
-        f"    api_key='{row['api_key']}'\n)\n\n"
-        f"res = client.chat.completions.create(\n"
-        f"    model='qwen3-32b-a18',\n"
-        f"    messages=[{{'role': 'user', 'content': 'Привет!'}}]\n)\n"
-        f"print(res.choices[0].message.content)</pre>"
+        f"🌐 <b>MCP Endpoint:</b> <code>{tunnel_url}/mcp</code>"
     )
 
 import re
