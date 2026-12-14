@@ -4,7 +4,8 @@ import json
 import re
 import csv
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+import secrets
 
 DB_PATH = "/data/data/com.termux/files/home/AntiVavilon/a18_core.db"
 
@@ -94,6 +95,10 @@ def init_db():
     columns = {row[1] for row in cur.execute("PRAGMA table_info(api_keys)")}
     if "key_id" not in columns:
         cur.execute("ALTER TABLE api_keys ADD COLUMN key_id TEXT")
+    if "expires_at" not in columns:
+        cur.execute("ALTER TABLE api_keys ADD COLUMN expires_at TEXT")
+    if "tg_chat_id" not in columns:
+        cur.execute("ALTER TABLE api_keys ADD COLUMN tg_chat_id TEXT")
     if "is_active" not in columns:
         cur.execute("ALTER TABLE api_keys ADD COLUMN is_active INTEGER NOT NULL DEFAULT 1")
     for row in cur.execute("SELECT api_key FROM api_keys WHERE key_id IS NULL OR key_id = ''").fetchall():
@@ -138,6 +143,16 @@ def reserve_quota(api_key: str, tool_name: str, units: int, idempotency_key: str
     if not key_row["is_active"]:
         conn.rollback(); conn.close()
         return {"ok": False, "billing_code": "KEY_INACTIVE", "balance_remaining": balance, "required_units": units}
+    exp_raw = key_row["expires_at"] if "expires_at" in key_row.keys() else None
+    if exp_raw:
+        try:
+            exp_dt = datetime.fromisoformat(exp_raw)
+            if datetime.now(timezone.utc) >= exp_dt:
+                cur.execute("UPDATE api_keys SET is_active = 0 WHERE api_key = ?", (api_key,))
+                conn.commit(); conn.close()
+                return {"ok": False, "billing_code": "TRIAL_EXPIRED", "balance_remaining": 0, "required_units": units}
+        except ValueError:
+            pass
     prior = cur.execute(
         "SELECT request_sha256, result_json FROM billing_ledger WHERE key_id = ? AND idempotency_key = ?",
         (key_row["key_id"], idempotency_key),
@@ -419,3 +434,28 @@ def audit_waybills_batch(api_key: str, params: dict, track_usage: bool = True) -
     canonical_report = json.dumps(report, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     report["batch_sha256"] = hashlib.sha256(canonical_report.encode("utf-8")).hexdigest()
     return report
+
+
+def provision_trial_key(tg_chat_id: str, client_name: str = "", days: int = 7, limit: int = 500) -> dict:
+    """Создаёт ключ триала на 7 дней без автопродления и скрытых списаний."""
+    init_db()
+    now = datetime.now(timezone.utc)
+    expires_at = (now + timedelta(days=days)).isoformat()
+    cur_month = now.strftime("%Y-%m")
+    api_key = "a18_trial_" + secrets.token_hex(12)
+    key_id = "TRIAL-" + secrets.token_hex(4).upper()
+    label = client_name.strip() or f"TG_{tg_chat_id}"
+    with sqlite3.connect(DB_PATH, timeout=10) as conn:
+        conn.execute(
+            """INSERT INTO api_keys
+               (api_key, client_name, tier, monthly_limit, used_count, reset_month, key_id, is_active, expires_at, tg_chat_id)
+               VALUES (?, ?, 'TRIAL_7D', ?, 0, ?, ?, 1, ?, ?)""",
+            (api_key, label, limit, cur_month, key_id, expires_at, str(tg_chat_id)),
+        )
+    return {
+        "api_key": api_key,
+        "key_id": key_id,
+        "tier": "TRIAL_7D",
+        "limit": limit,
+        "expires_at": expires_at,
+    }

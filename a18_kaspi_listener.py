@@ -65,13 +65,32 @@ def process_notifications():
                         if os.path.exists(DB_PATH):
                             with sqlite3.connect(DB_PATH) as conn:
                                 cur = conn.cursor()
-                                cur.execute("SELECT invoice_num, counterparty FROM invoices WHERE status = 'UNPAID' AND amount_kzt = ? ORDER BY id DESC LIMIT 1", (amount,))
+                                cur.execute("SELECT invoice_num, counterparty, purpose FROM invoices WHERE status = 'UNPAID' AND amount_kzt = ? ORDER BY id DESC LIMIT 1", (amount,))
                                 row = cur.fetchone()
                                 if row:
-                                    inv_num, client = row
-                                    conn.execute("UPDATE invoices SET status = 'PAID_AND_VERIFIED', paid_at = CURRENT_TIMESTAMP WHERE invoice_num = ?", (inv_num,))
-                                    conn.commit()
-                                    notify_payment(inv_num, amount, client)
+                                    inv_num, client, purpose = row
+                                    from a18_payment_gate import confirm_payment_and_unlock
+                                    if confirm_payment_and_unlock(inv_num, "KASPI_AUTO_LISTENER"):
+                                        notify_payment(inv_num, amount, client)
+                                        if purpose and purpose.startswith("TRIAL_7D:"):
+                                            parts = purpose.split(":", 2)
+                                            tg_id = parts[1].strip() if len(parts) > 1 else ""
+                                            if tg_id.isdigit():
+                                                import mcp_core
+                                                tr = mcp_core.provision_trial_key(tg_id, client_name=client, days=7, limit=500)
+                                                cli_msg = (
+                                                    f"🟢 <b>Оплата {amount} ₸ подтверждена! Триал на 7 дней активирован.</b>\n\n"
+                                                    f"• ID ключа: <code>{tr['key_id']}</code>\n"
+                                                    f"• API-ключ: <code>{tr['api_key']}</code>\n"
+                                                    f"• Лимит проверок: <b>{tr['limit']} строк</b>\n"
+                                                    f"• Действует до (UTC): <code>{tr['expires_at'][:19]}</code>\n\n"
+                                                    f"Автопродления нет — по окончании 7 дней списаний не будет."
+                                                )
+                                                requests.post(f"{API_URL}/sendMessage", json={
+                                                    "chat_id": int(tg_id),
+                                                    "text": cli_msg,
+                                                    "parse_mode": "HTML"
+                                                }, timeout=5)
     except Exception:
         pass
 
