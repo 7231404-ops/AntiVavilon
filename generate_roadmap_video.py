@@ -62,7 +62,7 @@ def create_roadmap_image():
 
     # Нижняя плашка
     draw.rectangle([(0, h - 70), (w, h)], fill=(15, 22, 33))
-    draw.text((60, h - 45), "AntiVavilon Node • Костанай • Эфир: :8088 • Вход: @A18_SYSTEMS_bot", fill=(0, 230, 153))
+    draw.text((60, h - 45), "AntiVavilon Node • Костанай • Эфир: :8088 • Вход: @Davydov_SP", fill=(0, 230, 153))
 
     img.save(IMAGE_PATH)
     print(f"[+] Слайд инфографики сгенерирован: {IMAGE_PATH}")

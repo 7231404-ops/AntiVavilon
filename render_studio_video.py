@@ -97,7 +97,7 @@ if BOT_TOKEN and ADMIN_ID:
     caption = (
         "🎬 **A18 STUDIO PRO (Эфирный ТВ-выпуск 9:16)**\n"
         "Студийный кадр + плавный наплыв камеры на диктора + голос без осциллографа.\n\n"
-        "🔗 Ссылка: `https://t.me/A18_SYSTEMS_bot?start=tiktok_deepmind`"
+        "🔗 Ссылка: `https://t.me/Davydov_SP?start=tiktok_deepmind`"
     )
     with open(out_video, "rb") as vf:
         requests.post(url, files={"video": vf}, data={

@@ -50,7 +50,7 @@ def send_telegram(message):
     data = urllib.parse.urlencode({
         'chat_id': TELEGRAM_CHAT_ID,
         'text': message,
-        'parse_mode': 'Markdown'
+        # parse_mode removed
     }).encode()
     try:
         urllib.request.urlopen(urllib.request.Request(url, data=data), timeout=5)

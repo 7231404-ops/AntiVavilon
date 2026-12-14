@@ -71,7 +71,7 @@ svg_content = """<svg xmlns="http://www.w3.org/2000/svg" width="720" height="128
   <line x1="80" y1="1025" x2="640" y2="1025" stroke="#3f3f46" stroke-width="1"/>
   <text x="360" y="1070" text-anchor="middle" fill="#eab308" font-size="20" font-weight="bold" font-family="monospace">РАДИО-102 // ЧИСТЫЙ СТРОЙ 432 Гц</text>
   <text x="360" y="1105" text-anchor="middle" fill="#a1a1aa" font-size="16" font-family="monospace">Узел TCH-20 | Костанай | ст. 395 ГК РК</text>
-  <text x="360" y="1140" text-anchor="middle" fill="#38bdf8" font-size="17" font-family="monospace">@A18_SYSTEMS_bot</text>
+  <text x="360" y="1140" text-anchor="middle" fill="#38bdf8" font-size="17" font-family="monospace">@Davydov_SP</text>
 </svg>"""
 
 POSTER_SVG.write_text(svg_content, encoding="utf-8")

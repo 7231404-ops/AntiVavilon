@@ -31,7 +31,7 @@ def get_public_url():
                     for p in parts:
                         if 'trycloudflare.com' in p and p.startswith('http'):
                             return p.strip()
-    return "https://t.me/A18_SYSTEMS_bot"
+    return "https://t.me/Davydov_SP"
 
 def post_latest_track():
     if not TOKEN:
@@ -53,7 +53,7 @@ def post_latest_track():
         f"⚡ <b>Стиль:</b> Степной этно-эмбиент / Нео-фолк (432Hz & DSP Synth)\n\n"
         f"Чистый сигнал без цифрового шума. Погружение в атмосферу простора и концентрации.\n\n"
         f"🌐 <a href='{public_url}'>Слушать прямой эфир на витрине</a>\n"
-        f"🔑 <a href='https://t.me/A18_SYSTEMS_bot'>VIP-доступ в закрытый контур</a>\n\n"
+        f"🔑 <a href='https://t.me/Davydov_SP'>VIP-доступ в закрытый контур</a>\n\n"
         f"#AntiVavilon #Радио102 #Ethno #Ambient"
     )
 

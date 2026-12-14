@@ -9,7 +9,7 @@ DISCOVERED_URLS=3
 DISCOVERED_DATABASES=7
 PUBLIC_URL=http://127.0.0.1:5000/
 PUBLIC_URL=http://127.0.0.1:5000/submit
-PUBLIC_URL=https://a18-systems-kz.surge.sh
+PUBLIC_URL=https://a18.systems
 DATABASE=/data/data/com.termux/files/home/AntiVavilon/andon_civilian.db
 DATABASE=/data/data/com.termux/files/home/AntiVavilon/content.db
 DATABASE=/data/data/com.termux/files/home/AntiVavilon/data/kazneft_demo.db
@@ -24,7 +24,7 @@ DATABASE=/data/data/com.termux/files/home/AntiVavilon/storage/a18_onboarding.db
 
 Открой сайт с другого телефона или через внешний браузер:
 
-  https://a18-systems-kz.surge.sh
+  https://a18.systems
 
 Заполни форму только один раз.
 

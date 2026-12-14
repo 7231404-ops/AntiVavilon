@@ -6,8 +6,8 @@ mkdir -p "$(dirname "$LOG_FILE")"
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
 
 # 1. Проверка ответа веб-сервера и аудиопотока
-HTTP_WEB=$(curl -s -o /dev/null -w "%{http_code}" --max-time 3 http://127.0.0.1:8088/)
-HTTP_STREAM=$(curl -s -I --max-time 3 http://127.0.0.1:8088/stream | grep -m1 "HTTP/" | awk '{print $2}')
+HTTP_WEB=$(curl -s -o /dev/null -w "%{http_code}" --max-time 3 http://127.0.0.1:8767/)
+HTTP_STREAM=$(curl -s -I --max-time 3 http://127.0.0.1:8767/stream | grep -m1 "HTTP/" | awk '{print $2}')
 [ -z "$HTTP_STREAM" ] && HTTP_STREAM="DOWN"
 
 # 2. Суммарный объем RSS (колонка 6 в ps aux) ключевых процессов в КБ

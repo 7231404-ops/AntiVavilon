@@ -1,14 +1,23 @@
-import asyncio
 import os
 import sys
 import time
 import fcntl
 import json
+import socket
 import urllib.request
 import urllib.error
 from datetime import datetime, timezone, timedelta
-from telethon import TelegramClient, events
-from telethon.sessions import MemorySession
+
+# Принудительно IPv4 для стабильности в мобильных сетях Termux
+_orig_getaddrinfo = socket.getaddrinfo
+def _ipv4_getaddrinfo(*args, **kwargs):
+    res = _orig_getaddrinfo(*args, **kwargs)
+    ipv4 = [r for r in res if r[0] == socket.AF_INET]
+    return ipv4 if ipv4 else res
+socket.getaddrinfo = _ipv4_getaddrinfo
+
+sys.stdout.reconfigure(line_buffering=True)
+sys.stderr.reconfigure(line_buffering=True)
 
 LOCK_FILE = '/data/data/com.termux/files/usr/tmp/a18_router.lock'
 lock_fd = open(LOCK_FILE, 'w')
@@ -18,16 +27,54 @@ except BlockingIOError:
     print("⚠️ Другой экземпляр A18 уже активен. Завершение работы.")
     sys.exit(0)
 
-API_ID = 39033823
-API_HASH = "fc86a93c65224a3f2d2b327ccc8323fa"
-BOT_TOKEN = "REDACTED_TG_TOKEN"
-TARGET_CHAT_ID = 1853566764
 
-GEMINI_API_KEY = "AQ.Ab8RN6JfbAa7diS4VXhx2c7i0TC592QBtXh_muk7b6vgCbUKSg"
+def load_env(path):
+    if not os.path.exists(path):
+        print(f"❌ Файл конфигурации не найден: {path}")
+        sys.exit(1)
+    with open(path, 'r', encoding='utf-8') as f:
+        for line in f:
+            line = line.strip()
+            if line and not line.startswith('#') and '=' in line:
+                k, v = line.split('=', 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+load_env(os.path.expanduser('~/AntiVavilon/.env'))
+
+REQUIRED_KEYS = ['BOT_TOKEN', 'TARGET_CHAT_ID', 'GEMINI_API_KEY']
+for key in REQUIRED_KEYS:
+    val = os.environ.get(key, '')
+    if not val or val.startswith(('ваш_', 'ВСТАВЬТЕ_', 'СЮДА_')):
+        print(f"❌ Ключ {key} не задан или оставлена заглушка в ~/AntiVavilon/.env")
+        sys.exit(1)
+
+BOT_TOKEN = os.environ['BOT_TOKEN']
+TARGET_CHAT_ID = int(os.environ['TARGET_CHAT_ID'])
+GEMINI_API_KEY = os.environ['GEMINI_API_KEY']
 
 DATA_DIR = os.path.expanduser('~/AntiVavilon/data')
 os.makedirs(DATA_DIR, exist_ok=True)
 BUFFER_FILE = os.path.join(DATA_DIR, 'digest_buffer.json')
+
+
+def tg_call(method, payload=None, timeout=35):
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/{method}"
+    data = json.dumps(payload).encode('utf-8') if payload is not None else None
+    headers = {"Content-Type": "application/json"} if data else {}
+    req = urllib.request.Request(url, data=data, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode('utf-8'))
+
+
+def send_msg(text):
+    chunks = [text[i:i+3900] for i in range(0, len(text), 3900)] if len(text) > 4000 else [text]
+    for chunk in chunks:
+        try:
+            tg_call("sendMessage", {"chat_id": TARGET_CHAT_ID, "text": chunk}, timeout=20)
+        except Exception as e:
+            print(f"⚠️ Ошибка отправки сообщения: {e}")
+
 
 def load_buffer():
     if os.path.exists(BUFFER_FILE):
@@ -38,42 +85,35 @@ def load_buffer():
             return []
     return []
 
+
 def save_buffer(data):
-    with open(BUFFER_FILE, 'w', encoding='utf-8') as f:
+    tmp_file = BUFFER_FILE + '.tmp'
+    with open(tmp_file, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+    os.replace(tmp_file, BUFFER_FILE)
 
-def generate_ai_analysis_sync(posts_text):
-    models = ["gemini-3.8-flash", "gemini-3.8-flash-lite"]
-    
-    prompt = f"""
-Ты — старший штабной аналитик и промпт-инженер контура Citadel A18.
-Перед тобой оперативная информация от командира Сергея Петровича.
-Проведи жесткий фактологический синтез (Hard Truth), полностью отсекая инфошум.
 
-Оформи строго по 4 пунктам:
-1. ⚙️ ТЕХНОЛОГИЧЕСКИЙ ПРОРЫВ И АРХИТЕКТУРА (Факты, кремний, алгоритмы)
-2. 💼 ВЕКТОР МОНЕТИЗАЦИИ И РЕСУРСЫ (БИН, ТОО, рыночные бреши, формулы монетизации)
-3. 🛡 БЕЗОПАСНОСТЬ И КОНТУР КОНТРОЛЯ (Риски утечек, агенты вне контроля)
-4. 🎯 ШТАБНОЙ ВЫВОД И ДЕЙСТВИЕ (1-2 конкретных шага)
-
-Входящие данные:
-{posts_text}
-"""
+def generate_ai_analysis(posts_text):
+    models = ["gemini-3.5-flash", "gemini-3.5-flash-lite"]
+    prompt = (
+        "Ты — старший штабной аналитик контура A18.SYSTEMS.\n"
+        "Проведи жесткий фактологический синтез (Hard Truth), отсекая инфошум.\n\n"
+        "Оформи строго по 4 пунктам:\n"
+        "1. ⚙️ ТЕХНОЛОГИЧЕСКИЙ ПРОРЫВ И АРХИТЕКТУРА\n"
+        "2. 💼 ВЕКТОР МОНЕТИЗАЦИИ И РЕСУРСЫ\n"
+        "3. 🛡 БЕЗОПАСНОСТЬ И КОНТУР КОНТРОЛЯ\n"
+        "4. 🎯 ШТАБНОЙ ВЫВОД И ДЕЙСТВИЕ (1-2 конкретных шага)\n\n"
+        f"Входящие данные:\n{posts_text}"
+    )
     payload = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}]
     }).encode('utf-8')
 
     last_error = ""
-
     for model_name in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
-        
         for attempt in range(3):
-            req = urllib.request.Request(
-                url,
-                data=payload,
-                headers={"Content-Type": "application/json"}
-            )
+            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
             try:
                 with urllib.request.urlopen(req, timeout=45) as resp:
                     res_data = json.loads(resp.read().decode('utf-8'))
@@ -90,89 +130,86 @@ def generate_ai_analysis_sync(posts_text):
                 time.sleep(1)
                 continue
 
-    return f"⚠️ Ошибка вызова нейроядра после перебора резервных моделей ({last_error})"
+    return f"⚠️ Ошибка вызова нейроядра ({last_error})"
 
-async def send_digest(bot, force=False):
+
+def send_digest(force=False):
     posts = load_buffer()
     if not posts and force:
-        await bot.send_message(TARGET_CHAT_ID, "📭 Буфер A18 пуст. Новых материалов нет.")
+        send_msg("📭 Буфер A18 пуст. Новых материалов нет.")
         return
     if not posts:
         return
 
     tz_kz = timezone(timedelta(hours=5))
     now_str = datetime.now(tz_kz).strftime("%Y-%m-%d %H:%M")
-
-    await bot.send_message(TARGET_CHAT_ID, f"🧠 Запущен глубокий синтез A18 по {len(posts)} объектам...")
+    send_msg(f"🧠 Запущен синтез A18 по {len(posts)} объектам...")
 
     raw_corpus = ""
     for idx, item in enumerate(posts, 1):
         raw_corpus += f"--- [Материал #{idx} | {item['time']}] ---\n{item['text']}\n\n"
 
-    analysis = await asyncio.to_thread(generate_ai_analysis_sync, raw_corpus)
+    analysis = generate_ai_analysis(raw_corpus)
+    report = f"⚔️ АНАЛИТИЧЕСКИЙ ОТЧЕТ ШТАБА A18\nВременная метка: {now_str}\n{'═' * 26}\n\n{analysis}"
+    send_msg(report)
 
-    report = f"⚔️ **АНАЛИТИЧЕСКИЙ ОТЧЕТ ШТАБА A18**\nВременная метка: {now_str}\n"
-    report += "═" * 26 + "\n\n"
-    report += analysis
+    if not analysis.startswith("⚠️"):
+        save_buffer([])
 
-    if len(report) > 4000:
-        for chunk in [report[i:i+3900] for i in range(0, len(report), 3900)]:
-            await bot.send_message(TARGET_CHAT_ID, chunk)
-    else:
-        await bot.send_message(TARGET_CHAT_ID, report)
 
-    save_buffer([])
+def main():
+    try:
+        me = tg_call("getMe", timeout=15)
+        username = me['result'].get('username', 'unknown')
+        print(f"✓ Citadel A18: Bot API активен (@{username}), контур защищен.")
+    except urllib.error.HTTPError as e:
+        print(f"❌ BOT_TOKEN отклонён Telegram Bot API (HTTP {e.code}). Обновите BOT_TOKEN в ~/AntiVavilon/.env.")
+        sys.exit(1)
 
-async def scheduler_loop(bot):
     tz_kz = timezone(timedelta(hours=5))
     target_hours = {9, 14, 21}
     last_triggered_hour = None
+    offset = 0
 
     while True:
         now = datetime.now(tz_kz)
         if now.hour in target_hours and now.minute == 0 and last_triggered_hour != now.hour:
-            await send_digest(bot)
+            send_digest(force=False)
             last_triggered_hour = now.hour
         elif now.minute != 0:
             last_triggered_hour = None
-        await asyncio.sleep(25)
 
-async def main():
-    bot = TelegramClient(os.path.expanduser("~/AntiVavilon/data/bot_session"), API_ID, API_HASH)
-    await bot.start(bot_token=BOT_TOKEN)
-    print("✓ Citadel A18: активен отказоустойчивый контур с автоповтором и fallback-моделями.")
+        try:
+            updates = tg_call("getUpdates", {"offset": offset, "timeout": 20}, timeout=30)
+            for upd in updates.get("result", []):
+                offset = upd["update_id"] + 1
+                msg = upd.get("message") or upd.get("channel_post") or {}
+                chat_id = msg.get("chat", {}).get("id")
+                text = (msg.get("text") or msg.get("caption") or "").strip()
 
-    asyncio.create_task(scheduler_loop(bot))
+                if chat_id != TARGET_CHAT_ID or not text:
+                    continue
 
-    @bot.on(events.NewMessage(chats=TARGET_CHAT_ID))
-    async def incoming_handler(event):
-        text = event.raw_text.strip()
+                if text == '/status':
+                    posts = load_buffer()
+                    send_msg(f"🟢 Узел A18 активен.\nВ очереди: {len(posts)} постов.\nСводки: 09:00, 14:00, 21:00.")
+                elif text == '/digest':
+                    send_digest(force=True)
+                elif text == '/clear':
+                    save_buffer([])
+                    send_msg("🧹 Буфер очищен.")
+                elif text.startswith('/'):
+                    send_msg("Команды:\n/status — состояние узла\n/digest — запустить синтез\n/clear — очистить буфер")
+                else:
+                    now_str = datetime.now(tz_kz).strftime("%H:%M")
+                    buf = load_buffer()
+                    buf.append({"time": now_str, "text": text})
+                    save_buffer(buf)
+                    send_msg(f"📥 Материал зафиксирован [Очередь: {len(buf)}].")
+        except Exception as e:
+            print(f"⚠️ Сбой опроса getUpdates: {e}")
+            time.sleep(3)
 
-        if not text or text.startswith(('📥', '⚔️', '🟢', '🧹', '⚠️', '🧠')):
-            return
-
-        if text == '/status':
-            posts = load_buffer()
-            await event.respond(f"🟢 Узел A18 активен.\nВ очереди: {len(posts)} постов.\nСводки: 09:00, 14:00, 21:00.")
-        elif text == '/digest':
-            await send_digest(bot, force=True)
-        elif text == '/clear':
-            save_buffer([])
-            await event.respond("🧹 Буфер очищен.")
-        elif text.startswith('/'):
-            await event.respond("Команды:\n/status — состояние узла\n/digest — запустить синтез\n/clear — очистить буфер")
-        else:
-            tz_kz = timezone(timedelta(hours=5))
-            now_str = datetime.now(tz_kz).strftime("%H:%M")
-            buffer = load_buffer()
-            buffer.append({
-                "time": now_str,
-                "text": text
-            })
-            save_buffer(buffer)
-            await event.respond(f"📥 Материал зафиксирован [Очередь: {len(buffer)}].")
-
-    await bot.run_until_disconnected()
 
 if __name__ == '__main__':
-    asyncio.run(main())
+    main()

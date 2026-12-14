@@ -13,7 +13,7 @@ DOWNLOADS="$HOME/storage/downloads"
 STATE="$PROJECT/runtime/public_route_audit_${STAMP}"
 REPORT="$DOWNLOADS/A18_WEB_LEADS_PUBLIC_ROUTE_AUDIT_${STAMP}.txt"
 
-PUBLIC_URL="https://a18-systems-kz.surge.sh"
+PUBLIC_URL="https://a18.systems"
 LOCAL_ROOT="http://127.0.0.1:5000/"
 LOCAL_SUBMIT="http://127.0.0.1:5000/submit"
 

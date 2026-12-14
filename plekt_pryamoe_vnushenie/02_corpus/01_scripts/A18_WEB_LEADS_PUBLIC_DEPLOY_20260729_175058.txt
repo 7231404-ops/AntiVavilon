@@ -4,7 +4,7 @@
 ============================================
 Wed Jul 29 17:50:58 +05 2026
 PROJECT=/data/data/com.termux/files/home/AntiVavilon
-PUBLIC_SITE=https://a18-systems-kz.surge.sh
+PUBLIC_SITE=https://a18.systems
 PUBLIC_BACKEND=https://leads.a18.systems
 CONTROL_MARKER=A18-PUBLIC-LEAD-20260729_175058
 REPORT=/data/data/com.termux/files/home/storage/downloads/A18_WEB_LEADS_PUBLIC_DEPLOY_20260729_175058.txt

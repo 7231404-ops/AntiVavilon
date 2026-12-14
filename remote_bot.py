@@ -255,7 +255,7 @@ def handle_pay(chat_id, text):
     confirm_msg = (
         f"✅ Счёт {order_code} успешно подтверждён!\n\n"
         f"🔑 Ваш ключ доступа:\n{lic_key}\n\n"
-        f"Ссылка на материалы: https://t.me/A18_SYSTEMS_bot"
+        f"Ссылка на материалы: https://t.me/Davydov_SP"
     )
     tg_send(client_chat_id, confirm_msg)
 

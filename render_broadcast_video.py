@@ -22,7 +22,7 @@ img_path = os.path.join(MEDIA_DIR, "ai_supercomputer.jpg")
 
 if not os.path.exists(img_path) or os.path.getsize(img_path) < 50000:
     print("📥 Скачивание студийного визуального ряда высокого разрешения...")
-    headers = {"User-Agent": "AntiVavilonBot/1.0 (https://t.me/A18_SYSTEMS_bot; contact@a18.local)"}
+    headers = {"User-Agent": "AntiVavilonBot/1.0 (https://t.me/Davydov_SP; contact@a18.local)"}
     r = requests.get(img_url, headers=headers, timeout=30)
     with open(img_path, "wb") as f:
         f.write(r.content)
@@ -82,7 +82,7 @@ if BOT_TOKEN and ADMIN_ID:
     caption = (
         "🎬 **A18 BROADCAST EDITION (Кинематографичный наплыв 9:16)**\n"
         "Живой визуальный ряд (Суперкомпьютер Summit / AI-инфраструктура) + динамическая камера Ken Burns + студийный диктор.\n\n"
-        "🔗 Ссылка: `https://t.me/A18_SYSTEMS_bot?start=tiktok_deepmind`"
+        "🔗 Ссылка: `https://t.me/Davydov_SP?start=tiktok_deepmind`"
     )
     with open(out_video, "rb") as vf:
         requests.post(url, files={"video": vf}, data={

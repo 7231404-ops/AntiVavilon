@@ -88,7 +88,7 @@ def send_message(chat_id, text, reply_markup=None):
         payload["reply_markup"] = reply_markup
     res = tg_call("sendMessage", payload)
     if not res or not res.get("ok"):
-        payload["parse_mode"] = None
+        payload.pop("parse_mode", None)
         res = tg_call("sendMessage", payload)
     return res
 
@@ -240,6 +240,12 @@ def handle_update(update):
     if "/leads" in text.lower():
         _cmd_leads(chat_id)
         return
+    if text.startswith("/quotes"):
+        _cmd_quotes(chat_id)
+        return
+    if text.startswith("/quote"):
+        _cmd_quote(text, chat_id)
+        return
     if text.startswith("/help"):
         _cmd_help(chat_id)
         return
@@ -335,11 +341,91 @@ def _cmd_leads(chat_id):
     report = get_leads_report()
     send_message(chat_id, report)
 
+def _cmd_quote(text, chat_id):
+    print(f"[*] Команда от {chat_id}: {text}", flush=True)
+    import json, sys, os
+    rag_dir = os.path.expanduser("~/AntiVavilon/commercial/rag")
+    if rag_dir not in sys.path:
+        sys.path.insert(0, rag_dir)
+    from price_rag import quote_as_dict
+    q = text.replace("/quote", "", 1).strip() or "Стеновые сэндвич-панели 100 мм минвата 120 м2"
+    res = quote_as_dict(q, channel="telegram")
+    if not res.get("ok"):
+        send_message(chat_id, f"⚠️ {res.get('reply')}")
+        return
+    try:
+        import sqlite3, datetime
+        db_crm = os.path.expanduser("~/AntiVavilon/data/leads_crm.db")
+        os.makedirs(os.path.dirname(db_crm), exist_ok=True)
+        pl = res.get("payload", {})
+        c_crm = sqlite3.connect(db_crm)
+        c_crm.execute("""
+            CREATE TABLE IF NOT EXISTS quote_leads (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                created_at TEXT,
+                chat_id TEXT,
+                sku TEXT,
+                summary TEXT,
+                amount_kzt REAL
+            )
+        """)
+        c_crm.execute(
+            "INSERT INTO quote_leads (created_at, chat_id, sku, summary, amount_kzt) VALUES (?, ?, ?, ?, ?)",
+            (
+                datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                str(chat_id),
+                str(pl.get("sku", "N/A")),
+                str(pl.get("inquiry_summary", q)),
+                float(pl.get("estimated_budget_kzt", 0) or 0)
+            )
+        )
+        c_crm.commit()
+        c_crm.close()
+    except Exception as e:
+        print(f"[!] quote_leads save error: {e}", flush=True)
+
+    payload_str = json.dumps(res["payload"], ensure_ascii=False, indent=2)
+    msg = (
+        f"📦 <b>РАСЧЁТ СМЕТЫ (SQLite FTS5 RAG)</b>\n\n"
+        f"{res['reply']}\n\n"
+        f"🔗 <b>JSON-пейлоад для CRM:</b>\n<pre>{payload_str}</pre>"
+    )
+    send_message(chat_id, msg)
+
+def _cmd_quotes(chat_id):
+    import sqlite3, os
+    db_crm = os.path.expanduser("~/AntiVavilon/data/leads_crm.db")
+    if not os.path.exists(db_crm):
+        send_message(chat_id, "📊 Журнал смет пока пуст.")
+        return
+    conn = sqlite3.connect(db_crm)
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS quote_leads (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            created_at TEXT,
+            chat_id TEXT,
+            sku TEXT,
+            summary TEXT,
+            amount_kzt REAL
+        )
+    """)
+    rows = conn.execute("SELECT id, created_at, sku, summary, amount_kzt FROM quote_leads ORDER BY id DESC LIMIT 10").fetchall()
+    cnt, total = conn.execute("SELECT COUNT(*), COALESCE(SUM(amount_kzt), 0) FROM quote_leads").fetchone()
+    conn.close()
+    if not rows:
+        send_message(chat_id, "📊 Рассчитанных смет пока нет. Отправьте <code>/quote &lt;запрос&gt;</code>.")
+        return
+    lines = [f"📊 <b>ЖУРНАЛ СМЕТ (Всего: {cnt} шт. | {total:,.0f} ₸)</b>".replace(",", " "), "────────────────────────"]
+    for r in rows:
+        amt = f"{r[4]:,.0f}".replace(",", " ")
+        lines.append(f"#{r[0]} [{r[1][5:16]}] <b>{r[2]}</b> → {amt} ₸\n   {r[3]}")
+    send_message(chat_id, "\n".join(lines))
+
 def _cmd_help(chat_id):
     txt = (
         "🛡 <b>КОМАНДЫ УПРАВЛЕНИЯ TCH-20</b>\n\n"
         "/verify &lt;ОРДЕР&gt; — проверить артефакт (напр. <code>/verify A18-1</code>)\n"
-        "/treasury — срез казны узла (P&amp;L)\n"
+        "/treasury — срез казны узла (P&amp;L)\n/quote &lt;запрос&gt; — расчёт сметы по прайсу + JSON для CRM\n"
         "/help — этот список\n\n"
         "Или просто напишите имя для расчёта матрицы Буквицы."
     )

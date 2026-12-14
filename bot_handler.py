@@ -258,7 +258,7 @@ def handle_command(chat_id, text):
     elif cmd == "/tools":
         reply = "🧰 Инструменты A18:\n• A18 CORE Decision & Evidence Engine\n• Weight Control Module\n• WhatsApp Gateway\n• Радио-102\n• B2B Outreach"
     elif cmd == "/merch":
-        reply = "🛍 Мерч A18 Systems:\n• Стикеры, футболки, блокноты\n• Заказ через @A18_SYSTEMS_bot"
+        reply = "🛍 Мерч A18 Systems:\n• Стикеры, футболки, блокноты\n• Заказ через @Davydov_SP"
     elif cmd == "/crossing_memo" or cmd == "/crossing_card":
         reply = "🛡 Контур Безопасности AntiVavilon:\n• Реквизиты Kaspi верифицированы\n• Шифрование и Watchdog активны"
     elif cmd == "/pipeline" or "воронка" in cmd:

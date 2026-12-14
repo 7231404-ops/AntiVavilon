@@ -116,7 +116,7 @@ if BOT_TOKEN and ADMIN_ID:
         "⚡️ **Хронометраж:** 15 сек (динамика каждые 3-4 сек)\n"
         "🎯 **Боль:** ручное выставление счетов\n"
         "💰 **Оффер:** 15 000 ₸ разово\n\n"
-        "🔗 Ссылка для био: `https://t.me/A18_SYSTEMS_bot?start=demo_reels`"
+        "🔗 Ссылка для био: `https://t.me/Davydov_SP?start=demo_reels`"
     )
     with open(out_video, "rb") as vf:
         requests.post(url, files={"video": vf}, data={

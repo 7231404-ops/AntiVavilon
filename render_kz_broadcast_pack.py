@@ -123,7 +123,7 @@ for item in kz_episodes:
         caption = (
             f"🎬 **{item['tag']} (9:16 HD KZ)**\n"
             f"📌 **{item['title']}**\n\n"
-            f"🔗 Сілтеме: `https://t.me/A18_SYSTEMS_bot?start={item['utm']}`"
+            f"🔗 Сілтеме: `https://t.me/Davydov_SP?start={item['utm']}`"
         )
         with open(out_video, "rb") as vf:
             requests.post(url, files={"video": vf}, data={

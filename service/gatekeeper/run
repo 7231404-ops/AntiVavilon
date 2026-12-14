@@ -1,4 +1,4 @@
 #!/data/data/com.termux/files/usr/bin/sh
 exec 2>&1
-export TG_BOT_TOKEN=$(grep TG_BOT_TOKEN ~/AntiVavilon/.env | cut -d '=' -f2 | tr -d '"')
+export TELEGRAM_BOT_TOKEN=$(grep TELEGRAM_BOT_TOKEN ~/AntiVavilon/.env | cut -d '=' -f2 | tr -d '"')
 exec python3 /data/data/com.termux/files/home/AntiVavilon/gatekeeper.py

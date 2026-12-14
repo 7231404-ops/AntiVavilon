@@ -27,7 +27,7 @@ AntiVavilon (Citadel A18) is an open-source, offline-first automation and determ
 ## Quick Start
 
 ```bash
-git clone [https://github.com/7231404-ops/AntiVavilon.git](https://github.com/7231404-ops/AntiVavilon.git)
+git clone https://github.com/7231404-ops/AntiVavilon.git
 cd AntiVavilon
 export TELEGRAM_BOT_TOKEN="your_telegram_bot_token"
 export OPENAI_API_KEY="your_openai_api_key"

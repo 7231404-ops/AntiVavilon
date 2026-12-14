@@ -15,7 +15,7 @@ def create_real_invite():
     amount = input("Сумма оплаты (₸): ").strip()
     
     vip_code = f"VIP_{random.randint(10000000, 99999999)}"
-    link = f"https://t.me/A18_SYSTEMS_bot?start={vip_code}"
+    link = f"https://t.me/Davydov_SP"
     exp = (datetime.date.today() + datetime.timedelta(days=30)).strftime('%Y-%m-%d')
 
     db = os.path.expanduser('~/AntiVavilon/data/mustang_depot.db')

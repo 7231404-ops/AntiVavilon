@@ -111,7 +111,7 @@ for item in tracks:
         caption = (
             f"🎬 **{item['tag']} (9:16 HD)**\n"
             f"📌 **{item['title']}**\n\n"
-            f"🔗 Ссылка: `https://t.me/A18_SYSTEMS_bot?start={item['utm']}`"
+            f"🔗 Ссылка: `https://t.me/Davydov_SP?start={item['utm']}`"
         )
         with open(out_video, "rb") as vf:
             requests.post(url, files={"video": vf}, data={

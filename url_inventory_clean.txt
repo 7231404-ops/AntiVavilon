@@ -35,7 +35,7 @@ https://${SURGE_DOMAIN
 https://0twuxbhpy3.c24.airoapp.ai/
 https://0twuxbhpy3.c24.airoapp.ai/#contact
 https://a18-landing-factory.regal-sugar-2027.chatgpt.site
-https://a18-systems-kz.surge.sh
+https://a18.systems
 https://a18.systems
 https://a18.systems/
 https://a18.systems\n

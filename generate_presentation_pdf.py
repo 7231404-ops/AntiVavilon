@@ -42,7 +42,7 @@ slides = [
     {
         "num": "03",
         "title": "ФАЗА 2: ВИТРИНА И КАЗНА",
-        "subtitle": "Шлюз монетизации @A18_SYSTEMS_bot",
+        "subtitle": "Шлюз монетизации @Davydov_SP",
         "accent": colors.HexColor("#288CE6"),
         "points": [
             "• Рекламный эфирный слот Радио-102: 15 000 KZT / месяц",
@@ -106,7 +106,7 @@ slides = [
         "accent": colors.HexColor("#00E699"),
         "points": [
             "• Локация ядра: Костанай, Казахстан",
-            "• Прямой шлюз Telegram: @A18_SYSTEMS_bot",
+            "• Прямой шлюз Telegram: @Davydov_SP",
             "• Аудиопоток: http://localhost:8088",
             "• Контур активен. Формула реальности: Действия − Ограничения"
         ]
@@ -165,7 +165,7 @@ def draw_presentation():
         c.setFillColor(colors.HexColor("#4A5B73"))
         c.setFont("DejaVu", 9)
         c.drawString(60, 45, "AntiVavilon TCH-20 Sovereign Node • 432 Hz • Termux Autonomous Architecture")
-        c.drawRightString(w - 60, 45, "Шлюз: @A18_SYSTEMS_bot")
+        c.drawRightString(w - 60, 45, "Шлюз: @Davydov_SP")
 
         c.showPage()
 

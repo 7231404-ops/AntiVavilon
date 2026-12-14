@@ -10,7 +10,7 @@ TOKEN=$(grep -E '^(BOT_TOKEN|TELEGRAM_BOT_TOKEN)=' "$HOME_DIR/AntiVavilon/config
 CHAT_ID=$(grep -E '^(CHAT_ID|TELEGRAM_CHAT_ID|ADMIN_CHAT_ID)=' "$HOME_DIR/AntiVavilon/config/.telegram.env" "$HOME_DIR/AntiVavilon/.control_channel.env" 2>/dev/null | head -n1 | cut -d'=' -f2 | tr -d '\"'\'' ')
 
 # Сбор метрик
-STATUS_RADIO=$(curl -s http://127.0.0.1:8088/stats 2>/dev/null || echo "DOWN")
+STATUS_RADIO=$(curl -s http://127.0.0.1:8767/stats 2>/dev/null || echo "DOWN")
 SVC_FAIL=$(sv status $SVC_DIR/* 2>/dev/null | grep -E "fail|down" | wc -l)
 SVC_TOTAL=$(ls -d $SVC_DIR/*/ 2>/dev/null | wc -l)
 LA=$(uptime 2>/dev/null | awk -F'load average:' '{print $2}' | sed 's/^[ \t]*//' || echo "N/A")
@@ -21,7 +21,7 @@ MEM_FREE=$(free -m | awk '/Mem:/ {print $7 " MB"}')
 REPORT="📊 [AntiVavilon Node Report]
 🕒 Время: $DATE
 🟢 Службы в строю: $((SVC_TOTAL - SVC_FAIL))/$SVC_TOTAL
-📻 Радио (8088): $STATUS_RADIO
+📻 Радио (8767): $STATUS_RADIO
 💾 ОЗУ свободно: $MEM_FREE
 ⚡ Нагрузка (LA): $LA"
 

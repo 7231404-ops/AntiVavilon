@@ -63,7 +63,7 @@
   <section class="hero">
     <h1>Заявки с сайта — <span>прямо в Telegram</span></h1>
     <p>Автономная CRM для малого бизнеса. Клиент оставляет заявку — вы получаете карточку с кнопками «Взять в работу», «Сформировать КП» и «Закрыть сделку». Без ежемесячной платы за облака.</p>
-    <a href="#order" class="cta">Запросить демо</a>
+    <a href="#order" class="cta">Запросить демо</a> <a href="/calc" style="display:inline-block;margin-left:10px;padding:12px 20px;border:1px solid #30363d;border-radius:8px;color:#58a6ff;text-decoration:none;font-weight:600;">Рассчитать окупаемость →</a> <a href="/cards" style="display:inline-block;margin-left:10px;padding:12px 20px;border:1px solid #30363d;border-radius:8px;color:#3fb950;text-decoration:none;font-weight:600;">Карточки модулей →</a>
     <div class="subnote">Настройка за 48 часов · Ваши данные — на вашем сервере</div>
   </section>
 
@@ -114,10 +114,74 @@
     </form>
   </section>
 
-  <footer>
+  
+
+<section style="max-width:960px;margin:40px auto;padding:0 16px;">
+  <h2 style="font-size:24px;margin-bottom:8px;">Почему предприятия выбирают локальный контур A18</h2>
+  <p style="color:#8b949e;margin-bottom:20px;">Сравнение типичных облачных B2B/AI-платформ с автономной архитектурой A18 Systems для объектов в Казахстане.</p>
+  <div style="overflow-x:auto;border:1px solid #30363d;border-radius:12px;background:#161b22;">
+    <table style="width:100%;border-collapse:collapse;text-align:left;font-size:14px;">
+      <thead>
+        <tr style="border-bottom:1px solid #30363d;background:#0d1117;">
+          <th style="padding:14px 16px;color:#8b949e;">Критерий</th>
+          <th style="padding:14px 16px;color:#f85149;">Типичные облачные подписки</th>
+          <th style="padding:14px 16px;color:#3fb950;">Локальный контур A18 Systems</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #21262d;">
+          <td style="padding:14px 16px;font-weight:600;">Модель оплаты</td>
+          <td style="padding:14px 16px;color:#c9d1d9;">От $20–$30 за каждого сотрудника ежемесячно + оплата за объём запросов.</td>
+          <td style="padding:14px 16px;color:#f0f6fc;font-weight:600;">Единоразово от 150 000 ₸ под ключ и 0 ₸/мес за рабочие места.</td>
+        </tr>
+        <tr style="border-bottom:1px solid #21262d;">
+          <td style="padding:14px 16px;font-weight:600;">Работа без интернета</td>
+          <td style="padding:14px 16px;color:#c9d1d9;">При обрыве связи в депо, на складе или трассе система недоступна.</td>
+          <td style="padding:14px 16px;color:#f0f6fc;font-weight:600;">Автономный Edge-режим: фотофиксация и запись в SQLite работают офлайн с автодосылкой.</td>
+        </tr>
+        <tr style="border-bottom:1px solid #21262d;">
+          <td style="padding:14px 16px;font-weight:600;">Где хранятся данные</td>
+          <td style="padding:14px 16px;color:#c9d1d9;">На внешних облачных серверах, требуется отдельное согласование с ИБ.</td>
+          <td style="padding:14px 16px;color:#f0f6fc;font-weight:600;">На локальном сервере заказчика; целостность операций защищена хэшем SHA-256.</td>
+        </tr>
+        <tr>
+          <td style="padding:14px 16px;font-weight:600;">Срок запуска</td>
+          <td style="padding:14px 16px;color:#c9d1d9;">Многоэтапная настройка коннекторов, прав и обучение персонала.</td>
+          <td style="padding:14px 16px;color:#f0f6fc;font-weight:600;">Около 48 часов до приёма первой заявки в Telegram или первого фото счётчика.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section style="max-width:960px;margin:40px auto;padding:0 16px;">
+  <h2 style="font-size:24px;margin-bottom:8px;">Единый контур для каждой роли</h2>
+  <p style="color:#8b949e;margin-bottom:20px;">От фиксации на объекте до закрытия сделки и сверки в бухгалтерии — без ручного переноса данных.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
+    <div style="background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;">
+      <div style="font-weight:700;color:#58a6ff;margin-bottom:6px;">1. Сотрудник на объекте</div>
+      <div style="font-size:14px;color:#c9d1d9;">Делает фото показаний или отправляет заявку с телефона за 10 секунд — работает даже без интернета.</div>
+    </div>
+    <div style="background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;">
+      <div style="font-weight:700;color:#3fb950;margin-bottom:6px;">2. Менеджер / Мастер</div>
+      <div style="font-size:14px;color:#c9d1d9;">Получает карточку в Telegram, берёт в работу, формирует КП и контролирует расхождения до закрытия смены.</div>
+    </div>
+    <div style="background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;">
+      <div style="font-weight:700;color:#d2a8ff;margin-bottom:6px;">3. Бухгалтерия и ОФД</div>
+      <div style="font-size:14px;color:#c9d1d9;">Получает готовый реестр оплат и криптографическую очередь чеков (SHA-256) без ручной сверки таблиц.</div>
+    </div>
+    <div style="background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;">
+      <div style="font-weight:700;color:#f0883e;margin-bottom:6px;">4. Руководитель</div>
+      <div style="font-size:14px;color:#c9d1d9;">Видит кассу, воронку и сводку по потерям 3 раза в день. Все базы хранятся локально на вашем сервере.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
     AntiVavilon CRM · Автономная B2B-система · Сделано в Казахстане 🇰🇿<br>
     <span style="font-size:12px;">Данные хранятся на вашем сервере. Без облаков. Без подписок.</span>
-  </footer>
+  <div style="margin-top:8px;font-size:12px;color:#8b949e;">Локальный SQLite · Без облачных подписок · Криптофиксация SHA-256 · Совместимо с ОФД РК</div>
+</footer>
 </div>
 
 <script>
@@ -145,7 +209,7 @@ document.getElementById('leadForm').addEventListener('submit', async (e) => {
       e.target.reset();
     } else {
       msg.style.color = '#ff5555';
-      msg.textContent = '⚠️ Ошибка. Напишите нам в Telegram: @Samsaula_bot';
+      msg.textContent = '⚠️ Ошибка. Напишите нам в Telegram: @Davydov_SP';
     }
   } catch(err) {
     msg.style.color = '#ff5555';

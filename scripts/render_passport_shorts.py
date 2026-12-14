@@ -89,7 +89,7 @@ def generate_clean_shorts(name: str):
     draw.text((540, 1585), "Официальный расчет в Telegram:", fill=(140, 155, 180), font=f_cta_sub, anchor="mm")
 
     draw.rectangle([(160, 1660), (920, 1770)], fill=(24, 72, 130), outline=(80, 180, 255), width=2)
-    draw.text((540, 1715), "@A18_SYSTEMS_bot", fill=(255, 255, 255), font=f_cta, anchor="mm")
+    draw.text((540, 1715), "@Davydov_SP", fill=(255, 255, 255), font=f_cta, anchor="mm")
 
     img.save(str(card_img))
 

@@ -57,7 +57,7 @@ def create_vertical_slide():
 
     # Нижняя плашка с ПРАВИЛЬНЫМ юзернеймом
     draw.rectangle([(0, h - 160), (w, h)], fill=(14, 20, 32))
-    draw.text((60, h - 115), "ВХОД В ШЛЮЗ: @A18_SYSTEMS_bot", fill=(0, 230, 153))
+    draw.text((60, h - 115), "ВХОД В ШЛЮЗ: @Davydov_SP", fill=(0, 230, 153))
 
     img.save(IMAGE_PATH)
     print(f"[+] Вертикальный слайд готов: {IMAGE_PATH}")

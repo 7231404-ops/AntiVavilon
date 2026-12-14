@@ -155,7 +155,7 @@ def walk(value) -> None:
 walk(data)
 
 fallback_urls = {
-    "https://a18-systems-kz.surge.sh",
+    "https://a18.systems",
 }
 
 urls.update(fallback_urls)
@@ -250,7 +250,7 @@ echo "============================================"
 echo
 echo "Открой сайт с другого телефона или через внешний браузер:"
 echo
-echo "  https://a18-systems-kz.surge.sh"
+echo "  https://a18.systems"
 echo
 echo "Заполни форму только один раз."
 echo

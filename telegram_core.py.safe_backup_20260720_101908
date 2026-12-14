@@ -101,7 +101,7 @@ def handle_all_text(message):
             errors_logged.append(f"DB Access Error: {str(e)}")
 
         try:
-            req = urllib.request.Request("https://a18-systems-kz.surge.sh", headers={'User-Agent': 'A18-Andon-Bot'})
+            req = urllib.request.Request("https://a18.systems", headers={'User-Agent': 'A18-Andon-Bot'})
             with urllib.request.urlopen(req, timeout=5) as response:
                 if response.status == 200:
                     status_site = "ONLINE 🟢 (HTTP 200)"
@@ -212,7 +212,7 @@ def handle_all_text(message):
     elif text in ["🛒 Статус Gumroad (API)", "/tools"]:
         bot.send_message(message.chat.id, "🛒 *GUMROAD ШЛЮЗ:* Интеграция в норме.", parse_mode='Markdown')
     elif text in ["🌐 Запуск Сайта", "/run_website"]:
-        bot.send_message(message.chat.id, "🌐 *ФАСАД:* [a18-systems-kz.surge.sh](https://a18-systems-kz.surge.sh)", parse_mode='Markdown')
+        bot.send_message(message.chat.id, "🌐 *ФАСАД:* [a18-systems-kz.surge.sh](https://a18.systems)", parse_mode='Markdown')
     elif text in ["📻 Радио контур", "/run_radio"]:
         bot.send_message(message.chat.id, "📻 *РАДИО КОНТУР:* Несущая частота стабильна.", parse_mode='Markdown')
     elif text in ["🎓 Академия А18", "/run_academy"]:

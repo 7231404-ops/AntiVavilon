@@ -42,7 +42,7 @@ _sock.getaddrinfo = _gai_ipv4
 
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-ENV_FILE = os.path.join(BASE_DIR, ".env")
+ENV_FILE = os.path.join(BASE_DIR, "config", "gumroad.env")
 LOG_FILE = os.path.join(BASE_DIR, "var", "logs", "telegram_poller.log")
 DB_PATH = os.path.join(BASE_DIR, "data", "tch20_ledger.db")
 EVIDENCE_FILE = os.path.join(os.path.expanduser("~/AntiVavilon"), "evidence_report.json")
@@ -66,7 +66,7 @@ def load_env_token():
     with open(ENV_FILE, "r", encoding="utf-8") as f:
         for line in f:
             line = line.strip()
-            if line.startswith("TELEGRAM_BOT_TOKEN="):
+            if line.startswith("TELEGRAM_TOKEN="):
                 val = line.split("=", 1)[1].strip()
                 return val.strip("\"'")
     return None

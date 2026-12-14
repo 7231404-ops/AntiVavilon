@@ -1,26 +1,44 @@
 #!/data/data/com.termux/files/usr/bin/bash
-BASE_DIR="$HOME/AntiVavilon"
-LOG_DIR="$BASE_DIR/logs"
-mkdir -p "$LOG_DIR"
-termux-wake-lock 2>/dev/null
+ROOT="$HOME/AntiVavilon"
+LOG="$ROOT/logs/control_bot.log"
+mkdir -p "$ROOT/logs"
 
-while true; do
-    # Самолечение реестра и сокетов
-    python3 "$BASE_DIR/a18_auto_healer.py" >> "$LOG_DIR/healer.log" 2>&1
+# 1. Контроль основного бота управления
+PIDS=($(pgrep -f "a18_control_bot.py"))
 
-    # Самообучение профилей
-    python3 "$BASE_DIR/a18_learner.py" >> "$LOG_DIR/learner.log" 2>&1
+if [ ${#PIDS[@]} -eq 0 ]; then
+    termux-wake-lock 2>/dev/null
+    setsid python3 "$ROOT/a18_control_bot.py" >> "$LOG" 2>&1 < /dev/null &
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] WATCHDOG: Бот перезапущен (PID $!)" >> "$LOG"
+elif [ ${#PIDS[@]} -gt 1 ]; then
+    for ((i=1; i<${#PIDS[@]}; i++)); do
+        kill -9 "${PIDS[$i]}" 2>/dev/null
+    done
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] WATCHDOG: Устранены дубликаты процессов" >> "$LOG"
+fi
 
-    # Защита процессов: дашборд и бот
-    if ! pgrep -f "a18_web_dashboard.py" > /dev/null; then
-        nohup python3 "$BASE_DIR/a18_web_dashboard.py" >> "$LOG_DIR/dashboard.log" 2>&1 &
-    fi
-    if ! pgrep -f "tg_remote_control.py" > /dev/null; then
-        nohup python3 "$BASE_DIR/tg_remote_control.py" >> "$LOG_DIR/tg_remote.log" 2>&1 &
-    fi
+# Функция проверки локального TCP-порта
+port_up() {
+    python3 -c "import socket, sys; s=socket.socket(); s.settimeout(1); sys.exit(0 if s.connect_ex(('127.0.0.1', $1))==0 else 1)" 2>/dev/null
+}
 
-    # Плановые отчеты (08:00, 14:00, 20:00)
-    python3 "$BASE_DIR/a18_scheduler.py" >> "$LOG_DIR/scheduler.log" 2>&1
+# 2. Контроль OpenAI Gateway (порт 9007)
+if ! port_up 9007; then
+    termux-wake-lock 2>/dev/null
+    setsid python3 "$ROOT/scripts/openai_gateway.py" >> "$ROOT/logs/gateway_9007.log" 2>&1 < /dev/null &
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] WATCHDOG: Поднят openai_gateway (9007)" >> "$LOG"
+fi
 
-    sleep 30
-done
+# 3. Контроль Web Radio (порт 8088)
+if ! port_up 8088; then
+    termux-wake-lock 2>/dev/null
+    setsid python3 "$ROOT/scripts/tubeteika_web_radio.py" >> "$ROOT/logs/radio_8088.log" 2>&1 < /dev/null &
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] WATCHDOG: Поднято web_radio (8088)" >> "$LOG"
+fi
+
+# 4. Контроль WA Gateway (порт 3000)
+if ! port_up 3000; then
+    termux-wake-lock 2>/dev/null
+    (cd "$ROOT/wa_gateway" && setsid npm start >> "$ROOT/logs/wa_3000.log" 2>&1 < /dev/null &)
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] WATCHDOG: Поднят wa_gateway (3000)" >> "$LOG"
+fi

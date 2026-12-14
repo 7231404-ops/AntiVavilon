@@ -73,7 +73,7 @@ def render_and_send(mp3_filename, title, utm_tag):
     
     if BOT_TOKEN and ADMIN_ID:
         print(f"📤 Отправка в Telegram...")
-        deep_link = f"https://t.me/A18_SYSTEMS_bot?start={utm_tag}"
+        deep_link = f"https://t.me/Davydov_SP?start={utm_tag}"
         caption = (
             f"🎬 **A18 PRO КРЕАТИВ (9:16 HD)**\n"
             f"📌 **Тема:** {title}\n\n"

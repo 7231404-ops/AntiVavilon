@@ -69,14 +69,9 @@ def build_delivery_package(inv_num: str) -> tuple:
 
 def confirm_and_ship(inv_num: str):
     """Переводит счет в PAID_AND_VERIFIED и собирает пакет."""
-    if os.path.exists(DB_PATH):
-        with sqlite3.connect(DB_PATH) as conn:
-            conn.execute("""
-                UPDATE invoices 
-                SET status = 'PAID_AND_VERIFIED', paid_at = CURRENT_TIMESTAMP
-                WHERE invoice_num = ?
-            """, (inv_num,))
-            conn.commit()
+    from a18_payment_gate import confirm_payment_and_unlock
+    if not confirm_payment_and_unlock(inv_num, "CLIENT_DELIVERY_GATE"):
+        raise RuntimeError(f"Атомарный клиринг не прошёл для {inv_num}")
     return build_delivery_package(inv_num)
 
 if __name__ == "__main__":
