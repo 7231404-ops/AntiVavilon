@@ -7,3 +7,8 @@ tmp_audits/
 *.bak*
 *.log
 *.sqlite*
+
+# Backup & local data exclusions
+*.before_*
+*_backup
+data/b2b_leads.csv

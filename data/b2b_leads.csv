@@ -1,8 +1,0 @@
-timestamp,sector,pain_point,pilot_ready,contact,status
-2026-11-10 11:00:00,ТЧ-20_Депо_Костанай,Полигон_TRL_6,Базовый_узел,@dispatcher_tch20,REFERENCE_SITE
-2026-11-10 11:33:53,METS_OIL,Топливный_учет_налив_без_GSM,Пилот_резервуар,https://hh.kz/vacancy/136060689,SENT_PILOT_OFFER[HH]
-2026-11-10 11:35:29,Aitas_RTC,ColdChain_термоаудит_рефрижераторов,Пилот_борт_14_дней,https://hh.kz/vacancy/138653999,SENT_PILOT_OFFER[HH]
-2026-11-10 11:36:21,КазСтандарт_Азия,Периметр_кабельных_складов_КВОИКИ,Экспресс_аудит,https://hh.kz/vacancy/138428456,SENT_PILOT_OFFER[HH]
-2026-11-10 14:35:55,QazaqOil,Учет_ГСМ_и_телеметрия_АЗС,Пилот_14_дней,https://hh.kz/vacancy/138462934,SENT_PILOT_OFFER[HH]
-2026-11-10 18:37:07,Alem_Agro,Телеметрия_агроскладов_периметр,Экспресс_аудит,https://hh.kz/vacancy/137994626,SENT_PILOT_OFFER[HH]
-2026-11-10 18:34:24,AZMT,Мониторинг_пром_периметра_ППУ,Пилот_узел,https://hh.kz/vacancy/137844537,SENT_PILOT_OFFER[HH]
