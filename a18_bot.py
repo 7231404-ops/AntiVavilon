@@ -51,7 +51,7 @@ def make_card_payload(target_id):
         f"👤 <b>Клиент:</b> {row['client_name']} (<code>{row['key_id']}</code>)\n"
         f"🏷 <b>Тариф:</b> <code>{row['tier']}</code> | {status_str}\n"
         f"📊 <b>Остаток квоты:</b> <b>{remaining}/{limit_val}</b> проверок{exp_line}\n"
-        f"🔑 <b>API Key:</b> <code>{row['api_key']}</code>\n"
+        f"🔑 <b>API Key:</b> <code>{(row['api_key'][:8] + '...' + row['api_key'][-4:]) if len(str(row['api_key'] or '')) > 12 else '***'}</code> (раскрыть: <code>/reveal {row['key_id']}</code>)\n"
         f"🌐 <b>MCP Endpoint:</b> <code>{tunnel_url}/mcp</code>"
     )
 
@@ -556,7 +556,10 @@ def main():
                         continue
                     
                     text = re.sub(r'[​‌‍﻿ ]', '', msg.get("text", "")).strip()
-                    if text.lower() in ("/leads", "лиды", "сводка лидов"):
+                    if text.lower().startswith("/reveal"):
+                        arg_id = text.split(None, 1)[1] if len(text.split(None, 1)) > 1 else ""
+                        resp, kb = reveal_api_key_admin(arg_id), None
+                    elif text.lower() in ("/leads", "лиды", "сводка лидов"):
                         from lead_router import get_unified_leads_report
                         resp, kb = get_unified_leads_report(), None
                     elif ADMIN_ID in USER_STATE:
@@ -684,6 +687,28 @@ def handle_client_trial_callback(cq: dict, user_id: int) -> bool:
     send_msg(user_id, msg)
     send_msg(ADMIN_ID, f"🆕 Запрос триала 7D от <b>{uname}</b> (ID: <code>{user_id}</code>) | Счёт <code>{inv_num}</code> на <b>{unique_amount} ₸</b>")
     return True
+
+
+def reveal_api_key_admin(target_id: str) -> str:
+    """Выдача полного API-ключа строго для ADMIN_ID по команде /reveal <key_id>."""
+    import sqlite3
+    import mcp_core as _mcp_core
+    q = str(target_id or "").strip()
+    if not q:
+        return "⚠️ Укажите ID ключа: <code>/reveal &lt;key_id&gt;</code>"
+    with sqlite3.connect(_mcp_core.DB_PATH) as conn:
+        conn.row_factory = sqlite3.Row
+        row = conn.execute(
+            "SELECT key_id, client_name, tier, api_key FROM api_keys WHERE key_id = ? OR client_name = ? LIMIT 1",
+            (q, q),
+        ).fetchone()
+    if not row:
+        return f"❌ Ключ <code>{q}</code> не найден."
+    return (
+        f"🔐 <b>ПОЛНЫЙ API-КЛЮЧ (CONFIDENTIAL)</b>\n"
+        f"• Клиент: {row['client_name']} (<code>{row['key_id']}</code> | <code>{row['tier']}</code>)\n"
+        f"• Key: <code>{row['api_key']}</code>"
+    )
 
 if __name__ == "__main__":
     main()
