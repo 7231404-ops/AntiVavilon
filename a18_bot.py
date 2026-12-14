@@ -558,7 +558,7 @@ def main():
                     text = re.sub(r'[​‌‍﻿ ]', '', msg.get("text", "")).strip()
                     if text.lower().startswith("/reveal"):
                         arg_id = text.split(None, 1)[1] if len(text.split(None, 1)) > 1 else ""
-                        resp, kb = reveal_api_key_admin(arg_id), None
+                        resp, kb = reveal_api_key_admin(arg_id, caller_id=user_id), None
                     elif text.lower() in ("/leads", "лиды", "сводка лидов"):
                         from lead_router import get_unified_leads_report
                         resp, kb = get_unified_leads_report(), None
@@ -689,10 +689,12 @@ def handle_client_trial_callback(cq: dict, user_id: int) -> bool:
     return True
 
 
-def reveal_api_key_admin(target_id: str) -> str:
+def reveal_api_key_admin(target_id: str, caller_id=None) -> str:
     """Выдача полного API-ключа строго для ADMIN_ID по команде /reveal <key_id>."""
     import sqlite3
     import mcp_core as _mcp_core
+    if caller_id is None or str(caller_id) != str(ADMIN_ID):
+        return "⛔ Доступ запрещён. Только для администратора."
     q = str(target_id or "").strip()
     if not q:
         return "⚠️ Укажите ID ключа: <code>/reveal &lt;key_id&gt;</code>"
